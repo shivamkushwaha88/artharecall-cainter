@@ -713,3 +713,11 @@ def manifest_webmanifest():
 @router.get("/sw.js")
 def service_worker():
     return FileResponse(os.path.join(STATIC_DIR, "sw.js"), media_type="application/javascript")
+
+
+@router.get("/google4dbd29443243b735.html")
+def google_site_verification():
+    return FileResponse(
+        os.path.join(STATIC_DIR, "google4dbd29443243b735.html"),
+        media_type="text/html",
+    )

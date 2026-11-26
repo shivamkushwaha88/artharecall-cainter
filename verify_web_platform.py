@@ -36,6 +36,7 @@ def main() -> int:
         ("GET", "/llms.txt"),
         ("GET", "/manifest.webmanifest"),
         ("GET", "/sw.js"),
+        ("GET", "/google4dbd29443243b735.html"),
         ("GET", "/static/styles.css"),
         ("GET", "/static/app.js"),
         ("GET", "/static/icon.svg"),
