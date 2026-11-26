@@ -1,0 +1,28 @@
+# Secrets & local config (NEVER commit API keys)
+.env
+config.json
+
+# Python & caches
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+
+# Generated audio, voice samples & phone memos
+audio_cache/
+custom_voices/
+phone_memos/
+*.mp3
+*.wav
+*.m4a
+
+# Backups & large reference PDFs (keep repo small & fast)
+*.bak-*
+*.pdf
+project88.db
+*.db-wal
+*.db-shm
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background-color: #0b1120; color: #f1f5f9; padding: 8px; }
+  .audio-player-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85em;
+  }
+  .player-title {
+    font-weight: 700;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 65%;
+  }
+  .player-status {
+    font-size: 0.8em;
+    color: #94a3b8;
+    background: #020617;
+    padding: 2px 8px;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+  }
+  .text-preview {
+    font-size: 0.85em;
+    color: #e2e8f0;
+    font-style: italic;
+    background: rgba(15, 23, 42, 0.6);
+    border-left: 3px solid #0ea5e9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    min-height: 24px;
+    max-height: 40px;
+    overflow-y: auto;
+  }
+  .player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 6px;
+  }
+  button.ctrl-btn {
+    background: #1e293b;
+    border: 1px solid #475569;
+    color: #f8fafc;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.82em;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  button.ctrl-btn:hover {
+    background: #334155;
+    border-color: #64748b;
+  }
+  button.ctrl-btn.active-play {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .speed-group {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .speed-label {
+    font-size: 0.75em;
+    color: #94a3b8;
+    margin-right: 2px;
+  }
+  button.spd-btn {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-size: 0.75em;
+    cursor: pointer;
+  }
+  button.spd-btn.selected {
+    background: #0369a1;
+    color: #ffffff;
+    border-color: #38bdf8;
+    font-weight: 700;
+  }
+  .progress-bar-bg {
+    width: 100%;
+    height: 3px;
+    background: #334155;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: #38bdf8;
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+</style>
+</head>
+<body>
+<div class="audio-player-card">
+  <div class="player-header">
+    <div class="player-title" id="playerTitle">🎙️ Legal Speech: Chapter 1</div>
+    <div class="player-status" id="playerStatus">Ready</div>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="text-preview" id="textPreview">Loading audio text...</div>
+  <div class="player-controls">
+    <div class="btn-group">
+      <button class="ctrl-btn" id="prevBtn" onclick="prevSentence()">⏮️ Prev</button>
+      <button class="ctrl-btn active-play" id="playBtn" onclick="togglePlay()">⏸️ Pause</button>
+      <button class="ctrl-btn" id="stopBtn" onclick="stopSpeech()">⏹️ Stop</button>
+      <button class="ctrl-btn" id="nextBtn" onclick="nextSentence()">⏭️ Next</button>
+    </div>
+    <div class="speed-group">
+      <span class="speed-label">Speed:</span>
+      <button class="spd-btn" id="spd085" onclick="setSpeed(0.85)">0.85x</button>
+      <button class="spd-btn selected" id="spd10" onclick="setSpeed(1.0)">1.0x</button>
+      <button class="spd-btn" id="spd115" onclick="setSpeed(1.15)">1.15x</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Chunks passed from Python
+  const CHUNKS = [
+    "Section 2, Clause 85, of the Companies Act, 2013 read with Rule 2, Subrule 1, Clause t.",
+    "Small company means a private company where paid-up share capital does not exceed 10 crore rupees.",
+    "and turnover as per Profit and Loss account for immediately preceding Financial Year does not exceed 100 crore rupees.",
+    "Provided that nothing in this clause shall apply to, Subclause A a holding company or subsidiary company.",
+    "Subclause B a company registered under Section 8. or Subclause C a body corporate governed by special Act."
+  ];
+
+  let currentIdx = 0;
+  let currentSpeed = 1.0;
+  let isPlaying = false;
+  let activeUtterance = null;
+  let keepAliveTimer = null;
+
+  function updateUI() {
+    const total = CHUNKS.length;
+    document.getElementById("progressBar").style.width = ((currentIdx + 1) / total * 100) + "%";
+    document.getElementById("playerStatus").innerText = isPlaying ? 
+      `Sentence ${currentIdx + 1} of ${total}` : (currentIdx >= total ? "Completed" : "Paused");
+    document.getElementById("textPreview").innerText = CHUNKS[currentIdx] || "Completed";
+    
+    const playBtn = document.getElementById("playBtn");
+    if (isPlaying) {
+      playBtn.innerHTML = "⏸️ Pause";
+      playBtn.classList.add("active-play");
+    } else {
+      playBtn.innerHTML = "▶️ Play";
+      playBtn.classList.remove("active-play");
+    }
+
+    ["spd085", "spd10", "spd115"].forEach(id => {
+      document.getElementById(id).classList.remove("selected");
+    });
+    if (currentSpeed === 0.85) document.getElementById("spd085").classList.add("selected");
+    else if (currentSpeed === 1.0) document.getElementById("spd10").classList.add("selected");
+    else if (currentSpeed === 1.15) document.getElementById("spd115").classList.add("selected");
+  }
+
+  function startKeepAlive() {
+    if (keepAliveTimer) clearInterval(keepAliveTimer);
+    keepAliveTimer = setInterval(() => {
+      if (window.speechSynthesis && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        window.speechSynthesis.resume();
+      }
+    }, 10000);
+  }
+
+  function stopKeepAlive() {
+    if (keepAliveTimer) {
+      clearInterval(keepAliveTimer);
+      keepAliveTimer = null;
+    }
+  }
+
+  function speakCurrentChunk() {
+    if (!window.speechSynthesis) {
+      document.getElementById("playerStatus").innerText = "Speech API Not Supported";
+      return;
+    }
+    window.speechSynthesis.cancel();
+
+    if (currentIdx >= CHUNKS.length) {
+      isPlaying = false;
+      stopKeepAlive();
+      updateUI();
+      return;
+    }
+
+    const text = CHUNKS[currentIdx];
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = currentSpeed;
+    u.pitch = 1.0;
+    u.lang = "en-IN";
+
+    u.onend = () => {
+      if (isPlaying) {
+        currentIdx++;
+        if (currentIdx < CHUNKS.length) {
+          speakCurrentChunk();
+        } else {
+          isPlaying = false;
+          stopKeepAlive();
+          updateUI();
+        }
+      }
+    };
+
+    u.onerror = (e) => {
+      console.warn("Speech synthesis error", e);
+      if (isPlaying && e.error !== 'interrupted' && e.error !== 'canceled') {
+        currentIdx++;
+        if (currentIdx < CHUNKS.length) {
+          speakCurrentChunk();
+        } else {
+          isPlaying = false;
+          stopKeepAlive();
+          updateUI();
+        }
+      }
+    };
+
+    activeUtterance = u;
+    isPlaying = true;
+    startKeepAlive();
+    updateUI();
+    window.speechSynthesis.speak(u);
+  }
+
+  function togglePlay() {
+    if (isPlaying) {
+      isPlaying = false;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      stopKeepAlive();
+      updateUI();
+    } else {
+      if (currentIdx >= CHUNKS.length) currentIdx = 0;
+      isPlaying = true;
+      speakCurrentChunk();
+    }
+  }
+
+  function stopSpeech() {
+    isPlaying = false;
+    currentIdx = 0;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopKeepAlive();
+    updateUI();
+  }
+
+  function nextSentence() {
+    if (currentIdx < CHUNKS.length - 1) {
+      currentIdx++;
+      if (isPlaying) speakCurrentChunk();
+      else updateUI();
+    }
+  }
+
+  function prevSentence() {
+    if (currentIdx > 0) {
+      currentIdx--;
+      if (isPlaying) speakCurrentChunk();
+      else updateUI();
+    }
+  }
+
+  function setSpeed(spd) {
+    currentSpeed = spd;
+    if (isPlaying) {
+      speakCurrentChunk();
+    } else {
+      updateUI();
+    }
+  }
+
+  // Auto start
+  window.onload = () => {
+    updateUI();
+    speakCurrentChunk();
+  };
+</script>
+</body>
+</html>

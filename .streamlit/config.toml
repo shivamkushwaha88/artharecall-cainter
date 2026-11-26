@@ -1,0 +1,8 @@
+[server]
+folderWatchBlacklist = ["audio_cache", "custom_voices", "phone_memos", "supabase", "__pycache__"]
+
+[browser]
+gatherUsageStats = false
+
+[runner]
+magicEnabled = false
