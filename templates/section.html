@@ -105,6 +105,12 @@
     </div>
   </form>
   <div id="section-recall-output"></div>
+  {% if p.main_exam_url %}
+  <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:0.84rem;">
+    <span style="color:var(--text-dim);">Ready to test <strong>{{ p.name }}</strong> under a 60-minute ICAI exam timer?</span>
+    <a class="btn btn-sm btn-amber" href="{{ p.main_exam_url }}">📝 Take Timed MCQs on HeyArtha ↗</a>
+  </div>
+  {% endif %}
 </section>
 {% endif %}
 

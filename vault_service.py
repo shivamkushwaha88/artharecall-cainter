@@ -36,6 +36,8 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "badge_bg": "rgba(59, 130, 246, 0.14)",
         "icon": "📊",
         "tagline": "AS 1 to AS 29, Schedule III, Buy-Back, Internal Reconstruction & Branch Accounts",
+        "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/advanced-accounting",
+        "main_exam_label": "Paper 1 MCQ Mock Tests (Aptivya)",
         "weightage": [
             ("Section I: Framework & Accounting Standards (AS 1–29)", "55% – 65%"),
             ("Section II: Company Accounts (Sch III, Buy-back, Reconstruction, Cash Flow)", "30% – 35%"),
@@ -56,6 +58,8 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "badge_bg": "rgba(16, 185, 129, 0.14)",
         "icon": "⚖️",
         "tagline": "Companies Act 2013 (Ch I–X & XXII), LLP Act 2008, GCA 1897, Interpretation & FEMA",
+        "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/corporate-and-other-laws",
+        "main_exam_label": "Paper 2 Law MCQ Mock Tests (Aptivya)",
         "weightage": [
             ("Company Law Sec 1–72 (Preliminary, Incorporation, Prospectus, Share Capital)", "20% – 30%"),
             ("Company Law Sec 73–122 (Deposits, Charges, Management & Admin)", "20% – 30%"),
@@ -77,6 +81,10 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "badge_bg": "rgba(139, 92, 246, 0.14)",
         "icon": "💜",
         "tagline": "Income-tax Act, 2025 + Finance Act 2026 • Sec 202 Default Regime, Sec 156, Sec 393 TDS",
+        "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/taxation-income-tax",
+        "main_exam_label": "Paper 3A Direct Tax MCQs (Aptivya)",
+        "main_tool_url": "https://www.heyartha.com/tools/tax",
+        "main_tool_label": "Income Tax Calculators (Act 2025)",
         "weightage": [
             ("Basic Concepts, Sec 202 Slabs & Residential Status", "10% – 15%"),
             ("Five Heads of Income (Salary, HP, PGBP, Capital Gains, IFOS)", "45% – 55%"),
@@ -98,6 +106,8 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "badge_bg": "rgba(20, 184, 166, 0.14)",
         "icon": "📦",
         "tagline": "Supply, RCM/ECO Sec 9(5), Place/Time/Value (FA 2026), ITC, Rule 9A/14A & Returns",
+        "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/taxation-gst",
+        "main_exam_label": "Paper 3B GST MCQ Mock Tests (Aptivya)",
         "weightage": [
             ("Supply, Charge of GST, Composition & Exemptions", "25% – 35%"),
             ("Place, Time & Value of Supply (incl. FA 2026 Sec 15(3)(b))", "25% – 30%"),
@@ -119,6 +129,8 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "badge_bg": "rgba(249, 115, 22, 0.14)",
         "icon": "🧮",
         "tagline": "EOQ, Halsey/Rowan, Overheads, ABC, Cost Sheet, Process, Standard & Marginal Costing",
+        "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/cost-and-management-accounting",
+        "main_exam_label": "Paper 4 Costing MCQs (Aptivya)",
         "weightage": [
             ("Intro & Cost Elements (Material, Employee, Overheads, ABC, Cost Sheet)", "30% – 35%"),
             ("Methods of Costing (Unit, Batch, Job, Contract, Process, Joint, Service)", "35% – 40%"),
@@ -139,6 +151,8 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "badge_bg": "rgba(244, 63, 94, 0.14)",
         "icon": "🛡️",
         "tagline": "SQC 1, SAs 200–720, FS Item Assertions, CARO 2020, Bank Audit & Code of Ethics",
+        "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/auditing-and-ethics",
+        "main_exam_label": "Paper 5 Audit MCQs (Aptivya)",
         "weightage": [
             ("Nature, Objective, Strategy & Audit Documentation (Ch 1, 2, 6)", "20% – 25%"),
             ("Risk Assessment, Internal Control & Audit Evidence (Ch 3, 4)", "30% – 35%"),
@@ -160,6 +174,8 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "badge_bg": "rgba(6, 182, 212, 0.14)",
         "icon": "📈",
         "tagline": "Ratios/DuPont, Cost of Capital WACC, Capital Structure, Leverages, NPV/IRR & Working Capital",
+        "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/financial-management",
+        "main_exam_label": "Paper 6A FM MCQs (Aptivya)",
         "weightage": [
             ("Scope, Sources of Finance & Ratio Analysis (Ch 1–3)", "15% – 20%"),
             ("Financing & Investment Decisions (WACC, Cap Structure, Leverages, NPV/IRR)", "45% – 50%"),
@@ -180,6 +196,8 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "badge_bg": "rgba(236, 72, 153, 0.14)",
         "icon": "♟️",
         "tagline": "PESTLE, Porter 5 Forces, Core Competence, Ansoff/BCG/GE, Blue Ocean ERRC & Balanced Scorecard",
+        "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/strategic-management",
+        "main_exam_label": "Paper 6B SM MCQs (Aptivya)",
         "weightage": [
             ("Introduction & External Analysis (Ch 1–2)", "30% – 35%"),
             ("Internal Analysis & Strategic Choices (Ch 3–4)", "40% – 45%"),

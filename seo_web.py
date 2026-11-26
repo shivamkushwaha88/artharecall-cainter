@@ -31,13 +31,20 @@ def _org_schema() -> str:
     return _safe_jsonld({
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": f"{vault_service.SITE_URL}/#organization",
         "name": "ArthaRecall — CA Inter (HeyArtha)",
         "url": vault_service.SITE_URL,
         "parentOrganization": {
             "@type": "Organization",
-            "name": "Artha",
+            "@id": f"{vault_service.MAIN_SITE_URL}/#identity",
+            "name": "HeyArtha",
             "url": vault_service.MAIN_SITE_URL,
         },
+        "sameAs": [
+            vault_service.MAIN_SITE_URL,
+            f"{vault_service.MAIN_SITE_URL}/ca-inter",
+            f"{vault_service.MAIN_SITE_URL}/exams/ca/intermediate",
+        ],
         "founder": {"@type": "Person", "name": "Shivam Kushwaha"},
         "email": "support@heyartha.com",
         "logo": f"{vault_service.SITE_URL}/static/icon.svg",
