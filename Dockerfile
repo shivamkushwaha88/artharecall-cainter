@@ -20,7 +20,7 @@ COPY . .
 EXPOSE 8501
 
 # Healthcheck
-HEALTHCHECK CMD sh -c 'curl --fail http://localhost:${PORT:-8501}/_stcore/health || exit 1'
+HEALTHCHECK CMD sh -c 'curl --fail http://localhost:${PORT:-8501}/api/health || exit 1'
 
-# Launch Streamlit app in headless production mode
-CMD ["sh", "-c", "streamlit run app.py --server.port=${PORT:-8501} --server.address=0.0.0.0 --server.headless=true"]
+# Launch FastAPI SSR + Prismatic Mobile PWA in production mode (single worker fits 512MB tier)
+CMD ["sh", "-c", "uvicorn api:app --host 0.0.0.0 --port ${PORT:-8501} --workers 1"]

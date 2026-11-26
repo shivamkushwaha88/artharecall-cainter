@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="breadcrumb">
+  <a href="/">Vault</a> <span>/</span>
+  <a href="/syllabus">Syllabus</a> <span>/</span>
+  <span>{{ paper.short }}</span>
+</div>
+
+<section class="study-header">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <span class="badge badge-paper">{{ paper.icon }} {{ paper.group }} · {{ paper.short }}</span>
+    <span class="chip">{{ paper.marks }} Marks</span>
+    <span class="chip">{{ paper.total_sections }} Sections</span>
+    {% if paper.high_count %}<span class="badge badge-high">{{ paper.high_count }} HIGH Priority</span>{% endif %}
+    {% if paper.amended_count %}<span class="badge badge-amended">{{ paper.amended_count }} May '27 Amended</span>{% endif %}
+  </div>
+  <h1 class="study-title">{{ paper.name }}</h1>
+  <p style="margin:0;color:var(--text-muted);">{{ paper.tagline }}</p>
+  <div class="study-toolbar">
+    <a class="btn btn-paper" href="/recall?paper={{ paper.code }}">⚡ Practice {{ paper.short }} Recall</a>
+    <a class="btn" href="/revision-sheets?paper={{ paper.code }}">📄 Exam-Eve Cram Sheet</a>
+    <a class="btn" href="/search?paper={{ paper.code }}">🔍 Search inside {{ paper.short }}</a>
+  </div>
+</section>
+
+{% if paper.weightage %}
+<section class="section-block">
+  <div class="section-head"><h2>ICAI Exam Weightage Blueprint</h2></div>
+  <div class="bento-grid">
+    {% for topic, pct in paper.weightage %}
+    <div class="stat-tile" style="--tile-accent:{{ paper.accent }};">
+      <div class="stat-num" style="font-size:1.25rem;">{{ pct }}</div>
+      <div class="stat-label">{{ topic }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="section-block">
+  <div class="section-head">
+    <h2>Chapters &amp; Statutory Sections ({{ paper.chapters | length }} Chapters)</h2>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    {% for ch in paper.chapters %}
+    <article class="study-box box-bare" style="--box-color:{{ paper.accent }};">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <div>
+          <span class="row-code">Chapter {{ ch.chapter_number }}</span>
+          <h3 style="margin:2px 0 0;font-size:1.08rem;"><a href="{{ ch.url }}">{{ ch.title }}</a></h3>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          {% if ch.high_count %}<span class="badge badge-high">{{ ch.high_count }} High</span>{% endif %}
+          {% if ch.amended_count %}<span class="badge badge-amended">{{ ch.amended_count }} Amended</span>{% endif %}
+          <a class="btn btn-sm btn-paper" href="{{ ch.url }}">Study Chapter ({{ ch.section_count }}) →</a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        {% for sec in ch.sections %}
+        <a class="chip" href="{{ sec.url }}" title="{{ sec.title }}">
+          <strong>{{ sec.section_code }}</strong> · {{ sec.title | truncate(42) }}
+          {% if sec.is_amended %}🆕{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

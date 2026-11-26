@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" style="text-align:center;max-width:620px;margin:28px auto;">
+  <span class="badge badge-high">OFFLINE MODE</span>
+  <h1>You're Temporarily Offline</h1>
+  <p class="hero-sub" style="margin:10px auto 18px;">
+    Pages you already opened, your Leitner progress, bookmarks, and cached Grill Master flashcards still work inside this browser. Reconnect to generate fresh Neerja/Prabhat audio or search uncached sections.
+  </p>
+  <div class="hero-cta-row" style="justify-content:center;">
+    <a class="btn btn-primary" href="/recall">⚡ Study Cached Recall Deck</a>
+    <a class="btn" href="/">🏠 Try Home Again</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,714 @@
+"""
+vault_service.py — Shared Read/SEO/Slug/Theme Data Layer for cainter.heyartha.com
+Provides fast cached queries over artharecall.db, paper chromatic themes,
+canonical URL slugs, May 2027 ICAI metadata, and heuristic flashcard extraction.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+from functools import lru_cache
+from typing import Any, Dict, List, Optional
+
+from app_helpers import build_fts_query
+from init_db import get_db
+
+SITE_URL = "https://cainter.heyartha.com"
+MAIN_SITE_URL = "https://www.heyartha.com"
+TARGET_ATTEMPT = "May 2027"
+EXAM_START_DATE = date(2027, 5, 1)
+
+# Prismatic Subject-Coded Color DNA ("Chromatic Vault")
+PAPER_META: Dict[str, Dict[str, Any]] = {
+    "PAPER_1": {
+        "slug": "advanced-accounting",
+        "code": "PAPER_1",
+        "label": "Paper 1",
+        "short": "Accounts",
+        "name": "Advanced Accounting",
+        "group": "Group 1",
+        "marks": 100,
+        "accent": "#3B82F6",
+        "accent2": "#60A5FA",
+        "glow": "rgba(59, 130, 246, 0.22)",
+        "badge_bg": "rgba(59, 130, 246, 0.14)",
+        "icon": "📊",
+        "tagline": "AS 1 to AS 29, Schedule III, Buy-Back, Internal Reconstruction & Branch Accounts",
+        "weightage": [
+            ("Section I: Framework & Accounting Standards (AS 1–29)", "55% – 65%"),
+            ("Section II: Company Accounts (Sch III, Buy-back, Reconstruction, Cash Flow)", "30% – 35%"),
+            ("Section III: Branch Accounting (Domestic & Foreign)", "5% – 10%"),
+        ],
+    },
+    "PAPER_2": {
+        "slug": "corporate-and-other-laws",
+        "code": "PAPER_2",
+        "label": "Paper 2",
+        "short": "Corp Law",
+        "name": "Corporate and Other Laws",
+        "group": "Group 1",
+        "marks": 100,
+        "accent": "#10B981",
+        "accent2": "#F59E0B",
+        "glow": "rgba(16, 185, 129, 0.22)",
+        "badge_bg": "rgba(16, 185, 129, 0.14)",
+        "icon": "⚖️",
+        "tagline": "Companies Act 2013 (Ch I–X & XXII), LLP Act 2008, GCA 1897, Interpretation & FEMA",
+        "weightage": [
+            ("Company Law Sec 1–72 (Preliminary, Incorporation, Prospectus, Share Capital)", "20% – 30%"),
+            ("Company Law Sec 73–122 (Deposits, Charges, Management & Admin)", "20% – 30%"),
+            ("Company Law Sec 123–148 & Foreign Cos + LLP Act", "30% – 35%"),
+            ("Other Laws (GCA 1897, Interpretation of Statutes, FEMA 1999)", "30 Marks"),
+        ],
+    },
+    "PAPER_3A": {
+        "slug": "income-tax-act-2025",
+        "code": "PAPER_3A",
+        "label": "Paper 3A",
+        "short": "Income Tax",
+        "name": "Income-tax Law (Income-tax Act, 2025)",
+        "group": "Group 1",
+        "marks": 50,
+        "accent": "#8B5CF6",
+        "accent2": "#C084FC",
+        "glow": "rgba(139, 92, 246, 0.24)",
+        "badge_bg": "rgba(139, 92, 246, 0.14)",
+        "icon": "💜",
+        "tagline": "Income-tax Act, 2025 + Finance Act 2026 • Sec 202 Default Regime, Sec 156, Sec 393 TDS",
+        "weightage": [
+            ("Basic Concepts, Sec 202 Slabs & Residential Status", "10% – 15%"),
+            ("Five Heads of Income (Salary, HP, PGBP, Capital Gains, IFOS)", "45% – 55%"),
+            ("Clubbing, Set-Off, Chapter VIII Deductions & Total Income", "20% – 25%"),
+            ("Advance Tax, TDS (Sec 392–393), TCS (Sec 394) & Return Sec 263", "15% – 20%"),
+        ],
+    },
+    "PAPER_3B": {
+        "slug": "goods-and-services-tax",
+        "code": "PAPER_3B",
+        "label": "Paper 3B",
+        "short": "GST",
+        "name": "Goods and Services Tax (CGST & IGST)",
+        "group": "Group 1",
+        "marks": 50,
+        "accent": "#14B8A6",
+        "accent2": "#2DD4BF",
+        "glow": "rgba(20, 184, 166, 0.22)",
+        "badge_bg": "rgba(20, 184, 166, 0.14)",
+        "icon": "📦",
+        "tagline": "Supply, RCM/ECO Sec 9(5), Place/Time/Value (FA 2026), ITC, Rule 9A/14A & Returns",
+        "weightage": [
+            ("Supply, Charge of GST, Composition & Exemptions", "25% – 35%"),
+            ("Place, Time & Value of Supply (incl. FA 2026 Sec 15(3)(b))", "25% – 30%"),
+            ("Input Tax Credit (Sec 16–20, ISD, Rule 86B)", "20% – 25%"),
+            ("Registration (Rule 9A/14A), Invoice, E-Way Bill, Payment & Returns", "20% – 25%"),
+        ],
+    },
+    "PAPER_4": {
+        "slug": "cost-and-management-accounting",
+        "code": "PAPER_4",
+        "label": "Paper 4",
+        "short": "Costing",
+        "name": "Cost and Management Accounting",
+        "group": "Group 2",
+        "marks": 100,
+        "accent": "#F97316",
+        "accent2": "#FBBF24",
+        "glow": "rgba(249, 115, 22, 0.22)",
+        "badge_bg": "rgba(249, 115, 22, 0.14)",
+        "icon": "🧮",
+        "tagline": "EOQ, Halsey/Rowan, Overheads, ABC, Cost Sheet, Process, Standard & Marginal Costing",
+        "weightage": [
+            ("Intro & Cost Elements (Material, Employee, Overheads, ABC, Cost Sheet)", "30% – 35%"),
+            ("Methods of Costing (Unit, Batch, Job, Contract, Process, Joint, Service)", "35% – 40%"),
+            ("Cost Control & Decisions (Standard Variances, Marginal CVP, Budgets)", "25% – 35%"),
+        ],
+    },
+    "PAPER_5": {
+        "slug": "auditing-and-ethics",
+        "code": "PAPER_5",
+        "label": "Paper 5",
+        "short": "Audit",
+        "name": "Auditing and Ethics",
+        "group": "Group 2",
+        "marks": 100,
+        "accent": "#F43F5E",
+        "accent2": "#FB7185",
+        "glow": "rgba(244, 63, 94, 0.22)",
+        "badge_bg": "rgba(244, 63, 94, 0.14)",
+        "icon": "🛡️",
+        "tagline": "SQC 1, SAs 200–720, FS Item Assertions, CARO 2020, Bank Audit & Code of Ethics",
+        "weightage": [
+            ("Nature, Objective, Strategy & Audit Documentation (Ch 1, 2, 6)", "20% – 25%"),
+            ("Risk Assessment, Internal Control & Audit Evidence (Ch 3, 4)", "30% – 35%"),
+            ("Audit of FS Items, Reports, Special Entities & Banks (Ch 5, 7, 8, 9, 10)", "25% – 30%"),
+            ("Ethics and Terms of Audit Engagements (Ch 11)", "15% – 20%"),
+        ],
+    },
+    "PAPER_6A": {
+        "slug": "financial-management",
+        "code": "PAPER_6A",
+        "label": "Paper 6A",
+        "short": "FM",
+        "name": "Financial Management",
+        "group": "Group 2",
+        "marks": 50,
+        "accent": "#06B6D4",
+        "accent2": "#38BDF8",
+        "glow": "rgba(6, 182, 212, 0.22)",
+        "badge_bg": "rgba(6, 182, 212, 0.14)",
+        "icon": "📈",
+        "tagline": "Ratios/DuPont, Cost of Capital WACC, Capital Structure, Leverages, NPV/IRR & Working Capital",
+        "weightage": [
+            ("Scope, Sources of Finance & Ratio Analysis (Ch 1–3)", "15% – 20%"),
+            ("Financing & Investment Decisions (WACC, Cap Structure, Leverages, NPV/IRR)", "45% – 50%"),
+            ("Dividend Models & Working Capital Management (Ch 8–9)", "30% – 35%"),
+        ],
+    },
+    "PAPER_6B": {
+        "slug": "strategic-management",
+        "code": "PAPER_6B",
+        "label": "Paper 6B",
+        "short": "SM",
+        "name": "Strategic Management",
+        "group": "Group 2",
+        "marks": 50,
+        "accent": "#EC4899",
+        "accent2": "#818CF8",
+        "glow": "rgba(236, 72, 153, 0.22)",
+        "badge_bg": "rgba(236, 72, 153, 0.14)",
+        "icon": "♟️",
+        "tagline": "PESTLE, Porter 5 Forces, Core Competence, Ansoff/BCG/GE, Blue Ocean ERRC & Balanced Scorecard",
+        "weightage": [
+            ("Introduction & External Analysis (Ch 1–2)", "30% – 35%"),
+            ("Internal Analysis & Strategic Choices (Ch 3–4)", "40% – 45%"),
+            ("Strategy Implementation, Change & Evaluation (Ch 5)", "20% – 25%"),
+        ],
+    },
+}
+
+SLUG_TO_PAPER = {meta["slug"]: code for code, meta in PAPER_META.items()}
+
+
+def slugify(text: str, max_len: int = 72) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
+    if len(s) > max_len:
+        s = s[:max_len].rstrip("-")
+    return s or "section"
+
+
+def section_slug(section_code: str, title: str) -> str:
+    return slugify(f"{section_code}-{title}", max_len=78)
+
+
+def section_url(sec_id: int, section_code: str, title: str) -> str:
+    return f"/section/{sec_id}/{section_slug(section_code, title)}"
+
+
+def parse_thresholds(th_json: Optional[str]) -> List[Dict[str, str]]:
+    if not th_json or th_json == "{}":
+        return []
+    try:
+        obj = json.loads(th_json)
+        if isinstance(obj, dict):
+            return [
+                {"label": k.replace("_", " ").title(), "value": str(v)}
+                for k, v in obj.items()
+                if str(v).strip()
+            ]
+    except Exception:
+        pass
+    return []
+
+
+def days_to_exam() -> int:
+    return max(0, (EXAM_START_DATE - date.today()).days)
+
+
+@lru_cache(maxsize=1)
+def get_vault_overview() -> Dict[str, Any]:
+    conn = get_db()
+    try:
+        rows = conn.execute(
+            """
+            SELECT sub.id, sub.paper_code, sub.name,
+                   COUNT(DISTINCT ch.id) AS chapter_count,
+                   COUNT(s.id) AS section_count,
+                   SUM(CASE WHEN s.is_amended = 1 THEN 1 ELSE 0 END) AS amended_count,
+                   SUM(CASE WHEN s.exam_priority = 'HIGH' THEN 1 ELSE 0 END) AS high_count
+            FROM subjects sub
+            LEFT JOIN chapters ch ON sub.id = ch.subject_id
+            LEFT JOIN sections s ON ch.id = s.chapter_id
+            GROUP BY sub.id
+            ORDER BY sub.id ASC
+            """
+        ).fetchall()
+        papers = []
+        total_sections = 0
+        total_chapters = 0
+        total_amended = 0
+        for r in rows:
+            pcode = r["paper_code"]
+            meta = dict(PAPER_META.get(pcode, {}))
+            meta.update(
+                {
+                    "id": r["id"],
+                    "chapter_count": r["chapter_count"] or 0,
+                    "section_count": r["section_count"] or 0,
+                    "amended_count": r["amended_count"] or 0,
+                    "high_count": r["high_count"] or 0,
+                    "url": f"/paper/{meta.get('slug', pcode.lower())}",
+                }
+            )
+            papers.append(meta)
+            total_sections += meta["section_count"]
+            total_chapters += meta["chapter_count"]
+            total_amended += meta["amended_count"]
+
+        card_count = conn.execute("SELECT COUNT(*) FROM active_recall_cards").fetchone()[0]
+        return {
+            "papers": papers,
+            "total_sections": total_sections,
+            "total_chapters": total_chapters,
+            "total_amended": total_amended,
+            "total_cards": card_count,
+            "days_to_exam": days_to_exam(),
+        }
+    finally:
+        conn.close()
+
+
+@lru_cache(maxsize=16)
+def get_paper_detail(paper_code: str) -> Optional[Dict[str, Any]]:
+    meta = PAPER_META.get(paper_code)
+    if not meta:
+        return None
+    conn = get_db()
+    try:
+        chapters = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT ch.id, ch.chapter_number, ch.title,
+                       COUNT(s.id) AS section_count,
+                       SUM(CASE WHEN s.is_amended = 1 THEN 1 ELSE 0 END) AS amended_count,
+                       SUM(CASE WHEN s.exam_priority = 'HIGH' THEN 1 ELSE 0 END) AS high_count
+                FROM chapters ch
+                JOIN subjects sub ON ch.subject_id = sub.id
+                LEFT JOIN sections s ON ch.id = s.chapter_id
+                WHERE sub.paper_code = ?
+                GROUP BY ch.id
+                HAVING section_count > 0
+                ORDER BY ch.chapter_number ASC
+                """,
+                (paper_code,),
+            ).fetchall()
+        ]
+        sections = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT s.id, s.chapter_id, s.section_code, s.title, s.applicable_act,
+                       s.legacy_1961_ref, s.exam_priority, s.is_amended, s.item_type,
+                       s.mnemonic, s.thresholds_json, ch.chapter_number
+                FROM sections s
+                JOIN chapters ch ON s.chapter_id = ch.id
+                JOIN subjects sub ON ch.subject_id = sub.id
+                WHERE sub.paper_code = ?
+                ORDER BY ch.chapter_number ASC, s.sort_order ASC, s.id ASC
+                """,
+                (paper_code,),
+            ).fetchall()
+        ]
+        by_ch: Dict[int, List[Dict[str, Any]]] = {}
+        for sec in sections:
+            sec["url"] = section_url(sec["id"], sec["section_code"], sec["title"])
+            sec["thresholds"] = parse_thresholds(sec.get("thresholds_json"))
+            by_ch.setdefault(sec["chapter_id"], []).append(sec)
+
+        for ch in chapters:
+            ch["url"] = f"/chapter/{meta['slug']}/{ch['chapter_number']}"
+            ch["sections"] = by_ch.get(ch["id"], [])
+
+        return {
+            **meta,
+            "chapters": chapters,
+            "total_sections": len(sections),
+            "amended_count": sum(1 for s in sections if s["is_amended"]),
+            "high_count": sum(1 for s in sections if s["exam_priority"] == "HIGH"),
+        }
+    finally:
+        conn.close()
+
+
+@lru_cache(maxsize=128)
+def get_chapter_detail(paper_code: str, chapter_num: int) -> Optional[Dict[str, Any]]:
+    paper = get_paper_detail(paper_code)
+    if not paper:
+        return None
+    conn = get_db()
+    try:
+        ch_idx = None
+        for idx, ch in enumerate(paper["chapters"]):
+            if ch["chapter_number"] == chapter_num:
+                ch_idx = idx
+                break
+        if ch_idx is None:
+            return None
+
+        ch_info = paper["chapters"][ch_idx]
+        rows = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT s.*, c.id AS card_id, c.scenario_question, c.model_answer, c.required_keywords
+                FROM sections s
+                LEFT JOIN active_recall_cards c ON s.id = c.section_id
+                WHERE s.chapter_id = ?
+                ORDER BY s.sort_order ASC, s.id ASC
+                """,
+                (ch_info["id"],),
+            ).fetchall()
+        ]
+        seen_ids = set()
+        sections = []
+        for r in rows:
+            if r["id"] in seen_ids:
+                continue
+            seen_ids.add(r["id"])
+            r["url"] = section_url(r["id"], r["section_code"], r["title"])
+            r["thresholds"] = parse_thresholds(r.get("thresholds_json"))
+            sections.append(r)
+
+        prev_ch = paper["chapters"][ch_idx - 1] if ch_idx > 0 else None
+        next_ch = paper["chapters"][ch_idx + 1] if ch_idx < len(paper["chapters"]) - 1 else None
+        return {
+            "paper": paper,
+            "chapter": ch_info,
+            "sections": sections,
+            "prev_chapter": prev_ch,
+            "next_chapter": next_ch,
+        }
+    finally:
+        conn.close()
+
+
+@lru_cache(maxsize=512)
+def get_section_detail(sec_id: int) -> Optional[Dict[str, Any]]:
+    conn = get_db()
+    try:
+        row = conn.execute(
+            """
+            SELECT s.*, ch.chapter_number, ch.title AS chapter_title,
+                   sub.paper_code, sub.name AS subject_name
+            FROM sections s
+            JOIN chapters ch ON s.chapter_id = ch.id
+            JOIN subjects sub ON ch.subject_id = sub.id
+            WHERE s.id = ?
+            """,
+            (sec_id,),
+        ).fetchone()
+        if not row:
+            return None
+        sec = dict(row)
+        paper_meta = PAPER_META.get(sec["paper_code"], {})
+        sec["paper_meta"] = paper_meta
+        sec["url"] = section_url(sec["id"], sec["section_code"], sec["title"])
+        sec["canonical_slug"] = section_slug(sec["section_code"], sec["title"])
+        sec["chapter_url"] = f"/chapter/{paper_meta.get('slug', '')}/{sec['chapter_number']}"
+        sec["paper_url"] = f"/paper/{paper_meta.get('slug', '')}"
+        sec["thresholds"] = parse_thresholds(sec.get("thresholds_json"))
+
+        card = conn.execute(
+            "SELECT id, scenario_question, model_answer, required_keywords FROM active_recall_cards WHERE section_id = ? LIMIT 1",
+            (sec_id,),
+        ).fetchone()
+        sec["card"] = dict(card) if card else None
+
+        siblings = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT id, section_code, title, exam_priority, is_amended
+                FROM sections
+                WHERE chapter_id = ?
+                ORDER BY sort_order ASC, id ASC
+                """,
+                (sec["chapter_id"],),
+            ).fetchall()
+        ]
+        prev_sec = None
+        next_sec = None
+        related = []
+        for idx, sib in enumerate(siblings):
+            sib["url"] = section_url(sib["id"], sib["section_code"], sib["title"])
+            if sib["id"] == sec_id:
+                if idx > 0:
+                    prev_sec = siblings[idx - 1]
+                    prev_sec["url"] = section_url(prev_sec["id"], prev_sec["section_code"], prev_sec["title"])
+                if idx < len(siblings) - 1:
+                    next_sec = siblings[idx + 1]
+                    next_sec["url"] = section_url(next_sec["id"], next_sec["section_code"], next_sec["title"])
+            elif len(related) < 6:
+                related.append(sib)
+
+        # Also include explicit section_links cross-references if present
+        links = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT s.id, s.section_code, s.title, sl.relation_type
+                FROM section_links sl
+                JOIN sections s ON (sl.target_section_id = s.id OR sl.source_section_id = s.id)
+                WHERE (sl.source_section_id = ? OR sl.target_section_id = ?) AND s.id != ?
+                LIMIT 6
+                """,
+                (sec_id, sec_id, sec_id),
+            ).fetchall()
+        ]
+        for lk in links:
+            lk["url"] = section_url(lk["id"], lk["section_code"], lk["title"])
+
+        sec["prev_section"] = prev_sec
+        sec["next_section"] = next_sec
+        sec["related_sections"] = related
+        sec["cross_links"] = links
+        return sec
+    finally:
+        conn.close()
+
+
+@lru_cache(maxsize=1)
+def get_amendments_grouped() -> List[Dict[str, Any]]:
+    conn = get_db()
+    try:
+        rows = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT s.*, ch.chapter_number, ch.title AS chapter_title, sub.paper_code
+                FROM sections s
+                JOIN chapters ch ON s.chapter_id = ch.id
+                JOIN subjects sub ON ch.subject_id = sub.id
+                WHERE s.is_amended = 1
+                ORDER BY sub.id ASC, ch.chapter_number ASC, s.sort_order ASC
+                """
+            ).fetchall()
+        ]
+        groups: Dict[str, List[Dict[str, Any]]] = {}
+        for r in rows:
+            r["url"] = section_url(r["id"], r["section_code"], r["title"])
+            r["thresholds"] = parse_thresholds(r.get("thresholds_json"))
+            r["paper_meta"] = PAPER_META.get(r["paper_code"], {})
+            groups.setdefault(r["paper_code"], []).append(r)
+
+        out = []
+        for pcode in PAPER_META:
+            if pcode in groups:
+                out.append({"paper": PAPER_META[pcode], "items": groups[pcode]})
+        return out
+    finally:
+        conn.close()
+
+
+@lru_cache(maxsize=1)
+def get_revision_sheet_rows() -> List[Dict[str, Any]]:
+    conn = get_db()
+    try:
+        rows = conn.execute(
+            """
+            SELECT s.id, s.section_code, s.title, s.applicable_act, s.legacy_1961_ref,
+                   s.thresholds_json, s.mnemonic, s.common_mistakes, s.exam_priority,
+                   s.is_amended, ch.chapter_number, ch.title AS chapter_title, sub.paper_code
+            FROM sections s
+            JOIN chapters ch ON s.chapter_id = ch.id
+            JOIN subjects sub ON ch.subject_id = sub.id
+            ORDER BY sub.id ASC, ch.chapter_number ASC, s.sort_order ASC, s.id ASC
+            """
+        ).fetchall()
+        out = []
+        for r in rows:
+            d = dict(r)
+            d["url"] = section_url(d["id"], d["section_code"], d["title"])
+            d["thresholds"] = parse_thresholds(d.get("thresholds_json"))
+            out.append(d)
+        return out
+    finally:
+        conn.close()
+
+
+@lru_cache(maxsize=1)
+def get_recall_bundle() -> List[Dict[str, Any]]:
+    """Compact deck of all recall cards + section metadata for 0ms browser drill."""
+    conn = get_db()
+    try:
+        rows = conn.execute(
+            """
+            SELECT c.id AS card_id, c.section_id, c.scenario_question, c.model_answer,
+                   c.required_keywords, s.section_code, s.title, s.applicable_act,
+                   s.legacy_1961_ref, s.thresholds_json, s.key_provisions, s.mnemonic,
+                   s.common_mistakes, s.exam_priority, s.is_amended,
+                   ch.chapter_number, ch.title AS chapter_title, sub.paper_code
+            FROM active_recall_cards c
+            JOIN sections s ON c.section_id = s.id
+            JOIN chapters ch ON s.chapter_id = ch.id
+            JOIN subjects sub ON ch.subject_id = sub.id
+            ORDER BY sub.id ASC, ch.chapter_number ASC, s.sort_order ASC, c.id ASC
+            """
+        ).fetchall()
+        seen_secs = set()
+        cards = []
+        for r in rows:
+            if r["section_id"] in seen_ids_safe(seen_secs):
+                continue
+            seen_secs.add(r["section_id"])
+            d = dict(r)
+            d["url"] = section_url(d["section_id"], d["section_code"], d["title"])
+            d["thresholds"] = parse_thresholds(d.get("thresholds_json"))
+            cards.append(d)
+        return cards
+    finally:
+        conn.close()
+
+
+def seen_ids_safe(seen: set) -> set:
+    return seen
+
+
+def search_vault(query: str, paper_code: str = "", limit: int = 50) -> List[Dict[str, Any]]:
+    conn = get_db()
+    try:
+        q = (query or "").strip()
+        if q:
+            match = build_fts_query(q)
+            sql = """
+            SELECT s.id, s.section_code, s.title, s.applicable_act, s.legacy_1961_ref,
+                   s.key_provisions, s.thresholds_json, s.mnemonic, s.common_mistakes,
+                   s.exam_priority, s.is_amended, ch.chapter_number, ch.title AS chapter_title,
+                   sub.paper_code
+            FROM sections s
+            JOIN vault_fts f ON s.id = f.rowid
+            JOIN chapters ch ON s.chapter_id = ch.id
+            JOIN subjects sub ON ch.subject_id = sub.id
+            WHERE vault_fts MATCH ?
+            """
+            params: List[Any] = [match]
+            if paper_code and paper_code in PAPER_META:
+                sql += " AND sub.paper_code = ?"
+                params.append(paper_code)
+            sql += " ORDER BY (s.exam_priority = 'HIGH') DESC, (s.is_amended = 1) DESC, sub.id ASC, ch.chapter_number ASC LIMIT ?"
+            params.append(limit)
+            rows = conn.execute(sql, params).fetchall()
+        else:
+            sql = """
+            SELECT s.id, s.section_code, s.title, s.applicable_act, s.legacy_1961_ref,
+                   s.key_provisions, s.thresholds_json, s.mnemonic, s.common_mistakes,
+                   s.exam_priority, s.is_amended, ch.chapter_number, ch.title AS chapter_title,
+                   sub.paper_code
+            FROM sections s
+            JOIN chapters ch ON s.chapter_id = ch.id
+            JOIN subjects sub ON ch.subject_id = sub.id
+            WHERE 1=1
+            """
+            params = []
+            if paper_code and paper_code in PAPER_META:
+                sql += " AND sub.paper_code = ?"
+                params.append(paper_code)
+            sql += " ORDER BY (s.is_amended = 1) DESC, (s.exam_priority = 'HIGH') DESC, sub.id ASC, ch.chapter_number ASC LIMIT ?"
+            params.append(limit)
+            rows = conn.execute(sql, params).fetchall()
+
+        results = []
+        for r in rows:
+            d = dict(r)
+            d["url"] = section_url(d["id"], d["section_code"], d["title"])
+            d["thresholds"] = parse_thresholds(d.get("thresholds_json"))
+            d["paper_meta"] = PAPER_META.get(d["paper_code"], {})
+            results.append(d)
+        return results
+    finally:
+        conn.close()
+
+
+@lru_cache(maxsize=1)
+def get_all_sitemap_entries() -> List[Dict[str, str]]:
+    entries: List[Dict[str, str]] = [
+        {"loc": f"{SITE_URL}/", "changefreq": "daily", "priority": "1.0"},
+        {"loc": f"{SITE_URL}/syllabus", "changefreq": "weekly", "priority": "0.95"},
+        {"loc": f"{SITE_URL}/amendments-may-2027", "changefreq": "weekly", "priority": "0.95"},
+        {"loc": f"{SITE_URL}/recall", "changefreq": "daily", "priority": "0.90"},
+        {"loc": f"{SITE_URL}/search", "changefreq": "weekly", "priority": "0.85"},
+        {"loc": f"{SITE_URL}/revision-sheets", "changefreq": "weekly", "priority": "0.90"},
+        {"loc": f"{SITE_URL}/voice-notes", "changefreq": "monthly", "priority": "0.75"},
+        {"loc": f"{SITE_URL}/about", "changefreq": "monthly", "priority": "0.70"},
+        {"loc": f"{SITE_URL}/methodology", "changefreq": "monthly", "priority": "0.70"},
+        {"loc": f"{SITE_URL}/sources", "changefreq": "monthly", "priority": "0.75"},
+        {"loc": f"{SITE_URL}/editorial-standards", "changefreq": "monthly", "priority": "0.70"},
+        {"loc": f"{SITE_URL}/changelog", "changefreq": "weekly", "priority": "0.70"},
+        {"loc": f"{SITE_URL}/privacy", "changefreq": "yearly", "priority": "0.50"},
+        {"loc": f"{SITE_URL}/terms", "changefreq": "yearly", "priority": "0.50"},
+        {"loc": f"{SITE_URL}/contact", "changefreq": "yearly", "priority": "0.60"},
+    ]
+    for pcode, meta in PAPER_META.items():
+        entries.append({"loc": f"{SITE_URL}/paper/{meta['slug']}", "changefreq": "weekly", "priority": "0.90"})
+        detail = get_paper_detail(pcode)
+        if detail:
+            for ch in detail["chapters"]:
+                entries.append({"loc": f"{SITE_URL}{ch['url']}", "changefreq": "weekly", "priority": "0.85"})
+                for sec in ch["sections"]:
+                    entries.append({"loc": f"{SITE_URL}{sec['url']}", "changefreq": "monthly", "priority": "0.80"})
+    return entries
+
+
+def heuristic_extract_cards(text: str) -> List[Dict[str, Any]]:
+    """Fast deterministic fallback extractor for Voice/Text Brain Dumps when offline."""
+    clean = (text or "").strip()
+    if not clean:
+        return []
+    blocks = [b.strip() for b in re.split(r"(?:\n{2,}|(?=\b(?:Sec(?:tion)?|SA|AS|Rule)\s+[0-9]))", clean) if len(b.strip()) > 15]
+    if not blocks:
+        blocks = [clean]
+
+    cards = []
+    for idx, blk in enumerate(blocks[:8]):
+        m = re.search(r"\b(Section|Sec\.?|SA|AS|Rule)\s*([0-9]+[A-Za-z0-9\(\)\/]*)", blk, re.I)
+        sec_code = f"{m.group(1).title()} {m.group(2)}" if m else f"Note {idx + 1}"
+        if sec_code.lower().startswith("sec."):
+            sec_code = "Sec " + m.group(2)
+        low = blk.lower()
+        if any(k in low for k in ["gst", "cgst", "igst", "itc", "gstr", "e-way"]):
+            pcode, act = "PAPER_3B", "CGST Act, 2017"
+        elif any(k in low for k in ["income-tax", "tax year", "tds", "tcs", "pgbp", "capital gain", "202", "393", "156", "263"]):
+            pcode, act = "PAPER_3A", "Income-tax Act, 2025"
+        elif any(k in low for k in ["sa ", "sqc", "caro", "audit", "auditor"]):
+            pcode, act = "PAPER_5", "Standards on Auditing (SAs)"
+        elif any(k in low for k in ["as ", "ind as", "schedule iii", "buy-back", "reconstruction"]):
+            pcode, act = "PAPER_1", "Accounting Standards"
+        elif any(k in low for k in ["eoq", "variance", "marginal", "cost", "halsey", "rowan"]):
+            pcode, act = "PAPER_4", "Cost Accounting Standards"
+        elif any(k in low for k in ["wacc", "npv", "irr", "leverage", "baumol", "dividend"]):
+            pcode, act = "PAPER_6A", "Financial Management Formulas"
+        elif any(k in low for k in ["porter", "bcg", "ansoff", "swot", "blue ocean", "pestle"]):
+            pcode, act = "PAPER_6B", "Strategic Management Frameworks"
+        else:
+            pcode, act = "PAPER_2", "Companies Act, 2013"
+
+        nums = re.findall(r"\b\d+(?:\.\d+)?\s*(?:crore|lakh|%|days|months|years|rs\.?|₹)\b", blk, re.I)
+        th = [{"label": f"Limit {i+1}", "value": n.strip()} for i, n in enumerate(nums[:4])]
+        cards.append(
+            {
+                "paper_code": pcode,
+                "section_code": sec_code,
+                "applicable_act": act,
+                "title": f"{sec_code} — Study Note",
+                "key_provisions": blk,
+                "thresholds": th,
+                "mnemonic": "Review exact statutory limits & exceptions.",
+                "common_mistakes": "Verify May 2027 thresholds & section reference.",
+                "scenario_question": f"Explain the statutory rules, thresholds, and exam traps governing {sec_code}.",
+                "model_answer": blk,
+                "required_keywords": ", ".join([sec_code] + [t["value"] for t in th[:2]]),
+            }
+        )
+    return cards

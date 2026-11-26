@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block content %}
+{% set p = sec.paper_meta %}
+
+<div class="breadcrumb">
+  <a href="/">Vault</a> <span>/</span>
+  <a href="{{ sec.paper_url }}">{{ p.short }}</a> <span>/</span>
+  <a href="{{ sec.chapter_url }}">Ch {{ sec.chapter_number }}: {{ sec.chapter_title | truncate(28) }}</a> <span>/</span>
+  <span>{{ sec.section_code }}</span>
+</div>
+
+<article class="study-header">
+  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+    <span class="badge badge-paper">{{ p.icon }} {{ p.short }} · Ch {{ sec.chapter_number }}</span>
+    <span class="row-code" style="font-size:0.95rem;">{{ sec.section_code }}</span>
+    {% if sec.exam_priority == 'HIGH' %}<span class="badge badge-high">HIGH PRIORITY</span>{% elif sec.exam_priority == 'MEDIUM' %}<span class="badge badge-medium">MEDIUM</span>{% else %}<span class="badge badge-low">LOW</span>{% endif %}
+    {% if sec.is_amended %}<span class="badge badge-amended">May '27 Amended</span>{% endif %}
+    {% if sec.legacy_1961_ref %}<span class="badge badge-bridge">1961 Act: {{ sec.legacy_1961_ref }}</span>{% endif %}
+    <span class="chip">{{ sec.applicable_act }}</span>
+  </div>
+
+  <h1 class="study-title">{{ sec.title }}</h1>
+
+  <div class="study-toolbar">
+    <button class="btn btn-paper" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'neerja',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
+      🎧 Listen (Neerja)
+    </button>
+    <button class="btn" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'prabhat',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
+      🎙️ Listen (Prabhat)
+    </button>
+    <a class="btn btn-sm" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&download=1" download>⬇ MP3</a>
+    <button id="blind-recall-btn" class="btn" type="button">🙈 Blind Recall Mode</button>
+    <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">☆ Bookmark</button>
+  </div>
+</article>
+
+<div id="study-recall-root" class="block-grid">
+  {% if sec.amendment_note %}
+  <section class="study-box box-amend">
+    <div class="box-label"><span>🆕 May 2027 Amendment &amp; Migration Alert</span></div>
+    <div class="box-body">{{ sec.amendment_note }}</div>
+  </section>
+  {% endif %}
+
+  {% if sec.bare_act_text %}
+  <section class="study-box box-bare">
+    <div class="box-label"><span>📘 Statutory Bare Act / Standard Anchor</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
+    <div class="box-body blind-target">{{ sec.bare_act_text }}</div>
+  </section>
+  {% endif %}
+
+  {% if sec.key_provisions %}
+  <section class="study-box box-analysis">
+    <div class="box-label"><span>🧩 Key Legal Provisions &amp; Exam Analysis</span></div>
+    <div class="box-body blind-target">{{ sec.key_provisions }}</div>
+  </section>
+  {% endif %}
+
+  {% if sec.thresholds %}
+  <section class="study-box box-limits">
+    <div class="box-label"><span>🔢 Statutory Limits, Rates &amp; Time Thresholds</span></div>
+    <div class="limit-chips blind-target">
+      {% for th in sec.thresholds %}
+      <div class="limit-chip">
+        <span class="limit-k">{{ th.label }}</span>
+        <span class="limit-v">{{ th.value }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if sec.mnemonic %}
+  <section class="study-box box-hook">
+    <div class="box-label"><span>🧠 Visual Memory Hook / Mnemonic</span></div>
+    <div class="box-body blind-target">{{ sec.mnemonic }}</div>
+  </section>
+  {% endif %}
+
+  {% if sec.common_mistakes %}
+  <section class="study-box box-trap">
+    <div class="box-label"><span>⚠️ Common ICAI Exam Trap</span></div>
+    <div class="box-body blind-target">{{ sec.common_mistakes }}</div>
+  </section>
+  {% endif %}
+</div>
+
+{% if sec.card %}
+<section class="section-block arena-card" style="border-color:var(--paper-glow);">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+    <span class="badge badge-paper">⚡ 30-SECOND ACTIVE RECALL TEST</span>
+    <span class="chip">5 Marks · 2 Statutory Limits + 3 Legal Logic</span>
+  </div>
+  <h2 style="margin:10px 0 6px;font-size:1.12rem;">Test Yourself on {{ sec.section_code }}</h2>
+  <p class="arena-q" style="margin-top:4px;">{{ sec.card.scenario_question }}</p>
+
+  <form id="section-quick-recall-form"
+        data-card-id="{{ sec.card.id }}"
+        data-model-answer="{{ sec.card.model_answer | e }}"
+        data-keywords="{{ sec.card.required_keywords | e }}">
+    <textarea id="section-recall-input" class="textarea-box" placeholder="Write section citation, exact rupee/day limits, and conclusion (or tap Speak Answer)..."></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary" type="submit">✓ Grade &amp; Schedule Leitner</button>
+      <button class="btn btn-violet btn-sm" type="button" onclick="ArthaApp.startSpeechToInput('section-recall-input', this)">🎤 Speak Answer</button>
+    </div>
+  </form>
+  <div id="section-recall-output"></div>
+</section>
+{% endif %}
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;">
+  {% if sec.prev_section %}
+  <a class="btn" href="{{ sec.prev_section.url }}">← {{ sec.prev_section.section_code }}: {{ sec.prev_section.title | truncate(26) }}</a>
+  {% else %}<span></span>{% endif %}
+  {% if sec.next_section %}
+  <a class="btn btn-paper" href="{{ sec.next_section.url }}">{{ sec.next_section.section_code }}: {{ sec.next_section.title | truncate(26) }} →</a>
+  {% endif %}
+</div>
+
+{% if sec.cross_links or sec.related_sections %}
+<section class="section-block">
+  <div class="section-head"><h2 style="font-size:1.1rem;">Connected Provisions &amp; Same Chapter</h2></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    {% for lk in sec.cross_links %}
+    <a class="chip" href="{{ lk.url }}">🔗 <strong>{{ lk.section_code }}</strong> · {{ lk.title | truncate(36) }}</a>
+    {% endfor %}
+    {% for rel in sec.related_sections %}
+    <a class="chip" href="{{ rel.url }}"><strong>{{ rel.section_code }}</strong> · {{ rel.title | truncate(36) }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

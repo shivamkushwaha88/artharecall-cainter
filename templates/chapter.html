@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+{% set p = detail.paper %}
+{% set ch = detail.chapter %}
+
+<div class="breadcrumb">
+  <a href="/">Vault</a> <span>/</span>
+  <a href="/paper/{{ p.slug }}">{{ p.short }}</a> <span>/</span>
+  <span>Chapter {{ ch.chapter_number }}</span>
+</div>
+
+<section class="study-header">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <span class="badge badge-paper">{{ p.icon }} {{ p.short }} · Chapter {{ ch.chapter_number }}</span>
+    <span class="chip">{{ detail.sections | length }} Sections</span>
+    {% if ch.high_count %}<span class="badge badge-high">{{ ch.high_count }} High Priority</span>{% endif %}
+    {% if ch.amended_count %}<span class="badge badge-amended">{{ ch.amended_count }} Amended</span>{% endif %}
+  </div>
+  <h1 class="study-title">{{ ch.title }}</h1>
+
+  <div class="study-toolbar">
+    <button class="btn btn-paper" type="button" onclick="ArthaApp.playAudio({paperCode:'{{ p.code }}',chapterNum:{{ ch.chapter_number }},title:'Ch {{ ch.chapter_number }}: {{ ch.title | replace("'", "") }}'})">
+      🎧 Play Chapter Audio (Neerja/Prabhat)
+    </button>
+    <button id="blind-recall-btn" class="btn" type="button">🙈 Blind Recall Mode</button>
+    <a class="btn" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">⚡ Quiz Chapter {{ ch.chapter_number }}</a>
+  </div>
+</section>
+
+<section id="study-recall-root" class="section-block card-list">
+  {% for sec in detail.sections %}
+  <article class="study-box box-bare" style="--box-color:{{ p.accent }};">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;">
+          <span class="row-code" style="font-size:0.9rem;">{{ sec.section_code }}</span>
+          {% if sec.exam_priority == 'HIGH' %}<span class="badge badge-high">HIGH</span>{% elif sec.exam_priority == 'MEDIUM' %}<span class="badge badge-medium">MEDIUM</span>{% else %}<span class="badge badge-low">LOW</span>{% endif %}
+          {% if sec.is_amended %}<span class="badge badge-amended">May '27 Amended</span>{% endif %}
+          {% if sec.legacy_1961_ref %}<span class="badge badge-bridge">1961: {{ sec.legacy_1961_ref }}</span>{% endif %}
+        </div>
+        <h2 style="margin:0;font-size:1.12rem;"><a href="{{ sec.url }}">{{ sec.title }}</a></h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},title:'{{ sec.section_code | replace("'", "") }}'})">🎧</button>
+        <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">☆ Bookmark</button>
+        <a class="btn btn-sm btn-paper" href="{{ sec.url }}">Deep Dive + Test →</a>
+      </div>
+    </div>
+
+    {% if sec.thresholds %}
+    <div class="limit-chips blind-target" style="margin-top:12px;">
+      {% for th in sec.thresholds %}
+      <div class="limit-chip">
+        <span class="limit-k">{{ th.label }}</span>
+        <span class="limit-v">{{ th.value }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="blind-target" style="margin-top:12px;font-size:0.93rem;color:var(--text-muted);white-space:pre-line;">{{ sec.key_provisions or sec.bare_act_text }}</div>
+
+    {% if sec.mnemonic %}
+    <div class="blind-target" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.3);font-size:0.86rem;">
+      <strong style="color:#c084fc;">Memory Hook:</strong> {{ sec.mnemonic }}
+    </div>
+    {% endif %}
+
+    {% if sec.common_mistakes %}
+    <div class="blind-target" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(251,113,133,0.12);border:1px solid rgba(251,113,133,0.3);font-size:0.86rem;">
+      <strong style="color:#fda4af;">Exam Trap:</strong> {{ sec.common_mistakes }}
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;">
+  {% if detail.prev_chapter %}
+  <a class="btn" href="{{ detail.prev_chapter.url }}">← Ch {{ detail.prev_chapter.chapter_number }}: {{ detail.prev_chapter.title | truncate(30) }}</a>
+  {% else %}<span></span>{% endif %}
+  {% if detail.next_chapter %}
+  <a class="btn btn-paper" href="{{ detail.next_chapter.url }}">Ch {{ detail.next_chapter.chapter_number }}: {{ detail.next_chapter.title | truncate(30) }} →</a>
+  {% endif %}
+</div>
+{% endblock %}

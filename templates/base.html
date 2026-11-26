@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="theme-color" content="#060913">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+  <link rel="apple-touch-icon" href="/static/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ArthaRecall CA Inter">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ og_image or 'https://cainter.heyartha.com/static/og-image.svg' }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  <meta name="twitter:image" content="{{ og_image or 'https://cainter.heyartha.com/static/og-image.svg' }}">
+
+  <!-- Typography (display=swap for zero CLS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+
+  {% if paper_meta %}
+  <style>
+    :root {
+      --paper-accent: {{ paper_meta.accent }};
+      --paper-accent2: {{ paper_meta.accent2 }};
+      --paper-glow: {{ paper_meta.glow }};
+      --paper-badge: {{ paper_meta.badge_bg }};
+    }
+  </style>
+  {% endif %}
+
+  {% if json_lds %}
+    {% for ld in json_lds %}
+    <script type="application/ld+json">{{ ld | safe }}</script>
+    {% endfor %}
+  {% endif %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">
+          <span class="brand-title">ArthaRecall CA Inter</span>
+          <span class="brand-sub">May 2027 · Chromatic Vault</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="/" class="{% if active_nav == 'home' %}active{% endif %}">Vault</a>
+        <a href="/syllabus" class="{% if active_nav == 'syllabus' %}active{% endif %}">All 6 Papers</a>
+        <a href="/amendments-may-2027" class="{% if active_nav == 'amendments' %}active{% endif %}">May '27 Updates</a>
+        <a href="/recall" class="{% if active_nav == 'recall' %}active{% endif %}">Recall Arena</a>
+        <a href="/revision-sheets" class="{% if active_nav == 'sheets' %}active{% endif %}">Cram Sheets</a>
+        <a href="/voice-notes" class="{% if active_nav == 'voice' %}active{% endif %}">Voice Notes</a>
+        <a href="/search" class="{% if active_nav == 'search' %}active{% endif %}">Search</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="icon-btn streak-pill" title="Active Recall Streak & XP">🔥 <span id="hdr-streak">0</span> · <span id="hdr-xp">0</span>XP</span>
+        <button id="theme-toggle-btn" class="icon-btn" type="button" onclick="ArthaApp.toggleTheme()" aria-label="Toggle Light/Dark mode">☀️</button>
+        <button class="icon-btn" type="button" onclick="ArthaApp.openSettingsModal()" aria-label="Voice & Gemini API Settings">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--text);">ArthaRecall — CA Intermediate (May 2027)</strong>
+        <p style="margin:8px 0 0;">Built by <strong>Shivam Kushwaha</strong> (<a href="https://heyartha.com" style="color:var(--p-cyan);">heyartha.com</a>) for active-recall mastery across all 6 ICAI papers, featuring the Income-tax Act, 2025 &amp; Finance Act, 2026 amendments.</p>
+        <p style="margin:8px 0 0;font-size:0.78rem;">Educational Study Aid Disclaimer: Independently curated open reference derived from statutory Bare Acts &amp; ICAI BoS materials. <strong>Not reviewed by a practicing Chartered Accountant and not affiliated with or endorsed by ICAI.</strong></p>
+      </div>
+      <div class="footer-links">
+        <strong style="color:var(--text);">Study Vault</strong>
+        <a href="/syllabus">Complete May 2027 Syllabus</a>
+        <a href="/amendments-may-2027">May 2027 Amendments Tracker</a>
+        <a href="/recall">Grill Master Active Recall</a>
+        <a href="/revision-sheets">Exam-Eve Cram Sheets</a>
+        <a href="/voice-notes">Lecture Voice Extractor</a>
+      </div>
+      <div class="footer-links">
+        <strong style="color:var(--text);">Trust &amp; Transparency</strong>
+        <a href="/about">About ArthaRecall</a>
+        <a href="/methodology">Recall &amp; Grading Methodology</a>
+        <a href="/sources">Primary Statutory Sources</a>
+        <a href="/editorial-standards">Editorial Standards</a>
+        <a href="/changelog">May 2027 Changelog</a>
+      </div>
+      <div class="footer-links">
+        <strong style="color:var(--text);">Legal &amp; Support</strong>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms &amp; Conditions</a>
+        <a href="/contact">Contact &amp; Grievance</a>
+        <a href="/sitemap.xml">XML Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Sticky Audio Player Dock (Neerja & Prabhat Only) -->
+  <div id="audio-dock" class="audio-dock" role="region" aria-label="Audio Lecture Player">
+    <div class="audio-dock-top">
+      <div id="audio-dock-title" class="audio-title">🎙️ Neerja · Audio Lecture</div>
+      <button class="btn btn-sm" type="button" onclick="ArthaApp.closeAudioDock()">✕</button>
+    </div>
+    <div class="audio-controls">
+      <audio id="global-audio-el" controls preload="none"></audio>
+      <select id="audio-dock-voice" class="btn btn-sm" aria-label="Voice Actor" onchange="ArthaApp.switchDockVoice(this.value)">
+        <option value="neerja">Neerja (IN)</option>
+        <option value="prabhat">Prabhat (IN)</option>
+      </select>
+      <select class="btn btn-sm" aria-label="Playback Speed" onchange="ArthaApp.setSpeed(parseFloat(this.value))">
+        <option value="0.9">0.9x</option>
+        <option value="1.0" selected>1.0x</option>
+        <option value="1.15">1.15x</option>
+        <option value="1.3">1.3x</option>
+      </select>
+      <a id="audio-dock-dl" class="btn btn-sm btn-paper" href="#" download>⬇ MP3</a>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav Bar (48px+ ergonomic tap targets) -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a class="bnav-item {% if active_nav == 'home' %}active{% endif %}" href="/"><span class="bnav-ico">🏠</span><span>Vault</span></a>
+    <a class="bnav-item {% if active_nav == 'syllabus' %}active{% endif %}" href="/syllabus"><span class="bnav-ico">📚</span><span>Papers</span></a>
+    <a class="bnav-item {% if active_nav == 'recall' %}active{% endif %}" href="/recall"><span class="bnav-ico">⚡</span><span>Recall</span></a>
+    <a class="bnav-item {% if active_nav == 'amendments' %}active{% endif %}" href="/amendments-may-2027"><span class="bnav-ico">🆕</span><span>May '27</span></a>
+    <a class="bnav-item {% if active_nav in ('search','sheets','voice') %}active{% endif %}" href="/search"><span class="bnav-ico">🔍</span><span>Search</span></a>
+  </nav>
+
+  <!-- Browser-Local Settings & Optional Gemini Key Modal -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="settings-heading" style="margin:0;">Study &amp; Voice Preferences</h3>
+        <button class="btn btn-sm" type="button" onclick="ArthaApp.closeSettingsModal()">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">
+        Zero-login privacy: Your Leitner progress, bookmarks, and optional Gemini API key stay strictly in <strong>your browser's localStorage</strong> — never stored on our server.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.86rem;font-weight:700;">
+          Preferred Indian Voice Actor
+          <select id="settings-voice" class="btn" style="justify-content:flex-start;">
+            <option value="neerja">Neerja (en-IN-NeerjaNeural — Clear Legal Dictation)</option>
+            <option value="prabhat">Prabhat (en-IN-PrabhatNeural — Crisp Deep Tutor)</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.86rem;font-weight:700;">
+          Audio Playback Speed
+          <select id="settings-speed" class="btn" style="justify-content:flex-start;">
+            <option value="0.9">0.9x (Detailed)</option>
+            <option value="1.0">1.0x (Standard)</option>
+            <option value="1.15">1.15x (Revision)</option>
+            <option value="1.3">1.3x (Fast Cram)</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.86rem;font-weight:700;">
+          Optional Gemini API Key (for AI Viva Grading &amp; Voice Extraction)
+          <input id="settings-gemini-key" type="password" class="search-box" style="padding:10px 12px;" placeholder="AIza... (optional — deterministic grading works without key)">
+        </label>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="btn btn-primary" type="button" onclick="ArthaApp.saveSettings()">Save Preferences</button>
+          <span id="settings-toast" style="font-size:0.82rem;color:#34d399;font-weight:700;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>Exam-Eve Cram Sheets</span></div>
+
+<section class="study-header no-print" style="--paper-accent:#fb923c;--paper-accent2:#fbbf24;--paper-glow:rgba(251,146,60,0.28);">
+  <span class="badge badge-amended">LAST-DAY REVISION &amp; THRESHOLD MATRIX</span>
+  <h1 class="study-title">📄 Color-Coded Exam-Eve Cram Sheets</h1>
+  <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">
+    All statutory limits, rupee thresholds, memory hooks, and exam traps compiled cleanly for fast scanning or PDF printing.
+  </p>
+  <div class="study-toolbar">
+    <button class="btn btn-paper" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+    <button id="export-md-btn" class="btn" type="button">⬇ Export Markdown</button>
+    <button id="export-csv-btn" class="btn" type="button">⬇ Export CSV</button>
+    <select id="sheet-priority-filter" class="btn btn-sm" aria-label="Priority filter">
+      <option value="HIGH">HIGH Exam Priority Only</option>
+      <option value="AMENDED">May 2027 Amended Only</option>
+      <option value="ALL">All {{ rows | length }} Sections</option>
+    </select>
+  </div>
+
+  <div class="filter-strip" style="margin-top:12px;" id="sheet-paper-pills">
+    <button class="filter-pill {% if not selected_paper %}active{% endif %}" type="button" data-paper="ALL">All Papers</button>
+    {% for p in papers %}
+    <button class="filter-pill {% if selected_paper == p.code %}active{% endif %}" type="button" data-paper="{{ p.code }}">{{ p.icon }} {{ p.short }}</button>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="table-scroll">
+    <table class="cram-table" id="cram-table">
+      <thead>
+        <tr>
+          <th>Paper &amp; Code</th>
+          <th>Section / Topic</th>
+          <th>Statutory Limits &amp; Figures</th>
+          <th>Memory Hook &amp; Exam Trap</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr data-paper="{{ r.paper_code }}" data-priority="{{ r.exam_priority }}" data-amended="{{ 1 if r.is_amended else 0 }}">
+          <td>
+            <div style="font-weight:700;font-size:0.78rem;color:var(--p-cyan);">{{ r.paper_code }}</div>
+            <div class="row-code">{{ r.section_code }}</div>
+            {% if r.legacy_1961_ref %}<div style="font-size:0.74rem;color:var(--p-teal);">1961: {{ r.legacy_1961_ref }}</div>{% endif %}
+          </td>
+          <td>
+            <a href="{{ r.url }}" style="font-weight:700;">{{ r.title }}</a>
+            <div style="font-size:0.76rem;color:var(--text-dim);">Ch {{ r.chapter_number }}: {{ r.chapter_title }}</div>
+            {% if r.is_amended %}<span class="badge badge-amended" style="margin-top:4px;">May '27</span>{% endif %}
+          </td>
+          <td>
+            {% if r.thresholds %}
+              {% for th in r.thresholds %}
+              <div style="font-family:var(--font-mono);font-size:0.8rem;"><strong>{{ th.label }}:</strong> {{ th.value }}</div>
+              {% endfor %}
+            {% else %}
+              <span style="color:var(--text-dim);font-size:0.8rem;">Conceptual / Procedural</span>
+            {% endif %}
+          </td>
+          <td style="font-size:0.82rem;">
+            {% if r.mnemonic %}<div><strong style="color:#c084fc;">Hook:</strong> {{ r.mnemonic }}</div>{% endif %}
+            {% if r.common_mistakes %}<div><strong style="color:#fda4af;">Trap:</strong> {{ r.common_mistakes }}</div>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const rows = Array.from(document.querySelectorAll('#cram-table tbody tr'));
+  const pills = document.querySelectorAll('#sheet-paper-pills .filter-pill');
+  const prioSel = document.getElementById('sheet-priority-filter');
+  let activePaper = '{{ selected_paper or "ALL" }}';
+
+  function applySheetFilter() {
+    const pf = prioSel.value;
+    rows.forEach((tr) => {
+      const pMatch = (activePaper === 'ALL' || tr.dataset.paper === activePaper);
+      let sMatch = true;
+      if (pf === 'HIGH') sMatch = tr.dataset.priority === 'HIGH';
+      else if (pf === 'AMENDED') sMatch = tr.dataset.amended === '1';
+      tr.style.display = (pMatch && sMatch) ? '' : 'none';
+    });
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pills.forEach((x) => x.classList.remove('active'));
+      pill.classList.add('active');
+      activePaper = pill.dataset.paper;
+      applySheetFilter();
+    });
+  });
+  prioSel.addEventListener('change', applySheetFilter);
+  applySheetFilter();
+
+  function visibleRows() {
+    return rows.filter((tr) => tr.style.display !== 'none');
+  }
+
+  function downloadFile(filename, mime, content) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById('export-md-btn').onclick = () => {
+    const lines = ['# ArthaRecall CA Inter May 2027 Revision Sheet\n'];
+    visibleRows().forEach((tr) => {
+      const cols = Array.from(tr.children).map((td) => td.innerText.replace(/\s+/g, ' ').trim());
+      lines.push(`- **${cols[0]} | ${cols[1]}**\n  - Limits: ${cols[2]}\n  - Notes: ${cols[3]}`);
+    });
+    downloadFile('artharecall-may2027-sheet.md', 'text/markdown', lines.join('\n'));
+  };
+
+  document.getElementById('export-csv-btn').onclick = () => {
+    const csvCell = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+    const lines = ['Paper_Code,Section,Limits,Hooks_Traps'];
+    visibleRows().forEach((tr) => {
+      const cols = Array.from(tr.children).map((td) => csvCell(td.innerText.replace(/\s+/g, ' ').trim()));
+      lines.push(cols.join(','));
+    });
+    downloadFile('artharecall-may2027-sheet.csv', 'text/csv', lines.join('\n'));
+  };
+});
+</script>
+{% endblock %}

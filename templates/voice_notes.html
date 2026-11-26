@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>Voice Notes Extractor</span></div>
+
+<section class="study-header" style="--paper-accent:#a78bfa;--paper-accent2:#f472b6;--paper-glow:rgba(167,139,250,0.28);">
+  <span class="badge badge-paper">CLASSROOM TO BROWSER DECK</span>
+  <h1 class="study-title">🎙️ Lecture Voice &amp; Brain-Dump Extractor</h1>
+  <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">
+    Dictate or paste rough coaching notes after class. ArthaRecall structures them into flashcards (using your Gemini key if configured, or our fast deterministic extractor) and saves them straight into your browser deck.
+  </p>
+</section>
+
+<section class="section-block arena-card">
+  <label for="voice-dump-text" style="display:block;font-weight:700;margin-bottom:8px;">Speak or Paste Lecture Summary</label>
+  <textarea id="voice-dump-text" class="textarea-box" placeholder="Example: Sec 194C contractor TDS 1% for Individual/HUF and 2% for others, threshold ₹30,000 single or ₹1,00,000 aggregate per year..."></textarea>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+    <button id="voice-extract-btn" class="btn btn-primary" type="button">✨ Extract Recall Cards</button>
+    <button id="voice-mic-btn" class="btn btn-violet" type="button">🎤 Start Voice Dictation</button>
+  </div>
+  <div id="voice-extract-status" style="margin-top:10px;font-size:0.88rem;color:var(--text-muted);"></div>
+</section>
+
+<section class="section-block">
+  <div class="section-head">
+    <h2>Your Saved Custom Cards (<span id="custom-count">0</span>)</h2>
+    <a class="btn btn-sm btn-paper" href="/recall">⚡ Practice Custom Deck</a>
+  </div>
+  <div id="custom-cards-list" class="card-list"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const txt = document.getElementById('voice-dump-text');
+  const extractBtn = document.getElementById('voice-extract-btn');
+  const micBtn = document.getElementById('voice-mic-btn');
+  const statusEl = document.getElementById('voice-extract-status');
+  const listEl = document.getElementById('custom-cards-list');
+  const countEl = document.getElementById('custom-count');
+
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderCustomList() {
+    const cards = ArthaApp.getCustomCards();
+    countEl.textContent = String(cards.length);
+    if (!cards.length) {
+      listEl.innerHTML = '<div class="arena-card"><p style="margin:0;color:var(--text-dim);">No custom voice cards yet. Dictate or paste notes above to create your first card!</p></div>';
+      return;
+    }
+    listEl.innerHTML = cards.map((c) => `
+      <article class="study-box box-hook">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <span class="badge badge-paper">${esc(c.paper_code || 'CUSTOM')}</span>
+            <span class="row-code" style="margin-left:6px;">${esc(c.section_code)}</span>
+            <h3 style="margin:4px 0 6px;">${esc(c.title)}</h3>
+          </div>
+          <button class="btn btn-sm" type="button" onclick="window.__delCustomCard('${esc(c.id)}')">Delete</button>
+        </div>
+        <p style="margin:4px 0;font-size:0.9rem;"><strong>Q:</strong> ${esc(c.scenario_question)}</p>
+        <p style="margin:4px 0;font-size:0.88rem;color:var(--text-muted);"><strong>Answer:</strong> ${esc(c.model_answer || c.key_provisions)}</p>
+      </article>
+    `).join('');
+  }
+
+  window.__delCustomCard = (id) => {
+    ArthaApp.clearCustomCard(id);
+    renderCustomList();
+  };
+
+  micBtn.addEventListener('click', function () {
+    ArthaApp.startSpeechToInput('voice-dump-text', this);
+  });
+
+  extractBtn.addEventListener('click', async () => {
+    const raw = txt.value.trim();
+    if (raw.length < 10) {
+      statusEl.textContent = 'Please speak or paste at least one full sentence of study notes.';
+      return;
+    }
+    extractBtn.disabled = true;
+    statusEl.textContent = 'Structuring flashcards...';
+    try {
+      const res = await fetch('/api/voice/extract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: raw, api_key: ArthaApp.getApiKey() || null })
+      });
+      const data = await res.json();
+      const cards = data.cards || [];
+      ArthaApp.addCustomCards(cards);
+      statusEl.textContent = `Added ${cards.length} flashcard(s) (${data.engine || 'extractor'}) to your browser deck.`;
+      txt.value = '';
+      renderCustomList();
+    } catch (e) {
+      statusEl.textContent = 'Extraction error. Please try again.';
+    }
+    extractBtn.disabled = false;
+  });
+
+  renderCustomList();
+});
+</script>
+{% endblock %}

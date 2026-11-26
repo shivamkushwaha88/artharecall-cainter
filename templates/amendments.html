@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>May 2027 Amendments</span></div>
+
+<section class="study-header" style="--paper-accent:#fbbf24;--paper-accent2:#34d399;--paper-glow:rgba(251,191,36,0.28);">
+  <span class="badge badge-amended">ICAI MAY 2027 STATUTORY TRACKER</span>
+  <h1 class="study-title">May 2027 Amendments &amp; Income-tax Act, 2025 Migration</h1>
+  <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">
+    Verified Finance Act, 2026 amendments, Income-tax Act, 2025 section renumbering (1961 → 2025 bridges), CGST/IGST notifications, and Corporate Law / AS updates applicable for the <strong>May 2027 CA Intermediate examination</strong>.
+  </p>
+  <div class="study-toolbar">
+    <a class="btn btn-amber" href="/recall">⚡ Drill Amendments Only in Recall</a>
+    <a class="btn" href="/paper/income-tax-act-2025">📘 Paper 3A: IT Act 2025</a>
+    <a class="btn" href="/paper/goods-and-services-tax">📙 Paper 3B: GST Updates</a>
+  </div>
+</section>
+
+<div class="filter-strip" style="margin-top:16px;" id="amend-filter-strip">
+  <button class="filter-pill active" type="button" data-filter="ALL">All Papers ({{ total_amended }})</button>
+  {% for g in groups %}
+  <button class="filter-pill" type="button" data-filter="{{ g.paper.code }}">
+    {{ g.paper.icon }} {{ g.paper.short }} ({{ g["items"] | length }})
+  </button>
+  {% endfor %}
+</div>
+
+<div id="amend-groups-root" style="display:flex;flex-direction:column;gap:22px;margin-top:10px;">
+  {% for g in groups %}
+  <section class="amend-group" data-paper-group="{{ g.paper.code }}">
+    <div class="section-head">
+      <div>
+        <span class="badge badge-paper" style="background:{{ g.paper.badge_bg }};color:{{ g.paper.accent }};border-color:{{ g.paper.glow }};">{{ g.paper.icon }} {{ g.paper.group }} · {{ g.paper.short }}</span>
+        <h2 style="margin-top:6px;">{{ g.paper.name }}</h2>
+      </div>
+      <a class="btn btn-sm" href="{{ g.paper.url }}">Open {{ g.paper.short }} Hub →</a>
+    </div>
+
+    <div class="card-list">
+      {% for item in g["items"] %}
+      <article class="study-box box-amend" style="--box-color:{{ g.paper.accent }};">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
+              <span class="row-code" style="color:{{ g.paper.accent }};">{{ item.section_code }}</span>
+              <span class="badge badge-amended">May '27 Amended</span>
+              {% if item.legacy_1961_ref %}<span class="badge badge-bridge">1961: {{ item.legacy_1961_ref }}</span>{% endif %}
+              <span class="chip">Ch {{ item.chapter_number }}</span>
+            </div>
+            <h3 style="margin:2px 0 6px;font-size:1.05rem;"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+          </div>
+          <a class="btn btn-sm btn-paper" style="--paper-accent:{{ g.paper.accent }};--paper-accent2:{{ g.paper.accent2 }};--paper-glow:{{ g.paper.glow }};" href="{{ item.url }}">Open Section →</a>
+        </div>
+
+        {% if item.amendment_note %}
+        <div style="padding:10px 12px;border-radius:10px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);font-size:0.88rem;margin:6px 0 10px;">
+          <strong style="color:#fde68a;">May 2027 Change:</strong> {{ item.amendment_note }}
+        </div>
+        {% endif %}
+
+        {% if item.thresholds %}
+        <div class="limit-chips" style="margin:8px 0;">
+          {% for th in item.thresholds %}
+          <div class="limit-chip"><span class="limit-k">{{ th.label }}</span><span class="limit-v">{{ th.value }}</span></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <p style="margin:8px 0 0;font-size:0.9rem;color:var(--text-muted);white-space:pre-line;">{{ item.key_provisions }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pills = document.querySelectorAll('#amend-filter-strip .filter-pill');
+  const groups = document.querySelectorAll('.amend-group');
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      pills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      const code = pill.dataset.filter;
+      groups.forEach((g) => {
+        g.style.display = (code === 'ALL' || g.dataset.paperGroup === code) ? 'block' : 'none';
+      });
+    });
+  });
+});
+</script>
+{% endblock %}

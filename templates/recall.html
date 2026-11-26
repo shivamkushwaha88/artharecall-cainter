@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>Grill Master Recall Arena</span></div>
+
+<section class="study-header" style="--paper-accent:#34d399;--paper-accent2:#38bdf8;--paper-glow:rgba(52,211,153,0.28);">
+  <span class="badge badge-amended">1-3-7-21 LEITNER ENGINE · ZERO-LOGIN MOBILE RECALL</span>
+  <h1 class="study-title">⚡ Grill Master Active Recall Arena</h1>
+  <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">
+    Instant flashcard flips and ICAI examiner grading (2 marks statutory limits + 3 marks legal logic). Your due queue, streaks, and custom lecture cards persist inside your browser.
+  </p>
+
+  <div class="filter-strip" style="margin-top:12px;" id="recall-paper-pills">
+    <button class="filter-pill active" type="button" data-paper="ALL">All Papers</button>
+    {% for p in papers %}
+    <button class="filter-pill" type="button" data-paper="{{ p.code }}">{{ p.icon }} {{ p.short }}</button>
+    {% endfor %}
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;">
+    <select id="recall-queue-filter" class="btn btn-sm" aria-label="Filter deck">
+      <option value="ALL">All Cards in Scope</option>
+      <option value="DUE">Due Today / Unreviewed</option>
+      <option value="AMENDED">May 2027 Amended Only</option>
+      <option value="HIGH">HIGH Exam Priority Only</option>
+      <option value="BOOKMARKED">My Bookmarked Only</option>
+      <option value="CUSTOM">My Voice Notes Deck Only</option>
+    </select>
+    <button id="mode-flip-btn" class="btn btn-sm btn-paper" type="button">⚡ Rapid Flip</button>
+    <button id="mode-exam-btn" class="btn btn-sm" type="button">📝 Examiner Grading</button>
+    <span id="recall-deck-counter" class="chip">Loading deck...</span>
+  </div>
+</section>
+
+<section class="section-block" id="recall-arena">
+  <div class="arena-card" id="arena-stage">
+    <p style="color:var(--text-dim);">Loading curated CA Inter May 2027 recall cards...</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const stage = document.getElementById('arena-stage');
+  const counterEl = document.getElementById('recall-deck-counter');
+  const queueSel = document.getElementById('recall-queue-filter');
+  const flipBtn = document.getElementById('mode-flip-btn');
+  const examBtn = document.getElementById('mode-exam-btn');
+  const pills = document.querySelectorAll('#recall-paper-pills .filter-pill');
+
+  const params = new URLSearchParams(window.location.search);
+  let activePaper = params.get('paper') || 'ALL';
+  let activeChapter = params.get('chapter') ? Number(params.get('chapter')) : null;
+  let studyMode = 'exam'; // 'flip' | 'exam'
+  let fullBundle = [];
+  let filtered = [];
+  let idx = 0;
+
+  function setMode(m) {
+    studyMode = m;
+    flipBtn.classList.toggle('btn-paper', m === 'flip');
+    examBtn.classList.toggle('btn-paper', m === 'exam');
+    renderCard();
+  }
+  flipBtn.addEventListener('click', () => setMode('flip'));
+  examBtn.addEventListener('click', () => setMode('exam'));
+
+  pills.forEach((p) => {
+    if (p.dataset.paper === activePaper) {
+      pills.forEach((x) => x.classList.remove('active'));
+      p.classList.add('active');
+    }
+    p.addEventListener('click', () => {
+      pills.forEach((x) => x.classList.remove('active'));
+      p.classList.add('active');
+      activePaper = p.dataset.paper;
+      activeChapter = null;
+      applyFilter();
+    });
+  });
+
+  queueSel.addEventListener('change', () => applyFilter());
+
+  function escapeH(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function applyFilter() {
+    const prog = ArthaApp.getProgressMap();
+    const bookmarks = ArthaApp.getBookmarks();
+    const today = new Date().toISOString().slice(0, 10);
+    const qf = queueSel.value;
+
+    const custom = ArthaApp.getCustomCards().map((c) => ({
+      ...c,
+      card_id: c.id,
+      section_id: null,
+      is_custom: true,
+      is_amended: 0,
+      exam_priority: 'HIGH',
+      url: '/voice-notes'
+    }));
+
+    const source = (qf === 'CUSTOM') ? custom : fullBundle.concat(custom);
+
+    filtered = source.filter((item) => {
+      if (activePaper !== 'ALL' && item.paper_code !== activePaper) return false;
+      if (activeChapter !== null && Number(item.chapter_number) !== activeChapter) return false;
+      if (qf === 'AMENDED' && !item.is_amended) return false;
+      if (qf === 'HIGH' && item.exam_priority !== 'HIGH') return false;
+      if (qf === 'BOOKMARKED' && (!item.section_id || !bookmarks.includes(Number(item.section_id)))) return false;
+      if (qf === 'DUE') {
+        const rec = prog[String(item.card_id)];
+        if (rec && rec.nextDate > today) return false;
+      }
+      return true;
+    });
+
+    idx = 0;
+    renderCard();
+  }
+
+  function renderCard() {
+    if (!filtered.length) {
+      counterEl.textContent = '0 cards';
+      stage.innerHTML = `<div style="text-align:center;padding:24px 8px;">
+        <h3>All Caught Up for This Filter!</h3>
+        <p style="color:var(--text-dim);">Try switching filter to "All Cards in Scope" or pick another paper above.</p>
+      </div>`;
+      return;
+    }
+    if (idx >= filtered.length) idx = 0;
+    if (idx < 0) idx = filtered.length - 1;
+    const item = filtered[idx];
+    const prog = ArthaApp.getProgressMap()[String(item.card_id)] || {};
+    counterEl.textContent = (idx + 1) + ' / ' + filtered.length + ' cards';
+
+    const thList = Array.isArray(item.thresholds)
+      ? item.thresholds
+      : (item.thresholds ? Object.entries(item.thresholds).map(([k, v]) => ({ label: k, value: v })) : []);
+    const limitsHTML = thList.length
+      ? '<div class="limit-chips" style="margin:10px 0;">' +
+        thList.map((th) =>
+          `<div class="limit-chip"><span class="limit-k">${escapeH(th.label)}</span><span class="limit-v">${escapeH(th.value)}</span></div>`
+        ).join('') + '</div>'
+      : '';
+
+    const headerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span class="badge badge-paper">${escapeH(item.paper_code)}</span>
+          <span class="row-code">${escapeH(item.section_code)}</span>
+          ${item.is_amended ? '<span class="badge badge-amended">May \'27 Amended</span>' : ''}
+          ${item.legacy_1961_ref ? `<span class="badge badge-bridge">1961: ${escapeH(item.legacy_1961_ref)}</span>` : ''}
+          <span class="chip">Bucket ${prog.bucket || 1}</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          ${item.section_id ? `<button class="btn btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:${item.section_id},title:'${escapeH(item.section_code)}'})">🎧 Listen</button>` : ''}
+          <a class="btn btn-sm" href="${escapeH(item.url)}">Full Note ↗</a>
+        </div>
+      </div>
+      <h2 style="margin:10px 0 4px;font-size:1.15rem;">${escapeH(item.title)}</h2>
+      <p class="arena-q">${escapeH(item.scenario_question || ('State the statutory provisions, thresholds, and exam traps of ' + item.section_code + '.'))}</p>
+    `;
+
+    if (studyMode === 'flip') {
+      stage.innerHTML = headerHTML + `
+        <div id="flip-answer-box" style="display:none;margin-top:12px;padding:14px;border-radius:14px;background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.32);">
+          <div style="font-size:0.75rem;font-weight:800;color:#34d399;text-transform:uppercase;margin-bottom:6px;">Model Answer &amp; Key Provisions</div>
+          <div style="white-space:pre-line;font-size:0.93rem;">${escapeH(item.model_answer || item.key_provisions)}</div>
+          ${limitsHTML}
+          ${item.mnemonic ? `<p style="margin:8px 0 0;font-size:0.86rem;color:#c084fc;"><strong>Memory Hook:</strong> ${escapeH(item.mnemonic)}</p>` : ''}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+          <button id="flip-reveal-btn" class="btn btn-primary" type="button">👁️ Reveal Answer</button>
+          <button id="flip-knew-btn" class="btn btn-sm" type="button" style="border-color:#34d399;color:#6ee7b7;">✓ Mastered (+Leitner)</button>
+          <button id="flip-miss-btn" class="btn btn-sm" type="button" style="border-color:#fb7185;color:#fda4af;">↻ Missed (Reset B1)</button>
+          <button id="flip-prev-btn" class="btn btn-sm" type="button">← Prev</button>
+          <button id="flip-next-btn" class="btn btn-sm" type="button">Next →</button>
+        </div>
+      `;
+      document.getElementById('flip-reveal-btn').onclick = () => {
+        document.getElementById('flip-answer-box').style.display = 'block';
+      };
+      document.getElementById('flip-knew-btn').onclick = () => {
+        ArthaApp.saveCardResult(item.card_id, 5, Math.min(4, (prog.bucket || 1) + 1));
+        idx++; renderCard();
+      };
+      document.getElementById('flip-miss-btn').onclick = () => {
+        ArthaApp.saveCardResult(item.card_id, 1, 1);
+        idx++; renderCard();
+      };
+      document.getElementById('flip-prev-btn').onclick = () => { idx--; renderCard(); };
+      document.getElementById('flip-next-btn').onclick = () => { idx++; renderCard(); };
+    } else {
+      stage.innerHTML = headerHTML + `
+        <textarea id="arena-answer-input" class="textarea-box" placeholder="Type section/SA citation, exact rupee/day limits, and legal conclusion... (or tap Speak)"></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button id="arena-submit-btn" class="btn btn-primary" type="button">✓ Grade My Answer</button>
+          <button id="arena-mic-btn" class="btn btn-violet btn-sm" type="button">🎤 Speak Answer</button>
+          <button id="arena-hint-btn" class="btn btn-sm" type="button">💡 Show Hook</button>
+          <button id="arena-prev-btn" class="btn btn-sm" type="button">← Prev</button>
+          <button id="arena-next-btn" class="btn btn-sm" type="button">Next →</button>
+        </div>
+        <div id="arena-hint-box" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(167,139,250,0.12);font-size:0.86rem;">
+          <strong>Memory Hook:</strong> ${escapeH(item.mnemonic || 'Focus on section number + threshold + exception.')}
+        </div>
+        <div id="arena-verdict-out"></div>
+      `;
+      document.getElementById('arena-mic-btn').onclick = function () {
+        ArthaApp.startSpeechToInput('arena-answer-input', this);
+      };
+      document.getElementById('arena-hint-btn').onclick = () => {
+        const hb = document.getElementById('arena-hint-box');
+        hb.style.display = hb.style.display === 'none' ? 'block' : 'none';
+      };
+      document.getElementById('arena-prev-btn').onclick = () => { idx--; renderCard(); };
+      document.getElementById('arena-next-btn').onclick = () => { idx++; renderCard(); };
+      document.getElementById('arena-submit-btn').onclick = async () => {
+        const ans = document.getElementById('arena-answer-input').value.trim();
+        if (!ans) return;
+        const out = document.getElementById('arena-verdict-out');
+        out.innerHTML = '<p style="color:var(--text-dim);">Grading limits &amp; legal logic...</p>';
+        if (item.is_custom) {
+          // Local keyword evaluation for browser custom cards
+          const kws = String(item.required_keywords || '').split(/[,;|]/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+          const lower = ans.toLowerCase();
+          const hits = kws.filter((k) => lower.includes(k));
+          const misses = kws.filter((k) => !lower.includes(k));
+          const score = Math.max(1, Math.min(5, Math.round((hits.length / Math.max(1, kws.length)) * 5)));
+          ArthaApp.saveCardResult(item.card_id, score);
+          out.innerHTML = ArthaApp.renderVerdictHTML({
+            deterministic_score: Math.min(2, score),
+            llm_score: Math.max(0, score - 2),
+            total_score: score,
+            new_bucket: score >= 3 ? 2 : 1,
+            next_review_date: new Date().toISOString().slice(0, 10),
+            examiner_feedback: 'Evaluated custom lecture card in browser.',
+            missing_keywords: misses,
+            limit_hits: hits,
+            limit_misses: misses
+          }, item.model_answer);
+        } else {
+          const res = await ArthaApp.evaluateAnswer({
+            cardId: item.card_id,
+            answer: ans,
+            modelAnswer: item.model_answer || item.key_provisions,
+            requiredKeywords: item.required_keywords
+          });
+          out.innerHTML = ArthaApp.renderVerdictHTML(res, item.model_answer || item.key_provisions);
+        }
+      };
+    }
+  }
+
+  try {
+    fullBundle = await ArthaApp.fetchBundle();
+    applyFilter();
+  } catch (e) {
+    stage.innerHTML = '<p style="color:#fda4af;">Could not load recall bundle. Check connection and refresh.</p>';
+  }
+});
+</script>
+{% endblock %}

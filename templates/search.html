@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>Search</span></div>
+
+<section class="study-header" style="--paper-accent:#22d3ee;--paper-accent2:#a78bfa;--paper-glow:rgba(34,211,238,0.28);">
+  <span class="badge badge-paper">FTS5 STATUTORY + 1961→2025 BRIDGE SEARCH</span>
+  <h1 class="study-title">🔍 Search Any Section, Limit, AS/SA, or Legacy 1961 Provision</h1>
+  <form action="/search" method="get" class="search-box" style="margin-top:10px;">
+    <span aria-hidden="true">🔍</span>
+    <input id="search-page-input" name="q" value="{{ query }}" type="search" placeholder="Try: 194C, 54EC, Section 202, CSR 135, SA 700, 15(3)(b)..." autofocus>
+    <select name="paper" class="btn btn-sm" style="border:none;">
+      <option value="">All Papers</option>
+      {% for p in papers %}
+      <option value="{{ p.code }}" {% if selected_paper == p.code %}selected{% endif %}>{{ p.short }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary btn-sm" type="submit">Find</button>
+  </form>
+  <div class="filter-strip" style="margin-top:10px;">
+    <a class="filter-pill" href="/search?q=202(1)">Sec 202 Tax Slabs</a>
+    <a class="filter-pill" href="/search?q=194I">194I Rent Bridge</a>
+    <a class="filter-pill" href="/search?q=135">CSR Sec 135</a>
+    <a class="filter-pill" href="/search?q=15(3)(b)">GST Discount FA26</a>
+    <a class="filter-pill" href="/search?q=SA%20700">SA 700 Audit</a>
+    <a class="filter-pill" href="/search?q=WACC">WACC &amp; Leverage</a>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-head">
+    <h2>{% if query %}Results for "{{ query }}" ({{ results | length }}){% else %}Popular Exam-High Sections{% endif %}</h2>
+  </div>
+  <div class="card-list">
+    {% for item in results %}
+    <a class="row-card" href="{{ item.url }}" style="--paper-accent:{{ item.paper_meta.accent }};">
+      <div class="row-main">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
+          <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ item.paper_meta.short }}</span>
+          <span class="row-code">{{ item.section_code }}</span>
+          {% if item.legacy_1961_ref %}<span class="badge badge-bridge">1961: {{ item.legacy_1961_ref }}</span>{% endif %}
+          {% if item.is_amended %}<span class="badge badge-amended">May '27 Amended</span>{% endif %}
+        </div>
+        <div class="row-title">{{ item.title }}</div>
+        <div class="row-snippet">{{ item.key_provisions }}</div>
+      </div>
+      <span class="chip">Ch {{ item.chapter_number }} →</span>
+    </a>
+    {% else %}
+    <div class="arena-card">
+      <p style="margin:0;">No sections matched <strong>{{ query }}</strong>. Try searching by section number (e.g. <code>194C</code>, <code>393</code>, <code>SA 315</code>) or keyword (e.g. <code>gratuity</code>, <code>amalgamation</code>).</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

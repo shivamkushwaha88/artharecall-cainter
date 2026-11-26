@@ -36,6 +36,8 @@ ALLOWED_ORIGINS = [
     "https://heyartha.com",
     "https://www.heyartha.com",
     "https://exams.heyartha.com",
+    "https://cainter.heyartha.com",
+    "https://www.cainter.heyartha.com",
     "http://localhost:3000",
     "http://localhost:5173",
     "http://localhost:8501",
@@ -319,24 +321,26 @@ def evaluate_card(sub: AnswerSubmission):
             llm_judge=judge,
         )
 
-        # 3. Spaced repetition update + history.
+        # 3. Spaced repetition update + history (skipped on public shared deploy where browsers keep local Leitner state).
         new_bucket, next_date, _demoted = grading.bucket_update(
             card["current_bucket"], evaluation.total_score
         )
-        conn.execute("""
-        UPDATE active_recall_cards
-        SET current_bucket = ?, next_review_date = ?, last_score = ?, total_reviews = total_reviews + 1
-        WHERE id = ?
-        """, (new_bucket, next_date.isoformat(), evaluation.total_score, card["id"]))
+        import config_manager
+        if not config_manager.is_shared_deploy():
+            conn.execute("""
+            UPDATE active_recall_cards
+            SET current_bucket = ?, next_review_date = ?, last_score = ?, total_reviews = total_reviews + 1
+            WHERE id = ?
+            """, (new_bucket, next_date.isoformat(), evaluation.total_score, card["id"]))
 
-        conn.execute("""
-        INSERT INTO review_history (card_id, student_response, deterministic_score, llm_score,
-                                    total_score, missing_keywords, examiner_feedback)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (card["id"], sub.student_answer, evaluation.deterministic_score,
-              evaluation.llm_score, evaluation.total_score,
-              ", ".join(evaluation.missing_keywords), evaluation.examiner_feedback))
-        conn.commit()
+            conn.execute("""
+            INSERT INTO review_history (card_id, student_response, deterministic_score, llm_score,
+                                        total_score, missing_keywords, examiner_feedback)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (card["id"], sub.student_answer, evaluation.deterministic_score,
+                  evaluation.llm_score, evaluation.total_score,
+                  ", ".join(evaluation.missing_keywords), evaluation.examiner_feedback))
+            conn.commit()
     finally:
         conn.close()
 
@@ -352,3 +356,152 @@ def evaluate_card(sub: AnswerSubmission):
         limit_misses=evaluation.limit_misses,
         cited=evaluation.cited,
     )
+
+
+# ---------------------------------------------------------------------------
+# FastAPI SSR Web, SEO, Bundle, Audio & Voice Endpoints for cainter.heyartha.com
+# ---------------------------------------------------------------------------
+
+import hashlib
+from fastapi import Request
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+import audio_generator
+import speech_cleaner
+import vault_service
+import seo_web
+
+app.add_middleware(GZipMiddleware, minimum_size=500)
+
+
+@app.middleware("http")
+async def _security_and_cache_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    if request.url.path.startswith("/static/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=86400")
+    elif request.url.path in ("/sitemap.xml", "/robots.txt", "/llms.txt"):
+        response.headers.setdefault("Cache-Control", "public, max-age=3600")
+    return response
+
+
+_STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+if os.path.isdir(_STATIC_DIR):
+    app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
+
+
+@app.api_route("/_stcore/health", methods=["GET", "HEAD"])
+def stcore_health_alias():
+    """Keep legacy UptimeRobot monitor green after migrating from Streamlit to FastAPI."""
+    return {"status": "ok", "engine": "fastapi"}
+
+
+@app.get("/api/vault/bundle")
+def api_vault_bundle():
+    """Lightweight JSON bundle of all 416 sections & recall cards for instant mobile recall."""
+    return vault_service.get_recall_bundle()
+
+
+@app.get("/api/audio/synthesize")
+def api_audio_synthesize(
+    section_id: Optional[int] = Query(None, ge=1),
+    paper_code: Optional[str] = Query(None, max_length=24),
+    chapter_number: Optional[int] = Query(None, ge=1),
+    voice: str = Query("neerja", max_length=16),
+    download: int = Query(0),
+):
+    """Synthesize Indian-accent Neerja or Prabhat MP3 audio for a section or chapter."""
+    chosen_voice = (
+        audio_generator.VOICE_MALE
+        if voice.strip().lower() == "prabhat"
+        else audio_generator.VOICE_PRIMARY
+    )
+    speech_parts: List[str] = []
+    label = "artharecall"
+
+    if section_id:
+        sec = vault_service.get_section_detail(section_id)
+        if not sec:
+            raise HTTPException(status_code=404, detail="Section not found")
+        label = f"sec_{sec['id']}_{sec['section_code']}"
+        raw_text = (
+            f"{sec['section_code']}. {sec['title']}. "
+            f"{sec['key_provisions'] or sec['bare_act_text']}. "
+            + (f"Memory Hook: {sec['mnemonic']}. " if sec.get("mnemonic") else "")
+            + (f"Exam Trap: {sec['common_mistakes']}." if sec.get("common_mistakes") else "")
+        )
+        speech_parts.append(speech_cleaner.advanced_legal_speech_cleaner(raw_text))
+    elif paper_code and chapter_number:
+        chap = vault_service.get_chapter_detail(paper_code, chapter_number)
+        if not chap:
+            raise HTTPException(status_code=404, detail="Chapter not found")
+        label = f"{paper_code}_ch_{chapter_number}"
+        speech_parts.append(
+            f"{chap['paper']['name']}, Chapter {chapter_number}: {chap['chapter']['title']}."
+        )
+        for s in chap["sections"][:12]:
+            snippet = f"{s['section_code']}. {s['title']}. {s['key_provisions'] or s['bare_act_text']}"
+            speech_parts.append(speech_cleaner.advanced_legal_speech_cleaner(snippet))
+    else:
+        raise HTTPException(status_code=400, detail="Provide section_id or paper_code + chapter_number")
+
+    spoken_text = " ".join(p for p in speech_parts if p).strip()
+    digest = hashlib.md5(f"{chosen_voice}:{spoken_text}".encode("utf-8")).hexdigest()[:12]
+    safe_base = "".join(ch if ch.isalnum() or ch in ("_", "-") else "_" for ch in f"{label}_{voice}_{digest}")
+
+    try:
+        mp3_path = audio_generator.generate_audio_file(
+            spoken_text[:4500], safe_base, voice=chosen_voice, rate="-2%"
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Audio synthesis unavailable: {exc}")
+
+    if not mp3_path or not os.path.exists(mp3_path):
+        raise HTTPException(status_code=503, detail="Audio generation returned empty file")
+
+    headers = {}
+    if download:
+        headers["Content-Disposition"] = f'attachment; filename="{safe_base}.mp3"'
+    return FileResponse(mp3_path, media_type="audio/mpeg", headers=headers)
+
+
+class VoiceExtractRequest(BaseModel):
+    text: str
+    api_key: Optional[str] = None
+
+
+@app.post("/api/voice/extract")
+def api_voice_extract(req: VoiceExtractRequest):
+    """Extract structured CA Inter flashcards from lecture text/dictation."""
+    clean_text = (req.text or "").strip()
+    if len(clean_text) < 10:
+        raise HTTPException(status_code=400, detail="Note text is too short")
+
+    api_key = (req.api_key or os.environ.get("GEMINI_API_KEY", "")).strip()
+    if api_key:
+        try:
+            import gemini_router
+            prompt = (
+                "Convert these CA Intermediate May 2027 study notes into a JSON array (max 3 items). "
+                "Each object must have keys: paper_code, section_code, title, applicable_act, "
+                "key_provisions, thresholds (object of limit name->value), mnemonic, common_mistakes, "
+                "scenario_question, model_answer, required_keywords (comma string).\n\nNotes:\n"
+                + clean_text[:4000]
+            )
+            parsed = gemini_router.call_json("extract", prompt, api_key=api_key)
+            if isinstance(parsed, dict) and "cards" in parsed:
+                parsed = parsed["cards"]
+            if isinstance(parsed, list) and parsed:
+                return {"cards": parsed, "engine": "gemini-flash"}
+        except Exception:
+            pass
+
+    cards = vault_service.heuristic_extract_cards(clean_text)
+    return {"cards": cards, "engine": "deterministic-extractor"}
+
+
+app.include_router(seo_web.router)
+
