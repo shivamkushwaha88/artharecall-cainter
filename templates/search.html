@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 <div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>Search</span></div>
 
-<section class="study-header" style="--paper-accent:#22d3ee;--paper-accent2:#a78bfa;--paper-glow:rgba(34,211,238,0.28);">
+<section class="study-header" style="--paper-accent:#62e0cf;--paper-accent2:#f2b33d;--paper-glow:rgba(98,224,207,0.26);">
   <span class="badge badge-paper">FTS5 STATUTORY + 1961→2025 BRIDGE SEARCH</span>
-  <h1 class="study-title">🔍 Search Any Section, Limit, AS/SA, or Legacy 1961 Provision</h1>
+  <h1 class="study-title">{{ icon('search', 24) }} Search Any Section, Limit, AS/SA, or Legacy 1961 Provision</h1>
   <form action="/search" method="get" class="search-box" style="margin-top:10px;">
-    <span aria-hidden="true">🔍</span>
+    <span aria-hidden="true" style="display:inline-flex;color:var(--text-dim);">{{ icon('search', 18) }}</span>
     <input id="search-page-input" name="q" value="{{ query }}" type="search" placeholder="Try: 194C, 54EC, Section 202, CSR 135, SA 700, 15(3)(b)..." autofocus>
     <select name="paper" class="btn btn-sm" style="border:none;">
       <option value="">All Papers</option>
@@ -35,7 +36,7 @@
     <a class="row-card" href="{{ item.url }}" style="--paper-accent:{{ item.paper_meta.accent }};">
       <div class="row-main">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
-          <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ item.paper_meta.short }}</span>
+          <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ icon(item.paper_meta.icon, 13) }} {{ item.paper_meta.short }}</span>
           <span class="row-code">{{ item.section_code }}</span>
           {% if item.legacy_1961_ref %}<span class="badge badge-bridge">1961: {{ item.legacy_1961_ref }}</span>{% endif %}
           {% if item.is_amended %}<span class="badge badge-amended">May '27 Amended</span>{% endif %}

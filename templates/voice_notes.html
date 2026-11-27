@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 <div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>Voice Notes Extractor</span></div>
 
 <section class="study-header" style="--paper-accent:#a78bfa;--paper-accent2:#f472b6;--paper-glow:rgba(167,139,250,0.28);">
   <span class="badge badge-paper">CLASSROOM TO BROWSER DECK</span>
-  <h1 class="study-title">🎙️ Lecture Voice &amp; Brain-Dump Extractor</h1>
+  <h1 class="study-title">{{ icon('mic', 24) }} Lecture Voice &amp; Brain-Dump Extractor</h1>
   <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">
     Dictate or paste rough coaching notes after class. ArthaRecall structures them into flashcards (using your Gemini key if configured, or our fast deterministic extractor) and saves them straight into your browser deck.
   </p>
@@ -14,8 +15,8 @@
   <label for="voice-dump-text" style="display:block;font-weight:700;margin-bottom:8px;">Speak or Paste Lecture Summary</label>
   <textarea id="voice-dump-text" class="textarea-box" placeholder="Example: Sec 194C contractor TDS 1% for Individual/HUF and 2% for others, threshold ₹30,000 single or ₹1,00,000 aggregate per year..."></textarea>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-    <button id="voice-extract-btn" class="btn btn-primary" type="button">✨ Extract Recall Cards</button>
-    <button id="voice-mic-btn" class="btn btn-violet" type="button">🎤 Start Voice Dictation</button>
+    <button id="voice-extract-btn" class="btn btn-primary" type="button">{{ icon('sparkles', 16) }} Extract Recall Cards</button>
+    <button id="voice-mic-btn" class="btn btn-violet" type="button">{{ icon('mic', 16) }} <span>Start Voice Dictation</span></button>
   </div>
   <div id="voice-extract-status" style="margin-top:10px;font-size:0.88rem;color:var(--text-muted);"></div>
 </section>
@@ -23,7 +24,7 @@
 <section class="section-block">
   <div class="section-head">
     <h2>Your Saved Custom Cards (<span id="custom-count">0</span>)</h2>
-    <a class="btn btn-sm btn-paper" href="/recall">⚡ Practice Custom Deck</a>
+    <a class="btn btn-sm btn-paper" href="/recall">{{ icon('zap', 15) }} Practice Custom Deck</a>
   </div>
   <div id="custom-cards-list" class="card-list"></div>
 </section>

@@ -1,17 +1,18 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 <div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>Exam-Eve Cram Sheets</span></div>
 
-<section class="study-header no-print" style="--paper-accent:#fb923c;--paper-accent2:#fbbf24;--paper-glow:rgba(251,146,60,0.28);">
+<section class="study-header no-print" style="--paper-accent:#fb923c;--paper-accent2:#f2b33d;--paper-glow:rgba(251,146,60,0.28);">
   <span class="badge badge-amended">LAST-DAY REVISION &amp; THRESHOLD MATRIX</span>
-  <h1 class="study-title">📄 Color-Coded Exam-Eve Cram Sheets</h1>
+  <h1 class="study-title">{{ icon('file-text', 24) }} Color-Coded Exam-Eve Cram Sheets</h1>
   <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">
     All statutory limits, rupee thresholds, memory hooks, and exam traps compiled cleanly for fast scanning or PDF printing.
   </p>
   <div class="study-toolbar">
-    <button class="btn btn-paper" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
-    <button id="export-md-btn" class="btn" type="button">⬇ Export Markdown</button>
-    <button id="export-csv-btn" class="btn" type="button">⬇ Export CSV</button>
+    <button class="btn btn-paper" type="button" onclick="window.print()">{{ icon('printer', 16) }} Print / Save PDF</button>
+    <button id="export-md-btn" class="btn" type="button">{{ icon('download', 16) }} Export Markdown</button>
+    <button id="export-csv-btn" class="btn" type="button">{{ icon('download', 16) }} Export CSV</button>
     <select id="sheet-priority-filter" class="btn btn-sm" aria-label="Priority filter">
       <option value="HIGH">HIGH Exam Priority Only</option>
       <option value="AMENDED">May 2027 Amended Only</option>
@@ -22,7 +23,7 @@
   <div class="filter-strip" style="margin-top:12px;" id="sheet-paper-pills">
     <button class="filter-pill {% if not selected_paper %}active{% endif %}" type="button" data-paper="ALL">All Papers</button>
     {% for p in papers %}
-    <button class="filter-pill {% if selected_paper == p.code %}active{% endif %}" type="button" data-paper="{{ p.code }}">{{ p.icon }} {{ p.short }}</button>
+    <button class="filter-pill {% if selected_paper == p.code %}active{% endif %}" type="button" data-paper="{{ p.code }}">{{ icon(p.icon, 14) }} {{ p.short }}</button>
     {% endfor %}
   </div>
 </section>

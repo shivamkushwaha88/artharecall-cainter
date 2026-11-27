@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 <div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>Grill Master Recall Arena</span></div>
 
-<section class="study-header" style="--paper-accent:#34d399;--paper-accent2:#38bdf8;--paper-glow:rgba(52,211,153,0.28);">
+<section class="study-header" style="--paper-accent:#62e0cf;--paper-accent2:#f2b33d;--paper-glow:rgba(98,224,207,0.26);">
   <span class="badge badge-amended">1-3-7-21 LEITNER ENGINE · ZERO-LOGIN MOBILE RECALL</span>
-  <h1 class="study-title">⚡ Grill Master Active Recall Arena</h1>
+  <h1 class="study-title">{{ icon('zap', 24) }} Grill Master Active Recall Arena</h1>
   <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">
     Instant flashcard flips and ICAI examiner grading (2 marks statutory limits + 3 marks legal logic). Your due queue, streaks, and custom lecture cards persist inside your browser.
   </p>
@@ -12,7 +13,7 @@
   <div class="filter-strip" style="margin-top:12px;" id="recall-paper-pills">
     <button class="filter-pill active" type="button" data-paper="ALL">All Papers</button>
     {% for p in papers %}
-    <button class="filter-pill" type="button" data-paper="{{ p.code }}">{{ p.icon }} {{ p.short }}</button>
+    <button class="filter-pill" type="button" data-paper="{{ p.code }}">{{ icon(p.icon, 14) }} {{ p.short }}</button>
     {% endfor %}
   </div>
 
@@ -25,9 +26,11 @@
       <option value="BOOKMARKED">My Bookmarked Only</option>
       <option value="CUSTOM">My Voice Notes Deck Only</option>
     </select>
-    <button id="mode-flip-btn" class="btn btn-sm btn-paper" type="button">⚡ Rapid Flip</button>
-    <button id="mode-exam-btn" class="btn btn-sm" type="button">📝 Examiner Grading</button>
+    <button id="mode-flip-btn" class="btn btn-sm btn-paper" type="button">{{ icon('zap', 14) }} Rapid Flip</button>
+    <button id="mode-exam-btn" class="btn btn-sm" type="button">{{ icon('file-text', 14) }} Examiner Grading</button>
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.shareMasterySnapshot()">{{ icon('share-2', 14) }} Share Snapshot</button>
     <span id="recall-deck-counter" class="chip">Loading deck...</span>
+    <span id="mastery-share-toast" style="font-size:0.78rem;color:var(--p-cyan);font-weight:700;"></span>
   </div>
 </section>
 
@@ -85,6 +88,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     return String(s || '')
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+
+  function svgIco(path) {
+    return `<svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+  }
+
+  const ICO = {
+    listen: svgIco('<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/>'),
+    eye: svgIco('<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'),
+    check: svgIco('<polyline points="20 6 9 17 4 12"/>'),
+    reset: svgIco('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
+    mic: svgIco('<rect width="6" height="11" x="9" y="2" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" x2="12" y1="17" y2="22"/>'),
+    bulb: svgIco('<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>')
+  };
 
   function applyFilter() {
     const prog = ArthaApp.getProgressMap();
@@ -156,7 +172,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <span class="chip">Bucket ${prog.bucket || 1}</span>
         </div>
         <div style="display:flex;gap:6px;">
-          ${item.section_id ? `<button class="btn btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:${item.section_id},title:'${escapeH(item.section_code)}'})">🎧 Listen</button>` : ''}
+          ${item.section_id ? `<button class="btn btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:${item.section_id},title:'${escapeH(item.section_code)}'})">${ICO.listen} Listen</button>` : ''}
           <a class="btn btn-sm" href="${escapeH(item.url)}">Full Note ↗</a>
         </div>
       </div>
@@ -166,16 +182,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (studyMode === 'flip') {
       stage.innerHTML = headerHTML + `
-        <div id="flip-answer-box" style="display:none;margin-top:12px;padding:14px;border-radius:14px;background:rgba(52,211,153,0.09);border:1px solid rgba(52,211,153,0.32);">
-          <div style="font-size:0.75rem;font-weight:800;color:#34d399;text-transform:uppercase;margin-bottom:6px;">Model Answer &amp; Key Provisions</div>
+        <div id="flip-answer-box" style="display:none;margin-top:12px;padding:14px;border-radius:14px;background:rgba(98,224,207,0.08);border:1px solid rgba(98,224,207,0.32);">
+          <div style="font-size:0.75rem;font-weight:800;color:#62e0cf;text-transform:uppercase;margin-bottom:6px;">Model Answer &amp; Key Provisions</div>
           <div style="white-space:pre-line;font-size:0.93rem;">${escapeH(item.model_answer || item.key_provisions)}</div>
           ${limitsHTML}
           ${item.mnemonic ? `<p style="margin:8px 0 0;font-size:0.86rem;color:#c084fc;"><strong>Memory Hook:</strong> ${escapeH(item.mnemonic)}</p>` : ''}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
-          <button id="flip-reveal-btn" class="btn btn-primary" type="button">👁️ Reveal Answer</button>
-          <button id="flip-knew-btn" class="btn btn-sm" type="button" style="border-color:#34d399;color:#6ee7b7;">✓ Mastered (+Leitner)</button>
-          <button id="flip-miss-btn" class="btn btn-sm" type="button" style="border-color:#fb7185;color:#fda4af;">↻ Missed (Reset B1)</button>
+          <button id="flip-reveal-btn" class="btn btn-primary" type="button">${ICO.eye} Reveal Answer</button>
+          <button id="flip-knew-btn" class="btn btn-sm" type="button" style="border-color:#34d399;color:#6ee7b7;">${ICO.check} Mastered (+Leitner)</button>
+          <button id="flip-miss-btn" class="btn btn-sm" type="button" style="border-color:#fb7185;color:#fda4af;">${ICO.reset} Missed (Reset B1)</button>
           <button id="flip-prev-btn" class="btn btn-sm" type="button">← Prev</button>
           <button id="flip-next-btn" class="btn btn-sm" type="button">Next →</button>
         </div>
@@ -197,9 +213,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       stage.innerHTML = headerHTML + `
         <textarea id="arena-answer-input" class="textarea-box" placeholder="Type section/SA citation, exact rupee/day limits, and legal conclusion... (or tap Speak)"></textarea>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-          <button id="arena-submit-btn" class="btn btn-primary" type="button">✓ Grade My Answer</button>
-          <button id="arena-mic-btn" class="btn btn-violet btn-sm" type="button">🎤 Speak Answer</button>
-          <button id="arena-hint-btn" class="btn btn-sm" type="button">💡 Show Hook</button>
+          <button id="arena-submit-btn" class="btn btn-primary" type="button">${ICO.check} Grade My Answer</button>
+          <button id="arena-mic-btn" class="btn btn-violet btn-sm" type="button">${ICO.mic} <span>Speak Answer</span></button>
+          <button id="arena-hint-btn" class="btn btn-sm" type="button">${ICO.bulb} Show Hook</button>
           <button id="arena-prev-btn" class="btn btn-sm" type="button">← Prev</button>
           <button id="arena-next-btn" class="btn btn-sm" type="button">Next →</button>
         </div>
@@ -223,7 +239,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         const out = document.getElementById('arena-verdict-out');
         out.innerHTML = '<p style="color:var(--text-dim);">Grading limits &amp; legal logic...</p>';
         if (item.is_custom) {
-          // Local keyword evaluation for browser custom cards
           const kws = String(item.required_keywords || '').split(/[,;|]/).map((x) => x.trim().toLowerCase()).filter(Boolean);
           const lower = ans.toLowerCase();
           const hits = kws.filter((k) => lower.includes(k));

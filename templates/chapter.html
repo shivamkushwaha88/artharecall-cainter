@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 {% set p = detail.paper %}
 {% set ch = detail.chapter %}
@@ -11,7 +12,7 @@
 
 <section class="study-header">
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-    <span class="badge badge-paper">{{ p.icon }} {{ p.short }} · Chapter {{ ch.chapter_number }}</span>
+    <span class="badge badge-paper">{{ icon(p.icon, 14) }} {{ p.short }} · Chapter {{ ch.chapter_number }}</span>
     <span class="chip">{{ detail.sections | length }} Sections</span>
     {% if ch.high_count %}<span class="badge badge-high">{{ ch.high_count }} High Priority</span>{% endif %}
     {% if ch.amended_count %}<span class="badge badge-amended">{{ ch.amended_count }} Amended</span>{% endif %}
@@ -20,11 +21,11 @@
 
   <div class="study-toolbar">
     <button class="btn btn-paper" type="button" onclick="ArthaApp.playAudio({paperCode:'{{ p.code }}',chapterNum:{{ ch.chapter_number }},title:'Ch {{ ch.chapter_number }}: {{ ch.title | replace("'", "") }}'})">
-      🎧 Play Chapter Audio (Neerja/Prabhat)
+      {{ icon('headphones', 16) }} Play Chapter Audio (Neerja/Prabhat)
     </button>
-    <button id="blind-recall-btn" class="btn" type="button">🙈 Blind Recall Mode</button>
-    <a class="btn" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">⚡ Quiz Chapter {{ ch.chapter_number }}</a>
-    {% if p.main_exam_url %}<a class="btn btn-amber" href="{{ p.main_exam_url }}">📝 Timed {{ p.short }} MCQs ↗</a>{% endif %}
+    <button id="blind-recall-btn" class="btn" type="button" data-blind-toggle="1">{{ icon('eye-off', 16) }} <span>Blind Recall Mode</span></button>
+    <a class="btn" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">{{ icon('zap', 16) }} Quiz Chapter {{ ch.chapter_number }}</a>
+    {% if p.main_exam_url %}<a class="btn btn-amber" href="{{ p.main_exam_url }}">{{ icon('book-open', 16) }} Timed {{ p.short }} MCQs ↗</a>{% endif %}
   </div>
 </section>
 
@@ -42,8 +43,8 @@
         <h2 style="margin:0;font-size:1.12rem;"><a href="{{ sec.url }}">{{ sec.title }}</a></h2>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},title:'{{ sec.section_code | replace("'", "") }}'})">🎧</button>
-        <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">☆ Bookmark</button>
+        <button class="btn btn-sm" type="button" aria-label="Play audio for {{ sec.section_code }}" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},title:'{{ sec.section_code | replace("'", "") }}'})">{{ icon('headphones', 15) }}</button>
+        <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
         <a class="btn btn-sm btn-paper" href="{{ sec.url }}">Deep Dive + Test →</a>
       </div>
     </div>
@@ -76,7 +77,7 @@
   {% endfor %}
 </section>
 
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;">
+<div class="pagination-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;">
   {% if detail.prev_chapter %}
   <a class="btn" href="{{ detail.prev_chapter.url }}">← Ch {{ detail.prev_chapter.chapter_number }}: {{ detail.prev_chapter.title | truncate(30) }}</a>
   {% else %}<span></span>{% endif %}

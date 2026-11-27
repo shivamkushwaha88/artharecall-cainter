@@ -14,6 +14,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
+import og_svg
 import vault_service
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -332,6 +333,47 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
 
 
 # ---------------------------------------------------------------------------
+# Dynamic OG Cards & Quick Search API
+# ---------------------------------------------------------------------------
+
+@router.get("/og/paper/{slug}.svg")
+def paper_og_svg(slug: str):
+    paper_code = vault_service.SLUG_TO_PAPER.get(slug)
+    if not paper_code:
+        raise HTTPException(status_code=404, detail="CA Inter paper not found")
+    paper = vault_service.get_paper_detail(paper_code)
+    return Response(content=og_svg.render_paper_og_svg(paper), media_type="image/svg+xml")
+
+
+@router.get("/og/section/{sec_id}.svg")
+def section_og_svg(sec_id: int):
+    sec = vault_service.get_section_detail(sec_id)
+    if not sec:
+        raise HTTPException(status_code=404, detail="Section not found")
+    return Response(content=og_svg.render_section_og_svg(sec), media_type="image/svg+xml")
+
+
+@router.get("/api/quick-search")
+def quick_search_api(q: str = Query("", max_length=100), paper: str = Query("", max_length=24)):
+    rows = vault_service.search_vault(q.strip(), paper_code=paper, limit=10)
+    return {
+        "results": [
+            {
+                "id": r["id"],
+                "section_code": r["section_code"],
+                "title": r["title"],
+                "url": r["url"],
+                "short": r.get("paper_meta", {}).get("short", ""),
+                "accent": r.get("paper_meta", {}).get("accent", "#62e0cf"),
+                "legacy": r.get("legacy_1961_ref") or "",
+                "is_amended": bool(r.get("is_amended")),
+            }
+            for r in rows
+        ]
+    }
+
+
+# ---------------------------------------------------------------------------
 # Primary HTML Pages
 # ---------------------------------------------------------------------------
 
@@ -357,6 +399,16 @@ def home_page(request: Request):
             "operatingSystem": "Web, Android, iOS",
             "isAccessibleForFree": True,
             "description": "Mobile-first active recall flashcards, Income-tax Act 2025 & FA 2026 GST amendments, and Neerja/Prabhat audio lectures for all 6 ICAI CA Intermediate papers.",
+        }),
+        _safe_jsonld({
+            "@context": "https://schema.org",
+            "@type": "EducationalOccupationalProgram",
+            "name": "ICAI CA Intermediate (May 2027) — 6-Paper Active Recall Vault",
+            "url": f"{vault_service.SITE_URL}/syllabus",
+            "provider": {"@type": "Organization", "name": "HeyArtha", "url": vault_service.MAIN_SITE_URL},
+            "educationalProgramMode": "online",
+            "occupationalCategory": "Chartered Accountant Trainee (CA Intermediate)",
+            "numberOfCredits": overview["total_sections"],
         }),
         _faq_schema(HOME_FAQS),
     ]
@@ -411,6 +463,7 @@ def paper_page(request: Request, slug: str):
         "page_title": f"{paper['short']}: {paper['name']} (May 2027 Notes & Recall) | ArthaRecall",
         "meta_description": f"Study {paper['total_sections']} curated sections across {len(paper['chapters'])} chapters for CA Inter {paper['name']} (May 2027). {paper['tagline']}",
         "canonical_url": canonical,
+        "og_image": f"{vault_service.SITE_URL}/og/paper/{paper['slug']}.svg",
         "active_nav": "syllabus",
         "paper": paper,
         "paper_meta": paper,
@@ -429,17 +482,27 @@ def chapter_page(request: Request, slug: str, chapter_num: int):
     p = detail["paper"]
     ch = detail["chapter"]
     canonical = f"{vault_service.SITE_URL}{ch['url']}"
+    audio_url = f"{vault_service.SITE_URL}/api/audio/synthesize?paper_code={p['code']}&chapter_number={ch['chapter_number']}&voice=neerja"
     json_lds = [
         _breadcrumb_schema([
             ("Vault", "/"),
             (p["short"], f"/paper/{p['slug']}"),
             (f"Chapter {ch['chapter_number']}", ch["url"]),
         ]),
+        _safe_jsonld({
+            "@context": "https://schema.org",
+            "@type": "AudioObject",
+            "name": f"Audio Lecture: {p['short']} Chapter {ch['chapter_number']} — {ch['title']}",
+            "contentUrl": audio_url,
+            "encodingFormat": "audio/mpeg",
+            "inLanguage": "en-IN",
+        }),
     ]
     return TEMPLATES.TemplateResponse(request, "chapter.html", {
         "page_title": f"Ch {ch['chapter_number']}: {ch['title']} — {p['short']} (May 2027) | ArthaRecall",
         "meta_description": f"Revision notes, statutory limits, Blind Recall mode, and Neerja/Prabhat audio lecture for {p['name']} Chapter {ch['chapter_number']}: {ch['title']}.",
         "canonical_url": canonical,
+        "og_image": f"{vault_service.SITE_URL}/og/paper/{p['slug']}.svg",
         "active_nav": "syllabus",
         "detail": detail,
         "paper_meta": p,
@@ -466,6 +529,7 @@ def section_page(request: Request, sec_id: int, slug: str):
     p = sec["paper_meta"]
     canonical = f"{vault_service.SITE_URL}{sec['url']}"
     snippet = (sec["key_provisions"] or sec["bare_act_text"] or "")[:155].replace("\n", " ")
+    audio_url = f"{vault_service.SITE_URL}/api/audio/synthesize?section_id={sec['id']}&voice=neerja"
     json_lds = [
         _breadcrumb_schema([
             ("Vault", "/"),
@@ -483,12 +547,24 @@ def section_page(request: Request, sec_id: int, slug: str):
             "isAccessibleForFree": True,
             "url": canonical,
             "inLanguage": "en-IN",
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [".study-title", ".box-bare .box-body", ".box-hook .box-body"],
+            },
+            "audio": {
+                "@type": "AudioObject",
+                "name": f"Neerja Audio Summary: {sec['section_code']}",
+                "contentUrl": audio_url,
+                "encodingFormat": "audio/mpeg",
+                "inLanguage": "en-IN",
+            },
         }),
     ]
     return TEMPLATES.TemplateResponse(request, "section.html", {
         "page_title": f"{sec['section_code']}: {sec['title']} ({p['short']} May 2027) | ArthaRecall",
         "meta_description": f"{sec['section_code']} ({sec['applicable_act']}): {snippet}",
         "canonical_url": canonical,
+        "og_image": f"{vault_service.SITE_URL}/og/section/{sec_id}.svg",
         "active_nav": "syllabus",
         "sec": sec,
         "paper_meta": p,
@@ -703,8 +779,8 @@ def manifest_webmanifest():
         "description": "Prismatic active recall flashcards, Income-tax Act 2025 & FA 2026 GST updates, and audio lectures for CA Inter May 2027.",
         "start_url": "/",
         "display": "standalone",
-        "background_color": "#060913",
-        "theme_color": "#060913",
+        "background_color": "#060c0d",
+        "theme_color": "#060c0d",
         "icons": [
             {
                 "src": "/static/icon.svg",

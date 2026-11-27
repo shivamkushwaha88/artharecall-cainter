@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 {% set p = sec.paper_meta %}
 
@@ -11,7 +12,7 @@
 
 <article class="study-header">
   <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-    <span class="badge badge-paper">{{ p.icon }} {{ p.short }} · Ch {{ sec.chapter_number }}</span>
+    <span class="badge badge-paper">{{ icon(p.icon, 14) }} {{ p.short }} · Ch {{ sec.chapter_number }}</span>
     <span class="row-code" style="font-size:0.95rem;">{{ sec.section_code }}</span>
     {% if sec.exam_priority == 'HIGH' %}<span class="badge badge-high">HIGH PRIORITY</span>{% elif sec.exam_priority == 'MEDIUM' %}<span class="badge badge-medium">MEDIUM</span>{% else %}<span class="badge badge-low">LOW</span>{% endif %}
     {% if sec.is_amended %}<span class="badge badge-amended">May '27 Amended</span>{% endif %}
@@ -23,42 +24,42 @@
 
   <div class="study-toolbar">
     <button class="btn btn-paper" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'neerja',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
-      🎧 Listen (Neerja)
+      {{ icon('headphones', 16) }} Listen (Neerja)
     </button>
     <button class="btn" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'prabhat',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
-      🎙️ Listen (Prabhat)
+      {{ icon('mic', 16) }} Listen (Prabhat)
     </button>
-    <a class="btn btn-sm" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&download=1" download>⬇ MP3</a>
-    <button id="blind-recall-btn" class="btn" type="button">🙈 Blind Recall Mode</button>
-    <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">☆ Bookmark</button>
+    <a class="btn btn-sm" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&download=1" download>{{ icon('download', 15) }} MP3</a>
+    <button id="blind-recall-btn" class="btn" type="button" data-blind-toggle="1">{{ icon('eye-off', 16) }} <span>Blind Recall Mode</span></button>
+    <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
   </div>
 </article>
 
 <div id="study-recall-root" class="block-grid">
   {% if sec.amendment_note %}
   <section class="study-box box-amend">
-    <div class="box-label"><span>🆕 May 2027 Amendment &amp; Migration Alert</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('sparkles', 15) }} May 2027 Amendment &amp; Migration Alert</span></div>
     <div class="box-body">{{ sec.amendment_note }}</div>
   </section>
   {% endif %}
 
   {% if sec.bare_act_text %}
   <section class="study-box box-bare">
-    <div class="box-label"><span>📘 Statutory Bare Act / Standard Anchor</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('book-open', 15) }} Statutory Bare Act / Standard Anchor</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
     <div class="box-body blind-target">{{ sec.bare_act_text }}</div>
   </section>
   {% endif %}
 
   {% if sec.key_provisions %}
   <section class="study-box box-analysis">
-    <div class="box-label"><span>🧩 Key Legal Provisions &amp; Exam Analysis</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('layers', 15) }} Key Legal Provisions &amp; Exam Analysis</span></div>
     <div class="box-body blind-target">{{ sec.key_provisions }}</div>
   </section>
   {% endif %}
 
   {% if sec.thresholds %}
   <section class="study-box box-limits">
-    <div class="box-label"><span>🔢 Statutory Limits, Rates &amp; Time Thresholds</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('hash', 15) }} Statutory Limits, Rates &amp; Time Thresholds</span></div>
     <div class="limit-chips blind-target">
       {% for th in sec.thresholds %}
       <div class="limit-chip">
@@ -72,23 +73,97 @@
 
   {% if sec.mnemonic %}
   <section class="study-box box-hook">
-    <div class="box-label"><span>🧠 Visual Memory Hook / Mnemonic</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('lightbulb', 15) }} Visual Memory Hook / Mnemonic</span></div>
     <div class="box-body blind-target">{{ sec.mnemonic }}</div>
   </section>
   {% endif %}
 
   {% if sec.common_mistakes %}
   <section class="study-box box-trap">
-    <div class="box-label"><span>⚠️ Common ICAI Exam Trap</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('alert-triangle', 15) }} Common ICAI Exam Trap</span></div>
     <div class="box-body blind-target">{{ sec.common_mistakes }}</div>
   </section>
   {% endif %}
 </div>
 
+{# Interactive 1-Minute "Show the Working" Mini-Simulators for High-Value Numeric Provisions #}
+{% if sec.section_code in ('Sec 202', 'Sec 156') %}
+<section class="section-block sim-card" data-sim="it-regime">
+  <div class="section-head" style="margin-bottom:8px;">
+    <div>
+      <span class="badge badge-amended">SHOW THE WORKING · 1-MINUTE FLOWCARD</span>
+      <h2 style="margin:6px 0 0;font-size:1.12rem;">Sec 202 + Sec 156 Marginal Relief Simulator (Tax Year 2026-27)</h2>
+    </div>
+    <a class="btn btn-sm" href="https://www.heyartha.com/tools/tax/regular">Full Tax Calculator ↗</a>
+  </div>
+  <div class="sim-grid">
+    <label class="sim-field">
+      <span>Taxable Income Before Standard Deduction (₹)</span>
+      <input type="number" id="sim-it-gross" value="1310000" min="0" step="10000">
+    </label>
+    <label class="sim-field">
+      <span>Resident Individual Income Source</span>
+      <select id="sim-it-salaried">
+        <option value="75000" selected>Salaried (Rs. 75,000 Std Deduction applied)</option>
+        <option value="0">Non-Salaried / Business (No Std Deduction)</option>
+      </select>
+    </label>
+  </div>
+  <div id="sim-it-out" class="sim-steps"></div>
+</section>
+{% elif sec.section_code == 'Sec 19 & Sch III (HRA)' %}
+<section class="section-block sim-card" data-sim="hra">
+  <div class="section-head" style="margin-bottom:8px;">
+    <div>
+      <span class="badge badge-paper">SHOW THE WORKING · OLD REGIME ONLY</span>
+      <h2 style="margin:6px 0 0;font-size:1.12rem;">HRA Exemption 3-Limb Calculator (Monthly)</h2>
+    </div>
+  </div>
+  <div class="sim-grid">
+    <label class="sim-field"><span>Basic + DA(ret) + Fixed % Comm / mo (₹)</span><input type="number" id="sim-hra-sal" value="80000" min="0" step="1000"></label>
+    <label class="sim-field"><span>Actual HRA Received / mo (₹)</span><input type="number" id="sim-hra-rec" value="32000" min="0" step="500"></label>
+    <label class="sim-field"><span>Actual Rent Paid / mo (₹)</span><input type="number" id="sim-hra-rent" value="28000" min="0" step="500"></label>
+    <label class="sim-field"><span>City Category</span><select id="sim-hra-city"><option value="0.5" selected>Metro 50% (Del/Mum/Kol/Chn)</option><option value="0.4">Non-Metro 40%</option></select></label>
+  </div>
+  <div id="sim-hra-out" class="sim-steps"></div>
+</section>
+{% elif sec.section_code == 'COST-EOQ' %}
+<section class="section-block sim-card" data-sim="eoq">
+  <div class="section-head" style="margin-bottom:8px;">
+    <div>
+      <span class="badge badge-paper">SHOW THE WORKING · INVENTORY MODEL</span>
+      <h2 style="margin:6px 0 0;font-size:1.12rem;">EOQ &amp; Annual Inventory Cost Simulator</h2>
+    </div>
+  </div>
+  <div class="sim-grid">
+    <label class="sim-field"><span>Annual Demand A (Units)</span><input type="number" id="sim-eoq-a" value="18000" min="1" step="100"></label>
+    <label class="sim-field"><span>Ordering Cost O (₹/order)</span><input type="number" id="sim-eoq-o" value="1200" min="1" step="50"></label>
+    <label class="sim-field"><span>Carrying Cost C (₹/unit/yr)</span><input type="number" id="sim-eoq-c" value="16" min="0.1" step="0.5"></label>
+  </div>
+  <div id="sim-eoq-out" class="sim-steps"></div>
+</section>
+{% elif sec.section_code in ('FM-LEVERAGES', 'FM-LEVERAGE-CORE') %}
+<section class="section-block sim-card" data-sim="leverage">
+  <div class="section-head" style="margin-bottom:8px;">
+    <div>
+      <span class="badge badge-paper">SHOW THE WORKING · ELASTICITY MODEL</span>
+      <h2 style="margin:6px 0 0;font-size:1.12rem;">DOL / DFL / DCL Sensitivity Simulator (₹ Lakhs)</h2>
+    </div>
+  </div>
+  <div class="sim-grid">
+    <label class="sim-field"><span>Contribution (C)</span><input type="number" id="sim-lev-c" value="120" min="0" step="5"></label>
+    <label class="sim-field"><span>Fixed Operating Cost</span><input type="number" id="sim-lev-fc" value="40" min="0" step="5"></label>
+    <label class="sim-field"><span>Interest</span><input type="number" id="sim-lev-int" value="20" min="0" step="2"></label>
+    <label class="sim-field"><span>Pref. Div / (1-t)</span><input type="number" id="sim-lev-pd" value="10" min="0" step="2"></label>
+  </div>
+  <div id="sim-lev-out" class="sim-steps"></div>
+</section>
+{% endif %}
+
 {% if sec.card %}
 <section class="section-block arena-card" style="border-color:var(--paper-glow);">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-    <span class="badge badge-paper">⚡ 30-SECOND ACTIVE RECALL TEST</span>
+    <span class="badge badge-paper">{{ icon('zap', 13) }} 30-SECOND ACTIVE RECALL TEST</span>
     <span class="chip">5 Marks · 2 Statutory Limits + 3 Legal Logic</span>
   </div>
   <h2 style="margin:10px 0 6px;font-size:1.12rem;">Test Yourself on {{ sec.section_code }}</h2>
@@ -100,21 +175,21 @@
         data-keywords="{{ sec.card.required_keywords | e }}">
     <textarea id="section-recall-input" class="textarea-box" placeholder="Write section citation, exact rupee/day limits, and conclusion (or tap Speak Answer)..."></textarea>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-      <button class="btn btn-primary" type="submit">✓ Grade &amp; Schedule Leitner</button>
-      <button class="btn btn-violet btn-sm" type="button" onclick="ArthaApp.startSpeechToInput('section-recall-input', this)">🎤 Speak Answer</button>
+      <button class="btn btn-primary" type="submit">{{ icon('check', 16) }} Grade &amp; Schedule Leitner</button>
+      <button class="btn btn-violet btn-sm" type="button" onclick="ArthaApp.startSpeechToInput('section-recall-input', this)">{{ icon('mic', 15) }} <span>Speak Answer</span></button>
     </div>
   </form>
   <div id="section-recall-output"></div>
   {% if p.main_exam_url %}
   <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:0.84rem;">
     <span style="color:var(--text-dim);">Ready to test <strong>{{ p.name }}</strong> under a 60-minute ICAI exam timer?</span>
-    <a class="btn btn-sm btn-amber" href="{{ p.main_exam_url }}">📝 Take Timed MCQs on HeyArtha ↗</a>
+    <a class="btn btn-sm btn-amber" href="{{ p.main_exam_url }}">{{ icon('book-open', 15) }} Take Timed MCQs on HeyArtha ↗</a>
   </div>
   {% endif %}
 </section>
 {% endif %}
 
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;">
+<div class="pagination-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;">
   {% if sec.prev_section %}
   <a class="btn" href="{{ sec.prev_section.url }}">← {{ sec.prev_section.section_code }}: {{ sec.prev_section.title | truncate(26) }}</a>
   {% else %}<span></span>{% endif %}
@@ -126,14 +201,32 @@
 {% if sec.cross_links or sec.related_sections %}
 <section class="section-block">
   <div class="section-head"><h2 style="font-size:1.1rem;">Connected Provisions &amp; Same Chapter</h2></div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+  {% if sec.cross_links %}
+  <div class="card-list" style="margin-bottom:12px;">
     {% for lk in sec.cross_links %}
-    <a class="chip" href="{{ lk.url }}">🔗 <strong>{{ lk.section_code }}</strong> · {{ lk.title | truncate(36) }}</a>
+    <a class="row-card" href="{{ lk.url }}" style="--paper-accent:{{ lk.paper_meta.accent or p.accent }};padding:12px 14px;">
+      <div class="row-main">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
+          <span class="badge badge-paper" style="background:{{ lk.paper_meta.badge_bg or p.badge_bg }};color:{{ lk.paper_meta.accent or p.accent }};">{{ lk.paper_meta.short or p.short }}</span>
+          <span class="row-code">{{ lk.section_code }}</span>
+          <span class="chip">{{ lk.relation_type | replace('_', ' ') }}</span>
+        </div>
+        <div class="row-title" style="font-size:0.95rem;">{{ lk.title }}</div>
+        {% if lk.note %}<div style="font-size:0.82rem;color:var(--text-dim);margin-top:3px;">{{ lk.note }}</div>{% endif %}
+      </div>
+      <span class="chip" style="flex-shrink:0;">{{ icon('link-2', 14) }} Open →</span>
+    </a>
     {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if sec.related_sections %}
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
     {% for rel in sec.related_sections %}
     <a class="chip" href="{{ rel.url }}"><strong>{{ rel.section_code }}</strong> · {{ rel.title | truncate(36) }}</a>
     {% endfor %}
   </div>
+  {% endif %}
 </section>
 {% endif %}
 {% endblock %}

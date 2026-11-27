@@ -4,56 +4,59 @@
    ========================================================================== */
 
 :root {
-  --bg: #060913;
-  --bg-elev: #0c1222;
-  --surface: rgba(15, 23, 42, 0.82);
-  --surface-solid: #0f172a;
-  --surface-hover: #172038;
-  --border: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.28);
-  --text: #f8fafc;
+  --bg: #060c0d;
+  --bg-elev: #0b1517;
+  --surface: rgba(12, 24, 26, 0.88);
+  --surface-solid: #0c1719;
+  --surface-hover: #132528;
+  --border: rgba(98, 224, 207, 0.16);
+  --border-strong: rgba(98, 224, 207, 0.30);
+  --text: #edf3f0;
   --text-muted: #cbd5e1;
   --text-dim: #94a3b8;
 
-  /* Prismatic Spectrum */
-  --p-cyan: #38bdf8;
+  /* HeyArtha Brand Authority + Prismatic Subject Spectrum */
+  --brand-teal: #62e0cf;
+  --brand-deep: #0e7c72;
+  --brand-gold: #f2b33d;
+  --p-cyan: #62e0cf;
   --p-violet: #a78bfa;
   --p-emerald: #34d399;
-  --p-amber: #fbbf24;
+  --p-amber: #f2b33d;
   --p-rose: #fb7185;
-  --p-teal: #22d3ee;
+  --p-teal: #2dd4bf;
   --p-orange: #fb923c;
   --p-pink: #f472b6;
 
   /* Default paper theme vars (overridden per paper hub/section) */
-  --paper-accent: #38bdf8;
-  --paper-accent2: #a78bfa;
-  --paper-glow: rgba(56, 189, 248, 0.28);
-  --paper-badge: rgba(56, 189, 248, 0.15);
+  --paper-accent: #62e0cf;
+  --paper-accent2: #f2b33d;
+  --paper-glow: rgba(98, 224, 207, 0.28);
+  --paper-badge: rgba(98, 224, 207, 0.14);
 
   --radius-sm: 10px;
   --radius: 16px;
   --radius-lg: 22px;
-  --shadow: 0 12px 36px rgba(2, 6, 23, 0.55);
+  --shadow: 0 12px 36px rgba(2, 8, 9, 0.58);
   --nav-h: 62px;
   --bnav-h: 68px;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', 'Inter', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body.theme-light {
-  --bg: #f1f5f9;
+  --bg: #f4f7f6;
   --bg-elev: #ffffff;
-  --surface: rgba(255, 255, 255, 0.94);
+  --surface: rgba(255, 255, 255, 0.96);
   --surface-solid: #ffffff;
-  --surface-hover: #f8fafc;
-  --border: rgba(15, 23, 42, 0.12);
-  --border-strong: rgba(15, 23, 42, 0.22);
-  --text: #0f172a;
+  --surface-hover: #f1f5f4;
+  --border: rgba(6, 12, 13, 0.12);
+  --border-strong: rgba(6, 12, 13, 0.24);
+  --text: #0b1517;
   --text-muted: #334155;
   --text-dim: #475569;
-  --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow: 0 10px 28px rgba(6, 12, 13, 0.08);
 }
 
 *,
@@ -76,7 +79,11 @@ body {
   font-family: var(--font-sans);
   line-height: 1.55;
   overflow-x: hidden;
-  padding-bottom: calc(var(--bnav-h) + 28px + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--bnav-h) + 32px + env(safe-area-inset-bottom));
+}
+
+body.audio-dock-open {
+  padding-bottom: calc(var(--bnav-h) + 148px + env(safe-area-inset-bottom));
 }
 
 body::before {
@@ -86,10 +93,10 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.15), transparent 42%),
-    radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.16), transparent 44%),
-    radial-gradient(circle at 75% 82%, rgba(52, 211, 153, 0.12), transparent 45%),
-    radial-gradient(circle at 18% 85%, rgba(251, 113, 133, 0.10), transparent 42%);
+    radial-gradient(circle at 12% 8%, rgba(14, 124, 114, 0.22), transparent 44%),
+    radial-gradient(circle at 88% 12%, rgba(98, 224, 207, 0.14), transparent 44%),
+    radial-gradient(circle at 78% 82%, rgba(242, 179, 61, 0.11), transparent 46%),
+    radial-gradient(circle at 18% 85%, rgba(167, 139, 250, 0.10), transparent 42%);
 }
 
 body.theme-light::before {
@@ -1204,35 +1211,408 @@ details.faq-item p {
   font-size: 0.92rem;
 }
 
-/* Footer */
+/* ==========================================================================
+   HeyArtha Unification Chrome, Icons, Accordions, Simulators & Footer
+   ========================================================================== */
+
+.ico {
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+}
+
+.brand-logo-svg {
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(14, 124, 114, 0.35);
+}
+
+.eco-bar {
+  background: rgba(6, 12, 13, 0.96);
+  border-bottom: 1px solid rgba(98, 224, 207, 0.14);
+  font-size: 0.74rem;
+}
+
+body.theme-light .eco-bar {
+  background: #edf3f0;
+  border-bottom-color: rgba(6, 12, 13, 0.1);
+}
+
+.eco-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.eco-bar-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.eco-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-weight: 600;
+  transition: color 0.14s ease, background 0.14s ease;
+  white-space: nowrap;
+}
+
+.eco-pill:hover {
+  color: var(--text);
+  background: rgba(98, 224, 207, 0.12);
+}
+
+.eco-pill-active {
+  color: #060c0d;
+  background: linear-gradient(135deg, #62e0cf, #2dd4bf);
+  font-weight: 700;
+}
+
+#theme-toggle-btn .ico-moon {
+  display: none;
+}
+
+body.theme-light #theme-toggle-btn .ico-sun {
+  display: none;
+}
+
+body.theme-light #theme-toggle-btn .ico-moon {
+  display: inline-flex;
+}
+
+.kbd-hint {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(98, 224, 207, 0.12);
+  border: 1px solid var(--border);
+  color: var(--p-cyan);
+}
+
+@media (min-width: 860px) {
+  .kbd-hint {
+    display: inline-block;
+  }
+}
+
+.box-label-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bnav-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+button.bnav-item {
+  font-family: inherit;
+}
+
+/* Collapsible Mobile Study Accordions (/syllabus & /amendments-may-2027) */
+details.mobile-accordion-group > summary.mobile-accordion-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+details.mobile-accordion-group > summary.mobile-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.mobile-accordion-group .acc-caret {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(98, 224, 207, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--p-cyan);
+  transition: transform 0.18s ease;
+}
+
+details.mobile-accordion-group[open] .acc-caret {
+  transform: rotate(180deg);
+}
+
+details.mobile-accordion-group .mobile-accordion-body {
+  margin-top: 12px;
+}
+
+/* Interactive 1-Minute "Show the Working" Mini-Simulators */
+.sim-card {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, rgba(12, 24, 26, 0.96), rgba(14, 124, 114, 0.16));
+  border: 1px solid rgba(98, 224, 207, 0.34);
+  box-shadow: var(--shadow);
+}
+
+body.theme-light .sim-card {
+  background: linear-gradient(155deg, #ffffff, #ecfdf5);
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.sim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.sim-field input,
+.sim-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.sim-steps {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(6, 12, 13, 0.65);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-family: var(--font-sans);
+}
+
+body.theme-light .sim-steps {
+  background: rgba(241, 245, 244, 0.9);
+}
+
+/* App-Grade Mobile Accordion Footer & Desktop 4-Column Shell */
 .site-footer {
   margin-top: 42px;
-  padding: 28px 0 18px;
-  border-top: 1px solid var(--border);
+  padding: 0 0 22px;
   color: var(--text-dim);
   font-size: 0.84rem;
 }
 
+.footer-shell {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 22px 18px 16px;
+  box-shadow: var(--shadow);
+}
+
+.footer-brand-card {
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand-name {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.footer-brand-slogan {
+  color: var(--brand-teal);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.footer-brand-bio {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.link-teal {
+  color: var(--brand-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-disclaimer-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(242, 179, 61, 0.08);
+  border: 1px solid rgba(242, 179, 61, 0.24);
+  font-size: 0.77rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+details.footer-col-group {
+  border-radius: 12px;
+  background: rgba(6, 12, 13, 0.42);
+  border: 1px solid var(--border);
+  padding: 0 14px;
+}
+
+body.theme-light details.footer-col-group {
+  background: #f8faf9;
+}
+
+summary.footer-summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+summary.footer-summary::-webkit-details-marker {
+  display: none;
+}
+
+details.footer-col-group[open] .footer-caret {
+  transform: rotate(180deg);
+}
+
+.footer-caret {
+  color: var(--brand-teal);
+  transition: transform 0.16s ease;
+  display: inline-flex;
 }
 
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
+  padding-bottom: 12px;
+}
+
+.footer-links a {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-dim);
+  font-size: 0.84rem;
+  transition: color 0.14s ease;
 }
 
 .footer-links a:hover {
-  color: var(--p-cyan);
+  color: var(--brand-teal);
+}
+
+.footer-bottom-strip {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.footer-util-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--brand-teal);
+  font-weight: 600;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .footer-shell {
+    padding: 28px 26px 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  details.footer-col-group {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  body.theme-light details.footer-col-group {
+    background: transparent;
+  }
+
+  summary.footer-summary {
+    cursor: default;
+    min-height: auto;
+    margin-bottom: 10px;
+    font-size: 0.86rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+  }
+
+  .footer-caret {
+    display: none;
+  }
+
+  .footer-links a {
+    min-height: 30px;
+  }
 }
 
 /* Desktop Breakpoint */
 @media (min-width: 860px) {
   body {
     padding-bottom: 24px;
+  }
+
+  body.audio-dock-open {
+    padding-bottom: 120px;
   }
 
   .desktop-nav {
@@ -1262,6 +1642,7 @@ details.faq-item p {
 
 /* Print CSS for Exam-Eve Revision Sheets */
 @media print {
+  .eco-bar,
   .topbar,
   .bottom-nav,
   .audio-dock,
@@ -1275,7 +1656,8 @@ details.faq-item p {
   }
   .study-box,
   .row-card,
-  .table-scroll {
+  .table-scroll,
+  .footer-shell {
     background: #ffffff !important;
     border-color: #cbd5e1 !important;
     box-shadow: none !important;

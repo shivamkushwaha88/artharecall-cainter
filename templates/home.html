@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 <section class="hero">
   <div class="hero-grid">
@@ -6,19 +7,19 @@
       <span class="badge badge-amended">ICAI MAY 2027 · {{ overview.days_to_exam }} DAYS TO EXAM</span>
       <h1>Master <span class="gradient-text">All 6 CA Inter Papers</span> at Recall Speed</h1>
       <p class="hero-sub">
-        Prismatic active-recall flashcards, verified Income-tax Act 2025 &amp; Finance Act 2026 amendments, statutory limit chips, and instant Neerja/Prabhat audio lectures — zero login required.
+        Prismatic active-recall flashcards, statute-anchored Income-tax Act 2025 &amp; Finance Act 2026 amendments, limit chips, and instant Neerja/Prabhat audio lectures — zero login required.
       </p>
 
       <form action="/search" method="get" class="search-box" role="search">
-        <span aria-hidden="true">🔍</span>
+        <span aria-hidden="true" style="display:inline-flex;color:var(--text-dim);">{{ icon('search', 18) }}</span>
         <input name="q" type="search" placeholder="Search section, 1961→2025 bridge, threshold, AS/SA..." aria-label="Search CA Inter sections">
         <button class="btn btn-primary btn-sm" type="submit">Search</button>
       </form>
 
       <div class="hero-cta-row">
-        <a class="btn btn-primary" href="/recall">⚡ Start Grill Master Recall</a>
-        <a class="btn btn-amber" href="/amendments-may-2027">🆕 May '27 Amendments ({{ overview.total_amended }})</a>
-        <a class="btn btn-violet" href="/revision-sheets">📄 Exam-Eve Cram Sheets</a>
+        <a class="btn btn-primary" href="/recall">{{ icon('zap', 17) }} Start Grill Master Recall</a>
+        <a class="btn btn-amber" href="/amendments-may-2027">{{ icon('sparkles', 17) }} May '27 Amendments ({{ overview.total_amended }})</a>
+        <a class="btn btn-violet" href="/revision-sheets">{{ icon('file-text', 17) }} Exam-Eve Cram Sheets</a>
       </div>
     </div>
 
@@ -28,6 +29,10 @@
           <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--p-cyan);font-weight:800;">Your Leitner Mastery</div>
           <div id="hero-mastered-count" style="font-size:1.05rem;font-weight:800;margin-top:4px;">0 / {{ overview.total_cards }} mastered</div>
           <div style="font-size:0.78rem;color:var(--text-dim);">1-3-7-21 Day Spaced Repetition</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+            <button class="btn btn-sm" type="button" onclick="ArthaApp.shareMasterySnapshot()">{{ icon('share-2', 14) }} Share Snapshot</button>
+            <span id="mastery-share-toast" style="font-size:0.74rem;color:var(--p-cyan);font-weight:700;"></span>
+          </div>
         </div>
         <div class="ring-wrap">
           <svg viewBox="0 0 68 68">
@@ -35,9 +40,9 @@
             <circle id="hero-mastery-ring" cx="34" cy="34" r="28" fill="none" stroke="url(#heroRingGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="175.9"/>
             <defs>
               <linearGradient id="heroRingGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="0%" stop-color="#62e0cf"/>
                 <stop offset="50%" stop-color="#34d399"/>
-                <stop offset="100%" stop-color="#fbbf24"/>
+                <stop offset="100%" stop-color="#f2b33d"/>
               </linearGradient>
             </defs>
           </svg>
@@ -45,15 +50,15 @@
         </div>
       </div>
 
-      <div class="stat-tile" style="--tile-accent:#38bdf8;">
+      <div class="stat-tile" style="--tile-accent:#62e0cf;">
         <div id="hero-total-cards" data-total="{{ overview.total_cards }}" class="stat-num">{{ overview.total_sections }}</div>
-        <div class="stat-label">Verified Sections</div>
+        <div class="stat-label">Curated Sections</div>
       </div>
       <div class="stat-tile" style="--tile-accent:#34d399;">
         <div class="stat-num">{{ overview.total_chapters }}</div>
         <div class="stat-label">Syllabus Chapters</div>
       </div>
-      <div class="stat-tile" style="--tile-accent:#fbbf24;">
+      <div class="stat-tile" style="--tile-accent:#f2b33d;">
         <div class="stat-num">{{ overview.total_amended }}</div>
         <div class="stat-label">May '27 Amendments</div>
       </div>
@@ -80,7 +85,7 @@
       <div>
         <div class="paper-card-top">
           <span class="badge badge-paper">{{ p.group }} · {{ p.short }}</span>
-          <span class="paper-icon">{{ p.icon }}</span>
+          <span class="paper-icon">{{ icon(p.icon, 21) }}</span>
         </div>
         <h3 class="paper-title">{{ p.name }}</h3>
         <p class="paper-tagline">{{ p.tagline }}</p>
@@ -112,7 +117,7 @@
     <a class="row-card" href="{{ item.url }}" style="--paper-accent:{{ item.paper_meta.accent }};">
       <div class="row-main">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
-          <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ item.paper_meta.short }}</span>
+          <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ icon(item.paper_meta.icon, 13) }} {{ item.paper_meta.short }}</span>
           <span class="row-code">{{ item.section_code }}</span>
           {% if item.legacy_1961_ref %}<span class="badge badge-bridge">1961: {{ item.legacy_1961_ref }}</span>{% endif %}
         </div>
@@ -133,15 +138,15 @@
     <a class="paper-card" href="/recall" style="--paper-accent:#34d399;--paper-accent2:#22d3ee;--paper-glow:rgba(52,211,153,0.28);--paper-badge:rgba(52,211,153,0.16);">
       <div>
         <span class="badge badge-paper">ACTIVE RECALL</span>
-        <h3 class="paper-title">⚡ Grill Master Arena</h3>
+        <h3 class="paper-title" style="display:flex;align-items:center;gap:8px;">{{ icon('zap', 19) }} Grill Master Arena</h3>
         <p class="paper-tagline">Rapid Flashcard Flip mode + ICAI Examiner grading (2 marks statutory limits + 3 marks legal logic) with Android voice viva mic.</p>
       </div>
       <span class="chip">Launch Arena →</span>
     </a>
-    <a class="paper-card" href="/revision-sheets" style="--paper-accent:#fbbf24;--paper-accent2:#fb923c;--paper-glow:rgba(251,191,36,0.28);--paper-badge:rgba(251,191,36,0.16);">
+    <a class="paper-card" href="/revision-sheets" style="--paper-accent:#f2b33d;--paper-accent2:#fb923c;--paper-glow:rgba(242,179,61,0.28);--paper-badge:rgba(242,179,61,0.16);">
       <div>
         <span class="badge badge-paper">EXAM-EVE CRAM</span>
-        <h3 class="paper-title">📄 Color-Coded Cram Sheets</h3>
+        <h3 class="paper-title" style="display:flex;align-items:center;gap:8px;">{{ icon('file-text', 19) }} Color-Coded Cram Sheets</h3>
         <p class="paper-tagline">Every HIGH-priority threshold, penalty, due date, and mnemonic on one printable / Markdown-exportable sheet per paper.</p>
       </div>
       <span class="chip">Open Sheets →</span>
@@ -149,15 +154,15 @@
     <a class="paper-card" href="/voice-notes" style="--paper-accent:#a78bfa;--paper-accent2:#f472b6;--paper-glow:rgba(167,139,250,0.28);--paper-badge:rgba(167,139,250,0.16);">
       <div>
         <span class="badge badge-paper">CLASSROOM TO DECK</span>
-        <h3 class="paper-title">🎙️ Voice Notes Extractor</h3>
+        <h3 class="paper-title" style="display:flex;align-items:center;gap:8px;">{{ icon('mic', 19) }} Voice Notes Extractor</h3>
         <p class="paper-tagline">Speak or paste rough lecture summaries; convert them straight into custom spaced-repetition cards inside your browser.</p>
       </div>
       <span class="chip">Extract Notes →</span>
     </a>
-    <a class="paper-card" href="https://www.heyartha.com/exams/ca/intermediate" style="--paper-accent:#38bdf8;--paper-accent2:#fbbf24;--paper-glow:rgba(56,189,248,0.28);--paper-badge:rgba(56,189,248,0.16);">
+    <a class="paper-card" href="https://www.heyartha.com/exams/ca/intermediate" style="--paper-accent:#62e0cf;--paper-accent2:#f2b33d;--paper-glow:rgba(98,224,207,0.28);--paper-badge:rgba(98,224,207,0.16);">
       <div>
         <span class="badge badge-paper">HEYARTHA ECOSYSTEM</span>
-        <h3 class="paper-title">📝 Aptivya Timed MCQ Mocks</h3>
+        <h3 class="paper-title" style="display:flex;align-items:center;gap:8px;">{{ icon('book-open', 19) }} Aptivya Timed MCQ Mocks</h3>
         <p class="paper-tagline">Finished revising here? Test yourself on full 60-minute case-scenario MCQ papers with answer keys and tax tools on www.heyartha.com.</p>
       </div>
       <span class="chip chip-gold">Take Timed Mocks ↗</span>

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 <div class="breadcrumb">
   <a href="/">Vault</a> <span>/</span>
@@ -8,7 +9,7 @@
 
 <section class="study-header">
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-    <span class="badge badge-paper">{{ paper.icon }} {{ paper.group }} · {{ paper.short }}</span>
+    <span class="badge badge-paper">{{ icon(paper.icon, 14) }} {{ paper.group }} · {{ paper.short }}</span>
     <span class="chip">{{ paper.marks }} Marks</span>
     <span class="chip">{{ paper.total_sections }} Sections</span>
     {% if paper.high_count %}<span class="badge badge-high">{{ paper.high_count }} HIGH Priority</span>{% endif %}
@@ -17,11 +18,11 @@
   <h1 class="study-title">{{ paper.name }}</h1>
   <p style="margin:0;color:var(--text-muted);">{{ paper.tagline }}</p>
   <div class="study-toolbar">
-    <a class="btn btn-paper" href="/recall?paper={{ paper.code }}">⚡ Practice {{ paper.short }} Recall</a>
-    <a class="btn" href="/revision-sheets?paper={{ paper.code }}">📄 Exam-Eve Cram Sheet</a>
-    <a class="btn" href="/search?paper={{ paper.code }}">🔍 Search inside {{ paper.short }}</a>
-    {% if paper.main_exam_url %}<a class="btn btn-amber" href="{{ paper.main_exam_url }}">📝 Timed MCQ Mocks ↗</a>{% endif %}
-    {% if paper.main_tool_url %}<a class="btn" href="{{ paper.main_tool_url }}">🧮 {{ paper.main_tool_label }} ↗</a>{% endif %}
+    <a class="btn btn-paper" href="/recall?paper={{ paper.code }}">{{ icon('zap', 16) }} Practice {{ paper.short }} Recall</a>
+    <a class="btn" href="/revision-sheets?paper={{ paper.code }}">{{ icon('file-text', 16) }} Exam-Eve Cram Sheet</a>
+    <a class="btn" href="/search?paper={{ paper.code }}">{{ icon('search', 16) }} Search inside {{ paper.short }}</a>
+    {% if paper.main_exam_url %}<a class="btn btn-amber" href="{{ paper.main_exam_url }}">{{ icon('book-open', 16) }} Timed MCQ Mocks ↗</a>{% endif %}
+    {% if paper.main_tool_url %}<a class="btn" href="{{ paper.main_tool_url }}">{{ icon('calculator', 16) }} {{ paper.main_tool_label }} ↗</a>{% endif %}
   </div>
 </section>
 
@@ -62,7 +63,7 @@
         {% for sec in ch.sections %}
         <a class="chip" href="{{ sec.url }}" title="{{ sec.title }}">
           <strong>{{ sec.section_code }}</strong> · {{ sec.title | truncate(42) }}
-          {% if sec.is_amended %}🆕{% endif %}
+          {% if sec.is_amended %}<span class="badge badge-amended" style="padding:1px 6px;font-size:0.62rem;">May '27</span>{% endif %}
         </a>
         {% endfor %}
       </div>

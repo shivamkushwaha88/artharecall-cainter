@@ -34,7 +34,7 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "accent2": "#60A5FA",
         "glow": "rgba(59, 130, 246, 0.22)",
         "badge_bg": "rgba(59, 130, 246, 0.14)",
-        "icon": "📊",
+        "icon": "bar-chart",
         "tagline": "AS 1 to AS 29, Schedule III, Buy-Back, Internal Reconstruction & Branch Accounts",
         "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/advanced-accounting",
         "main_exam_label": "Paper 1 MCQ Mock Tests (Aptivya)",
@@ -56,7 +56,7 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "accent2": "#F59E0B",
         "glow": "rgba(16, 185, 129, 0.22)",
         "badge_bg": "rgba(16, 185, 129, 0.14)",
-        "icon": "⚖️",
+        "icon": "scale",
         "tagline": "Companies Act 2013 (Ch I–X & XXII), LLP Act 2008, GCA 1897, Interpretation & FEMA",
         "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/corporate-and-other-laws",
         "main_exam_label": "Paper 2 Law MCQ Mock Tests (Aptivya)",
@@ -79,7 +79,7 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "accent2": "#C084FC",
         "glow": "rgba(139, 92, 246, 0.24)",
         "badge_bg": "rgba(139, 92, 246, 0.14)",
-        "icon": "💜",
+        "icon": "landmark",
         "tagline": "Income-tax Act, 2025 + Finance Act 2026 • Sec 202 Default Regime, Sec 156, Sec 393 TDS",
         "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/taxation-income-tax",
         "main_exam_label": "Paper 3A Direct Tax MCQs (Aptivya)",
@@ -104,7 +104,7 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "accent2": "#2DD4BF",
         "glow": "rgba(20, 184, 166, 0.22)",
         "badge_bg": "rgba(20, 184, 166, 0.14)",
-        "icon": "📦",
+        "icon": "package",
         "tagline": "Supply, RCM/ECO Sec 9(5), Place/Time/Value (FA 2026), ITC, Rule 9A/14A & Returns",
         "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/taxation-gst",
         "main_exam_label": "Paper 3B GST MCQ Mock Tests (Aptivya)",
@@ -127,7 +127,7 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "accent2": "#FBBF24",
         "glow": "rgba(249, 115, 22, 0.22)",
         "badge_bg": "rgba(249, 115, 22, 0.14)",
-        "icon": "🧮",
+        "icon": "calculator",
         "tagline": "EOQ, Halsey/Rowan, Overheads, ABC, Cost Sheet, Process, Standard & Marginal Costing",
         "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/cost-and-management-accounting",
         "main_exam_label": "Paper 4 Costing MCQs (Aptivya)",
@@ -149,7 +149,7 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "accent2": "#FB7185",
         "glow": "rgba(244, 63, 94, 0.22)",
         "badge_bg": "rgba(244, 63, 94, 0.14)",
-        "icon": "🛡️",
+        "icon": "shield-check",
         "tagline": "SQC 1, SAs 200–720, FS Item Assertions, CARO 2020, Bank Audit & Code of Ethics",
         "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/auditing-and-ethics",
         "main_exam_label": "Paper 5 Audit MCQs (Aptivya)",
@@ -172,7 +172,7 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "accent2": "#38BDF8",
         "glow": "rgba(6, 182, 212, 0.22)",
         "badge_bg": "rgba(6, 182, 212, 0.14)",
-        "icon": "📈",
+        "icon": "trending-up",
         "tagline": "Ratios/DuPont, Cost of Capital WACC, Capital Structure, Leverages, NPV/IRR & Working Capital",
         "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/financial-management",
         "main_exam_label": "Paper 6A FM MCQs (Aptivya)",
@@ -194,7 +194,7 @@ PAPER_META: Dict[str, Dict[str, Any]] = {
         "accent2": "#818CF8",
         "glow": "rgba(236, 72, 153, 0.22)",
         "badge_bg": "rgba(236, 72, 153, 0.14)",
-        "icon": "♟️",
+        "icon": "compass",
         "tagline": "PESTLE, Porter 5 Forces, Core Competence, Ansoff/BCG/GE, Blue Ocean ERRC & Balanced Scorecard",
         "main_exam_url": "https://www.heyartha.com/exams/ca/intermediate/strategic-management",
         "main_exam_label": "Paper 6B SM MCQs (Aptivya)",
@@ -472,21 +472,31 @@ def get_section_detail(sec_id: int) -> Optional[Dict[str, Any]]:
                 related.append(sib)
 
         # Also include explicit section_links cross-references if present
-        links = [
+        raw_links = [
             dict(r)
             for r in conn.execute(
                 """
-                SELECT s.id, s.section_code, s.title, sl.relation_type
+                SELECT s.id, s.section_code, s.title, sl.relation_type, sl.note, sub.paper_code
                 FROM section_links sl
-                JOIN sections s ON (sl.target_section_id = s.id OR sl.source_section_id = s.id)
-                WHERE (sl.source_section_id = ? OR sl.target_section_id = ?) AND s.id != ?
-                LIMIT 6
+                JOIN sections s ON sl.target_section_id = s.id
+                JOIN chapters ch ON s.chapter_id = ch.id
+                JOIN subjects sub ON ch.subject_id = sub.id
+                WHERE sl.source_section_id = ? AND s.id != ?
+                ORDER BY CASE WHEN sub.paper_code != ? THEN 0 ELSE 1 END, sub.id ASC, s.id ASC
+                LIMIT 10
                 """,
-                (sec_id, sec_id, sec_id),
+                (sec_id, sec_id, sec["paper_code"]),
             ).fetchall()
         ]
-        for lk in links:
+        seen_links = set()
+        links = []
+        for lk in raw_links:
+            if lk["id"] in seen_links:
+                continue
+            seen_links.add(lk["id"])
             lk["url"] = section_url(lk["id"], lk["section_code"], lk["title"])
+            lk["paper_meta"] = PAPER_META.get(lk["paper_code"], {})
+            links.append(lk)
 
         sec["prev_section"] = prev_sec
         sec["next_section"] = next_sec

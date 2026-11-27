@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 <section class="hero" style="text-align:center;max-width:620px;margin:28px auto;">
   <span class="badge badge-high">OFFLINE MODE</span>
@@ -7,8 +8,8 @@
     Pages you already opened, your Leitner progress, bookmarks, and cached Grill Master flashcards still work inside this browser. Reconnect to generate fresh Neerja/Prabhat audio or search uncached sections.
   </p>
   <div class="hero-cta-row" style="justify-content:center;">
-    <a class="btn btn-primary" href="/recall">⚡ Study Cached Recall Deck</a>
-    <a class="btn" href="/">🏠 Try Home Again</a>
+    <a class="btn btn-primary" href="/recall">{{ icon('zap', 17) }} Study Cached Recall Deck</a>
+    <a class="btn" href="/">{{ icon('home', 17) }} Try Home Again</a>
   </div>
 </section>
 {% endblock %}

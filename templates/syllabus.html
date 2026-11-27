@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 <div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>May 2027 Syllabus</span></div>
 
-<section class="study-header" style="--paper-accent:#38bdf8;--paper-accent2:#34d399;--paper-glow:rgba(56,189,248,0.26);">
+<section class="study-header" style="--paper-accent:#62e0cf;--paper-accent2:#34d399;--paper-glow:rgba(98,224,207,0.26);">
   <span class="badge badge-amended">ICAI MAY 2027 · GROUP 1 &amp; GROUP 2</span>
   <h1 class="study-title">Complete CA Intermediate Syllabus &amp; Chapter Matrix</h1>
   <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">
@@ -15,47 +16,64 @@
   <div class="section-head">
     <h2>{{ grp_name }} Papers</h2>
   </div>
-  <div style="display:flex;flex-direction:column;gap:16px;">
+  <div style="display:flex;flex-direction:column;gap:14px;">
     {% for p in papers_full if p.group == grp_name %}
+    {% set open_first = (grp_name == "Group 1" and loop.first) %}
     <article class="study-header" style="--paper-accent:{{ p.accent }};--paper-accent2:{{ p.accent2 }};--paper-glow:{{ p.glow }};--paper-badge:{{ p.badge_bg }};padding:18px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <span class="badge badge-paper">{{ p.icon }} {{ p.short }} · {{ p.marks }} Marks</span>
-          <h3 style="margin:8px 0 4px;font-size:1.18rem;"><a href="{{ p.url }}">{{ p.name }}</a></h3>
-          <p style="margin:0;color:var(--text-dim);font-size:0.86rem;">{{ p.tagline }}</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-sm btn-paper" href="{{ p.url }}">Open Paper Hub →</a>
-          <a class="btn btn-sm" href="/recall?paper={{ p.code }}">Quiz {{ p.short }}</a>
-        </div>
-      </div>
-
-      {% if p.weightage %}
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
-        {% for topic, pct in p.weightage %}
-        <span class="chip">{{ topic }} · <strong>{{ pct }}</strong></span>
-        {% endfor %}
-      </div>
-      {% endif %}
-
-      <div class="card-list" style="margin-top:14px;">
-        {% for ch in p.chapters %}
-        <a class="row-card" href="{{ ch.url }}">
-          <div class="row-main">
-            <span class="row-code">Chapter {{ ch.chapter_number }}</span>
-            <div class="row-title">{{ ch.title }}</div>
+      <details class="mobile-accordion-group" {% if open_first %}open{% endif %}>
+        <summary class="mobile-accordion-summary">
+          <div style="min-width:0;">
+            <span class="badge badge-paper">{{ icon(p.icon, 14) }} {{ p.short }} · {{ p.marks }} Marks · {{ p.chapters | length }} Ch</span>
+            <h3 style="margin:8px 0 4px;font-size:1.18rem;">{{ p.name }}</h3>
+            <p style="margin:0;color:var(--text-dim);font-size:0.86rem;">{{ p.tagline }}</p>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span class="chip">{{ ch.section_count }} Sec</span>
-            {% if ch.high_count %}<span class="badge badge-high">{{ ch.high_count }} High</span>{% endif %}
-            {% if ch.amended_count %}<span class="badge badge-amended">{{ ch.amended_count }} Amended</span>{% endif %}
+          <span class="acc-caret" aria-hidden="true">{{ icon('chevron-down', 18) }}</span>
+        </summary>
+
+        <div class="mobile-accordion-body">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <a class="btn btn-sm btn-paper" href="{{ p.url }}">Open Paper Hub →</a>
+            <a class="btn btn-sm" href="/recall?paper={{ p.code }}">{{ icon('zap', 14) }} Quiz {{ p.short }}</a>
           </div>
-        </a>
-        {% endfor %}
-      </div>
+
+          {% if p.weightage %}
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+            {% for topic, pct in p.weightage %}
+            <span class="chip">{{ topic }} · <strong>{{ pct }}</strong></span>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="card-list" style="margin-top:14px;">
+            {% for ch in p.chapters %}
+            <a class="row-card" href="{{ ch.url }}">
+              <div class="row-main">
+                <span class="row-code">Chapter {{ ch.chapter_number }}</span>
+                <div class="row-title">{{ ch.title }}</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <span class="chip">{{ ch.section_count }} Sec</span>
+                {% if ch.high_count %}<span class="badge badge-high">{{ ch.high_count }} High</span>{% endif %}
+                {% if ch.amended_count %}<span class="badge badge-amended">{{ ch.amended_count }} Amended</span>{% endif %}
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </details>
     </article>
     {% endfor %}
   </div>
 </section>
 {% endfor %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.innerWidth >= 860) {
+    document.querySelectorAll('.mobile-accordion-group').forEach((d) => { d.open = true; });
+  }
+});
+</script>
 {% endblock %}
