@@ -21,7 +21,14 @@
     bundle: 'artha_bundle_cache_v1'
   };
 
-  const GEMINI_KEY_REGEX = /^AIza[0-9A-Za-z_\-]{25,80}$/;
+  const GEMINI_KEY_REGEX = /^(?:AIza[0-9A-Za-z_\-]{25,140}|AQ\.[0-9A-Za-z_\-\.]{20,160})$/;
+
+  function normalizeApiKeyInput(raw) {
+    let s = String(raw || '').trim();
+    if (s.startsWith('GEMINI_API_KEY=')) s = s.slice(15).trim();
+    s = s.replace(/^["']+|["']+$/g, '').trim();
+    return s;
+  }
 
   function readJSON(key, fallback) {
     try {
@@ -183,14 +190,14 @@
 
     return {
       isValidFormat(raw) {
-        return GEMINI_KEY_REGEX.test(String(raw || '').trim());
+        return GEMINI_KEY_REGEX.test(normalizeApiKeyInput(raw));
       },
 
       async purgeLegacyPlaintext() {
         try {
           const legacy = localStorage.getItem(STORAGE_KEYS.legacyPlainApiKey);
           if (legacy) {
-            const clean = legacy.trim();
+            const clean = normalizeApiKeyInput(legacy);
             localStorage.removeItem(STORAGE_KEYS.legacyPlainApiKey);
             if (this.isValidFormat(clean) && !this.hasSessionKey()) {
               await this.saveSessionKey(clean);
@@ -245,9 +252,9 @@
       },
 
       async saveSessionKey(rawKey) {
-        const clean = String(rawKey || '').trim();
+        const clean = normalizeApiKeyInput(rawKey);
         if (!this.isValidFormat(clean)) {
-          throw new Error('Key must start with AIza and have 29+ valid characters.');
+          throw new Error('Key must be a valid Google Gemini key (AIza... or AQ....) without spaces.');
         }
         if (hasWebCrypto()) {
           try {
@@ -268,10 +275,10 @@
       },
 
       async savePinVaultKey(rawKey, passcode) {
-        const clean = String(rawKey || '').trim();
+        const clean = normalizeApiKeyInput(rawKey);
         const pin = String(passcode || '');
         if (!this.isValidFormat(clean)) {
-          throw new Error('Key must start with AIza and have 29+ valid characters.');
+          throw new Error('Key must be a valid Google Gemini key (AIza... or AQ....) without spaces.');
         }
         if (pin.length < 4) {
           throw new Error('Passcode must be at least 4 characters.');

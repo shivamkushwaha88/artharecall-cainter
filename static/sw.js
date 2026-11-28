@@ -1,4 +1,4 @@
-const CACHE_NAME = 'artharecall-cainter-v2027-4';
+const CACHE_NAME = 'artharecall-cainter-v2027-5';
 const APP_SHELL = [
   '/',
   '/syllabus',

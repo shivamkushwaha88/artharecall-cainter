@@ -33,9 +33,12 @@ from urllib.parse import urlparse
 
 from fastapi import HTTPException, Request, Response
 
-# Valid Google AI Studio / Gemini API keys start with AIza followed by URL-safe chars.
-GEMINI_KEY_RE = re.compile(r"^AIza[0-9A-Za-z_\-]{25,80}$")
-_SECRET_SCRUB_RE = re.compile(r"(AIza[0-9A-Za-z_\-]{8,}|Bearer\s+[A-Za-z0-9\-._~+/]+=*)", re.IGNORECASE)
+# Valid Google AI Studio / Gemini API keys start with AIza... or AQ....
+GEMINI_KEY_RE = re.compile(r"^(?:AIza[0-9A-Za-z_\-]{25,140}|AQ\.[0-9A-Za-z_\-\.]{20,160})$")
+_SECRET_SCRUB_RE = re.compile(
+    r"(AIza[0-9A-Za-z_\-]{8,}|AQ\.[0-9A-Za-z_\-\.]{8,}|Bearer\s+[A-Za-z0-9\-._~+/]+=*)",
+    re.IGNORECASE,
+)
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 QUERY_KEY_PARAMS = frozenset({"api_key", "apikey", "key", "gemini_key", "token"})
@@ -65,12 +68,15 @@ def validate_gemini_api_key(raw_key: Optional[str]) -> str:
     if raw_key is None:
         return ""
     key = str(raw_key).strip()
+    if key.startswith("GEMINI_API_KEY="):
+        key = key.split("=", 1)[1].strip()
+    key = key.strip('"').strip("'").strip()
     if not key:
         return ""
     if any(ch.isspace() for ch in key) or not GEMINI_KEY_RE.match(key):
         raise HTTPException(
             status_code=400,
-            detail="Invalid Gemini API key format. Expected a Google AI Studio key starting with 'AIza'.",
+            detail="Invalid Gemini API key format. Expected a Google Gemini key (AIza... or AQ....).",
         )
     return key
 

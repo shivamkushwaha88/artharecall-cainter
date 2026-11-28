@@ -43,6 +43,10 @@ class ThreeLayerSecurityTests(unittest.TestCase):
         self.assertEqual(resp.status_code, 400)
         self.assertNotIn(bad_key, resp.text)
 
+        # Accepts AQ. Google Express/Vertex key format as well
+        valid_aq = security.validate_gemini_api_key("AQ.Ab8RN6TestValidKeyFormat1234567890abcdef")
+        self.assertTrue(valid_aq.startswith("AQ."))
+
     def test_layer2_blocks_untrusted_cross_origin_and_sec_fetch_site(self) -> None:
         r1 = self.client.post(
             "/api/recall/evaluate",

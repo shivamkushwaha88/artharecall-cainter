@@ -764,7 +764,7 @@ def api_sync_save(request: Request, req: SyncSaveRequest):
     ip = security.extract_client_ip(request)
     security.RATE_LIMITER.check("sync", ip)
 
-    if any("AIza" in val for val in (req.salt, req.iv, req.ct)):
+    if any(("AIza" in val or "AQ." in val) for val in (req.salt, req.iv, req.ct)):
         raise HTTPException(status_code=400, detail="Sync payload must never contain API keys.")
     if not sync_store.is_mongodb_configured():
         raise HTTPException(

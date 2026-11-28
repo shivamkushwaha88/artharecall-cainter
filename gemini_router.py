@@ -550,7 +550,12 @@ def get_token_ledger_summary() -> Dict[str, Any]:
 
 
 def _scrub_key_text(msg: str) -> str:
-    return re.sub(r"(AIza[0-9A-Za-z_\-]{8,}|Bearer\s+[A-Za-z0-9\-._~+/]+=*)", "[REDACTED_KEY]", str(msg or ""), flags=re.IGNORECASE)
+    return re.sub(
+        r"(AIza[0-9A-Za-z_\-]{8,}|AQ\.[0-9A-Za-z_\-\.]{8,}|Bearer\s+[A-Za-z0-9\-._~+/]+=*)",
+        "[REDACTED_KEY]",
+        str(msg or ""),
+        flags=re.IGNORECASE,
+    )
 
 
 def call(
