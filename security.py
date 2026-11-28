@@ -361,8 +361,8 @@ def get_security_posture() -> Dict[str, Any]:
                 "layer": 1,
                 "name": "Zero-Knowledge Browser Vault",
                 "controls": [
-                    "AES-256-GCM encrypted session vault (non-extractable Web Crypto key)",
-                    "Optional PBKDF2-SHA256 (150k iterations) device passcode mode",
+                    "AES-256-GCM encrypted browser vault (non-extractable Web Crypto key in IndexedDB)",
+                    "Optional tab-only ephemeral mode for shared/public computers",
                     "Automatic purge of legacy plaintext localStorage keys",
                     "Never repopulates plaintext API keys into DOM inputs",
                 ],

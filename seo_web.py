@@ -147,8 +147,8 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
                     "Your study progress (Leitner buckets, bookmarks, streaks, custom voice flashcards) stays strictly inside your own browser. If you provide an optional Google Gemini API key for AI viva grading or lecture note structuring, it is never stored in plaintext localStorage and never populated back into visible DOM inputs.",
                 ],
                 "list_items": [
-                    "Session AES-256-GCM Vault (Default): Uses the Web Crypto API to generate a non-extractable 256-bit AES-GCM CryptoKey inside browser IndexedDB while storing only ciphertext + random 12-byte IV in sessionStorage (automatically wiped when the tab/browser closes).",
-                    "Passcode Device Mode (Optional): Derives an AES-256-GCM key via PBKDF2-SHA256 (150,000 iterations + random 16-byte salt) if you choose to remember your encrypted key across restarts.",
+                    "Persistent AES-256-GCM Browser Vault (Default): Uses the Web Crypto API to generate a non-extractable 256-bit AES-GCM CryptoKey inside browser IndexedDB while storing only ciphertext + random 12-byte IV in localStorage (stays saved across restarts without plaintext exposure).",
+                    "Tab-Only Ephemeral Mode (Optional): Stores ciphertext strictly in sessionStorage for shared/public computers so it auto-wipes when the tab closes.",
                     "Automatic Legacy Purge & 1-Click Wipe: Any legacy plaintext localStorage key is migrated/purged on load, sensitive inputs carry telemetry masking (data-clarity-mask), and the Wipe Key button clears IndexedDB, sessionStorage, and localStorage instantaneously.",
                 ],
             },
