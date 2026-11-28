@@ -1715,6 +1715,197 @@ body.theme-light .voice-showcase {
   box-shadow: none;
 }
 
+/* ==========================================================================
+   Zero-Scroll Chapter Jump Bar, View Tabs, Focus Reader & Legal AI Tutor
+   ========================================================================== */
+
+.chapter-jump-dock {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chapter-jump-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sec-pill-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.sec-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.sec-pill:hover {
+  border-color: var(--paper-accent);
+  color: var(--text);
+}
+
+.sec-pill.active {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.sec-pill .pill-tick {
+  display: none;
+  color: #34d399;
+  font-weight: 800;
+}
+
+.sec-pill.active .pill-tick {
+  color: #fef08a;
+}
+
+.sec-pill.revised .pill-tick {
+  display: inline;
+}
+
+.sec-pill.revised:not(.active) {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+}
+
+body.theme-light .sec-pill.revised:not(.active) {
+  color: #047857;
+}
+
+.btn-revised {
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  background: rgba(52, 211, 153, 0.16) !important;
+  color: #6ee7b7 !important;
+}
+
+body.theme-light .btn-revised {
+  color: #047857 !important;
+}
+
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.view-tab {
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.view-tab.active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: var(--p-cyan);
+  color: var(--p-cyan);
+}
+
+body.theme-light .view-tab.active {
+  color: #0369a1;
+}
+
+/* Focus Mode on chapter.html: show one section cleanly at a time */
+.focus-mode-active .chapter-sec-card {
+  display: none;
+}
+
+.focus-mode-active .chapter-sec-card.focus-current {
+  display: block;
+}
+
+.focus-mode-active .ch-focus-nav {
+  display: flex;
+}
+
+.ch-focus-nav {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Legal AI Tutor Widget */
+.tutor-card {
+  border-color: rgba(56, 189, 248, 0.34);
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(37, 99, 235, 0.10));
+}
+
+body.theme-light .tutor-card {
+  background: linear-gradient(155deg, #ffffff, #eff6ff);
+}
+
+.tutor-inline-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.tutor-input {
+  flex: 1 1 220px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.tutor-answer-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+}
+
+body.theme-light .tutor-answer-box {
+  background: #f8fafc;
+}
+
 /* Print CSS for Exam-Eve Revision Sheets */
 @media print {
   .eco-bar,

@@ -10,7 +10,33 @@
   <span>{{ sec.section_code }}</span>
 </div>
 
-<article class="study-header">
+<!-- Zero-Scroll Sticky Chapter Switcher & Quick Revise Bar -->
+<nav class="chapter-jump-dock" aria-label="Chapter Sections Switcher">
+  <div class="chapter-jump-top">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <span style="font-size:0.76rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.05em;">Ch {{ sec.chapter_number }} Sections:</span>
+      <button class="btn btn-sm" type="button" data-revise-sec="{{ sec.id }}" {% if sec.next_section %}data-next-url="{{ sec.next_section.url }}"{% endif %}>{{ icon('check', 14) }} <span>Mark Revised</span></button>
+      {% if sec.next_section %}
+      <a id="revise-next-hint" class="btn btn-sm btn-paper" href="{{ sec.next_section.url }}" style="display:none;">Next: {{ sec.next_section.section_code }} →</a>
+      {% endif %}
+    </div>
+    <div style="display:flex;gap:6px;">
+      {% if sec.prev_section %}<a class="btn btn-sm" href="{{ sec.prev_section.url }}">← {{ sec.prev_section.section_code }}</a>{% endif %}
+      {% if sec.next_section %}<a class="btn btn-sm btn-paper" href="{{ sec.next_section.url }}">{{ sec.next_section.section_code }} →</a>{% endif %}
+    </div>
+  </div>
+  {% if sec.chapter_sections %}
+  <div class="sec-pill-strip">
+    {% for s in sec.chapter_sections %}
+    <a class="sec-pill {% if s.id == sec.id %}active{% endif %}" href="{{ s.url }}" data-sec-pill="{{ s.id }}" title="{{ s.title }}">
+      {{ s.section_code }}<span class="pill-tick" aria-hidden="true">✓</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</nav>
+
+<article class="study-header" style="margin-top:12px;">
   <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
     <span class="badge badge-paper">{{ icon(p.icon, 14) }} {{ p.short }} · Ch {{ sec.chapter_number }}</span>
     <span class="row-code" style="font-size:0.95rem;">{{ sec.section_code }}</span>
@@ -23,42 +49,53 @@
   <h1 class="study-title">{{ sec.title }}</h1>
 
   <div class="study-toolbar">
-    <button class="btn btn-paper" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'neerja',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
-      {{ icon('headphones', 16) }} Listen (Neerja)
+    <button class="btn btn-paper btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'neerja',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
+      {{ icon('headphones', 15) }} Listen (Neerja)
     </button>
-    <button class="btn" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'prabhat',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
-      {{ icon('mic', 16) }} Listen (Prabhat)
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'prabhat',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
+      {{ icon('mic', 15) }} Listen (Prabhat)
     </button>
-    <a class="btn btn-sm" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&download=1" download>{{ icon('download', 15) }} MP3</a>
-    <button id="blind-recall-btn" class="btn" type="button" data-blind-toggle="1">{{ icon('eye-off', 16) }} <span>Blind Recall Mode</span></button>
+    <a class="btn btn-sm" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&download=1" download>{{ icon('download', 14) }} MP3</a>
+    <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall Mode</span></button>
     <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
+  </div>
+
+  <!-- Zero-Scroll Panel Switcher -->
+  <div id="sec-view-tabs" class="view-tabs no-print" role="tablist" aria-label="Section View Filter">
+    <button class="view-tab active" type="button" data-tab-target="all">All Cards</button>
+    <button class="view-tab" type="button" data-tab-target="study">Bare Act &amp; Limits</button>
+    <button class="view-tab" type="button" data-tab-target="hooks">Hooks &amp; Exam Traps</button>
+    <button class="view-tab" type="button" data-tab-target="practice">Recall Test &amp; AI Tutor</button>
+    {% if sec.cross_links or sec.related_sections %}
+    <button class="view-tab" type="button" data-tab-target="links">Connected Sections</button>
+    {% endif %}
   </div>
 </article>
 
 <div id="study-recall-root" class="block-grid">
   {% if sec.amendment_note %}
-  <section class="study-box box-amend">
+  <section class="study-box box-amend" data-sec-panel="study">
     <div class="box-label"><span class="box-label-inner">{{ icon('sparkles', 15) }} May 2027 Amendment &amp; Migration Alert</span></div>
     <div class="box-body">{{ sec.amendment_note }}</div>
   </section>
   {% endif %}
 
   {% if sec.bare_act_text %}
-  <section class="study-box box-bare">
+  <section class="study-box box-bare" data-sec-panel="study">
     <div class="box-label"><span class="box-label-inner">{{ icon('book-open', 15) }} Statutory Bare Act / Standard Anchor</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
     <div class="box-body blind-target">{{ sec.bare_act_text }}</div>
   </section>
   {% endif %}
 
   {% if sec.key_provisions %}
-  <section class="study-box box-analysis">
+  <section class="study-box box-analysis" data-sec-panel="study">
     <div class="box-label"><span class="box-label-inner">{{ icon('layers', 15) }} Key Legal Provisions &amp; Exam Analysis</span></div>
     <div class="box-body blind-target">{{ sec.key_provisions }}</div>
   </section>
   {% endif %}
 
   {% if sec.thresholds %}
-  <section class="study-box box-limits">
+  <section class="study-box box-limits" data-sec-panel="study">
     <div class="box-label"><span class="box-label-inner">{{ icon('hash', 15) }} Statutory Limits, Rates &amp; Time Thresholds</span></div>
     <div class="limit-chips blind-target">
       {% for th in sec.thresholds %}
@@ -72,14 +109,14 @@
   {% endif %}
 
   {% if sec.mnemonic %}
-  <section class="study-box box-hook">
+  <section class="study-box box-hook" data-sec-panel="hooks">
     <div class="box-label"><span class="box-label-inner">{{ icon('lightbulb', 15) }} Visual Memory Hook / Mnemonic</span></div>
     <div class="box-body blind-target">{{ sec.mnemonic }}</div>
   </section>
   {% endif %}
 
   {% if sec.common_mistakes %}
-  <section class="study-box box-trap">
+  <section class="study-box box-trap" data-sec-panel="hooks">
     <div class="box-label"><span class="box-label-inner">{{ icon('alert-triangle', 15) }} Common ICAI Exam Trap</span></div>
     <div class="box-body blind-target">{{ sec.common_mistakes }}</div>
   </section>
@@ -88,13 +125,12 @@
 
 {# Interactive 1-Minute "Show the Working" Mini-Simulators for High-Value Numeric Provisions #}
 {% if sec.section_code in ('Sec 202', 'Sec 156') %}
-<section class="section-block sim-card" data-sim="it-regime">
+<section class="section-block sim-card" data-sim="it-regime" data-sec-panel="study">
   <div class="section-head" style="margin-bottom:8px;">
     <div>
       <span class="badge badge-amended">SHOW THE WORKING · 1-MINUTE FLOWCARD</span>
       <h2 style="margin:6px 0 0;font-size:1.12rem;">Sec 202 + Sec 156 Marginal Relief Simulator (Tax Year 2026-27)</h2>
     </div>
-    <a class="btn btn-sm" href="https://www.heyartha.com/tools/tax/regular">Full Tax Calculator ↗</a>
   </div>
   <div class="sim-grid">
     <label class="sim-field">
@@ -112,7 +148,7 @@
   <div id="sim-it-out" class="sim-steps"></div>
 </section>
 {% elif sec.section_code == 'Sec 19 & Sch III (HRA)' %}
-<section class="section-block sim-card" data-sim="hra">
+<section class="section-block sim-card" data-sim="hra" data-sec-panel="study">
   <div class="section-head" style="margin-bottom:8px;">
     <div>
       <span class="badge badge-paper">SHOW THE WORKING · OLD REGIME ONLY</span>
@@ -128,7 +164,7 @@
   <div id="sim-hra-out" class="sim-steps"></div>
 </section>
 {% elif sec.section_code == 'COST-EOQ' %}
-<section class="section-block sim-card" data-sim="eoq">
+<section class="section-block sim-card" data-sim="eoq" data-sec-panel="study">
   <div class="section-head" style="margin-bottom:8px;">
     <div>
       <span class="badge badge-paper">SHOW THE WORKING · INVENTORY MODEL</span>
@@ -143,7 +179,7 @@
   <div id="sim-eoq-out" class="sim-steps"></div>
 </section>
 {% elif sec.section_code in ('FM-LEVERAGES', 'FM-LEVERAGE-CORE') %}
-<section class="section-block sim-card" data-sim="leverage">
+<section class="section-block sim-card" data-sim="leverage" data-sec-panel="study">
   <div class="section-head" style="margin-bottom:8px;">
     <div>
       <span class="badge badge-paper">SHOW THE WORKING · ELASTICITY MODEL</span>
@@ -160,8 +196,34 @@
 </section>
 {% endif %}
 
+<!-- Ask Legal AI Tutor (Voice + Type, Grounded in this Section, Gemini 3.8 Flash) -->
+<section class="section-block arena-card tutor-card" data-sec-panel="practice">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+    <span class="badge badge-paper">{{ icon('sparkles', 13) }} LEGAL AI TUTOR · VOICE OR TYPE</span>
+    <span class="chip">Gemini 3.8 Flash · Zero Data Saved</span>
+  </div>
+  <h2 style="margin:10px 0 4px;font-size:1.12rem;">Ask a Question or Scenario on {{ sec.section_code }}</h2>
+  <p style="margin:0 0 10px;font-size:0.86rem;color:var(--text-dim);">
+    Grounded strictly in {{ sec.applicable_act }} for May 2027. Ask by voice or text—uses your encrypted API key ephemerally (or shows grounded notes without a key).
+  </p>
+
+  <form id="section-tutor-form" data-section-id="{{ sec.id }}">
+    <div class="filter-strip" style="margin-bottom:8px;">
+      <button class="filter-pill" type="button" data-tutor-chip="Explain {{ sec.section_code }} simply with a practical exam example.">Explain simply</button>
+      <button class="filter-pill" type="button" data-tutor-chip="What are the exact provisos, exceptions, and ICAI exam traps in {{ sec.section_code }}?">Exceptions &amp; traps</button>
+      <button class="filter-pill" type="button" data-tutor-chip="Give a short 2-mark numerical scenario and legal conclusion for {{ sec.section_code }}.">2-mark scenario</button>
+    </div>
+    <textarea id="section-tutor-input" data-clarity-mask="true" class="textarea-box" style="min-height:84px;" placeholder="Ask your doubt or practical scenario on {{ sec.section_code }} (or tap Speak Question)..."></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary" type="submit">{{ icon('sparkles', 16) }} Ask Legal Tutor</button>
+      <button class="btn btn-violet btn-sm" type="button" onclick="ArthaApp.startSpeechToInput('section-tutor-input', this)">{{ icon('mic', 15) }} <span>Speak Question</span></button>
+    </div>
+  </form>
+  <div id="section-tutor-output"></div>
+</section>
+
 {% if sec.card %}
-<section class="section-block arena-card" style="border-color:var(--paper-glow);">
+<section class="section-block arena-card" data-sec-panel="practice" style="border-color:var(--paper-glow);">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
     <span class="badge badge-paper">{{ icon('zap', 13) }} 30-SECOND ACTIVE RECALL TEST</span>
     <span class="chip">5 Marks · 2 Statutory Limits + 3 Legal Logic</span>
@@ -193,7 +255,7 @@
 </div>
 
 {% if sec.cross_links or sec.related_sections %}
-<section class="section-block">
+<section class="section-block" data-sec-panel="links">
   <div class="section-head"><h2 style="font-size:1.1rem;">Connected Provisions &amp; Same Chapter</h2></div>
   {% if sec.cross_links %}
   <div class="card-list" style="margin-bottom:12px;">

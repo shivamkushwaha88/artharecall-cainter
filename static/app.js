@@ -7,6 +7,7 @@
 
   const STORAGE_KEYS = {
     progress: 'artha_progress_v1',
+    revised: 'artha_revised_v1',
     bookmarks: 'artha_bookmarks_v1',
     meta: 'artha_meta_v1',
     voice: 'artha_voice_v1',
@@ -401,6 +402,46 @@
       return list.includes(id);
     },
 
+    getRevised() {
+      return readJSON(STORAGE_KEYS.revised, []);
+    },
+
+    isRevised(secId) {
+      return this.getRevised().includes(Number(secId));
+    },
+
+    markRevised(secId, forceState) {
+      const id = Number(secId);
+      let list = this.getRevised();
+      const exists = list.includes(id);
+      const nextState = typeof forceState === 'boolean' ? forceState : !exists;
+      if (nextState && !exists) list.push(id);
+      else if (!nextState && exists) list = list.filter((x) => x !== id);
+      writeJSON(STORAGE_KEYS.revised, list);
+      this.refreshRevisedUI();
+      return nextState;
+    },
+
+    refreshRevisedUI() {
+      const rev = this.getRevised();
+      document.querySelectorAll('[data-revise-sec]').forEach((btn) => {
+        const id = Number(btn.dataset.reviseSec);
+        const done = rev.includes(id);
+        btn.classList.toggle('btn-revised', done);
+        setButtonLabel(btn, done ? 'Revised ✓' : 'Mark Revised');
+      });
+      document.querySelectorAll('[data-sec-pill]').forEach((pill) => {
+        const id = Number(pill.dataset.secPill);
+        pill.classList.toggle('revised', rev.includes(id));
+      });
+      const revCountEl = document.getElementById('ch-revised-counter');
+      if (revCountEl) {
+        const pills = Array.from(document.querySelectorAll('[data-sec-pill]'));
+        const doneCount = pills.filter((p) => rev.includes(Number(p.dataset.secPill))).length;
+        revCountEl.textContent = `${doneCount} / ${pills.length} Revised`;
+      }
+    },
+
     getVoice() {
       return localStorage.getItem(STORAGE_KEYS.voice) || 'neerja';
     },
@@ -563,6 +604,7 @@
       if (voiceSel) voiceSel.value = this.getVoice();
       if (speedSel) speedSel.value = String(this.getSpeed());
       this.refreshVaultStatusUI();
+      this.refreshCloudSyncStatus();
       modal.classList.add('open');
     },
 
@@ -632,19 +674,40 @@
     },
 
     // ------------------------------------------------------------------------
-    // Local JSON Study Backup & Restore (Strictly excludes API keys!)
+    // Local JSON Study Backup, Portable Code & Zero-Knowledge Cloud Sync
+    // (Strictly excludes API keys!)
     // ------------------------------------------------------------------------
-    exportBackup() {
-      const payload = {
+    _buildBackupPayload() {
+      return {
         app: 'ArthaRecall CA Inter (May 2027)',
+        v: 2,
         exportedAt: new Date().toISOString(),
         progress: this.getProgressMap(),
+        revised: this.getRevised(),
         bookmarks: this.getBookmarks(),
         meta: readJSON(STORAGE_KEYS.meta, { streak: 0, xp: 0 }),
         customCards: this.getCustomCards(),
         voice: this.getVoice(),
         speed: this.getSpeed()
       };
+    },
+
+    _applyBackupPayload(data) {
+      if (!data || typeof data !== 'object') throw new Error('Invalid study payload');
+      if (data.progress && typeof data.progress === 'object') writeJSON(STORAGE_KEYS.progress, data.progress);
+      if (Array.isArray(data.revised)) writeJSON(STORAGE_KEYS.revised, data.revised);
+      if (Array.isArray(data.bookmarks)) writeJSON(STORAGE_KEYS.bookmarks, data.bookmarks);
+      if (data.meta && typeof data.meta === 'object') writeJSON(STORAGE_KEYS.meta, data.meta);
+      if (Array.isArray(data.customCards)) writeJSON(STORAGE_KEYS.customCards, data.customCards);
+      if (data.voice) this.setVoice(data.voice);
+      if (data.speed) this.setSpeed(Number(data.speed) || 1.0);
+      this.refreshHeaderStats();
+      this.refreshMasteryUI();
+      this.refreshRevisedUI();
+    },
+
+    exportBackup() {
+      const payload = this._buildBackupPayload();
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -666,14 +729,7 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result || '{}'));
-          if (data.progress && typeof data.progress === 'object') writeJSON(STORAGE_KEYS.progress, data.progress);
-          if (Array.isArray(data.bookmarks)) writeJSON(STORAGE_KEYS.bookmarks, data.bookmarks);
-          if (data.meta && typeof data.meta === 'object') writeJSON(STORAGE_KEYS.meta, data.meta);
-          if (Array.isArray(data.customCards)) writeJSON(STORAGE_KEYS.customCards, data.customCards);
-          if (data.voice) this.setVoice(data.voice);
-          if (data.speed) this.setSpeed(Number(data.speed) || 1.0);
-          this.refreshHeaderStats();
-          this.refreshMasteryUI();
+          this._applyBackupPayload(data);
           if (st) st.textContent = 'Progress restored';
         } catch {
           if (st) st.textContent = 'Invalid JSON backup file';
@@ -681,6 +737,151 @@
         inputEl.value = '';
       };
       reader.readAsText(file);
+    },
+
+    async copyPortableCode() {
+      const st = document.getElementById('backup-status');
+      try {
+        const jsonStr = JSON.stringify(this._buildBackupPayload());
+        const bytes = new TextEncoder().encode(jsonStr);
+        const token = 'ARTHA1:' + b64Encode(bytes);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(token);
+          if (st) st.textContent = 'Portable Recovery Code copied! Save it anywhere.';
+        } else {
+          const box = document.getElementById('portable-code-input');
+          if (box) {
+            box.value = token;
+            box.select();
+          }
+          if (st) st.textContent = 'Portable Code generated in box below — copy & save it.';
+        }
+      } catch {
+        if (st) st.textContent = 'Could not copy recovery code';
+      }
+    },
+
+    restorePortableCode() {
+      const box = document.getElementById('portable-code-input');
+      const st = document.getElementById('backup-status');
+      if (!box) return;
+      const raw = box.value.trim();
+      if (!raw.startsWith('ARTHA1:')) {
+        if (st) st.textContent = 'Recovery code must start with ARTHA1:';
+        return;
+      }
+      try {
+        const bytes = b64Decode(raw.slice(7));
+        const jsonStr = new TextDecoder().decode(bytes);
+        this._applyBackupPayload(JSON.parse(jsonStr));
+        box.value = '';
+        if (st) st.textContent = 'All study progress restored from Portable Code!';
+      } catch {
+        if (st) st.textContent = 'Invalid Portable Recovery Code.';
+      }
+    },
+
+    async _deriveSyncMaterial(syncCode) {
+      const clean = String(syncCode || '').trim();
+      if (clean.length < 6) throw new Error('Sync Code must be at least 6 characters.');
+      if (!window.crypto || !window.crypto.subtle) throw new Error('Web Crypto required for encrypted cloud sync.');
+      const enc = new TextEncoder();
+      const hashBuf = await window.crypto.subtle.digest('SHA-256', enc.encode('artha-sync-id:' + clean));
+      const hashArr = Array.from(new Uint8Array(hashBuf));
+      const codeHash = hashArr.map((b) => b.toString(16).padStart(2, '0')).join('');
+      return { clean, codeHash };
+    },
+
+    async cloudSyncSave() {
+      const codeEl = document.getElementById('cloud-sync-code');
+      const st = document.getElementById('cloud-sync-status');
+      if (!codeEl) return;
+      try {
+        const { clean, codeHash } = await this._deriveSyncMaterial(codeEl.value);
+        const enc = new TextEncoder();
+        const salt = window.crypto.getRandomValues(new Uint8Array(16));
+        const baseKey = await window.crypto.subtle.importKey('raw', enc.encode(clean), 'PBKDF2', false, ['deriveKey']);
+        const aesKey = await window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt']
+        );
+        const iv = window.crypto.getRandomValues(new Uint8Array(12));
+        const plainBytes = enc.encode(JSON.stringify(this._buildBackupPayload()));
+        const ctBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, plainBytes);
+        if (st) st.textContent = 'Encrypting & syncing...';
+        const res = await fetch('/api/sync/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Artha-Guard': '1' },
+          body: JSON.stringify({
+            code_hash: codeHash,
+            salt: b64Encode(salt),
+            iv: b64Encode(iv),
+            ct: b64Encode(ctBuf)
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Sync failed');
+        if (st) st.textContent = 'Encrypted progress synced to Cloud Vault!';
+      } catch (err) {
+        if (st) st.textContent = err.message || 'Cloud sync unavailable';
+      }
+    },
+
+    async cloudSyncRestore() {
+      const codeEl = document.getElementById('cloud-sync-code');
+      const st = document.getElementById('cloud-sync-status');
+      if (!codeEl) return;
+      try {
+        const { clean, codeHash } = await this._deriveSyncMaterial(codeEl.value);
+        if (st) st.textContent = 'Fetching & decrypting...';
+        const res = await fetch('/api/sync/restore', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Artha-Guard': '1' },
+          body: JSON.stringify({ code_hash: codeHash })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Restore failed');
+        const enc = new TextEncoder();
+        const salt = b64Decode(data.salt);
+        const iv = b64Decode(data.iv);
+        const ct = b64Decode(data.ct);
+        const baseKey = await window.crypto.subtle.importKey('raw', enc.encode(clean), 'PBKDF2', false, ['deriveKey']);
+        const aesKey = await window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ct);
+        const payload = JSON.parse(new TextDecoder().decode(plainBuf));
+        this._applyBackupPayload(payload);
+        if (st) st.textContent = 'Restored all study progress from Cloud Vault!';
+      } catch (err) {
+        if (st) st.textContent = err.message || 'Restore failed';
+      }
+    },
+
+    async refreshCloudSyncStatus() {
+      const noteEl = document.getElementById('cloud-sync-availability');
+      const rowEl = document.getElementById('cloud-sync-row');
+      if (!noteEl) return;
+      try {
+        const res = await fetch('/api/sync/status');
+        const data = await res.json();
+        if (data.cloud_sync_enabled) {
+          noteEl.textContent = 'MongoDB Zero-Knowledge Cloud Sync: Ready (stores encrypted progress only, never API keys).';
+          if (rowEl) rowEl.style.display = 'flex';
+        } else {
+          noteEl.textContent = 'Use Copy Portable Code or Export JSON below to recover progress after wiping browser data (Cloud Sync activates automatically when MONGODB_URI is set).';
+          if (rowEl) rowEl.style.display = 'none';
+        }
+      } catch {
+        // Offline
+      }
     },
 
     async shareMasterySnapshot() {
@@ -800,6 +1001,52 @@
       rec.onerror = () => setButtonLabel(statusBtn, origText);
       rec.onend = () => setButtonLabel(statusBtn, origText);
       rec.start();
+    },
+
+    // ------------------------------------------------------------------------
+    // Ephemeral Header-Only Legal AI Tutor (Voice + Typed, Grounded in Section)
+    // ------------------------------------------------------------------------
+    async askTutor({ sectionId, cardId, question, outputEl, submitBtn }) {
+      const q = String(question || '').trim();
+      if (q.length < 3 || !outputEl) return;
+      if (submitBtn) submitBtn.disabled = true;
+      outputEl.innerHTML = '<p style="margin:8px 0 0;font-size:0.86rem;color:var(--text-dim);">Interpreting statutory provisions...</p>';
+
+      const apiKey = await this.getApiKey();
+      const headers = {
+        'Content-Type': 'application/json',
+        'X-Artha-Guard': '1'
+      };
+      if (apiKey) headers['X-Gemini-Key'] = apiKey;
+
+      try {
+        const res = await fetch('/api/tutor/ask', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            section_id: sectionId ? Number(sectionId) : null,
+            card_id: cardId ? Number(cardId) : null,
+            question: q
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || ('Error ' + res.status));
+        const engineLabel = data.engine === 'gemini-3.8-flash'
+          ? 'Gemini 3.8 Flash · Ephemeral Statutory Interpretation'
+          : 'Vault Statutory Reference (Connect Gemini Key for Custom Scenarios)';
+        outputEl.innerHTML = `
+          <div class="tutor-answer-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+              <span class="badge badge-paper">${escapeHTML(data.section_code || 'CA Inter')}</span>
+              <span style="font-size:0.74rem;color:var(--text-dim);font-weight:700;">${escapeHTML(engineLabel)}</span>
+            </div>
+            <div style="white-space:pre-line;font-size:0.9rem;color:var(--text);line-height:1.58;">${escapeHTML(data.answer)}</div>
+          </div>
+        `;
+      } catch (err) {
+        outputEl.innerHTML = `<p style="margin:8px 0 0;font-size:0.86rem;color:#fda4af;">${escapeHTML(err.message || 'Unable to reach AI Tutor right now.')}</p>`;
+      }
+      if (submitBtn) submitBtn.disabled = false;
     },
 
     // ------------------------------------------------------------------------
@@ -1038,6 +1285,7 @@
 
     ArthaApp.refreshHeaderStats();
     ArthaApp.refreshMasteryUI();
+    ArthaApp.refreshRevisedUI();
     syncDesktopFooterAccordions();
     initSimulators();
 
@@ -1144,6 +1392,128 @@
         setButtonLabel(btn, saved ? 'Bookmarked' : 'Bookmark');
       });
     });
+
+    document.querySelectorAll('[data-revise-sec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.reviseSec);
+        const done = ArthaApp.markRevised(id);
+        if (done) {
+          const nextHint = document.getElementById('revise-next-hint');
+          if (nextHint) nextHint.style.display = 'inline-flex';
+        }
+      });
+    });
+
+    // Zero-Scroll Section View Tabs on section.html
+    const secTabStrip = document.getElementById('sec-view-tabs');
+    if (secTabStrip) {
+      const panels = document.querySelectorAll('[data-sec-panel]');
+      secTabStrip.querySelectorAll('[data-tab-target]').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          const target = tabBtn.dataset.tabTarget;
+          secTabStrip.querySelectorAll('[data-tab-target]').forEach((b) => b.classList.remove('active'));
+          tabBtn.classList.add('active');
+          panels.forEach((p) => {
+            const cat = p.dataset.secPanel;
+            p.style.display = (target === 'all' || cat === target) ? '' : 'none';
+          });
+        });
+      });
+    }
+
+    // Inline Legal AI Tutor on section.html
+    const secTutorForm = document.getElementById('section-tutor-form');
+    if (secTutorForm) {
+      const qInput = document.getElementById('section-tutor-input');
+      const outEl = document.getElementById('section-tutor-output');
+      const subBtn = secTutorForm.querySelector('button[type="submit"]');
+      const secId = secTutorForm.dataset.sectionId;
+      secTutorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!qInput || !qInput.value.trim()) return;
+        ArthaApp.askTutor({ sectionId: secId, question: qInput.value, outputEl: outEl, submitBtn: subBtn });
+      });
+      secTutorForm.querySelectorAll('[data-tutor-chip]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (!qInput) return;
+          qInput.value = chip.dataset.tutorChip;
+          ArthaApp.askTutor({ sectionId: secId, question: qInput.value, outputEl: outEl, submitBtn: subBtn });
+        });
+      });
+    }
+
+    // Zero-Scroll Focus Chapter Reader on chapter.html
+    const chapterRoot = document.getElementById('chapter-focus-root');
+    if (chapterRoot) {
+      const secCards = Array.from(chapterRoot.querySelectorAll('[data-ch-sec-id]'));
+      const pills = Array.from(document.querySelectorAll('#ch-sec-pills [data-sec-pill]'));
+      const modeFocusBtn = document.getElementById('ch-mode-focus');
+      const modeAllBtn = document.getElementById('ch-mode-all');
+      let focusIdx = 0;
+
+      function setFocusSection(idx) {
+        if (!secCards.length) return;
+        focusIdx = Math.max(0, Math.min(secCards.length - 1, idx));
+        secCards.forEach((el, i) => el.classList.toggle('focus-current', i === focusIdx));
+        const activeId = secCards[focusIdx].dataset.chSecId;
+        pills.forEach((p) => p.classList.toggle('active', p.dataset.secPill === activeId));
+      }
+
+      if (secCards.length) {
+        chapterRoot.classList.add('focus-mode-active');
+        setFocusSection(0);
+      }
+
+      pills.forEach((p, idx) => {
+        p.addEventListener('click', (e) => {
+          e.preventDefault();
+          chapterRoot.classList.add('focus-mode-active');
+          if (modeFocusBtn) modeFocusBtn.classList.add('btn-paper');
+          if (modeAllBtn) modeAllBtn.classList.remove('btn-paper');
+          setFocusSection(idx);
+        });
+      });
+
+      if (modeFocusBtn && modeAllBtn) {
+        modeFocusBtn.addEventListener('click', () => {
+          chapterRoot.classList.add('focus-mode-active');
+          modeFocusBtn.classList.add('btn-paper');
+          modeAllBtn.classList.remove('btn-paper');
+          setFocusSection(focusIdx);
+        });
+        modeAllBtn.addEventListener('click', () => {
+          chapterRoot.classList.remove('focus-mode-active');
+          modeAllBtn.classList.add('btn-paper');
+          modeFocusBtn.classList.remove('btn-paper');
+        });
+      }
+
+      chapterRoot.querySelectorAll('[data-ch-prev]').forEach((b) => {
+        b.addEventListener('click', () => setFocusSection(focusIdx - 1));
+      });
+      chapterRoot.querySelectorAll('[data-ch-next]').forEach((b) => {
+        b.addEventListener('click', () => setFocusSection(focusIdx + 1));
+      });
+      chapterRoot.querySelectorAll('[data-ch-revise-next]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const sid = Number(b.dataset.chReviseNext);
+          ArthaApp.markRevised(sid, true);
+          if (focusIdx < secCards.length - 1) setFocusSection(focusIdx + 1);
+        });
+      });
+      chapterRoot.querySelectorAll('[data-ch-tutor-form]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const sid = form.dataset.chTutorForm;
+          const inp = form.querySelector('input[type="text"], textarea');
+          const out = form.parentElement.querySelector('[data-ch-tutor-out]');
+          const btn = form.querySelector('button[type="submit"]');
+          if (inp && out && inp.value.trim()) {
+            ArthaApp.askTutor({ sectionId: sid, question: inp.value, outputEl: out, submitBtn: btn });
+          }
+        });
+      });
+    }
 
     const secForm = document.getElementById('section-quick-recall-form');
     if (secForm) {

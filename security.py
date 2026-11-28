@@ -176,6 +176,7 @@ RATE_LIMITS: Dict[str, Tuple[int, int]] = {
     "ai_compute": (20, 60),   # 20 requests / 60s per IP
     "audio": (30, 60),        # 30 requests / 60s per IP
     "search": (60, 60),       # 60 requests / 60s per IP
+    "sync": (15, 60),         # 15 encrypted sync operations / 60s per IP
 }
 
 BAD_KEY_MAX_FAILS = 5
@@ -318,6 +319,8 @@ def apply_security_headers(request: Request, response: Response) -> None:
         if (
             path.startswith("/api/recall/evaluate")
             or path.startswith("/api/voice/extract")
+            or path.startswith("/api/tutor/")
+            or path.startswith("/api/sync/")
             or path.startswith("/api/security/")
         ):
             response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"

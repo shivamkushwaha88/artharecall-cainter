@@ -216,6 +216,83 @@ class ThreeLayerSecurityTests(unittest.TestCase):
         self.assertIn("Voice & Audio Revision Suite", llms_full.text)
         self.assertIn("Three-Layer Zero-Retention API", llms_full.text)
 
+    def test_legal_tutor_endpoint_security_and_ephemeral_grounding(self) -> None:
+        # Offline grounded statutory fallback (no key)
+        r_off = self.client.post(
+            "/api/tutor/ask",
+            json={"section_id": 1, "question": "Explain the basic rule and traps here."},
+        )
+        self.assertEqual(r_off.status_code, 200)
+        self.assertEqual(r_off.json()["engine"], "vault-grounded-offline")
+        self.assertTrue(r_off.json()["grounded"])
+        self.assertIn("no-store", r_off.headers.get("cache-control", ""))
+
+        # Blocks untrusted origin & malformed key
+        r_csrf = self.client.post(
+            "/api/tutor/ask",
+            json={"section_id": 1, "question": "Explain"},
+            headers={"Origin": "https://evil.example"},
+        )
+        self.assertEqual(r_csrf.status_code, 403)
+
+        r_badk = self.client.post(
+            "/api/tutor/ask",
+            json={"section_id": 1, "question": "Explain"},
+            headers={"X-Gemini-Key": "bad-key-123"},
+        )
+        self.assertEqual(r_badk.status_code, 400)
+
+        # Ephemeral Gemini 3.8 Flash tutor call
+        gemini_router._CLIENTS.clear()
+        gemini_router.clear_cache()
+        fake_key = "AIzaSyTestTutorKey0000000000000000000000"
+
+        class FakeResp:
+            output_text = "1) Provision & Citation: Sec 202.\n2) Legal Interpretation: Slab rates apply."
+            usage = None
+
+        class FakeInteractions:
+            def create(self, **kwargs):
+                assert kwargs.get("store") is False
+                assert "<student_question_untrusted>" in kwargs.get("input", "")
+                return FakeResp()
+
+        class FakeClient:
+            def __init__(self, api_key: str):
+                self.interactions = FakeInteractions()
+
+            def close(self):
+                pass
+
+        with patch("gemini_router.create_ephemeral_client", side_effect=lambda k: FakeClient(k)):
+            r_ai = self.client.post(
+                "/api/tutor/ask",
+                json={"section_id": 1, "question": "Does this apply if income is 12 lakhs?"},
+                headers={"X-Gemini-Key": fake_key},
+            )
+            self.assertEqual(r_ai.status_code, 200)
+            self.assertEqual(r_ai.json()["engine"], "gemini-3.8-flash")
+        self.assertEqual(len(gemini_router._CLIENTS), 0)
+
+    def test_sync_rejects_api_key_and_zero_scroll_ui_present(self) -> None:
+        r_status = self.client.get("/api/sync/status")
+        self.assertEqual(r_status.status_code, 200)
+        self.assertTrue(r_status.json()["portable_snapshot_supported"])
+
+        r_leak = self.client.post(
+            "/api/sync/save",
+            json={"code_hash": "a" * 64, "salt": "AIzaSyLeakTest", "iv": "12345678", "ct": "abcdefgh"},
+        )
+        self.assertEqual(r_leak.status_code, 400)
+
+        sec_html = self.client.get("/section/1").text
+        self.assertIn("chapter-jump-dock", sec_html)
+        self.assertIn("sec-view-tabs", sec_html)
+        self.assertIn("section-tutor-form", sec_html)
+
+        recall_html = self.client.get("/recall").text
+        self.assertIn("recall-jump-select", recall_html)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

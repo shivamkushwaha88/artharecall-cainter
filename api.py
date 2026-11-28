@@ -27,6 +27,7 @@ import grading
 import security
 import seo_web
 import speech_cleaner
+import sync_store
 import vault_service
 from app_helpers import build_fts_query
 from init_db import get_db
@@ -160,6 +161,23 @@ class EvaluationResult(BaseModel):
 class VoiceExtractRequest(BaseModel):
     text: str = Field(..., min_length=10, max_length=6000)
     api_key: Optional[str] = Field(default=None, max_length=120)
+
+
+class TutorAskRequest(BaseModel):
+    section_id: Optional[int] = Field(default=None, ge=1)
+    card_id: Optional[int] = Field(default=None, ge=1)
+    question: str = Field(..., min_length=3, max_length=1500)
+
+
+class SyncSaveRequest(BaseModel):
+    code_hash: str = Field(..., min_length=64, max_length=64)
+    salt: str = Field(..., min_length=8, max_length=64)
+    iv: str = Field(..., min_length=8, max_length=64)
+    ct: str = Field(..., min_length=8, max_length=24000)
+
+
+class SyncRestoreRequest(BaseModel):
+    code_hash: str = Field(..., min_length=64, max_length=64)
 
 
 def _resolve_ephemeral_key(
@@ -607,6 +625,183 @@ def api_voice_extract(
 
     cards = vault_service.heuristic_extract_cards(clean_text)
     return {"cards": cards, "engine": "deterministic-extractor"}
+
+
+def _build_offline_tutor_reply(sec: Optional[dict], question: str, key_note: str = "") -> str:
+    if not sec:
+        return (
+            "1) Provision & Citation: Open a specific CA Inter section to ground your question.\n"
+            "2) Note: Connect your free Gemini API key in Vault Settings (shield icon) for custom scenario legal interpretation."
+        )
+    parts = [
+        f"1) Provision & Citation: {sec['section_code']} — {sec['title']} ({sec['applicable_act']})"
+        + (f" [Legacy 1961 ref: {sec['legacy_1961_ref']}]" if sec.get("legacy_1961_ref") else ""),
+        f"2) Key Statutory Rule: {(sec.get('key_provisions') or sec.get('bare_act_text') or '').strip()[:520]}",
+    ]
+    if sec.get("thresholds"):
+        th_str = "; ".join(f"{t['label']}: {t['value']}" for t in sec["thresholds"][:5])
+        parts.append(f"3) Statutory Limits & Thresholds: {th_str}")
+    if sec.get("common_mistakes"):
+        parts.append(f"4) ICAI Exam Trap Check: {sec['common_mistakes']}")
+    if sec.get("amendment_note"):
+        parts.append(f"May 2027 Update: {sec['amendment_note']}")
+    parts.append(
+        key_note.strip()
+        or "Tip: Connect your Gemini API key (Vault Settings) to ask custom scenario questions on this section."
+    )
+    return "\n\n".join(parts)
+
+
+@app.post("/api/tutor/ask")
+def api_tutor_ask(
+    request: Request,
+    req: TutorAskRequest,
+    x_gemini_key: Optional[str] = Header(default=None, alias="X-Gemini-Key"),
+):
+    """Context-grounded CA Inter Legal Interpretation Q&A (Voice or Typed).
+
+    Uses Gemini 3.8 Flash (primary, free-tier eligible & strong legal reasoning)
+    with ephemeral Layer-3 execution and zero server DB persistence.
+    """
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("ai_compute", ip)
+
+    clean_q = security.sanitize_text_input(req.question, 1500)
+    if len(clean_q) < 3:
+        raise HTTPException(status_code=400, detail="Please enter or speak a valid question.")
+
+    sec_id = req.section_id
+    if not sec_id and req.card_id:
+        conn = get_db()
+        try:
+            row = conn.execute("SELECT section_id FROM active_recall_cards WHERE id = ?", (req.card_id,)).fetchone()
+            if row:
+                sec_id = row["section_id"]
+        finally:
+            conn.close()
+
+    sec = vault_service.get_section_detail(sec_id) if sec_id else None
+    if (req.section_id or req.card_id) and not sec:
+        raise HTTPException(status_code=404, detail="Referenced section not found")
+
+    api_key, supplied_by_user = _resolve_ephemeral_key(x_gemini_key, None, ip)
+    key_note = ""
+    if api_key:
+        try:
+            import gemini_router
+            ctx_lines = []
+            if sec:
+                ctx_lines.append(f"Section: {sec['section_code']} — {sec['title']}")
+                ctx_lines.append(f"Act: {sec['applicable_act']} (Tax Year / Attempt: May 2027)")
+                if sec.get("legacy_1961_ref"):
+                    ctx_lines.append(f"Legacy 1961 Act Reference: {sec['legacy_1961_ref']}")
+                if sec.get("amendment_note"):
+                    ctx_lines.append(f"May 2027 Amendment Note: {sec['amendment_note']}")
+                if sec.get("bare_act_text"):
+                    ctx_lines.append(f"Bare Act Anchor: {sec['bare_act_text'][:900]}")
+                if sec.get("key_provisions"):
+                    ctx_lines.append(f"Key Provisions: {sec['key_provisions'][:1200]}")
+                if sec.get("thresholds"):
+                    ctx_lines.append("Limits: " + "; ".join(f"{t['label']}={t['value']}" for t in sec["thresholds"]))
+                if sec.get("common_mistakes"):
+                    ctx_lines.append(f"Common Exam Trap: {sec['common_mistakes'][:500]}")
+            else:
+                ctx_lines.append("Scope: ICAI CA Intermediate May 2027 Syllabus (All 6 Papers).")
+
+            safe_q = clean_q.replace("</student_question_untrusted>", "[/question]")
+            prompt = (
+                "Grounded Statutory Context:\n"
+                + "\n".join(ctx_lines)
+                + "\n\n<student_question_untrusted>\n"
+                + safe_q
+                + "\n</student_question_untrusted>"
+            )
+            answer_text = gemini_router.call(
+                "tutor",
+                prompt,
+                api_key=api_key,
+                ephemeral=True,
+                use_cache=False,
+            )
+            return {
+                "answer": security.scrub_secrets(answer_text),
+                "engine": "gemini-3.8-flash",
+                "section_code": sec["section_code"] if sec else "CA Inter",
+                "grounded": bool(sec),
+            }
+        except Exception as exc:
+            if supplied_by_user and _is_auth_failure(exc):
+                security.RATE_LIMITER.record_bad_key(ip)
+                key_note = "Your supplied Gemini API key could not be authenticated; showing grounded statutory summary instead."
+            else:
+                key_note = "AI tutor is temporarily busy; showing grounded statutory summary instead."
+        finally:
+            api_key = ""
+
+    return {
+        "answer": _build_offline_tutor_reply(sec, clean_q, key_note=key_note),
+        "engine": "vault-grounded-offline",
+        "section_code": sec["section_code"] if sec else "CA Inter",
+        "grounded": bool(sec),
+    }
+
+
+@app.get("/api/sync/status")
+def api_sync_status():
+    """Report whether optional zero-knowledge MongoDB study sync is configured."""
+    return {
+        "cloud_sync_enabled": sync_store.is_mongodb_configured(),
+        "zero_knowledge": True,
+        "portable_snapshot_supported": True,
+    }
+
+
+@app.post("/api/sync/save")
+def api_sync_save(request: Request, req: SyncSaveRequest):
+    """Store opaque AES-256-GCM encrypted study progress blob (never API keys) in MongoDB."""
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("sync", ip)
+
+    if any("AIza" in val for val in (req.salt, req.iv, req.ct)):
+        raise HTTPException(status_code=400, detail="Sync payload must never contain API keys.")
+    if not sync_store.is_mongodb_configured():
+        raise HTTPException(
+            status_code=503,
+            detail="Cloud Sync (MONGODB_URI) is not configured on this server; use Portable Study Code or JSON backup.",
+        )
+    try:
+        res = sync_store.save_encrypted_blob(req.code_hash, req.salt, req.iv, req.ct)
+        return res
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except Exception:
+        raise HTTPException(status_code=503, detail="Cloud Sync temporarily unavailable.")
+
+
+@app.post("/api/sync/restore")
+def api_sync_restore(request: Request, req: SyncRestoreRequest):
+    """Retrieve opaque encrypted study progress blob by SHA-256 hash of anonymous Sync Code."""
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("sync", ip)
+
+    if not sync_store.is_mongodb_configured():
+        raise HTTPException(
+            status_code=503,
+            detail="Cloud Sync (MONGODB_URI) is not configured on this server.",
+        )
+    try:
+        doc = sync_store.load_encrypted_blob(req.code_hash)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except Exception:
+        raise HTTPException(status_code=503, detail="Cloud Sync temporarily unavailable.")
+
+    if not doc:
+        raise HTTPException(status_code=404, detail="No synced study vault found for this Sync Code.")
+    return doc
 
 
 app.include_router(seo_web.router)

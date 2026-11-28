@@ -11,40 +11,63 @@
 </div>
 
 <section class="study-header">
-  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-    <span class="badge badge-paper">{{ icon(p.icon, 14) }} {{ p.short }} · Chapter {{ ch.chapter_number }}</span>
-    <span class="chip">{{ detail.sections | length }} Sections</span>
-    {% if ch.high_count %}<span class="badge badge-high">{{ ch.high_count }} High Priority</span>{% endif %}
-    {% if ch.amended_count %}<span class="badge badge-amended">{{ ch.amended_count }} Amended</span>{% endif %}
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <span class="badge badge-paper">{{ icon(p.icon, 14) }} {{ p.short }} · Chapter {{ ch.chapter_number }}</span>
+      <span class="chip">{{ detail.sections | length }} Sections</span>
+      <span id="ch-revised-counter" class="chip">0 / {{ detail.sections | length }} Revised</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button id="ch-mode-focus" class="btn btn-sm btn-paper" type="button">Focus 1-by-1</button>
+      <button id="ch-mode-all" class="btn btn-sm" type="button">Show All</button>
+    </div>
   </div>
   <h1 class="study-title">{{ ch.title }}</h1>
 
   <div class="study-toolbar">
-    <button class="btn btn-paper" type="button" onclick="ArthaApp.playAudio({paperCode:'{{ p.code }}',chapterNum:{{ ch.chapter_number }},title:'Ch {{ ch.chapter_number }}: {{ ch.title | replace("'", "") }}'})">
-      {{ icon('headphones', 16) }} Play Chapter Audio (Neerja/Prabhat)
+    <button class="btn btn-paper btn-sm" type="button" onclick="ArthaApp.playAudio({paperCode:'{{ p.code }}',chapterNum:{{ ch.chapter_number }},title:'Ch {{ ch.chapter_number }}: {{ ch.title | replace("'", "") }}'})">
+      {{ icon('headphones', 15) }} Chapter Audio
     </button>
-    <button id="blind-recall-btn" class="btn" type="button" data-blind-toggle="1">{{ icon('eye-off', 16) }} <span>Blind Recall Mode</span></button>
-    <a class="btn" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">{{ icon('zap', 16) }} Quiz Chapter {{ ch.chapter_number }}</a>
+    <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall</span></button>
+    <a class="btn btn-sm" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">{{ icon('zap', 15) }} Quiz Ch {{ ch.chapter_number }}</a>
   </div>
 </section>
 
+<!-- Zero-Scroll Instant Section Jump Strip -->
+<nav class="chapter-jump-dock" aria-label="Chapter Sections Quick Jump">
+  <div class="chapter-jump-top">
+    <strong style="font-size:0.8rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.05em;">Instant Section Jump (Zero Scroll)</strong>
+    <span style="font-size:0.78rem;color:var(--text-dim);">Tap any section to view immediately</span>
+  </div>
+  <div id="ch-sec-pills" class="sec-pill-strip">
+    {% for sec in detail.sections %}
+    <button type="button" class="sec-pill {% if loop.first %}active{% endif %}" data-sec-pill="{{ sec.id }}" title="{{ sec.title }}">
+      {{ sec.section_code }}<span class="pill-tick" aria-hidden="true">✓</span>
+    </button>
+    {% endfor %}
+  </div>
+</nav>
+
 <section id="study-recall-root" class="section-block card-list">
+  <div id="chapter-focus-root" class="card-list">
   {% for sec in detail.sections %}
-  <article class="study-box box-bare" style="--box-color:{{ p.accent }};">
+  <article class="study-box box-bare chapter-sec-card" data-ch-sec-id="{{ sec.id }}" style="--box-color:{{ p.accent }};">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;">
       <div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;">
+          <span class="chip">{{ loop.index }} / {{ detail.sections | length }}</span>
           <span class="row-code" style="font-size:0.9rem;">{{ sec.section_code }}</span>
-          {% if sec.exam_priority == 'HIGH' %}<span class="badge badge-high">HIGH</span>{% elif sec.exam_priority == 'MEDIUM' %}<span class="badge badge-medium">MEDIUM</span>{% else %}<span class="badge badge-low">LOW</span>{% endif %}
+          {% if sec.exam_priority == 'HIGH' %}<span class="badge badge-high">HIGH</span>{% elif sec.exam_priority == 'MEDIUM' %}<span class="badge badge-medium">MEDIUM</span>{% endif %}
           {% if sec.is_amended %}<span class="badge badge-amended">May '27 Amended</span>{% endif %}
           {% if sec.legacy_1961_ref %}<span class="badge badge-bridge">1961: {{ sec.legacy_1961_ref }}</span>{% endif %}
         </div>
-        <h2 style="margin:0;font-size:1.12rem;"><a href="{{ sec.url }}">{{ sec.title }}</a></h2>
+        <h2 style="margin:0;font-size:1.15rem;"><a href="{{ sec.url }}">{{ sec.title }}</a></h2>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm" type="button" data-revise-sec="{{ sec.id }}">{{ icon('check', 14) }} <span>Mark Revised</span></button>
         <button class="btn btn-sm" type="button" aria-label="Play audio for {{ sec.section_code }}" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},title:'{{ sec.section_code | replace("'", "") }}'})">{{ icon('headphones', 15) }}</button>
         <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
-        <a class="btn btn-sm btn-paper" href="{{ sec.url }}">Deep Dive + Test →</a>
+        <a class="btn btn-sm btn-paper" href="{{ sec.url }}">Full Workbench →</a>
       </div>
     </div>
 
@@ -59,7 +82,7 @@
     </div>
     {% endif %}
 
-    <div class="blind-target" style="margin-top:12px;font-size:0.93rem;color:var(--text-muted);white-space:pre-line;">{{ sec.key_provisions or sec.bare_act_text }}</div>
+    <div class="blind-target" style="margin-top:12px;font-size:0.94rem;color:var(--text-muted);white-space:pre-line;">{{ sec.key_provisions or sec.bare_act_text }}</div>
 
     {% if sec.mnemonic %}
     <div class="blind-target" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.3);font-size:0.86rem;">
@@ -72,8 +95,25 @@
       <strong style="color:#fda4af;">Exam Trap:</strong> {{ sec.common_mistakes }}
     </div>
     {% endif %}
+
+    <!-- Inline Voice & Type Legal AI Tutor for this Section -->
+    <div>
+      <form data-ch-tutor-form="{{ sec.id }}" class="tutor-inline-row">
+        <input id="ch-tutor-inp-{{ sec.id }}" type="text" data-clarity-mask="true" class="tutor-input" placeholder="Ask AI Tutor (voice or type) any scenario on {{ sec.section_code }}...">
+        <button class="btn btn-violet btn-sm" type="button" onclick="ArthaApp.startSpeechToInput('ch-tutor-inp-{{ sec.id }}', this)">{{ icon('mic', 14) }} <span>Speak</span></button>
+        <button class="btn btn-primary btn-sm" type="submit">{{ icon('sparkles', 14) }} Ask AI</button>
+      </form>
+      <div data-ch-tutor-out></div>
+    </div>
+
+    <div class="ch-focus-nav">
+      <button class="btn btn-sm" type="button" data-ch-prev {% if loop.first %}disabled{% endif %}>← Prev Section</button>
+      <button class="btn btn-primary btn-sm" type="button" data-ch-revise-next="{{ sec.id }}">{{ icon('check', 14) }} Mark Revised &amp; Next →</button>
+      <button class="btn btn-sm" type="button" data-ch-next {% if loop.last %}disabled{% endif %}>Next Section →</button>
+    </div>
   </article>
   {% endfor %}
+  </div>
 </section>
 
 <div class="pagination-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;">

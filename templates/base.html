@@ -291,15 +291,29 @@
 
         <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;">
         <div>
-          <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">Local Study Progress Backup (Excludes Keys)</strong>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">Post-Wipe Study Recovery (Works After Clearing Browser Data)</strong>
+          <p id="cloud-sync-availability" style="font-size:0.78rem;color:var(--text-dim);margin:0 0 8px;">
+            Recover Leitner progress, revised sections &amp; custom cards anytime (API keys are never synced for your safety).
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
             <button class="btn btn-sm" type="button" onclick="ArthaApp.exportBackup()">{{ icon('download', 14) }} Export JSON</button>
             <label class="btn btn-sm" style="cursor:pointer;">
               {{ icon('upload', 14) }} Restore JSON
               <input type="file" accept="application/json,.json" hidden onchange="ArthaApp.importBackup(this)">
             </label>
-            <span id="backup-status" style="font-size:0.8rem;color:var(--p-cyan);font-weight:600;"></span>
+            <button class="btn btn-sm btn-paper" type="button" onclick="ArthaApp.copyPortableCode()">Copy Recovery Code</button>
           </div>
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+            <input id="portable-code-input" type="text" autocomplete="off" class="search-box" style="padding:7px 10px;flex:1;font-size:0.8rem;" placeholder="Paste ARTHA1:... recovery code here">
+            <button class="btn btn-sm" type="button" onclick="ArthaApp.restorePortableCode()">Restore Code</button>
+          </div>
+          <div id="cloud-sync-row" style="display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;">
+            <input id="cloud-sync-code" type="password" autocomplete="off" data-clarity-mask="true" class="search-box" style="padding:7px 10px;flex:1;font-size:0.8rem;" placeholder="Anonymous Sync Code (6+ chars, zero PII)">
+            <button class="btn btn-sm btn-primary" type="button" onclick="ArthaApp.cloudSyncSave()">Sync Up</button>
+            <button class="btn btn-sm" type="button" onclick="ArthaApp.cloudSyncRestore()">Cloud Restore</button>
+          </div>
+          <span id="backup-status" style="display:block;font-size:0.8rem;color:var(--p-cyan);font-weight:600;margin-top:4px;"></span>
+          <span id="cloud-sync-status" style="display:block;font-size:0.8rem;color:var(--p-cyan);font-weight:600;"></span>
         </div>
       </div>
     </div>

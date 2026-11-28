@@ -28,6 +28,9 @@
     </select>
     <button id="mode-flip-btn" class="btn btn-sm btn-paper" type="button">{{ icon('zap', 14) }} Rapid Flip</button>
     <button id="mode-exam-btn" class="btn btn-sm" type="button">{{ icon('file-text', 14) }} Examiner Grading</button>
+    <select id="recall-jump-select" class="btn btn-sm" aria-label="Jump directly to section" style="max-width:220px;">
+      <option value="0">Jump to Section...</option>
+    </select>
     <button class="btn btn-sm" type="button" onclick="ArthaApp.shareMasterySnapshot()">{{ icon('share-2', 14) }} Share Snapshot</button>
     <span id="recall-deck-counter" class="chip">Loading deck...</span>
     <span id="mastery-share-toast" style="font-size:0.78rem;color:var(--p-cyan);font-weight:700;"></span>
@@ -49,6 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const queueSel = document.getElementById('recall-queue-filter');
   const flipBtn = document.getElementById('mode-flip-btn');
   const examBtn = document.getElementById('mode-exam-btn');
+  const jumpSel = document.getElementById('recall-jump-select');
   const pills = document.querySelectorAll('#recall-paper-pills .filter-pill');
 
   const params = new URLSearchParams(window.location.search);
@@ -83,6 +87,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   queueSel.addEventListener('change', () => applyFilter());
+  if (jumpSel) {
+    jumpSel.addEventListener('change', () => {
+      idx = Number(jumpSel.value || 0);
+      renderCard();
+    });
+  }
 
   function escapeH(s) {
     return String(s || '')
@@ -134,6 +144,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     idx = 0;
+    if (jumpSel) {
+      jumpSel.innerHTML = filtered.length
+        ? filtered.map((item, i) => `<option value="${i}">${escapeH(item.paper_code)} · ${escapeH(item.section_code)}</option>`).join('')
+        : '<option value="0">No cards</option>';
+    }
     renderCard();
   }
 
@@ -148,6 +163,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     if (idx >= filtered.length) idx = 0;
     if (idx < 0) idx = filtered.length - 1;
+    if (jumpSel) jumpSel.value = String(idx);
     const item = filtered[idx];
     const prog = ArthaApp.getProgressMap()[String(item.card_id)] || {};
     counterEl.textContent = (idx + 1) + ' / ' + filtered.length + ' cards';
@@ -180,10 +196,48 @@ document.addEventListener('DOMContentLoaded', async () => {
       <p class="arena-q">${escapeH(item.scenario_question || ('State the statutory provisions, thresholds, and exam traps of ' + item.section_code + '.'))}</p>
     `;
 
+    const tutorBlockHTML = item.section_id ? `
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="font-size:0.78rem;font-weight:800;color:var(--p-cyan);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">
+          Ask Legal AI Tutor on ${escapeH(item.section_code)} (Voice or Type · Gemini 3.8 Flash)
+        </div>
+        <form id="arena-tutor-form" class="tutor-inline-row" style="margin-top:0;padding-top:0;border-top:none;">
+          <input id="arena-tutor-input" type="text" data-clarity-mask="true" class="tutor-input" placeholder="Ask a legal doubt or scenario on ${escapeH(item.section_code)}...">
+          <button id="arena-tutor-mic" class="btn btn-violet btn-sm" type="button">${ICO.mic} <span>Speak</span></button>
+          <button id="arena-tutor-ask" class="btn btn-primary btn-sm" type="submit">Ask AI</button>
+        </form>
+        <div id="arena-tutor-out"></div>
+      </div>
+    ` : '';
+
+    function bindTutor(currentItem) {
+      const form = document.getElementById('arena-tutor-form');
+      const mic = document.getElementById('arena-tutor-mic');
+      const inp = document.getElementById('arena-tutor-input');
+      const out = document.getElementById('arena-tutor-out');
+      const btn = document.getElementById('arena-tutor-ask');
+      if (mic) {
+        mic.onclick = function () { ArthaApp.startSpeechToInput('arena-tutor-input', this); };
+      }
+      if (form && inp && out) {
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          if (!inp.value.trim()) return;
+          ArthaApp.askTutor({
+            sectionId: currentItem.section_id,
+            cardId: currentItem.card_id,
+            question: inp.value,
+            outputEl: out,
+            submitBtn: btn
+          });
+        };
+      }
+    }
+
     if (studyMode === 'flip') {
       stage.innerHTML = headerHTML + `
-        <div id="flip-answer-box" style="display:none;margin-top:12px;padding:14px;border-radius:14px;background:rgba(98,224,207,0.08);border:1px solid rgba(98,224,207,0.32);">
-          <div style="font-size:0.75rem;font-weight:800;color:#62e0cf;text-transform:uppercase;margin-bottom:6px;">Model Answer &amp; Key Provisions</div>
+        <div id="flip-answer-box" style="display:none;margin-top:12px;padding:14px;border-radius:14px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.32);">
+          <div style="font-size:0.75rem;font-weight:800;color:var(--p-cyan);text-transform:uppercase;margin-bottom:6px;">Model Answer &amp; Key Provisions</div>
           <div style="white-space:pre-line;font-size:0.93rem;">${escapeH(item.model_answer || item.key_provisions)}</div>
           ${limitsHTML}
           ${item.mnemonic ? `<p style="margin:8px 0 0;font-size:0.86rem;color:#c084fc;"><strong>Memory Hook:</strong> ${escapeH(item.mnemonic)}</p>` : ''}
@@ -195,7 +249,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <button id="flip-prev-btn" class="btn btn-sm" type="button">← Prev</button>
           <button id="flip-next-btn" class="btn btn-sm" type="button">Next →</button>
         </div>
-      `;
+      ` + tutorBlockHTML;
       document.getElementById('flip-reveal-btn').onclick = () => {
         document.getElementById('flip-answer-box').style.display = 'block';
       };
@@ -209,6 +263,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       };
       document.getElementById('flip-prev-btn').onclick = () => { idx--; renderCard(); };
       document.getElementById('flip-next-btn').onclick = () => { idx++; renderCard(); };
+      bindTutor(item);
     } else {
       stage.innerHTML = headerHTML + `
         <textarea id="arena-answer-input" data-clarity-mask="true" class="textarea-box" placeholder="Type section/SA citation, exact rupee/day limits, and legal conclusion... (or tap Speak)"></textarea>
@@ -223,7 +278,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <strong>Memory Hook:</strong> ${escapeH(item.mnemonic || 'Focus on section number + threshold + exception.')}
         </div>
         <div id="arena-verdict-out"></div>
-      `;
+      ` + tutorBlockHTML;
       document.getElementById('arena-mic-btn').onclick = function () {
         ArthaApp.startSpeechToInput('arena-answer-input', this);
       };
@@ -233,6 +288,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       };
       document.getElementById('arena-prev-btn').onclick = () => { idx--; renderCard(); };
       document.getElementById('arena-next-btn').onclick = () => { idx++; renderCard(); };
+      bindTutor(item);
       document.getElementById('arena-submit-btn').onclick = async () => {
         const ans = document.getElementById('arena-answer-input').value.trim();
         if (!ans) return;

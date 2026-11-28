@@ -500,6 +500,7 @@ def get_section_detail(sec_id: int) -> Optional[Dict[str, Any]]:
 
         sec["prev_section"] = prev_sec
         sec["next_section"] = next_sec
+        sec["chapter_sections"] = siblings
         sec["related_sections"] = related
         sec["cross_links"] = links
         return sec
