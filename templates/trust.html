@@ -1,17 +1,20 @@
 {% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
 {% block content %}
 <div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>{{ trust_page.breadcrumb }}</span></div>
 
-<article class="study-header" style="--paper-accent:#38bdf8;--paper-accent2:#a78bfa;--paper-glow:rgba(56,189,248,0.22);">
+<article class="study-header" style="--paper-accent:#38bdf8;--paper-accent2:#2563eb;--paper-glow:rgba(56,189,248,0.20);">
   <span class="badge badge-paper">{{ trust_page.badge }}</span>
   <h1 class="study-title">{{ trust_page.title }}</h1>
-  <p style="margin:0;color:var(--text-muted);font-size:0.96rem;">{{ trust_page.subtitle }}</p>
-  <p style="margin:10px 0 0;font-size:0.78rem;color:var(--text-dim);">Last updated: {{ trust_page.updated }} · Platform: cainter.heyartha.com (part of HeyArtha · www.heyartha.com)</p>
+  <p style="margin:0;color:var(--text-muted);font-size:0.96rem;max-width:74ch;">{{ trust_page.subtitle }}</p>
+  <p style="margin:10px 0 0;font-size:0.78rem;color:var(--text-dim);">
+    Last updated: {{ trust_page.updated }} · Platform: ArthaRecall (cainter.heyartha.com) · <a href="/about" class="link-teal">About Platform</a>
+  </p>
 </article>
 
 <div class="card-list" style="margin-top:18px;">
   {% for sec in trust_page.sections %}
-  <section class="study-box box-bare" style="--box-color:#38bdf8;">
+  <section class="study-box {{ sec.box_class or 'box-bare' }}">
     <h2 style="margin:0 0 8px;font-size:1.12rem;">{{ sec.heading }}</h2>
     {% for para in sec.paragraphs %}
     <p style="margin:0 0 8px;color:var(--text-muted);font-size:0.93rem;">{{ para }}</p>
@@ -19,7 +22,7 @@
     {% if sec.list_items %}
     <ul style="margin:6px 0 0;padding-left:20px;color:var(--text-muted);font-size:0.92rem;">
       {% for li in sec.list_items %}
-      <li style="margin-bottom:5px;">{{ li }}</li>
+      <li style="margin-bottom:6px;">{{ li }}</li>
       {% endfor %}
     </ul>
     {% endif %}

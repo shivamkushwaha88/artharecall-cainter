@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ArthaRecall CA Inter (May 2027) — Zero-Login PWA Client Engine
+   ArthaRecall CA Inter (May 2027) — Zero-Retention PWA Client & Layer-1 Vault
    ========================================================================== */
 
 (() => {
@@ -12,10 +12,15 @@
     voice: 'artha_voice_v1',
     speed: 'artha_audio_speed_v1',
     theme: 'artha_theme_v1',
-    apiKey: 'artha_gemini_key',
+    legacyPlainApiKey: 'artha_gemini_key',
+    sessVaultCipher: 'artha_vault_sess_v2',
+    sessVaultHint: 'artha_vault_hint_v2',
+    pinVaultLocal: 'artha_vault_pin_v2',
     customCards: 'artha_custom_cards_v1',
     bundle: 'artha_bundle_cache_v1'
   };
+
+  const GEMINI_KEY_REGEX = /^AIza[0-9A-Za-z_\-]{25,80}$/;
 
   function readJSON(key, fallback) {
     try {
@@ -63,6 +68,290 @@
   function formatINR(num) {
     return '₹' + Math.round(Number(num || 0)).toLocaleString('en-IN');
   }
+
+  function b64Encode(bytes) {
+    let bin = '';
+    const arr = new Uint8Array(bytes);
+    for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+    return btoa(bin);
+  }
+
+  function b64Decode(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  // --------------------------------------------------------------------------
+  // Layer 1 Protection: Zero-Knowledge AES-256-GCM Client Key Vault
+  // --------------------------------------------------------------------------
+  // - Never stores plaintext Gemini keys in localStorage or DOM inputs.
+  // - Default mode: non-extractable AES-256-GCM CryptoKey in IndexedDB +
+  //   encrypted ciphertext in sessionStorage (auto-wipes on tab close).
+  // - Optional PIN mode: PBKDF2-SHA256 (150k rounds) + AES-256-GCM in localStorage.
+  // --------------------------------------------------------------------------
+  const VaultCrypto = (() => {
+    const IDB_NAME = 'artha_sec_vault';
+    const IDB_STORE = 'keys';
+    const IDB_KEY_ID = 'sess_aes_gcm';
+    let memFallbackKey = '';
+
+    function hasWebCrypto() {
+      return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
+    }
+
+    function openKeyDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('no-idb'));
+        const req = window.indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getOrCreateSessionAesKey() {
+      const db = await openKeyDB();
+      const existing = await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(IDB_KEY_ID);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+      if (existing) {
+        db.close();
+        return existing;
+      }
+      // Non-extractable key: JS cannot export raw key bytes via subtle.exportKey
+      const created = await window.crypto.subtle.generateKey(
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        const req = tx.objectStore(IDB_STORE).put(created, IDB_KEY_ID);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+      return created;
+    }
+
+    async function derivePinKey(passcode, saltBytes) {
+      const enc = new TextEncoder();
+      const baseKey = await window.crypto.subtle.importKey(
+        'raw',
+        enc.encode(passcode),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return window.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: 150000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptWithAesKey(aesKey, plaintext) {
+      const iv = window.crypto.getRandomValues(new Uint8Array(12));
+      const encoded = new TextEncoder().encode(plaintext);
+      const cipherBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, encoded);
+      return { iv: b64Encode(iv), ct: b64Encode(cipherBuf) };
+    }
+
+    async function decryptWithAesKey(aesKey, ivB64, ctB64) {
+      const iv = b64Decode(ivB64);
+      const ct = b64Decode(ctB64);
+      const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ct);
+      return new TextDecoder().decode(plainBuf);
+    }
+
+    function maskHint(raw) {
+      return raw && raw.length >= 4 ? '••••' + raw.slice(-4) : '••••';
+    }
+
+    return {
+      isValidFormat(raw) {
+        return GEMINI_KEY_REGEX.test(String(raw || '').trim());
+      },
+
+      async purgeLegacyPlaintext() {
+        try {
+          const legacy = localStorage.getItem(STORAGE_KEYS.legacyPlainApiKey);
+          if (legacy) {
+            const clean = legacy.trim();
+            localStorage.removeItem(STORAGE_KEYS.legacyPlainApiKey);
+            if (this.isValidFormat(clean) && !this.hasSessionKey()) {
+              await this.saveSessionKey(clean);
+            }
+          }
+        } catch {
+          // Ignore storage issues
+        }
+      },
+
+      hasSessionKey() {
+        try {
+          return !!sessionStorage.getItem(STORAGE_KEYS.sessVaultCipher) || !!memFallbackKey;
+        } catch {
+          return !!memFallbackKey;
+        }
+      },
+
+      hasPinVault() {
+        const pinObj = readJSON(STORAGE_KEYS.pinVaultLocal, null);
+        return !!(pinObj && pinObj.ct && pinObj.iv && pinObj.salt);
+      },
+
+      getStatus() {
+        if (this.hasSessionKey()) {
+          let hint = '••••';
+          try {
+            hint = sessionStorage.getItem(STORAGE_KEYS.sessVaultHint) || '••••';
+          } catch {}
+          return {
+            state: 'unlocked',
+            mode: this.hasPinVault() ? 'pin-unlocked' : 'session-aes',
+            hint,
+            label: `Layer-1 Shield Active (${hint}) · AES-256 Encrypted Session`
+          };
+        }
+        if (this.hasPinVault()) {
+          const pinObj = readJSON(STORAGE_KEYS.pinVaultLocal, {});
+          return {
+            state: 'locked',
+            mode: 'pin-locked',
+            hint: pinObj.hint || '••••',
+            label: `Passcode-Locked Key (${pinObj.hint || '••••'}) · Unlock Below`
+          };
+        }
+        return {
+          state: 'empty',
+          mode: 'none',
+          hint: '',
+          label: 'No API Key Stored · Free Deterministic Mode Active'
+        };
+      },
+
+      async saveSessionKey(rawKey) {
+        const clean = String(rawKey || '').trim();
+        if (!this.isValidFormat(clean)) {
+          throw new Error('Key must start with AIza and have 29+ valid characters.');
+        }
+        if (hasWebCrypto()) {
+          try {
+            const aesKey = await getOrCreateSessionAesKey();
+            const env = await encryptWithAesKey(aesKey, clean);
+            sessionStorage.setItem(STORAGE_KEYS.sessVaultCipher, JSON.stringify(env));
+            sessionStorage.setItem(STORAGE_KEYS.sessVaultHint, maskHint(clean));
+            memFallbackKey = '';
+            return;
+          } catch {
+            // Fall through to memory-only fallback if IndexedDB disabled
+          }
+        }
+        memFallbackKey = clean;
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.sessVaultHint, maskHint(clean));
+        } catch {}
+      },
+
+      async savePinVaultKey(rawKey, passcode) {
+        const clean = String(rawKey || '').trim();
+        const pin = String(passcode || '');
+        if (!this.isValidFormat(clean)) {
+          throw new Error('Key must start with AIza and have 29+ valid characters.');
+        }
+        if (pin.length < 4) {
+          throw new Error('Passcode must be at least 4 characters.');
+        }
+        if (!hasWebCrypto()) {
+          throw new Error('Web Crypto API is required for passcode-encrypted storage.');
+        }
+        const salt = window.crypto.getRandomValues(new Uint8Array(16));
+        const aesKey = await derivePinKey(pin, salt);
+        const env = await encryptWithAesKey(aesKey, clean);
+        writeJSON(STORAGE_KEYS.pinVaultLocal, {
+          v: 2,
+          salt: b64Encode(salt),
+          iv: env.iv,
+          ct: env.ct,
+          hint: maskHint(clean)
+        });
+        await this.saveSessionKey(clean);
+      },
+
+      async unlockWithPin(passcode) {
+        const pinObj = readJSON(STORAGE_KEYS.pinVaultLocal, null);
+        if (!pinObj || !pinObj.salt || !pinObj.iv || !pinObj.ct) {
+          throw new Error('No passcode-protected vault found on this device.');
+        }
+        const saltBytes = b64Decode(pinObj.salt);
+        const aesKey = await derivePinKey(String(passcode || ''), saltBytes);
+        try {
+          const plain = await decryptWithAesKey(aesKey, pinObj.iv, pinObj.ct);
+          if (!this.isValidFormat(plain)) throw new Error('Invalid decrypted key');
+          await this.saveSessionKey(plain);
+          return true;
+        } catch {
+          throw new Error('Incorrect passcode. Unable to unlock key.');
+        }
+      },
+
+      async getEphemeralKey() {
+        if (memFallbackKey) return memFallbackKey;
+        let rawEnv = null;
+        try {
+          const s = sessionStorage.getItem(STORAGE_KEYS.sessVaultCipher);
+          rawEnv = s ? JSON.parse(s) : null;
+        } catch {
+          rawEnv = null;
+        }
+        if (!rawEnv || !rawEnv.iv || !rawEnv.ct || !hasWebCrypto()) return '';
+        try {
+          const aesKey = await getOrCreateSessionAesKey();
+          const plain = await decryptWithAesKey(aesKey, rawEnv.iv, rawEnv.ct);
+          return this.isValidFormat(plain) ? plain : '';
+        } catch {
+          return '';
+        }
+      },
+
+      async wipeAll() {
+        memFallbackKey = '';
+        try {
+          sessionStorage.removeItem(STORAGE_KEYS.sessVaultCipher);
+          sessionStorage.removeItem(STORAGE_KEYS.sessVaultHint);
+        } catch {}
+        try {
+          localStorage.removeItem(STORAGE_KEYS.pinVaultLocal);
+          localStorage.removeItem(STORAGE_KEYS.legacyPlainApiKey);
+        } catch {}
+        try {
+          if (window.indexedDB) {
+            const db = await openKeyDB();
+            await new Promise((resolve) => {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).clear();
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            });
+            db.close();
+          }
+        } catch {}
+      }
+    };
+  })();
 
   const ArthaApp = {
     getProgressMap() {
@@ -130,14 +419,56 @@
       if (audio) audio.playbackRate = s;
     },
 
-    getApiKey() {
-      return (localStorage.getItem(STORAGE_KEYS.apiKey) || '').trim();
+    async getApiKey() {
+      return VaultCrypto.getEphemeralKey();
     },
 
-    setApiKey(k) {
-      const clean = (k || '').trim();
-      if (clean) localStorage.setItem(STORAGE_KEYS.apiKey, clean);
-      else localStorage.removeItem(STORAGE_KEYS.apiKey);
+    getVaultStatus() {
+      return VaultCrypto.getStatus();
+    },
+
+    async wipeApiKey() {
+      await VaultCrypto.wipeAll();
+      const keyInput = document.getElementById('settings-gemini-key');
+      const pinInput = document.getElementById('settings-vault-pin');
+      if (keyInput) keyInput.value = '';
+      if (pinInput) pinInput.value = '';
+      this.refreshVaultStatusUI();
+      const msg = document.getElementById('settings-toast');
+      if (msg) {
+        msg.textContent = 'API key wiped from browser';
+        setTimeout(() => { msg.textContent = ''; }, 2500);
+      }
+    },
+
+    async unlockPinVault() {
+      const pinInput = document.getElementById('settings-unlock-pin');
+      const toast = document.getElementById('settings-toast');
+      if (!pinInput) return;
+      try {
+        await VaultCrypto.unlockWithPin(pinInput.value);
+        pinInput.value = '';
+        this.refreshVaultStatusUI();
+        if (toast) {
+          toast.textContent = 'Vault unlocked for this session';
+          setTimeout(() => { toast.textContent = ''; }, 2500);
+        }
+      } catch (err) {
+        if (toast) toast.textContent = err.message || 'Unlock failed';
+      }
+    },
+
+    refreshVaultStatusUI() {
+      const st = VaultCrypto.getStatus();
+      const badge = document.getElementById('vault-status-badge');
+      const unlockRow = document.getElementById('vault-unlock-row');
+      const wipeBtn = document.getElementById('vault-wipe-btn');
+      if (badge) {
+        badge.textContent = st.label;
+        badge.className = 'vault-pill ' + (st.state === 'unlocked' ? 'vault-ok' : st.state === 'locked' ? 'vault-locked' : 'vault-off');
+      }
+      if (unlockRow) unlockRow.style.display = st.state === 'locked' ? 'flex' : 'none';
+      if (wipeBtn) wipeBtn.style.display = st.state === 'empty' ? 'none' : 'inline-flex';
     },
 
     getCustomCards() {
@@ -217,32 +548,69 @@
       const modal = document.getElementById('settings-modal');
       if (!modal) return;
       const keyInput = document.getElementById('settings-gemini-key');
+      const pinInput = document.getElementById('settings-vault-pin');
+      const modeSel = document.getElementById('settings-vault-mode');
+      const pinWrap = document.getElementById('settings-pin-wrap');
       const voiceSel = document.getElementById('settings-voice');
       const speedSel = document.getElementById('settings-speed');
-      if (keyInput) keyInput.value = this.getApiKey();
+      // Security Rule: NEVER repopulate decrypted API key back into DOM input.
+      if (keyInput) keyInput.value = '';
+      if (pinInput) pinInput.value = '';
+      if (modeSel) {
+        modeSel.value = VaultCrypto.hasPinVault() ? 'pin' : 'session';
+        if (pinWrap) pinWrap.style.display = modeSel.value === 'pin' ? 'flex' : 'none';
+      }
       if (voiceSel) voiceSel.value = this.getVoice();
       if (speedSel) speedSel.value = String(this.getSpeed());
+      this.refreshVaultStatusUI();
       modal.classList.add('open');
     },
 
     closeSettingsModal() {
       const modal = document.getElementById('settings-modal');
+      const keyInput = document.getElementById('settings-gemini-key');
+      if (keyInput) keyInput.value = '';
       if (modal) modal.classList.remove('open');
     },
 
-    saveSettings() {
+    async saveSettings() {
       const keyInput = document.getElementById('settings-gemini-key');
+      const pinInput = document.getElementById('settings-vault-pin');
+      const modeSel = document.getElementById('settings-vault-mode');
       const voiceSel = document.getElementById('settings-voice');
       const speedSel = document.getElementById('settings-speed');
-      if (keyInput) this.setApiKey(keyInput.value);
+      const msg = document.getElementById('settings-toast');
+
       if (voiceSel) this.setVoice(voiceSel.value);
       if (speedSel) this.setSpeed(parseFloat(speedSel.value || '1.0'));
-      this.closeSettingsModal();
-      const msg = document.getElementById('settings-toast');
-      if (msg) {
-        msg.textContent = 'Saved in this browser';
-        setTimeout(() => { msg.textContent = ''; }, 2500);
+
+      const rawKey = keyInput ? keyInput.value.trim() : '';
+      const mode = modeSel ? modeSel.value : 'session';
+      const pin = pinInput ? pinInput.value : '';
+
+      if (rawKey) {
+        try {
+          if (mode === 'pin') {
+            await VaultCrypto.savePinVaultKey(rawKey, pin);
+          } else {
+            await VaultCrypto.saveSessionKey(rawKey);
+          }
+          if (keyInput) keyInput.value = '';
+          if (pinInput) pinInput.value = '';
+        } catch (err) {
+          if (msg) msg.textContent = err.message || 'Invalid key format';
+          return;
+        }
       }
+
+      this.refreshVaultStatusUI();
+      if (msg) {
+        msg.textContent = rawKey ? 'Encrypted & saved in browser' : 'Preferences saved';
+      }
+      setTimeout(() => {
+        if (msg) msg.textContent = '';
+        this.closeSettingsModal();
+      }, 650);
     },
 
     // ------------------------------------------------------------------------
@@ -264,7 +632,7 @@
     },
 
     // ------------------------------------------------------------------------
-    // Local JSON Study Backup & Restore + Shareable Mastery Snapshot
+    // Local JSON Study Backup & Restore (Strictly excludes API keys!)
     // ------------------------------------------------------------------------
     exportBackup() {
       const payload = {
@@ -287,7 +655,7 @@
       a.remove();
       URL.revokeObjectURL(url);
       const st = document.getElementById('backup-status');
-      if (st) st.textContent = 'Backup downloaded';
+      if (st) st.textContent = 'Study progress exported (no keys included)';
     },
 
     importBackup(inputEl) {
@@ -326,23 +694,23 @@
       const bookmarks = this.getBookmarks().length;
 
       const summary = [
-        'HeyArtha × CA Inter May 2027 — Mastery Snapshot',
+        'ArthaRecall CA Inter May 2027 — Mastery Snapshot',
         `Mastered: ${mastered}/${total} cards (${pct}%)`,
         `Streak: ${meta.streak || 0} days · XP: ${meta.xp || 0} · Bookmarks: ${bookmarks}`,
-        'Study free at https://cainter.heyartha.com'
+        'https://cainter.heyartha.com'
       ].join('\n');
 
       const toast = document.getElementById('mastery-share-toast');
       try {
         if (navigator.share) {
-          await navigator.share({ title: 'CA Inter May 2027 Mastery Snapshot', text: summary, url: 'https://cainter.heyartha.com' });
+          await navigator.share({ title: 'ArthaRecall CA Inter Mastery', text: summary, url: 'https://cainter.heyartha.com' });
           if (toast) toast.textContent = 'Shared!';
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(summary);
-          if (toast) toast.textContent = 'Snapshot copied to clipboard';
+          if (toast) toast.textContent = 'Snapshot copied';
         }
       } catch {
-        // User dismissed share sheet
+        // Dismissed
       }
       if (toast && toast.textContent) {
         setTimeout(() => { toast.textContent = ''; }, 2800);
@@ -350,7 +718,7 @@
     },
 
     // ------------------------------------------------------------------------
-    // Sticky Audio Dock (Neerja & Prabhat Only)
+    // Sticky Audio Dock (Neerja & Prabhat Indian Neural Voices)
     // ------------------------------------------------------------------------
     playAudio({ sectionId, paperCode, chapterNum, title, voice }) {
       const dock = document.getElementById('audio-dock');
@@ -408,7 +776,7 @@
     },
 
     // ------------------------------------------------------------------------
-    // Speech Recognition helper
+    // Speech Recognition helper (Voice Viva)
     // ------------------------------------------------------------------------
     startSpeechToInput(targetTextareaId, statusBtn) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -434,16 +802,24 @@
       rec.start();
     },
 
+    // ------------------------------------------------------------------------
+    // Ephemeral Header-Only Evaluation (Layer 2 + Layer 3)
+    // ------------------------------------------------------------------------
     async evaluateAnswer({ cardId, answer, modelAnswer, requiredKeywords }) {
-      const apiKey = this.getApiKey();
+      const apiKey = await this.getApiKey();
+      const headers = {
+        'Content-Type': 'application/json',
+        'X-Artha-Guard': '1'
+      };
+      if (apiKey) headers['X-Gemini-Key'] = apiKey;
+
       try {
         const res = await fetch('/api/recall/evaluate', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers,
           body: JSON.stringify({
             card_id: Number(cardId),
-            student_answer: answer,
-            api_key: apiKey || null
+            student_answer: answer
           })
         });
         if (!res.ok) throw new Error('Server error ' + res.status);
@@ -469,7 +845,7 @@
           total_score: total,
           new_bucket: bucket,
           next_review_date: nextDate,
-          examiner_feedback: 'Offline self-check score (' + hits.length + '/' + (kws.length || 1) + ' key terms matched). Reconnect for full ICAI statutory check.',
+          examiner_feedback: 'Offline self-check score (' + hits.length + '/' + (kws.length || 1) + ' key terms matched). Reconnect for full statutory check.',
           missing_keywords: misses,
           limit_hits: hits,
           limit_misses: misses,
@@ -495,7 +871,7 @@
           </div>
           <p style="margin:6px 0;font-size:0.92rem;"><strong>Examiner Verdict:</strong> ${escapeHTML(res.examiner_feedback)}</p>
           ${hits || misses ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">${hits} ${misses}</div>` : ''}
-          ${modelAnswer ? `<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:700;color:#62e0cf;">View ICAI Model Answer</summary><p style="margin:8px 0 0;white-space:pre-line;font-size:0.9rem;color:var(--text-muted);">${escapeHTML(modelAnswer)}</p></details>` : ''}
+          ${modelAnswer ? `<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:700;color:var(--p-cyan);">View ICAI Model Answer</summary><p style="margin:8px 0 0;white-space:pre-line;font-size:0.9rem;color:var(--text-muted);">${escapeHTML(modelAnswer)}</p></details>` : ''}
         </div>
       `;
     }
@@ -556,7 +932,7 @@
         out.innerHTML = `
           <div>1. Taxable Income after Std Ded (${formatINR(stdDed)}): <strong>${formatINR(netTI)}</strong></div>
           <div>2. Sec 202(1) Slab Tax: <strong>${formatINR(rawTax)}</strong></div>
-          <div>3. Sec 156(2) Rebate / Marginal Relief: <strong>-${formatINR(rebate + marginalRelief)}</strong> ${marginalRelief > 0 ? '<span class="badge badge-amended">Marginal Relief Active!</span>' : ''}</div>
+          <div>3. Sec 156(2) Rebate / Marginal Relief: <strong>-${formatINR(rebate + marginalRelief)}</strong> ${marginalRelief > 0 ? '<span class="badge badge-amended">Marginal Relief Active</span>' : ''}</div>
           <div>4. Tax + 4% H&amp;EC (${formatINR(cess)}): <strong style="color:var(--p-cyan);font-size:1rem;">${formatINR(total)}</strong></div>
         `;
       };
@@ -652,7 +1028,9 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', async () => {
+    await VaultCrypto.purgeLegacyPlaintext();
+
     const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
     if (savedTheme === 'light') {
       document.body.classList.add('theme-light');
@@ -663,11 +1041,18 @@
     syncDesktopFooterAccordions();
     initSimulators();
 
+    const modeSel = document.getElementById('settings-vault-mode');
+    const pinWrap = document.getElementById('settings-pin-wrap');
+    if (modeSel && pinWrap) {
+      modeSel.addEventListener('change', () => {
+        pinWrap.style.display = modeSel.value === 'pin' ? 'flex' : 'none';
+      });
+    }
+
     window.addEventListener('resize', () => {
       if (window.innerWidth >= 768) syncDesktopFooterAccordions();
     });
 
-    // Modal Escape / Backdrop close + Ctrl+K Quick Search shortcut
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();

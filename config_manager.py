@@ -124,6 +124,8 @@ def save_persistent_api_key(api_key: str, allow_persist: bool = None) -> bool:
         config_data["GEMINI_API_KEY"] = clean_key
         with open(CONFIG_PATH, "w", encoding="utf-8") as f:
             json.dump(config_data, f, indent=2)
+        if os.name != "nt":
+            os.chmod(CONFIG_PATH, 0o600)
     except Exception as e:
         print(f"Warning: Failed to save to config.json: {e}")
 
@@ -144,6 +146,8 @@ def save_persistent_api_key(api_key: str, allow_persist: bool = None) -> bool:
 
         with open(ENV_PATH, "w", encoding="utf-8") as f:
             f.writelines(env_lines)
+        if os.name != "nt":
+            os.chmod(ENV_PATH, 0o600)
     except Exception as e:
         print(f"Warning: Failed to save to .env: {e}")
 

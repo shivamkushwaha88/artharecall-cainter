@@ -5,9 +5,9 @@
   <div class="hero-grid">
     <div>
       <span class="badge badge-amended">ICAI MAY 2027 · {{ overview.days_to_exam }} DAYS TO EXAM</span>
-      <h1>Master <span class="gradient-text">All 6 CA Inter Papers</span> at Recall Speed</h1>
+      <h1>Recall Every <span class="gradient-text">CA Inter Provision</span> at Exam Speed</h1>
       <p class="hero-sub">
-        Prismatic active-recall flashcards, statute-anchored Income-tax Act 2025 &amp; Finance Act 2026 amendments, limit chips, and instant Neerja/Prabhat audio lectures — zero login required.
+        Statute-anchored active recall, Income-tax Act 2025 bridges, and Indian-accent audio revision across all 6 papers — zero login, zero user data stored.
       </p>
 
       <form action="/search" method="get" class="search-box" role="search">
@@ -17,20 +17,19 @@
       </form>
 
       <div class="hero-cta-row">
-        <a class="btn btn-primary" href="/recall">{{ icon('zap', 17) }} Start Grill Master Recall</a>
-        <a class="btn btn-amber" href="/amendments-may-2027">{{ icon('sparkles', 17) }} May '27 Amendments ({{ overview.total_amended }})</a>
-        <a class="btn btn-violet" href="/revision-sheets">{{ icon('file-text', 17) }} Exam-Eve Cram Sheets</a>
+        <a class="btn btn-primary" href="/recall">{{ icon('zap', 17) }} Start Recall Session</a>
+        <a class="btn" href="/syllabus">{{ icon('layers', 17) }} Browse All 6 Papers</a>
       </div>
     </div>
 
-    <div class="stats-bento">
+    <div class="vault-summary-card">
       <div class="mastery-card">
         <div>
           <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--p-cyan);font-weight:800;">Your Leitner Mastery</div>
           <div id="hero-mastered-count" style="font-size:1.05rem;font-weight:800;margin-top:4px;">0 / {{ overview.total_cards }} mastered</div>
-          <div style="font-size:0.78rem;color:var(--text-dim);">1-3-7-21 Day Spaced Repetition</div>
+          <div style="font-size:0.78rem;color:var(--text-dim);">Stored locally in this browser</div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
-            <button class="btn btn-sm" type="button" onclick="ArthaApp.shareMasterySnapshot()">{{ icon('share-2', 14) }} Share Snapshot</button>
+            <button class="btn btn-sm" type="button" onclick="ArthaApp.shareMasterySnapshot()">{{ icon('share-2', 14) }} Share</button>
             <span id="mastery-share-toast" style="font-size:0.74rem;color:var(--p-cyan);font-weight:700;"></span>
           </div>
         </div>
@@ -40,9 +39,9 @@
             <circle id="hero-mastery-ring" cx="34" cy="34" r="28" fill="none" stroke="url(#heroRingGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="175.9"/>
             <defs>
               <linearGradient id="heroRingGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#62e0cf"/>
-                <stop offset="50%" stop-color="#34d399"/>
-                <stop offset="100%" stop-color="#f2b33d"/>
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="55%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
               </linearGradient>
             </defs>
           </svg>
@@ -50,21 +49,23 @@
         </div>
       </div>
 
-      <div class="stat-tile" style="--tile-accent:#62e0cf;">
-        <div id="hero-total-cards" data-total="{{ overview.total_cards }}" class="stat-num">{{ overview.total_sections }}</div>
-        <div class="stat-label">Curated Sections</div>
-      </div>
-      <div class="stat-tile" style="--tile-accent:#34d399;">
-        <div class="stat-num">{{ overview.total_chapters }}</div>
-        <div class="stat-label">Syllabus Chapters</div>
-      </div>
-      <div class="stat-tile" style="--tile-accent:#f2b33d;">
-        <div class="stat-num">{{ overview.total_amended }}</div>
-        <div class="stat-label">May '27 Amendments</div>
-      </div>
-      <div class="stat-tile" style="--tile-accent:#a78bfa;">
-        <div class="stat-num">{{ overview.total_cards }}</div>
-        <div class="stat-label">Active Recall Cards</div>
+      <div class="stats-bento-compact">
+        <div class="stat-tile">
+          <div id="hero-total-cards" data-total="{{ overview.total_cards }}" class="stat-num">{{ overview.total_sections }}</div>
+          <div class="stat-label">Statutory Sections</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">{{ overview.total_chapters }}</div>
+          <div class="stat-label">Syllabus Chapters</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">{{ overview.total_amended }}</div>
+          <div class="stat-label">May '27 Amendments</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">0 Bytes</div>
+          <div class="stat-label">User Data Saved</div>
+        </div>
       </div>
     </div>
   </div>
@@ -73,8 +74,8 @@
 <section class="section-block">
   <div class="section-head">
     <div>
-      <h2>Chromatic 8-Module Bento · All 6 ICAI Papers</h2>
-      <p style="margin:4px 0 0;color:var(--text-dim);font-size:0.88rem;">Color-coded visual memory vaults for Group 1 &amp; Group 2</p>
+      <h2>All 6 CA Inter Papers · 8 Study Modules</h2>
+      <p style="margin:4px 0 0;color:var(--text-dim);font-size:0.88rem;">Pick a module to open chapter notes, audio lectures, and section recall</p>
     </div>
     <a class="btn btn-sm" href="/syllabus">Full Syllabus Matrix →</a>
   </div>
@@ -85,18 +86,14 @@
       <div>
         <div class="paper-card-top">
           <span class="badge badge-paper">{{ p.group }} · {{ p.short }}</span>
-          <span class="paper-icon">{{ icon(p.icon, 21) }}</span>
+          <span class="paper-icon">{{ icon(p.icon, 20) }}</span>
         </div>
         <h3 class="paper-title">{{ p.name }}</h3>
         <p class="paper-tagline">{{ p.tagline }}</p>
       </div>
-      <div>
-        <div class="paper-metrics">
-          <span class="chip">{{ p.marks }} Marks</span>
-          <span class="chip">{{ p.chapter_count }} Ch · {{ p.section_count }} Sec</span>
-          {% if p.high_count %}<span class="badge badge-high">{{ p.high_count }} High</span>{% endif %}
-          {% if p.amended_count %}<span class="badge badge-amended">{{ p.amended_count }} Amended</span>{% endif %}
-        </div>
+      <div class="paper-metrics">
+        <span class="chip">{{ p.chapter_count }} Chapters · {{ p.section_count }} Sections</span>
+        {% if p.amended_count %}<span class="badge badge-amended">{{ p.amended_count }} Amended</span>{% endif %}
       </div>
     </a>
     {% endfor %}
@@ -106,25 +103,25 @@
 <section class="section-block">
   <div class="section-head">
     <div>
-      <h2>May 2027 Statutory Radar (Act 2025 &amp; FA 2026)</h2>
-      <p style="margin:4px 0 0;color:var(--text-dim);font-size:0.88rem;">Freshly updated Income-tax Act, 2025 bridges, GST changes &amp; AS/Law revisions</p>
+      <h2>May 2027 Statutory Amendments (Act 2025 &amp; FA 2026)</h2>
+      <p style="margin:4px 0 0;color:var(--text-dim);font-size:0.88rem;">Key Income-tax Act, 2025 transitions, GST revisions, and Company Law updates</p>
     </div>
-    <a class="btn btn-sm btn-amber" href="/amendments-may-2027">Inspect All {{ overview.total_amended }} Updates →</a>
+    <a class="btn btn-sm btn-amber" href="/amendments-may-2027">All {{ overview.total_amended }} Updates →</a>
   </div>
 
   <div class="card-list">
-    {% for item in featured_amendments %}
+    {% for item in featured_amendments[:5] %}
     <a class="row-card" href="{{ item.url }}" style="--paper-accent:{{ item.paper_meta.accent }};">
       <div class="row-main">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
-          <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ icon(item.paper_meta.icon, 13) }} {{ item.paper_meta.short }}</span>
+          <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ item.paper_meta.short }}</span>
           <span class="row-code">{{ item.section_code }}</span>
           {% if item.legacy_1961_ref %}<span class="badge badge-bridge">1961: {{ item.legacy_1961_ref }}</span>{% endif %}
         </div>
         <div class="row-title">{{ item.title }}</div>
         <div class="row-snippet">{{ item.amendment_note or item.key_provisions }}</div>
       </div>
-      <span class="chip chip-gold">Study →</span>
+      <span class="chip chip-gold">Open →</span>
     </a>
     {% endfor %}
   </div>
@@ -132,47 +129,67 @@
 
 <section class="section-block">
   <div class="section-head">
-    <h2>Quick Tools for Mobile &amp; Last-Day Revision</h2>
+    <div>
+      <h2>Voice-First Revision &amp; Recall Tools</h2>
+      <p style="margin:4px 0 0;color:var(--text-dim);font-size:0.88rem;">Built to speak aloud, practice under exam scoring, and cram fast</p>
+    </div>
   </div>
-  <div class="bento-grid">
-    <a class="paper-card" href="/recall" style="--paper-accent:#34d399;--paper-accent2:#22d3ee;--paper-glow:rgba(52,211,153,0.28);--paper-badge:rgba(52,211,153,0.16);">
+  <div class="bento-grid tools-grid-3">
+    <a class="paper-card" href="/recall" style="--paper-accent:#38BDF8;--paper-accent2:#2563EB;--paper-glow:rgba(56,189,248,0.22);--paper-badge:rgba(56,189,248,0.14);">
       <div>
         <span class="badge badge-paper">ACTIVE RECALL</span>
         <h3 class="paper-title" style="display:flex;align-items:center;gap:8px;">{{ icon('zap', 19) }} Grill Master Arena</h3>
-        <p class="paper-tagline">Rapid Flashcard Flip mode + ICAI Examiner grading (2 marks statutory limits + 3 marks legal logic) with Android voice viva mic.</p>
+        <p class="paper-tagline">Rapid Flashcard Flip + 5-mark ICAI examiner scoring (2 marks statutory limits + 3 marks legal logic) with hands-free voice viva mic.</p>
       </div>
       <span class="chip">Launch Arena →</span>
     </a>
-    <a class="paper-card" href="/revision-sheets" style="--paper-accent:#f2b33d;--paper-accent2:#fb923c;--paper-glow:rgba(242,179,61,0.28);--paper-badge:rgba(242,179,61,0.16);">
+    <a class="paper-card" href="/revision-sheets" style="--paper-accent:#F59E0B;--paper-accent2:#FB923C;--paper-glow:rgba(245,158,11,0.22);--paper-badge:rgba(245,158,11,0.14);">
       <div>
         <span class="badge badge-paper">EXAM-EVE CRAM</span>
-        <h3 class="paper-title" style="display:flex;align-items:center;gap:8px;">{{ icon('file-text', 19) }} Color-Coded Cram Sheets</h3>
-        <p class="paper-tagline">Every HIGH-priority threshold, penalty, due date, and mnemonic on one printable / Markdown-exportable sheet per paper.</p>
+        <h3 class="paper-title" style="display:flex;align-items:center;gap:8px;">{{ icon('file-text', 19) }} Threshold Cram Sheets</h3>
+        <p class="paper-tagline">Every HIGH-priority rupee cap, penalty, due date, and mnemonic on one printable / Markdown / CSV table per paper.</p>
       </div>
       <span class="chip">Open Sheets →</span>
     </a>
-    <a class="paper-card" href="/voice-notes" style="--paper-accent:#a78bfa;--paper-accent2:#f472b6;--paper-glow:rgba(167,139,250,0.28);--paper-badge:rgba(167,139,250,0.16);">
+    <a class="paper-card" href="/voice-notes" style="--paper-accent:#A78BFA;--paper-accent2:#60A5FA;--paper-glow:rgba(167,139,250,0.22);--paper-badge:rgba(167,139,250,0.14);">
       <div>
-        <span class="badge badge-paper">CLASSROOM TO DECK</span>
+        <span class="badge badge-paper">VOICE STUDIO</span>
         <h3 class="paper-title" style="display:flex;align-items:center;gap:8px;">{{ icon('mic', 19) }} Voice Notes Extractor</h3>
-        <p class="paper-tagline">Speak or paste rough lecture summaries; convert them straight into custom spaced-repetition cards inside your browser.</p>
+        <p class="paper-tagline">Speak or paste coaching class summaries and convert them into local spaced-repetition flashcards with Neerja &amp; Prabhat audio support.</p>
       </div>
-      <span class="chip">Extract Notes →</span>
+      <span class="chip">Open Studio →</span>
     </a>
-    <a class="paper-card" href="https://www.heyartha.com/exams/ca/intermediate" style="--paper-accent:#62e0cf;--paper-accent2:#f2b33d;--paper-glow:rgba(98,224,207,0.28);--paper-badge:rgba(98,224,207,0.16);">
-      <div>
-        <span class="badge badge-paper">HEYARTHA ECOSYSTEM</span>
-        <h3 class="paper-title" style="display:flex;align-items:center;gap:8px;">{{ icon('book-open', 19) }} Aptivya Timed MCQ Mocks</h3>
-        <p class="paper-tagline">Finished revising here? Test yourself on full 60-minute case-scenario MCQ papers with answer keys and tax tools on www.heyartha.com.</p>
-      </div>
-      <span class="chip chip-gold">Take Timed Mocks ↗</span>
-    </a>
+  </div>
+</section>
+
+<section class="section-block security-callout">
+  <div class="section-head">
+    <div>
+      <h2>3-Layer API &amp; Zero-Retention Protection</h2>
+      <p style="margin:4px 0 0;color:var(--text-dim);font-size:0.88rem;">Your optional Gemini API key and study answers never stay on our servers</p>
+    </div>
+    <a class="btn btn-sm" href="/security">{{ icon('shield-check', 15) }} Security Architecture →</a>
+  </div>
+  <div class="bento-grid tools-grid-3">
+    <div class="study-box box-bare">
+      <div class="box-label"><span class="box-label-inner">{{ icon('lock', 14) }} Layer 1 · Browser AES-256 Vault</span></div>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Keys are encrypted client-side with a non-extractable Web Crypto key in session storage (auto-wiped on tab close) or optional passcode PBKDF2.</p>
+    </div>
+    <div class="study-box box-analysis">
+      <div class="box-label"><span class="box-label-inner">{{ icon('shield-check', 14) }} Layer 2 · Header-Only Transit</span></div>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Sent solely via volatile <code>X-Gemini-Key</code> headers behind strict CSP, Origin/CSRF verification, URL-param rejection, and <code>no-store</code> responses.</p>
+    </div>
+    <div class="study-box box-limits">
+      <div class="box-label"><span class="box-label-inner">{{ icon('zap', 14) }} Layer 3 · Stateless Execution</span></div>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Ephemeral per-request AI clients are destroyed immediately after grading. Zero DB writes, zero key caching, and sliding-window rate limits.</p>
+    </div>
   </div>
 </section>
 
 <section class="section-block">
   <div class="section-head">
-    <h2>Frequently Asked Questions · CA Inter May 2027</h2>
+    <h2>Frequently Asked Questions</h2>
+    <a class="btn btn-sm" href="/about">Full Platform Guide →</a>
   </div>
   <div class="card-list">
     {% for fq in faqs %}

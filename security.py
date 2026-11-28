@@ -1,0 +1,382 @@
+"""
+security.py — Three-Layer API & Zero-Retention Protection Engine for ArthaRecall
+
+Layer 1 (Client Vault — paired with static/app.js):
+    Browser holds optional Gemini keys inside an AES-256-GCM encrypted vault
+    (non-extractable Web Crypto key + ephemeral sessionStorage, or PBKDF2 PIN),
+    never in plaintext localStorage or DOM inputs.
+
+Layer 2 (Transport, Origin & Gateway Shield):
+    - Header-only key transit (`X-Gemini-Key`); URL query keys rejected (400).
+    - Strict Origin / Referer / Sec-Fetch-Site / Content-Type CSRF guard.
+    - Hardened HTTP response headers (CSP, X-Frame-Options: DENY, CORP, COOP,
+      Permissions-Policy, no-store on AI/key endpoints, HSTS over HTTPS).
+    - Payload byte cap (32 KB) and strict Gemini key format validation.
+
+Layer 3 (Stateless Zero-Retention Runtime & Abuse Shield):
+    - No server disk/DB persistence of user answers, notes, or API keys.
+    - Ephemeral per-request Gemini client execution (never cached in RAM).
+    - Secret scrubbing on all errors/logs (`AIza...` / Bearer tokens masked).
+    - Thread-safe sliding-window rate limiting + bad-key brute-force cooldown.
+    - Audio singleflight lock to prevent TTS amplification DoS.
+"""
+
+from __future__ import annotations
+
+import ipaddress
+import re
+import threading
+import time
+from collections import deque
+from typing import Any, Deque, Dict, Iterable, Optional, Tuple
+from urllib.parse import urlparse
+
+from fastapi import HTTPException, Request, Response
+
+# Valid Google AI Studio / Gemini API keys start with AIza followed by URL-safe chars.
+GEMINI_KEY_RE = re.compile(r"^AIza[0-9A-Za-z_\-]{25,80}$")
+_SECRET_SCRUB_RE = re.compile(r"(AIza[0-9A-Za-z_\-]{8,}|Bearer\s+[A-Za-z0-9\-._~+/]+=*)", re.IGNORECASE)
+_CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+QUERY_KEY_PARAMS = frozenset({"api_key", "apikey", "key", "gemini_key", "token"})
+
+MAX_JSON_BODY_BYTES = 32 * 1024  # 32 KB ceiling for recall/voice JSON posts
+
+
+def scrub_secrets(text: Any) -> str:
+    """Redact any API keys or bearer tokens before logging or surfacing errors."""
+    raw = str(text or "")
+    return _SECRET_SCRUB_RE.sub("[REDACTED_KEY]", raw)
+
+
+def sanitize_text_input(text: str, max_len: int) -> str:
+    """Strip unsafe control bytes and bound length without altering legal text."""
+    cleaned = _CONTROL_CHARS_RE.sub(" ", str(text or "")).strip()
+    if len(cleaned) > max_len:
+        cleaned = cleaned[:max_len]
+    return cleaned
+
+
+def validate_gemini_api_key(raw_key: Optional[str]) -> str:
+    """Return stripped validated Gemini key or empty string if absent.
+
+    Raises HTTP 400 on malformed keys without echoing the key back.
+    """
+    if raw_key is None:
+        return ""
+    key = str(raw_key).strip()
+    if not key:
+        return ""
+    if any(ch.isspace() for ch in key) or not GEMINI_KEY_RE.match(key):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid Gemini API key format. Expected a Google AI Studio key starting with 'AIza'.",
+        )
+    return key
+
+
+def extract_client_ip(request: Request) -> str:
+    """Extract client IP safely, resisting leftmost X-Forwarded-For spoofing."""
+    cf_ip = (request.headers.get("cf-connecting-ip") or "").strip()
+    if cf_ip:
+        try:
+            ipaddress.ip_address(cf_ip)
+            return cf_ip
+        except ValueError:
+            pass
+
+    xff = request.headers.get("x-forwarded-for") or ""
+    if xff:
+        candidates = [p.strip() for p in xff.split(",") if p.strip()]
+        # Rightmost valid public/external IP appended by edge proxy is harder to spoof.
+        for candidate in reversed(candidates):
+            try:
+                ip_obj = ipaddress.ip_address(candidate)
+                if not ip_obj.is_private and not ip_obj.is_loopback:
+                    return candidate
+            except ValueError:
+                continue
+        if candidates:
+            return candidates[-1][:64]
+
+    if request.client and request.client.host:
+        return str(request.client.host)[:64]
+    return "unknown"
+
+
+def _origin_is_trusted(origin_val: str, request: Request, allowed_origins: Iterable[str]) -> bool:
+    origin_clean = origin_val.strip().rstrip("/")
+    if origin_clean in {o.rstrip("/") for o in allowed_origins}:
+        return True
+    try:
+        parsed = urlparse(origin_clean)
+    except Exception:
+        return False
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return False
+    req_host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").strip().lower()
+    if req_host and parsed.netloc.lower() == req_host:
+        return True
+    if parsed.hostname in ("localhost", "127.0.0.1"):
+        return True
+    return False
+
+
+def enforce_trusted_origin(request: Request, allowed_origins: Iterable[str]) -> None:
+    """Layer 2 origin & Fetch-Metadata CSRF check on state/compute POST endpoints."""
+    sec_fetch = (request.headers.get("sec-fetch-site") or "").strip().lower()
+    if sec_fetch == "cross-site":
+        raise HTTPException(status_code=403, detail="Cross-site API requests are blocked by Layer 2 Origin Shield.")
+
+    origin = request.headers.get("origin")
+    if origin:
+        if not _origin_is_trusted(origin, request, allowed_origins):
+            raise HTTPException(status_code=403, detail="Untrusted request origin blocked.")
+        return
+
+    referer = request.headers.get("referer")
+    if referer:
+        try:
+            p = urlparse(referer)
+            ref_origin = f"{p.scheme}://{p.netloc}" if p.scheme and p.netloc else ""
+        except Exception:
+            ref_origin = ""
+        if ref_origin and not _origin_is_trusted(ref_origin, request, allowed_origins):
+            raise HTTPException(status_code=403, detail="Untrusted referer origin blocked.")
+
+
+def check_query_key_leak(request: Request) -> None:
+    """Reject API keys passed in URL query strings so they never enter server/proxy logs."""
+    if not request.url.path.startswith("/api/"):
+        return
+    for param in request.query_params.keys():
+        if param.lower() in QUERY_KEY_PARAMS:
+            raise HTTPException(
+                status_code=400,
+                detail="Security Policy: Never pass API keys in URL query parameters. Use the X-Gemini-Key header.",
+            )
+
+
+async def enforce_body_size_limit(request: Request, max_bytes: int = MAX_JSON_BODY_BYTES) -> None:
+    """Reject oversized payloads before JSON parsing to block memory-exhaustion attacks."""
+    cl_header = request.headers.get("content-length")
+    if cl_header:
+        try:
+            if int(cl_header) > max_bytes:
+                raise HTTPException(status_code=413, detail="Request payload exceeds 32 KB security limit.")
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid Content-Length header.")
+
+
+# ---------------------------------------------------------------------------
+# Layer 3: Sliding-Window Rate Limiter & Bad-Key Brute-Force Shield
+# ---------------------------------------------------------------------------
+
+RATE_LIMITS: Dict[str, Tuple[int, int]] = {
+    "ai_compute": (20, 60),   # 20 requests / 60s per IP
+    "audio": (30, 60),        # 30 requests / 60s per IP
+    "search": (60, 60),       # 60 requests / 60s per IP
+}
+
+BAD_KEY_MAX_FAILS = 5
+BAD_KEY_WINDOW_SEC = 300
+BAD_KEY_COOLDOWN_SEC = 180
+
+
+class SlidingWindowRateLimiter:
+    """Thread-safe bounded sliding-window rate limiter & bad-key cooldown tracker."""
+
+    def __init__(self, max_keys: int = 10000) -> None:
+        self._max_keys = max_keys
+        self._lock = threading.Lock()
+        self._hits: Dict[str, Deque[float]] = {}
+        self._bad_key_fails: Dict[str, Deque[float]] = {}
+        self._cooldown_until: Dict[str, float] = {}
+
+    def reset(self) -> None:
+        with self._lock:
+            self._hits.clear()
+            self._bad_key_fails.clear()
+            self._cooldown_until.clear()
+
+    def _prune_map(self, store: Dict[str, Deque[float]], now: float, window: int) -> None:
+        if len(store) < self._max_keys:
+            return
+        stale = [k for k, dq in store.items() if not dq or (now - dq[-1]) > window]
+        for k in stale:
+            store.pop(k, None)
+        while len(store) >= self._max_keys:
+            store.pop(next(iter(store)))
+
+    def check_cooldown(self, ip: str) -> None:
+        now = time.monotonic()
+        with self._lock:
+            until = self._cooldown_until.get(ip, 0.0)
+            if until > now:
+                retry = max(1, int(until - now))
+                raise HTTPException(
+                    status_code=429,
+                    detail="Too many invalid API key attempts. Cooling down temporarily.",
+                    headers={"Retry-After": str(retry)},
+                )
+            elif ip in self._cooldown_until:
+                self._cooldown_until.pop(ip, None)
+
+    def record_bad_key(self, ip: str) -> None:
+        now = time.monotonic()
+        with self._lock:
+            self._prune_map(self._bad_key_fails, now, BAD_KEY_WINDOW_SEC)
+            dq = self._bad_key_fails.setdefault(ip, deque())
+            cutoff = now - BAD_KEY_WINDOW_SEC
+            while dq and dq[0] < cutoff:
+                dq.popleft()
+            dq.append(now)
+            if len(dq) >= BAD_KEY_MAX_FAILS:
+                self._cooldown_until[ip] = now + BAD_KEY_COOLDOWN_SEC
+                dq.clear()
+
+    def check(self, scope: str, ip: str) -> int:
+        """Record one hit for (scope, ip) and return remaining quota, or raise 429."""
+        limit, window = RATE_LIMITS.get(scope, (60, 60))
+        key = f"{scope}:{ip}"
+        now = time.monotonic()
+        with self._lock:
+            self._prune_map(self._hits, now, window)
+            dq = self._hits.setdefault(key, deque())
+            cutoff = now - window
+            while dq and dq[0] < cutoff:
+                dq.popleft()
+            if len(dq) >= limit:
+                retry = max(1, int(window - (now - dq[0])))
+                raise HTTPException(
+                    status_code=429,
+                    detail="Rate limit exceeded. Please pause briefly and try again.",
+                    headers={"Retry-After": str(retry), "X-RateLimit-Remaining": "0"},
+                )
+            dq.append(now)
+            return max(0, limit - len(dq))
+
+
+RATE_LIMITER = SlidingWindowRateLimiter()
+
+
+class AudioSingleflight:
+    """Deduplicate concurrent edge-TTS builds for the same cached audio key."""
+
+    def __init__(self, max_locks: int = 512) -> None:
+        self._guard = threading.Lock()
+        self._locks: Dict[str, threading.Lock] = {}
+        self._max_locks = max_locks
+
+    def lock_for(self, key: str) -> threading.Lock:
+        with self._guard:
+            lk = self._locks.get(key)
+            if lk is None:
+                if len(self._locks) >= self._max_locks:
+                    self._locks.pop(next(iter(self._locks)))
+                lk = threading.Lock()
+                self._locks[key] = lk
+            return lk
+
+
+AUDIO_FLIGHT = AudioSingleflight()
+
+
+# ---------------------------------------------------------------------------
+# Layer 2: Response Security Headers & CSP
+# ---------------------------------------------------------------------------
+
+_CSP_POLICY = (
+    "default-src 'self'; "
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src 'self' https://fonts.gstatic.com data:; "
+    "img-src 'self' data: https://www.google-analytics.com; "
+    "media-src 'self' blob:; "
+    "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.clarity.ms; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'; "
+    "frame-ancestors 'none'"
+)
+
+
+def apply_security_headers(request: Request, response: Response) -> None:
+    """Attach hardened security & caching headers across HTML and API routes."""
+    path = request.url.path
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault(
+        "Permissions-Policy",
+        "camera=(), geolocation=(), payment=(), usb=(), interest-cohort=(), microphone=(self)",
+    )
+    response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+    response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
+
+    if path.startswith("/api/"):
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        if (
+            path.startswith("/api/recall/evaluate")
+            or path.startswith("/api/voice/extract")
+            or path.startswith("/api/security/")
+        ):
+            response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
+            response.headers["Pragma"] = "no-cache"
+            response.headers["Expires"] = "0"
+    else:
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        if not path.startswith("/static/") and not path.startswith("/og/"):
+            response.headers.setdefault("Content-Security-Policy", _CSP_POLICY)
+
+    is_https = (
+        request.url.scheme == "https"
+        or (request.headers.get("x-forwarded-proto") or "").strip().lower() == "https"
+    )
+    if is_https:
+        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+
+    if path.startswith("/static/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=86400")
+    elif path in ("/sitemap.xml", "/robots.txt", "/llms.txt", "/llms-full.txt"):
+        response.headers.setdefault("Cache-Control", "public, max-age=3600")
+
+
+def get_security_posture() -> Dict[str, Any]:
+    """Non-sensitive summary of active 3-layer security controls for /api/security/status."""
+    return {
+        "status": "hardened",
+        "zero_user_data_retention": True,
+        "server_key_persistence": False,
+        "layers": [
+            {
+                "layer": 1,
+                "name": "Zero-Knowledge Browser Vault",
+                "controls": [
+                    "AES-256-GCM encrypted session vault (non-extractable Web Crypto key)",
+                    "Optional PBKDF2-SHA256 (150k iterations) device passcode mode",
+                    "Automatic purge of legacy plaintext localStorage keys",
+                    "Never repopulates plaintext API keys into DOM inputs",
+                ],
+            },
+            {
+                "layer": 2,
+                "name": "Transport, Origin & API Gateway Shield",
+                "controls": [
+                    "Header-only X-Gemini-Key transit (URL query keys rejected HTTP 400)",
+                    "Origin, Referer & Sec-Fetch-Site cross-site CSRF blocking",
+                    "Strict CSP, X-Frame-Options: DENY, Referrer-Policy: no-referrer on APIs",
+                    "Cache-Control: no-store on compute endpoints & 32 KB payload cap",
+                ],
+            },
+            {
+                "layer": 3,
+                "name": "Stateless Ephemeral Runtime & Abuse Shield",
+                "controls": [
+                    "Ephemeral per-request Gemini client (no server RAM caching of user keys)",
+                    "Zero database writes of student answers, voice dumps, or API keys",
+                    "Prompt-injection isolation delimiters & automatic key scrubbing on errors",
+                    "Sliding-window rate limits + invalid-key brute-force cooldown",
+                ],
+            },
+        ],
+    }

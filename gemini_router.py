@@ -207,26 +207,43 @@ _CACHE_MAX = 200
 _CACHE_LOCK = threading.Lock()
 
 _CLIENTS: Dict[str, Any] = {}
+_CLIENTS_MAX = 4
 _CLIENT_LOCK = threading.Lock()
 
 
-def get_client(api_key: str):
-    """Return a cached genai Client for this key.
+def _key_fingerprint(api_key: str) -> str:
+    return hashlib.sha256(api_key.encode("utf-8", "replace")).hexdigest()
 
-    The original code built a new ``genai.Client`` at all four call sites.
-    Clients are safe to reuse and reusing avoids re-doing connection setup on
-    every request.
+
+def get_client(api_key: str):
+    """Return a cached genai Client for local desktop sessions.
+
+    Keys are indexed by SHA-256 fingerprint (never raw key strings) and bounded
+    to avoid retaining secrets unnecessarily. Ephemeral web API requests must
+    use ``create_ephemeral_client`` instead.
     """
     if not api_key:
         raise ValueError("api_key is required")
+    fp = _key_fingerprint(api_key)
     with _CLIENT_LOCK:
-        client = _CLIENTS.get(api_key)
+        client = _CLIENTS.get(fp)
         if client is None:
             from google import genai
 
+            if len(_CLIENTS) >= _CLIENTS_MAX:
+                _CLIENTS.pop(next(iter(_CLIENTS)))
             client = genai.Client(api_key=api_key)
-            _CLIENTS[api_key] = client
+            _CLIENTS[fp] = client
         return client
+
+
+def create_ephemeral_client(api_key: str):
+    """Build a short-lived genai Client for one web request without caching."""
+    if not api_key:
+        raise ValueError("api_key is required")
+    from google import genai
+
+    return genai.Client(api_key=api_key)
 
 
 def _cache_key(task: str, model: str, prompt: str, audio_bytes: Optional[bytes]) -> str:
@@ -509,6 +526,10 @@ def get_token_ledger_summary() -> Dict[str, Any]:
     return summary
 
 
+def _scrub_key_text(msg: str) -> str:
+    return re.sub(r"(AIza[0-9A-Za-z_\-]{8,}|Bearer\s+[A-Za-z0-9\-._~+/]+=*)", "[REDACTED_KEY]", str(msg or ""), flags=re.IGNORECASE)
+
+
 def call(
     task: str,
     prompt: str,
@@ -522,12 +543,18 @@ def call(
     response_mime_type: Optional[str] = None,
     transcription_config: Optional[Dict[str, Any]] = None,
     use_cache: bool = True,
+    ephemeral: bool = False,
     extra_body: Optional[Dict[str, Any]] = None,
 ) -> str:
     """Run one task through the cheapest adequate model.
 
     Falls back down the chain on 404 / rate-limit / transient / connection errors,
     so a model or socket failure never takes the feature down.
+
+    When ``ephemeral=True`` (used by public web API requests):
+      * Builds a temporary per-request client that is never saved in ``_CLIENTS``.
+      * Bypasses ``_CACHE`` so user answers/notes never linger in shared RAM.
+      * Skips writing to SQLite ``ai_token_ledger`` so zero user activity persists.
     """
     spec = TASKS.get(task)
     if spec is None:
@@ -535,8 +562,13 @@ def call(
     if not api_key and client is None:
         raise GeminiError("no API key and no client")
 
+    ephemeral_client = False
     if client is None:
-        client = get_client(api_key)
+        if ephemeral:
+            client = create_ephemeral_client(api_key)
+            ephemeral_client = True
+        else:
+            client = get_client(api_key)
     last_err: Optional[Exception] = None
 
     # Determine candidate models for this request
@@ -553,105 +585,117 @@ def call(
             models_to_try.remove(MODEL_FLASH)
             models_to_try.insert(0, MODEL_FLASH)
 
-    for model in models_to_try:
-        body, _ = _build_body(spec, prompt, audio_bytes, audio_mime_type)
+    try:
+        for model in models_to_try:
+            body, _ = _build_body(spec, prompt, audio_bytes, audio_mime_type)
 
-        if max_output_tokens:
-            body["generation_config"]["max_output_tokens"] = max_output_tokens
-        if thinking_level:
-            body["generation_config"]["thinking_level"] = thinking_level
-        if response_mime_type:
-            body["response_mime_type"] = response_mime_type
-        if transcription_config:
-            body["generation_config"]["transcription_config"] = transcription_config
-        if extra_body:
-            body.update(extra_body)
+            if max_output_tokens:
+                body["generation_config"]["max_output_tokens"] = max_output_tokens
+            if thinking_level:
+                body["generation_config"]["thinking_level"] = thinking_level
+            if response_mime_type:
+                body["response_mime_type"] = response_mime_type
+            if transcription_config:
+                body["generation_config"]["transcription_config"] = transcription_config
+            if extra_body:
+                body.update(extra_body)
 
-        cache_key = None
-        if spec.cacheable and use_cache:
-            cache_key = _cache_key(task, model, prompt, audio_bytes)
-            hit = _cache_get(cache_key)
-            if hit is not None:
-                with _USAGE_LOCK:
-                    USAGE.cache_hits += 1
-                return hit
+            cache_key = None
+            if not ephemeral and spec.cacheable and use_cache:
+                cache_key = _cache_key(task, model, prompt, audio_bytes)
+                hit = _cache_get(cache_key)
+                if hit is not None:
+                    with _USAGE_LOCK:
+                        USAGE.cache_hits += 1
+                    return hit
 
-        try:
-            # If audio_bytes is present, standard generate_content with Part.from_bytes
-            # streams binary reliably without base64 JSON payload bloat or socket drops
-            if audio_bytes:
-                try:
-                    from google.genai import types
-                    cfg_kwargs: Dict[str, Any] = {}
-                    if spec.json_mode or response_mime_type == "application/json":
-                        cfg_kwargs["response_mime_type"] = "application/json"
-                    if spec.temperature is not None:
-                        cfg_kwargs["temperature"] = spec.temperature
-                    if spec.system_instruction:
-                        cfg_kwargs["system_instruction"] = spec.system_instruction
-                    if max_output_tokens:
-                        cfg_kwargs["max_output_tokens"] = max_output_tokens
+            try:
+                # If audio_bytes is present, standard generate_content with Part.from_bytes
+                # streams binary reliably without base64 JSON payload bloat or socket drops
+                if audio_bytes:
+                    try:
+                        from google.genai import types
+                        cfg_kwargs: Dict[str, Any] = {}
+                        if spec.json_mode or response_mime_type == "application/json":
+                            cfg_kwargs["response_mime_type"] = "application/json"
+                        if spec.temperature is not None:
+                            cfg_kwargs["temperature"] = spec.temperature
+                        if spec.system_instruction:
+                            cfg_kwargs["system_instruction"] = spec.system_instruction
+                        if max_output_tokens:
+                            cfg_kwargs["max_output_tokens"] = max_output_tokens
 
-                    gen_cfg = types.GenerateContentConfig(**cfg_kwargs) if cfg_kwargs else None
-                    resp = client.models.generate_content(
-                        model=model,
-                        contents=[
-                            types.Part.from_bytes(data=audio_bytes, mime_type=audio_mime_type),
-                            prompt
-                        ],
-                        config=gen_cfg,
-                    )
-                    text = resp.text or ""
-                except Exception as inner_audio_err:
-                    # Fallback to interactions API if models.generate_content failed
-                    resp = client.interactions.create(model=model, **body)
-                    text = extract_text(resp)
-            else:
-                try:
-                    resp = client.interactions.create(model=model, **body)
-                    text = extract_text(resp)
-                except Exception:
-                    # Fallback to models.generate_content if interactions API failed
-                    from google.genai import types
-                    cfg_kwargs = {}
-                    if spec.json_mode or response_mime_type == "application/json":
-                        cfg_kwargs["response_mime_type"] = "application/json"
-                    if spec.temperature is not None:
-                        cfg_kwargs["temperature"] = spec.temperature
-                    if spec.system_instruction:
-                        cfg_kwargs["system_instruction"] = spec.system_instruction
-                    gen_cfg = types.GenerateContentConfig(**cfg_kwargs) if cfg_kwargs else None
-                    resp = client.models.generate_content(
-                        model=model,
-                        contents=prompt,
-                        config=gen_cfg,
-                    )
-                    text = resp.text or ""
+                        gen_cfg = types.GenerateContentConfig(**cfg_kwargs) if cfg_kwargs else None
+                        resp = client.models.generate_content(
+                            model=model,
+                            contents=[
+                                types.Part.from_bytes(data=audio_bytes, mime_type=audio_mime_type),
+                                prompt
+                            ],
+                            config=gen_cfg,
+                        )
+                        text = resp.text or ""
+                    except Exception:
+                        # Fallback to interactions API if models.generate_content failed
+                        resp = client.interactions.create(model=model, **body)
+                        text = extract_text(resp)
+                else:
+                    try:
+                        resp = client.interactions.create(model=model, **body)
+                        text = extract_text(resp)
+                    except Exception:
+                        # Fallback to models.generate_content if interactions API failed
+                        from google.genai import types
+                        cfg_kwargs = {}
+                        if spec.json_mode or response_mime_type == "application/json":
+                            cfg_kwargs["response_mime_type"] = "application/json"
+                        if spec.temperature is not None:
+                            cfg_kwargs["temperature"] = spec.temperature
+                        if spec.system_instruction:
+                            cfg_kwargs["system_instruction"] = spec.system_instruction
+                        gen_cfg = types.GenerateContentConfig(**cfg_kwargs) if cfg_kwargs else None
+                        resp = client.models.generate_content(
+                            model=model,
+                            contents=prompt,
+                            config=gen_cfg,
+                        )
+                        text = resp.text or ""
 
-            if not text:
-                raise GeminiError(f"{model} returned no text")
-            _record_usage(task, model, resp)
-            if cache_key:
-                _cache_put(cache_key, text)
-            return text
-        except Exception as exc:  # noqa: BLE001 - fallback chain is the point
-            last_err = exc
-            msg = str(exc).lower()
-            # If the API key is completely invalid, stopping early is appropriate
-            unrecoverable = any(
-                token in msg
-                for token in ("api_key_invalid", "api key not valid", "unauthenticated", "permission_denied")
-            )
-            if unrecoverable:
-                break
-            # For network/socket resets (WinError 10054), backoff slightly and continue fallback chain
-            if any(token in msg for token in ("10054", "connection", "reset", "disconnected", "timeout")):
-                time.sleep(0.5)
-            continue
+                if not text:
+                    raise GeminiError(f"{model} returned no text")
+                if not ephemeral:
+                    _record_usage(task, model, resp)
+                if cache_key and not ephemeral:
+                    _cache_put(cache_key, text)
+                return text
+            except Exception as exc:  # noqa: BLE001 - fallback chain is the point
+                last_err = exc
+                msg = str(exc).lower()
+                # If the API key is completely invalid, stopping early is appropriate
+                unrecoverable = any(
+                    token in msg
+                    for token in ("api_key_invalid", "api key not valid", "unauthenticated", "permission_denied")
+                )
+                if unrecoverable:
+                    break
+                # For network/socket resets (WinError 10054), backoff slightly and continue fallback chain
+                if any(token in msg for token in ("10054", "connection", "reset", "disconnected", "timeout")):
+                    time.sleep(0.5)
+                continue
+    finally:
+        if ephemeral_client:
+            try:
+                close_fn = getattr(client, "close", None)
+                if callable(close_fn):
+                    close_fn()
+            except Exception:
+                pass
+            client = None
 
     with _USAGE_LOCK:
         USAGE.failures += 1
-    raise GeminiError(f"all models failed for task {task!r}: {last_err}") from last_err
+    safe_err = _scrub_key_text(last_err)
+    raise GeminiError(f"all models failed for task {task!r}: {safe_err}")
 
 
 def call_json(

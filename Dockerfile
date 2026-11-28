@@ -16,6 +16,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application source and database
 COPY . .
 
+# Enforce zero-disk key isolation & stateless web runtime
+ENV ARTHARECALL_SHARED_DEPLOY=1
+
 # Expose default port (cloud hosts like Render/Railway override via $PORT)
 EXPOSE 8501
 

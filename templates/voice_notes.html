@@ -3,17 +3,17 @@
 {% block content %}
 <div class="breadcrumb"><a href="/">Vault</a> <span>/</span> <span>Voice Notes Extractor</span></div>
 
-<section class="study-header" style="--paper-accent:#a78bfa;--paper-accent2:#f472b6;--paper-glow:rgba(167,139,250,0.28);">
-  <span class="badge badge-paper">CLASSROOM TO BROWSER DECK</span>
+<section class="study-header" style="--paper-accent:#a78bfa;--paper-accent2:#60a5fa;--paper-glow:rgba(167,139,250,0.22);">
+  <span class="badge badge-paper">CLASSROOM TO BROWSER DECK · ZERO SERVER RETENTION</span>
   <h1 class="study-title">{{ icon('mic', 24) }} Lecture Voice &amp; Brain-Dump Extractor</h1>
   <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">
-    Dictate or paste rough coaching notes after class. ArthaRecall structures them into flashcards (using your Gemini key if configured, or our fast deterministic extractor) and saves them straight into your browser deck.
+    Dictate or paste rough coaching notes after class. ArthaRecall structures them into flashcards (using your encrypted Gemini key via volatile <code>X-Gemini-Key</code> header if set, or our instant deterministic extractor) and saves them strictly inside your browser.
   </p>
 </section>
 
 <section class="section-block arena-card">
   <label for="voice-dump-text" style="display:block;font-weight:700;margin-bottom:8px;">Speak or Paste Lecture Summary</label>
-  <textarea id="voice-dump-text" class="textarea-box" placeholder="Example: Sec 194C contractor TDS 1% for Individual/HUF and 2% for others, threshold ₹30,000 single or ₹1,00,000 aggregate per year..."></textarea>
+  <textarea id="voice-dump-text" data-clarity-mask="true" class="textarea-box" placeholder="Example: Sec 194C contractor TDS 1% for Individual/HUF and 2% for others, threshold ₹30,000 single or ₹1,00,000 aggregate per year..."></textarea>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
     <button id="voice-extract-btn" class="btn btn-primary" type="button">{{ icon('sparkles', 16) }} Extract Recall Cards</button>
     <button id="voice-mic-btn" class="btn btn-violet" type="button">{{ icon('mic', 16) }} <span>Start Voice Dictation</span></button>
@@ -85,11 +85,16 @@ document.addEventListener('DOMContentLoaded', () => {
     extractBtn.disabled = true;
     statusEl.textContent = 'Structuring flashcards...';
     try {
+      const apiKey = await ArthaApp.getApiKey();
+      const headers = { 'Content-Type': 'application/json', 'X-Artha-Guard': '1' };
+      if (apiKey) headers['X-Gemini-Key'] = apiKey;
+
       const res = await fetch('/api/voice/extract', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: raw, api_key: ArthaApp.getApiKey() || null })
+        headers,
+        body: JSON.stringify({ text: raw })
       });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       const cards = data.cards || [];
       ArthaApp.addCustomCards(cards);
@@ -97,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
       txt.value = '';
       renderCustomList();
     } catch (e) {
-      statusEl.textContent = 'Extraction error. Please try again.';
+      statusEl.textContent = 'Extraction error. Please check your note length or key and try again.';
     }
     extractBtn.disabled = false;
   });

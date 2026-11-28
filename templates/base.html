@@ -6,17 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ meta_description }}">
-  <meta name="theme-color" content="#060c0d">
+  <meta name="theme-color" content="#0b1120">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
   <link rel="apple-touch-icon" href="/static/icon.svg">
   <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ArthaRecall CA Inter · HeyArtha">
+  <meta property="og:site_name" content="ArthaRecall CA Inter">
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:url" content="{{ canonical_url }}">
@@ -26,10 +27,10 @@
   <meta name="twitter:description" content="{{ meta_description }}">
   <meta name="twitter:image" content="{{ og_image or 'https://cainter.heyartha.com/static/og-image.svg' }}">
 
-  <!-- Shared HeyArtha Typography (Fraunces + Inter + JetBrains Mono, display=swap) -->
+  <!-- Distinct ArthaRecall Typography (Space Grotesk + Plus Jakarta Sans + JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css">
 
   {% if paper_meta %}
@@ -50,35 +51,22 @@
   {% endif %}
 </head>
 <body>
-  <!-- Ecosystem Context Strip connecting HeyArtha Hub & CA Inter Surfaces -->
-  <div class="eco-bar no-print" role="navigation" aria-label="HeyArtha Ecosystem Switcher">
-    <div class="container eco-bar-inner">
-      <a class="eco-pill" href="https://www.heyartha.com">HeyArtha Hub ↗</a>
-      <a class="eco-pill eco-pill-active" href="/">CA Inter Vault (May '27)</a>
-      <a class="eco-pill" href="https://www.heyartha.com/exams/ca/intermediate">Timed MCQ Series ↗</a>
-      <a class="eco-pill" href="https://www.heyartha.com/tools/tax">IT Act 2025 Calculators ↗</a>
-      <a class="eco-pill" href="https://www.heyartha.com/brief/exams">ICAI Exam Brief ↗</a>
-    </div>
-  </div>
-
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/">
-        <img src="/static/icon.svg" alt="HeyArtha Logo" width="36" height="36" class="brand-logo-svg">
+        <img src="/static/icon.svg" alt="ArthaRecall CA Inter Logo" width="36" height="36" class="brand-logo-svg">
         <span class="brand-text">
-          <span class="brand-title">ArthaRecall CA Inter</span>
-          <span class="brand-sub">HeyArtha · May 2027 Vault</span>
+          <span class="brand-title">ArthaRecall</span>
+          <span class="brand-sub">CA Inter · May 2027</span>
         </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="/" class="{% if active_nav == 'home' %}active{% endif %}">Vault</a>
-        <a href="/syllabus" class="{% if active_nav == 'syllabus' %}active{% endif %}">All 6 Papers</a>
+        <a href="/syllabus" class="{% if active_nav == 'syllabus' %}active{% endif %}">Syllabus</a>
         <a href="/amendments-may-2027" class="{% if active_nav == 'amendments' %}active{% endif %}">May '27 Updates</a>
         <a href="/recall" class="{% if active_nav == 'recall' %}active{% endif %}">Recall Arena</a>
         <a href="/revision-sheets" class="{% if active_nav == 'sheets' %}active{% endif %}">Cram Sheets</a>
-        <a href="/voice-notes" class="{% if active_nav == 'voice' %}active{% endif %}">Voice Notes</a>
-        <a href="https://www.heyartha.com/exams/ca/intermediate" title="Timed CA Inter Mock Tests on HeyArtha">Mock MCQs ↗</a>
+        <a href="/about" class="{% if active_nav == 'about' %}active{% endif %}">About</a>
       </nav>
 
       <div class="topbar-actions">
@@ -88,14 +76,14 @@
         </button>
         <span class="icon-btn streak-pill" title="Active Recall Streak &amp; XP">
           {{ icon('flame', 15) }}
-          <span id="hdr-streak">0</span> · <span id="hdr-xp">0</span>XP
+          <span id="hdr-streak">0</span> · <span id="hdr-xp">0</span>
         </span>
         <button id="theme-toggle-btn" class="icon-btn" type="button" onclick="ArthaApp.toggleTheme()" aria-label="Toggle Light/Dark mode">
           <span class="ico-sun">{{ icon('sun', 17) }}</span>
           <span class="ico-moon">{{ icon('moon', 17) }}</span>
         </button>
-        <button class="icon-btn" type="button" onclick="ArthaApp.openSettingsModal()" aria-label="Voice, Backup &amp; Gemini API Settings">
-          {{ icon('sliders', 17) }}
+        <button class="icon-btn" type="button" onclick="ArthaApp.openSettingsModal()" aria-label="Encrypted Key Vault, Voice &amp; Backup Settings" title="Encrypted Vault &amp; Voice Settings">
+          {{ icon('shield-check', 17) }}
         </button>
       </div>
     </div>
@@ -107,90 +95,79 @@
 
   <footer class="site-footer container">
     <div class="footer-shell">
-      <!-- Brand Identity & Honest Independence Header Card -->
-      <div class="footer-brand-card">
-        <div class="footer-brand-row">
-          <img src="/static/icon.svg" alt="HeyArtha Emblem" width="38" height="38" class="brand-logo-svg">
+      <div class="footer-brand-row" style="justify-content:space-between;flex-wrap:wrap;gap:14px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="/static/icon.svg" alt="ArthaRecall Mark" width="38" height="38" class="brand-logo-svg">
           <div>
-            <strong class="footer-brand-name">HeyArtha × ArthaRecall CA Inter (May 2027)</strong>
-            <div class="footer-brand-slogan">Money decisions &amp; exam mastery, with the working shown.</div>
+            <strong class="footer-brand-name">ArthaRecall — CA Intermediate May 2027</strong>
+            <div class="footer-brand-slogan">Voice-first active recall &amp; statutory memory vault. Zero user data stored.</div>
           </div>
         </div>
-        <p class="footer-brand-bio">
-          Built independently by <strong>Shivam Kushwaha</strong> (<a href="https://www.heyartha.com/ca-inter" class="link-teal">HeyArtha Ecosystem</a>) for rapid statutory recall across all 6 ICAI CA Intermediate papers — featuring the Income-tax Act, 2025 &amp; Finance Act, 2026 amendments.
-        </p>
-        <div class="footer-disclaimer-box">
-          <strong>Educational Study Aid Notice:</strong> Compiled from public Bare Acts and ICAI BoS materials. <strong>Not reviewed by a practicing Chartered Accountant and not affiliated with or endorsed by ICAI.</strong>
-        </div>
+        <a class="chip" href="/security">{{ icon('shield-check', 14) }} 3-Layer Security Verified</a>
       </div>
 
-      <!-- 4 Responsive Collapsible Accordions on Mobile (<768px), 4-Col Desktop Grid -->
       <div class="footer-grid">
-        <details class="footer-col-group">
-          <summary class="footer-summary">
-            <span>HeyArtha Ecosystem</span>
-            <span class="footer-caret" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
-          </summary>
-          <div class="footer-links">
-            <a href="https://www.heyartha.com/ca-inter">CA Inter Ecosystem Hub ↗</a>
-            <a href="https://www.heyartha.com/exams/ca/intermediate">Timed MCQ Mocks (Aptivya) ↗</a>
-            <a href="https://www.heyartha.com/brief/exams">ICAI Exam Brief ↗</a>
-            <a href="https://www.heyartha.com/tools/tax">Income Tax Calculators ↗</a>
-            <a href="https://www.heyartha.com/blog?category=CA%20Talks">CA Talks &amp; Strategy ↗</a>
-          </div>
-        </details>
-
         <details class="footer-col-group">
           <summary class="footer-summary">
             <span>Study Vault</span>
             <span class="footer-caret" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
           </summary>
           <div class="footer-links">
-            <a href="/syllabus">Complete May 2027 Syllabus</a>
-            <a href="/amendments-may-2027">May 2027 Amendments Tracker</a>
-            <a href="/recall">Grill Master Active Recall</a>
-            <a href="/revision-sheets">Exam-Eve Cram Sheets</a>
-            <a href="/voice-notes">Lecture Voice Extractor</a>
+            <a href="/">Vault Home</a>
+            <a href="/syllabus">All 6 Papers (May 2027)</a>
+            <a href="/amendments-may-2027">May 2027 Amendments</a>
+            <a href="/search">Statutory Section Search</a>
           </div>
         </details>
 
         <details class="footer-col-group">
           <summary class="footer-summary">
-            <span>Trust &amp; Sources</span>
+            <span>Recall &amp; Voice</span>
             <span class="footer-caret" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
           </summary>
           <div class="footer-links">
-            <a href="/about">About ArthaRecall</a>
-            <a href="/methodology">Recall &amp; Grading Methodology</a>
+            <a href="/recall">Grill Master Recall Arena</a>
+            <a href="/revision-sheets">Exam-Eve Cram Sheets</a>
+            <a href="/voice-notes">Voice Notes Extractor</a>
+            <a href="/methodology">Recall &amp; Voice Methodology</a>
+          </div>
+        </details>
+
+        <details class="footer-col-group">
+          <summary class="footer-summary">
+            <span>Platform &amp; Trust</span>
+            <span class="footer-caret" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
+          </summary>
+          <div class="footer-links">
+            <a href="/about">About ArthaRecall &amp; Founder</a>
+            <a href="/security">3-Layer API Security</a>
             <a href="/sources">Primary Statutory Sources</a>
             <a href="/editorial-standards">Editorial Standards</a>
-            <a href="/changelog">May 2027 Changelog</a>
           </div>
         </details>
 
         <details class="footer-col-group">
           <summary class="footer-summary">
-            <span>Legal &amp; Support</span>
+            <span>Policies &amp; Index</span>
             <span class="footer-caret" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
           </summary>
           <div class="footer-links">
-            <a href="/privacy">Privacy Policy</a>
-            <a href="/terms">Terms &amp; Conditions</a>
-            <a href="/contact">Contact &amp; Grievance</a>
-            <a href="/sitemap.xml">XML Sitemap</a>
-            <a href="/llms.txt">llms.txt</a>
+            <a href="/changelog">May 2027 Changelog</a>
+            <a href="/privacy">Zero-Retention Privacy</a>
+            <a href="/terms">Terms &amp; Contact</a>
+            <a href="/llms.txt">AI Index (llms.txt)</a>
           </div>
         </details>
       </div>
 
       <div class="footer-bottom-strip">
-        <span>Zero-login PWA · Local-first study state</span>
-        <button class="footer-util-btn" type="button" onclick="ArthaApp.openSettingsModal()">Backup / Restore Study Data</button>
+        <span>Independent educational aid by Shivam Kushwaha · Part of <a href="https://www.heyartha.com" class="link-teal">HeyArtha</a> · Not affiliated with ICAI.</span>
+        <button class="footer-util-btn" type="button" onclick="ArthaApp.openSettingsModal()">Vault &amp; Study Backup</button>
       </div>
     </div>
   </footer>
 
-  <!-- Global Sticky Audio Player Dock (Neerja & Prabhat Only) -->
+  <!-- Global Sticky Audio Player Dock (Neerja & Prabhat Indian Voices) -->
   <div id="audio-dock" class="audio-dock no-print" role="region" aria-label="Audio Lecture Player">
     <div class="audio-dock-top">
       <div id="audio-dock-title" class="audio-title">
@@ -215,16 +192,16 @@
     </div>
   </div>
 
-  <!-- Mobile Bottom Nav Bar (48px+ ergonomic tap targets) -->
+  <!-- Mobile Bottom Nav Bar -->
   <nav class="bottom-nav no-print" aria-label="Mobile Navigation">
-    <a class="bnav-item {% if active_nav == 'home' %}active{% endif %}" href="/"><span class="bnav-ico">{{ icon('home', 19) }}</span><span>Vault</span></a>
+    <a class="bnav-item {% if active_nav == 'home' %}active{% endif %}" href="/"><span class="bnav-ico">{{ icon('home', 19) }}</span><span>Home</span></a>
     <a class="bnav-item {% if active_nav == 'syllabus' %}active{% endif %}" href="/syllabus"><span class="bnav-ico">{{ icon('layers', 19) }}</span><span>Papers</span></a>
     <a class="bnav-item {% if active_nav == 'recall' %}active{% endif %}" href="/recall"><span class="bnav-ico">{{ icon('zap', 19) }}</span><span>Recall</span></a>
     <a class="bnav-item {% if active_nav == 'amendments' %}active{% endif %}" href="/amendments-may-2027"><span class="bnav-ico">{{ icon('sparkles', 19) }}</span><span>May '27</span></a>
     <button class="bnav-item {% if active_nav in ('search','sheets','voice') %}active{% endif %}" type="button" onclick="ArthaApp.openSearchModal()"><span class="bnav-ico">{{ icon('search', 19) }}</span><span>Search</span></button>
   </nav>
 
-  <!-- Quick Command Search Modal (Ctrl+K / Mobile Search) -->
+  <!-- Quick Command Search Modal (Ctrl+K) -->
   <div id="cmd-search-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="cmd-search-heading">
     <div class="modal-panel cmd-search-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -248,59 +225,87 @@
     </div>
   </div>
 
-  <!-- Browser-Local Settings, Optional Gemini Key & JSON Study Backup Modal -->
-  <div id="settings-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+  <!-- Layer-1 Encrypted Key Vault, Voice & Local JSON Backup Modal -->
+  <div id="settings-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="settings-heading" data-clarity-mask="true">
     <div class="modal-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 id="settings-heading" style="margin:0;">Study Preferences &amp; Data Portability</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="settings-heading" style="margin:0;display:flex;align-items:center;gap:8px;">{{ icon('shield-check', 18) }} Encrypted Key Vault &amp; Preferences</h3>
         <button class="btn btn-sm" type="button" aria-label="Close Settings" onclick="ArthaApp.closeSettingsModal()">{{ icon('x', 15) }}</button>
       </div>
-      <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0;">
-        Zero-login privacy: Your Leitner progress, bookmarks, custom flashcards, and optional Gemini API key stay strictly in <strong>your browser's localStorage</strong> — never stored on our server.
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0;">
+        <strong>Zero Server Data Saved:</strong> Your Leitner progress stays strictly in your browser. Optional Gemini API keys are AES-256-GCM encrypted in-browser, transmitted ephemerally via <code>X-Gemini-Key</code> header, and never written to server storage. <a href="/security" class="link-teal">See 3-Layer Security →</a>
       </p>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+        <span id="vault-status-badge" class="vault-pill vault-off">No API Key Stored · Free Deterministic Mode</span>
+        <button id="vault-wipe-btn" class="btn btn-sm" type="button" style="display:none;border-color:rgba(251,113,133,0.45);color:#fda4af;" onclick="ArthaApp.wipeApiKey()">Wipe Key</button>
+      </div>
+
+      <div id="vault-unlock-row" style="display:none;gap:8px;align-items:center;margin-bottom:12px;" data-clarity-mask="true">
+        <input id="settings-unlock-pin" type="password" autocomplete="off" class="search-box" style="padding:8px 12px;flex:1;" placeholder="Enter vault passcode to unlock key for this session">
+        <button class="btn btn-primary btn-sm" type="button" onclick="ArthaApp.unlockPinVault()">Unlock</button>
+      </div>
+
       <div style="display:flex;flex-direction:column;gap:12px;">
-        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.86rem;font-weight:700;">
-          Preferred Indian Voice Actor
-          <select id="settings-voice" class="btn" style="justify-content:flex-start;">
-            <option value="neerja">Neerja (en-IN-NeerjaNeural — Clear Legal Dictation)</option>
-            <option value="prabhat">Prabhat (en-IN-PrabhatNeural — Crisp Deep Tutor)</option>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.85rem;font-weight:700;">
+          Optional Gemini API Key (Optional — Free Deterministic Grading Always Works)
+          <input id="settings-gemini-key" type="password" autocomplete="off" spellcheck="false" data-clarity-mask="true" class="search-box" style="padding:10px 12px;" placeholder="Paste new AIza... key (kept masked, never re-displayed)">
+        </label>
+
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.85rem;font-weight:700;">
+          Browser Vault Protection Mode
+          <select id="settings-vault-mode" class="btn" style="justify-content:flex-start;">
+            <option value="session">Session AES-256 Vault (Auto-Wipes on Tab Close — Recommended)</option>
+            <option value="pin">Passcode-Encrypted Device Vault (PBKDF2 + AES-256-GCM)</option>
           </select>
         </label>
-        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.86rem;font-weight:700;">
-          Audio Playback Speed
-          <select id="settings-speed" class="btn" style="justify-content:flex-start;">
-            <option value="0.9">0.9x (Detailed)</option>
-            <option value="1.0">1.0x (Standard)</option>
-            <option value="1.15">1.15x (Revision)</option>
-            <option value="1.3">1.3x (Fast Cram)</option>
-          </select>
-        </label>
-        <label style="display:flex;flex-direction:column;gap:5px;font-size:0.86rem;font-weight:700;">
-          Optional Gemini API Key (for AI Viva Grading &amp; Voice Extraction)
-          <input id="settings-gemini-key" type="password" class="search-box" style="padding:10px 12px;" placeholder="AIza... (optional — deterministic grading works without key)">
-        </label>
+
+        <div id="settings-pin-wrap" style="display:none;flex-direction:column;gap:5px;font-size:0.85rem;font-weight:700;">
+          <span>Create Device Vault Passcode (min 4 characters)</span>
+          <input id="settings-vault-pin" type="password" autocomplete="new-password" data-clarity-mask="true" class="search-box" style="padding:10px 12px;" placeholder="Passcode to encrypt key in browser">
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:10px;">
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:0.84rem;font-weight:700;">
+            Indian Voice Actor
+            <select id="settings-voice" class="btn btn-sm" style="justify-content:flex-start;">
+              <option value="neerja">Neerja (en-IN)</option>
+              <option value="prabhat">Prabhat (en-IN)</option>
+            </select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:0.84rem;font-weight:700;">
+            Playback Speed
+            <select id="settings-speed" class="btn btn-sm" style="justify-content:flex-start;">
+              <option value="0.9">0.9x</option>
+              <option value="1.0">1.0x</option>
+              <option value="1.15">1.15x</option>
+              <option value="1.3">1.3x</option>
+            </select>
+          </label>
+        </div>
+
         <div style="display:flex;gap:10px;align-items:center;">
-          <button class="btn btn-primary" type="button" onclick="ArthaApp.saveSettings()">Save Preferences</button>
-          <span id="settings-toast" style="font-size:0.82rem;color:#62e0cf;font-weight:700;"></span>
+          <button class="btn btn-primary" type="button" onclick="ArthaApp.saveSettings()">Save &amp; Encrypt</button>
+          <span id="settings-toast" style="font-size:0.82rem;color:var(--p-cyan);font-weight:700;"></span>
         </div>
 
         <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;">
         <div>
-          <strong style="font-size:0.88rem;display:block;margin-bottom:6px;">Local Backup &amp; Restore (Switch Devices Safely)</strong>
+          <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">Local Study Progress Backup (Excludes Keys)</strong>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <button class="btn btn-sm" type="button" onclick="ArthaApp.exportBackup()">{{ icon('download', 14) }} Export Progress JSON</button>
+            <button class="btn btn-sm" type="button" onclick="ArthaApp.exportBackup()">{{ icon('download', 14) }} Export JSON</button>
             <label class="btn btn-sm" style="cursor:pointer;">
               {{ icon('upload', 14) }} Restore JSON
               <input type="file" accept="application/json,.json" hidden onchange="ArthaApp.importBackup(this)">
             </label>
-            <span id="backup-status" style="font-size:0.8rem;color:#62e0cf;font-weight:600;"></span>
+            <span id="backup-status" style="font-size:0.8rem;color:var(--p-cyan);font-weight:600;"></span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Idle-Deferred Unified Telemetry (GA4 Cross-Domain + Clarity, Production Only) -->
+  <!-- Idle-Deferred Telemetry (Production Only; sensitive inputs masked) -->
   <script>
     (function () {
       var h = window.location.hostname || '';
@@ -312,7 +317,6 @@
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
         window.gtag('js', new Date());
-        window.gtag('set', 'linker', { domains: ['heyartha.com', 'www.heyartha.com', 'cainter.heyartha.com'] });
         window.gtag('config', 'G-52X7NYDZ9C');
         var gs = document.createElement('script');
         gs.async = true;

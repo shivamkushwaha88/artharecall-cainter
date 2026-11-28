@@ -21,8 +21,6 @@
     <a class="btn btn-paper" href="/recall?paper={{ paper.code }}">{{ icon('zap', 16) }} Practice {{ paper.short }} Recall</a>
     <a class="btn" href="/revision-sheets?paper={{ paper.code }}">{{ icon('file-text', 16) }} Exam-Eve Cram Sheet</a>
     <a class="btn" href="/search?paper={{ paper.code }}">{{ icon('search', 16) }} Search inside {{ paper.short }}</a>
-    {% if paper.main_exam_url %}<a class="btn btn-amber" href="{{ paper.main_exam_url }}">{{ icon('book-open', 16) }} Timed MCQ Mocks ↗</a>{% endif %}
-    {% if paper.main_tool_url %}<a class="btn" href="{{ paper.main_tool_url }}">{{ icon('calculator', 16) }} {{ paper.main_tool_label }} ↗</a>{% endif %}
   </div>
 </section>
 

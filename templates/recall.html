@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('flip-next-btn').onclick = () => { idx++; renderCard(); };
     } else {
       stage.innerHTML = headerHTML + `
-        <textarea id="arena-answer-input" class="textarea-box" placeholder="Type section/SA citation, exact rupee/day limits, and legal conclusion... (or tap Speak)"></textarea>
+        <textarea id="arena-answer-input" data-clarity-mask="true" class="textarea-box" placeholder="Type section/SA citation, exact rupee/day limits, and legal conclusion... (or tap Speak)"></textarea>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
           <button id="arena-submit-btn" class="btn btn-primary" type="button">${ICO.check} Grade My Answer</button>
           <button id="arena-mic-btn" class="btn btn-violet btn-sm" type="button">${ICO.mic} <span>Speak Answer</span></button>

@@ -25,7 +25,6 @@
     </button>
     <button id="blind-recall-btn" class="btn" type="button" data-blind-toggle="1">{{ icon('eye-off', 16) }} <span>Blind Recall Mode</span></button>
     <a class="btn" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">{{ icon('zap', 16) }} Quiz Chapter {{ ch.chapter_number }}</a>
-    {% if p.main_exam_url %}<a class="btn btn-amber" href="{{ p.main_exam_url }}">{{ icon('book-open', 16) }} Timed {{ p.short }} MCQs ↗</a>{% endif %}
   </div>
 </section>
 

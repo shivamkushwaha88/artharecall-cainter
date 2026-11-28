@@ -1,20 +1,22 @@
 """
-seo_web.py - FastAPI Server-Side Rendered (SSR) Web, SEO, PWA & Trust Router
-Serves cainter.heyartha.com with full HTML routes, JSON-LD structured data,
-dynamic sitemap.xml, robots.txt, llms.txt, PWA manifest, and Service Worker.
+seo_web.py - FastAPI Server-Side Rendered (SSR) Web, SEO, GEO (AI Discovery), PWA & Trust Router
+Serves cainter.heyartha.com (ArthaRecall) with distinct identity, full HTML routes,
+rich Schema.org JSON-LD, dynamic sitemap.xml, robots.txt, llms.txt, llms-full.txt,
+PWA manifest, and Service Worker.
 """
 
 from __future__ import annotations
 
 import json
 import os
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
 import og_svg
+import security
 import vault_service
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -33,22 +35,40 @@ def _org_schema() -> str:
         "@context": "https://schema.org",
         "@type": "Organization",
         "@id": f"{vault_service.SITE_URL}/#organization",
-        "name": "ArthaRecall — CA Inter (HeyArtha)",
+        "name": "ArthaRecall",
+        "alternateName": "ArthaRecall CA Inter",
         "url": vault_service.SITE_URL,
+        "description": "Independent voice-first active recall and statutory memory vault for ICAI CA Intermediate (May 2027), built with zero-retention privacy and 3-layer API key protection.",
         "parentOrganization": {
             "@type": "Organization",
-            "@id": f"{vault_service.MAIN_SITE_URL}/#identity",
             "name": "HeyArtha",
             "url": vault_service.MAIN_SITE_URL,
         },
-        "sameAs": [
-            vault_service.MAIN_SITE_URL,
-            f"{vault_service.MAIN_SITE_URL}/ca-inter",
-            f"{vault_service.MAIN_SITE_URL}/exams/ca/intermediate",
+        "founder": {
+            "@type": "Person",
+            "name": "Shivam Kushwaha",
+            "homeLocation": {"@type": "Place", "name": "Singrauli, Madhya Pradesh, India"},
+        },
+        "knowsAbout": [
+            "ICAI CA Intermediate May 2027 Syllabus",
+            "Income-tax Act, 2025",
+            "Finance Act, 2026",
+            "CGST and IGST Acts",
+            "Companies Act, 2013",
+            "Accounting Standards (AS 1-29)",
+            "Standards on Auditing (SA 200-720)",
+            "Leitner Spaced Repetition",
+            "Indian English Legal Speech Synthesis",
         ],
-        "founder": {"@type": "Person", "name": "Shivam Kushwaha"},
+        "publishingPrinciples": f"{vault_service.SITE_URL}/editorial-standards",
+        "correctionsPolicy": f"{vault_service.SITE_URL}/editorial-standards",
         "email": "support@heyartha.com",
-        "logo": f"{vault_service.SITE_URL}/static/icon.svg",
+        "logo": {
+            "@type": "ImageObject",
+            "url": f"{vault_service.SITE_URL}/static/icon.svg",
+            "width": 96,
+            "height": 96,
+        },
     })
 
 
@@ -89,49 +109,80 @@ HOME_FAQS: List[Dict[str, str]] = [
         "a": "Yes. Paper 3A (Direct Tax) uses the Income-tax Act, 2025 (No. 30 of 2025) as amended by the Finance Act, 2026 (effective Tax Year 2026-27), including Section 202(1) slabs, Section 156(2) ₹12 lakh rebate, Section 263(1) August 31 return due date, and 1961→2025 section bridges.",
     },
     {
-        "q": "Which CA Intermediate papers are covered in this study vault?",
+        "q": "Which CA Intermediate papers are covered in ArthaRecall?",
         "a": "All 6 ICAI CA Intermediate papers across Group 1 and Group 2 (8 modules): Paper 1 Advanced Accounting, Paper 2 Corporate & Other Laws, Paper 3A Direct Tax, Paper 3B GST, Paper 4 Cost & Management Accounting, Paper 5 Auditing & Ethics, Paper 6A Financial Management, and Paper 6B Strategic Management.",
     },
     {
-        "q": "Do I need to create an account or log in to save my spaced-repetition progress?",
-        "a": "No login is required. Your Leitner 1-3-7-21 review buckets, study streaks, bookmarks, custom voice flashcards, and optional Gemini API key are stored locally inside your own browser via localStorage.",
+        "q": "How does ArthaRecall's voice and audio revision work?",
+        "a": "Every statutory section and chapter includes neural Indian-accent MP3 audio lectures voiced by Neerja and Prabhat (en-IN), preprocessed by a legal speech normalizer so section numbers and rupee thresholds sound clear. Students can also speak answers aloud in the Recall Arena via Voice Viva or convert spoken class takeaways into flashcards in Voice Notes.",
     },
     {
-        "q": "How does the Grill Master 5-mark active recall grading work?",
-        "a": "Every answer is scored out of 5 marks: 2 deterministic marks verify exact statutory thresholds, rupee limits, percentages, and section citations; 3 marks evaluate legal logic and keyword coverage (either with deterministic rubric fallback or your optional Gemini API key).",
+        "q": "Does ArthaRecall save my study answers or optional Gemini API key on its servers?",
+        "a": "No. ArthaRecall stores zero user study data or API keys on its servers. Your Leitner progress and custom cards remain in your browser. Optional Gemini keys are protected by 3 security layers: AES-256-GCM encryption inside your browser, header-only X-Gemini-Key transit with strict Origin/CSP guards, and stateless ephemeral per-request server execution.",
+    },
+    {
+        "q": "How does the 5-mark active recall grading work without an API key?",
+        "a": "Every answer is scored out of 5 marks: 2 deterministic marks check exact statutory limits, rupee caps, percentages, and section citations (including 1961→2025 bridges), and 3 marks evaluate legal reasoning using our deterministic rubric fallback or your optional encrypted Gemini key.",
     },
     {
         "q": "Is ArthaRecall affiliated with or endorsed by ICAI or reviewed by a practicing CA?",
-        "a": "No. ArthaRecall is an independent educational study tool built by Shivam Kushwaha at heyartha.com. Content is compiled from statutory Bare Acts and public ICAI BoS materials, has not been reviewed by a practicing Chartered Accountant, and is not affiliated with or endorsed by ICAI.",
+        "a": "No. ArthaRecall is an independent educational study tool founded by Shivam Kushwaha in Singrauli, Madhya Pradesh, India. Content is compiled from statutory Bare Acts and public ICAI BoS materials, has not been reviewed by a practicing Chartered Accountant, and is not affiliated with or endorsed by ICAI.",
     },
 ]
 
 
 TRUST_PAGES: Dict[str, Dict[str, Any]] = {
-    "about": {
-        "slug": "/about",
-        "breadcrumb": "About",
-        "badge": "PLATFORM & CREATOR",
-        "title": "About ArthaRecall CA Inter",
-        "subtitle": "Built to eliminate passive reading and turn ICAI statutory provisions, thresholds, and standards into rapid recall.",
+    "security": {
+        "slug": "/security",
+        "breadcrumb": "3-Layer API Security",
+        "badge": "ZERO-RETENTION ARCHITECTURE",
+        "title": "3-Layer API & Zero-Data Protection Architecture",
+        "subtitle": "Built so we never save user study data or API keys on our servers — delivering pure active recall value across three independent security layers.",
         "updated": "November 2026",
         "sections": [
             {
-                "heading": "Why ArthaRecall Exists",
+                "box_class": "box-bare",
+                "heading": "Layer 1 — Zero-Knowledge Browser Key Vault & Local-Only State",
                 "paragraphs": [
-                    "CA Intermediate students do not fail because they lack notes—they lose marks under 3-hour exam pressure when statutory section numbers, rupee limits, provisos, and amendment updates blur together.",
-                    "ArthaRecall (cainter.heyartha.com) is the CA Intermediate companion platform under Artha (heyartha.com), founded by Shivam Kushwaha in Singrauli, Madhya Pradesh, India. It combines color-coded visual memory triggers, Leitner spaced repetition (1-3-7-21 day intervals), Indian-accent audio lectures (Neerja & Prabhat), and exact statutory threshold checking.",
+                    "Your study progress (Leitner buckets, bookmarks, streaks, custom voice flashcards) stays strictly inside your own browser. If you provide an optional Google Gemini API key for AI viva grading or lecture note structuring, it is never stored in plaintext localStorage and never populated back into visible DOM inputs.",
                 ],
                 "list_items": [
-                    "Covers all 6 CA Intermediate papers across Group 1 and Group 2 (May 2027 attempt).",
-                    "Zero-login mobile-first PWA: opens instantly and works offline for cached cards.",
-                    "Transparent primary statutory references including the Income-tax Act, 2025 & Finance Act, 2026.",
+                    "Session AES-256-GCM Vault (Default): Uses the Web Crypto API to generate a non-extractable 256-bit AES-GCM CryptoKey inside browser IndexedDB while storing only ciphertext + random 12-byte IV in sessionStorage (automatically wiped when the tab/browser closes).",
+                    "Passcode Device Mode (Optional): Derives an AES-256-GCM key via PBKDF2-SHA256 (150,000 iterations + random 16-byte salt) if you choose to remember your encrypted key across restarts.",
+                    "Automatic Legacy Purge & 1-Click Wipe: Any legacy plaintext localStorage key is migrated/purged on load, sensitive inputs carry telemetry masking (data-clarity-mask), and the Wipe Key button clears IndexedDB, sessionStorage, and localStorage instantaneously.",
                 ],
             },
             {
-                "heading": "Independence & Editorial Disclaimer",
+                "box_class": "box-analysis",
+                "heading": "Layer 2 — Transport, Origin & API Gateway Shield",
                 "paragraphs": [
-                    "ArthaRecall is an independent educational study aid. It is NOT affiliated with, sponsored by, or endorsed by the Institute of Chartered Accountants of India (ICAI). Study summaries are AI-assisted and developer-curated from public statutes and BoS resources, and have not been reviewed by a practicing Chartered Accountant. Always cross-verify critical provisions against the latest official Bare Act and ICAI Study Material / RTPs.",
+                    "Every API transaction between your browser and FastAPI passes strict gateway and header controls designed to block XSS exfiltration, clickjacking, CSRF, and accidental URL/log leakage:",
+                ],
+                "list_items": [
+                    "Header-Only Key Transit (X-Gemini-Key): Keys travel strictly inside volatile HTTPS request headers—never in URL query parameters (any ?api_key= request is immediately rejected with HTTP 400 so keys never enter proxy or access logs).",
+                    "Origin, Referer & Fetch-Metadata CSRF Blocking: Mutating compute endpoints verify Origin, Referer, and Sec-Fetch-Site headers against an explicit allowlist and block cross-site browser requests (HTTP 403) while disabling credentialed wildcard CORS (allow_credentials=False).",
+                    "Hardened Response Security Headers: Enforces Content-Security-Policy (blocking object-src, base-uri hijacking, unauthorized connect-src exfiltration, and frame-ancestors), X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer on APIs, and Cache-Control: no-store on evaluation/extraction responses.",
+                    "Strict Input & Payload Bounds: Enforces a 32 KB body cap (HTTP 413), control-character stripping, strict Gemini key regex validation before invoking any SDK, and strict voice allowlists.",
+                ],
+            },
+            {
+                "box_class": "box-limits",
+                "heading": "Layer 3 — Stateless Ephemeral Runtime & Abuse Shield",
+                "paragraphs": [
+                    "Our goal is not to harvest or store user data—just to deliver accurate statutory recall. On web deployments, the backend executes every request ephemerally without retaining user text or keys:",
+                ],
+                "list_items": [
+                    "Ephemeral Single-Request Clients: Each API call builds a short-lived Gemini client inside a try/finally block, passes store=False to upstream APIs, destroys the client reference immediately upon completion, and never places user keys into shared RAM dictionaries or response caches.",
+                    "Zero Server Database Retention: Web evaluations never write student answers, transcripts, or token records into SQLite review_history or global card state.",
+                    "Prompt-Injection Isolation & Secret Scrubbing: Student answers and lecture notes are wrapped inside untrusted XML delimiters, and any AIza... or Bearer token pattern is scrubbed from exception strings before handling.",
+                    "Sliding-Window Rate Limiter & Bad-Key Cooldown: Protects AI compute (20 req/min), neural audio synthesis (30 req/min + singleflight concurrency lock), and search (60 req/min) per client IP, plus a 180-second cooldown after repeated invalid-key probes.",
+                ],
+            },
+            {
+                "box_class": "box-hook",
+                "heading": "Live Verification & Vulnerability Disclosure",
+                "paragraphs": [
+                    "Inspect our live non-sensitive security posture at GET /api/security/status. If you discover any potential security weakness on cainter.heyartha.com, report it directly to support@heyartha.com or grievance@heyartha.com.",
                 ],
                 "list_items": [],
             },
@@ -140,27 +191,42 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
     "methodology": {
         "slug": "/methodology",
         "breadcrumb": "Methodology",
-        "badge": "ACTIVE RECALL & SCORING",
-        "title": "Recall & Grading Methodology",
-        "subtitle": "How ArthaRecall combines the Leitner 1-3-7-21 algorithm with deterministic statutory threshold checks.",
+        "badge": "ACTIVE RECALL, VOICE & SCORING",
+        "title": "Recall, Voice Revision & Grading Methodology",
+        "subtitle": "How ArthaRecall combines dual-coding visual triggers, Indian-accent voice revision, Leitner 1-3-7-21 intervals, and deterministic threshold verification.",
         "updated": "November 2026",
         "sections": [
             {
+                "box_class": "box-bare",
                 "heading": "1. Color-Coded Dual Coding + Blind Recall",
                 "paragraphs": [
-                    "Every section splits legal text into distinct visual roles: electric-blue Bare Act anchors, emerald Legal Analysis, amber-gold tabular Threshold Chips, violet Memory Hooks, and coral-red Exam Traps. Activating Blind Recall blurs key elements until tapped so your brain performs active retrieval rather than passive recognition.",
+                    "Every statutory section splits dense legal provisions into distinct cognitive roles: Cobalt Bare Act anchors, Emerald Legal Analysis, Gold Tabular Threshold Chips, Violet Memory Hooks, and Coral Exam Traps.",
+                    "Activating Blind Recall blurs key clauses and rupee limits until tapped so students perform effortful active retrieval rather than passive re-reading.",
                 ],
                 "list_items": [],
             },
             {
-                "heading": "2. 5-Mark ICAI-Style Evaluation",
+                "box_class": "box-analysis",
+                "heading": "2. Voice-First Revision (Neerja/Prabhat Audio + Voice Viva)",
                 "paragraphs": [
-                    "Answers in the Grill Master Arena and inline section quizzes follow a structured 5-mark rubric:",
+                    "ArthaRecall is engineered for auditory and spoken reinforcement alongside reading:",
                 ],
                 "list_items": [
-                    "2 Deterministic Marks: Automated pattern checks for exact statutory limits (rupee caps, percentages, day/month periods) and section citations (including legacy 1961→2025 Income-tax cross-references).",
-                    "3 Logic Marks: Keyword coverage and legal reasoning evaluated either with your optional client-supplied Gemini API key or deterministic offline self-check.",
-                    "Leitner 1-3-7-21 Scheduling: Scoring ≥ 3/5 advances a card up to Bucket 2 (3 days), Bucket 3 (7 days), or Bucket 4 (21 days). Scoring < 3/5 resets the card to Bucket 1 (1 day).",
+                    "Legal Speech Cleaning: Converts statutory abbreviations ('u/s', 'w.e.f.', 'Cr', '₹12,00,000', 'Sec 194C', 'SA 700', 'AS 10') into crisp spoken Indian English prior to TTS synthesis.",
+                    "Dual Indian Neural Voices: Listen online or download MP3 summaries per section or chapter in Neerja (en-IN-NeerjaNeural) or Prabhat (en-IN-PrabhatNeural) at 0.9x–1.3x speeds.",
+                    "Hands-Free Voice Viva & Brain-Dump Extraction: Dictate recall answers directly in Chrome/Edge (en-IN) or turn post-class voice notes into local Leitner cards on /voice-notes.",
+                ],
+            },
+            {
+                "box_class": "box-limits",
+                "heading": "3. 5-Mark ICAI-Style Hybrid Evaluation & Leitner 1-3-7-21",
+                "paragraphs": [
+                    "Every answer submitted in the Grill Master Recall Arena or inline section test is graded on a 5-mark ICAI rubric:",
+                ],
+                "list_items": [
+                    "2 Deterministic Marks: Automated pattern normalization checks exact statutory figures (e.g., '5000000', '50 lakhs', 'fifty lakh', '6 months', '15 days') and provision citations—including legacy 1961→2025 Income-tax Act cross-references.",
+                    "3 Legal Logic Marks: Evaluates statutory reasoning and mandatory keyword coverage using either deterministic rubric scoring offline or your encrypted ephemeral Gemini key.",
+                    "Leitner 1-3-7-21 Scheduling: Scoring ≥ 3/5 promotes a card across Bucket 2 (3 days), Bucket 3 (7 days), and Bucket 4 (21 days). Scoring < 3/5 resets the card to Bucket 1 (1 day). All progress remains in browser localStorage.",
                 ],
             },
         ],
@@ -169,26 +235,40 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
         "slug": "/sources",
         "breadcrumb": "Primary Sources",
         "badge": "STATUTORY VERIFICATION",
-        "title": "Primary Statutory & Syllabus Sources",
-        "subtitle": "Acts, notifications, and ICAI syllabus documents referenced for the May 2027 edition.",
+        "title": "Primary Statutory & ICAI Syllabus Sources",
+        "subtitle": "Acts, Finance Act 2026 amendments, Accounting & Auditing Standards, and ICAI BoS blueprints powering the May 2027 vault.",
         "updated": "November 2026",
         "sections": [
             {
-                "heading": "Direct Tax & GST Legislation (Paper 3A & Paper 3B)",
+                "box_class": "box-bare",
+                "heading": "Group 1 Legislation & Accounting Standards (Papers 1, 2, 3A, 3B)",
                 "paragraphs": [
-                    "For the May 2027 examination cycle (Tax Year 2026-27), ICAI has transitioned Paper 3A from the repealed Income-tax Act, 1961 to the new Income-tax Act, 2025 (No. 30 of 2025) as amended by the Finance Act, 2026.",
+                    "For the May 2027 CA Intermediate cycle (Tax Year 2026-27), Direct Tax transitions from the Income-tax Act, 1961 to the Income-tax Act, 2025 (No. 30 of 2025) as amended by the Finance Act, 2026.",
                 ],
                 "list_items": [
-                    "The Income-tax Act, 2025 (Act No. 30 of 2025), incorporating Finance Act, 2026 amendments (effective 1 April 2026).",
-                    "Central Goods and Services Tax (CGST) Act, 2017 & IGST Act, 2017 as amended by Finance Act, 2026 (including Sec 15(3)(b), Sec 34(1), Sec 54(6)/(14) & Exemption Notifications 12/2017 / 18/2025).",
-                    "Companies Act, 2013 & Rules, General Clauses Act, 1897, Foreign Exchange Management Act (FEMA), 1999, and ICAI Accounting Standards (AS 1 to AS 29).",
-                    "ICAI Board of Studies (BoS) May 2027 New Scheme syllabus blueprints, study materials, and Standards on Auditing (SA 200–720) & SQC 1.",
+                    "Paper 1 (Advanced Accounting): ICAI Accounting Standards (AS 1 to AS 29), Companies (Accounting Standards) Rules, and Schedule III Financial Statements framework.",
+                    "Paper 2 (Corporate & Other Laws): Companies Act, 2013 & Rules (Ch I–X & XXII Foreign Companies, incl. Small Company ₹10 Cr / ₹100 Cr update), LLP Act, 2008, General Clauses Act, 1897, Interpretation of Statutes, and FEMA, 1999.",
+                    "Paper 3A (Direct Tax): The Income-tax Act, 2025 (Act No. 30 of 2025) incorporating Finance Act, 2026 amendments (effective 1 April 2026), with 1961→2025 section bridge mapping.",
+                    "Paper 3B (GST): Central Goods and Services Tax (CGST) Act, 2017 & IGST Act, 2017 as amended by Finance Act, 2026 (including Sec 15(3)(b)/Sec 34(1) post-supply discounts, Sec 54(6) provisional refunds, Rule 9A/14A 3-day registration, and Notification 12/2017 / 18/2025).",
                 ],
             },
             {
-                "heading": "Verify Official Exam Notifications",
+                "box_class": "box-analysis",
+                "heading": "Group 2 Standards, Costing & Strategic Frameworks (Papers 4, 5, 6A, 6B)",
                 "paragraphs": [
-                    "Students should always check icai.org BoS Knowledge Portal announcements and statutory notifications published 6 months prior to the May 2027 exam window.",
+                    "Group 2 modules align directly with ICAI Board of Studies (BoS) May 2027 New Scheme syllabus blueprints:",
+                ],
+                "list_items": [
+                    "Paper 4 (Cost & Management Accounting): Inventory EOQ/levels, Employee Halsey/Rowan, Overheads, ABC, Cost Sheet, Process/Joint/Service Costing, Standard Costing Variances, Marginal CVP, and Budgetary Control.",
+                    "Paper 5 (Auditing & Ethics): SQC 1, Standards on Auditing (SA 200 through SA 720), CARO 2020 clauses, Audit of Financial Statement Items, Special Entities & Bank Audits, and ICAI Code of Ethics.",
+                    "Paper 6A & 6B (FM & SM): Financial Ratios/DuPont, Cost of Capital (WACC), Capital Structure, Leverages (DOL/DFL/DCL), Capital Budgeting (NPV/IRR), Working Capital, PESTLE, Porter's 5 Forces, Ansoff/BCG/GE, Blue Ocean ERRC, and Balanced Scorecard.",
+                ],
+            },
+            {
+                "box_class": "box-limits",
+                "heading": "Verification Disclaimer",
+                "paragraphs": [
+                    "ArthaRecall is not affiliated with ICAI and content has not been reviewed by a practicing Chartered Accountant. Always cross-check notifications published on icai.org BoS Knowledge Portal prior to exam day.",
                 ],
                 "list_items": [],
             },
@@ -197,23 +277,25 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
     "editorial-standards": {
         "slug": "/editorial-standards",
         "breadcrumb": "Editorial Standards",
-        "badge": "ACCURACY & CORRECTIONS",
-        "title": "Editorial & Correction Standards",
-        "subtitle": "Our verification policy, AI transparency disclosure, and rapid statutory errata SLA.",
+        "badge": "ACCURACY, AI DISCLOSURE & ERRATA",
+        "title": "Editorial, AI Transparency & Correction Standards",
+        "subtitle": "Our statute-first citation policy, honest disclosure of AI-assisted curation, and errata correction timeline.",
         "updated": "November 2026",
         "sections": [
             {
-                "heading": "Statute-First Rule & Clear Disclaimers",
+                "box_class": "box-bare",
+                "heading": "Statute-First Anchoring & Clear Disclaimers",
                 "paragraphs": [
-                    "Threshold figures (such as ₹12,00,000 rebate u/s 156(2), 31st August due date u/s 263(1), TDS caps u/s 393, and AS/Company Law limits) are anchored directly to statutory PDFs in our vault.",
-                    "ArthaRecall uses AI tooling for flashcard structuring, voice cleaning, and optional grading. Content is not reviewed by a practicing Chartered Accountant, and this resource is educational only—not professional tax, audit, or legal advice.",
+                    "Every statutory figure (such as the ₹12,00,000 resident individual rebate u/s 156(2), August 31 return due date u/s 263(1), TDS thresholds u/s 393, Small Company 10 Cr/100 Cr caps, and AS/SA limits) is anchored directly to official legislative texts and ICAI study blueprints.",
+                    "ArthaRecall uses AI tooling for flashcard structuring, legal speech normalization, and optional user-triggered viva grading. Content has not been reviewed by a practicing Chartered Accountant and is strictly for educational exam practice—not tax, audit, or legal advice.",
                 ],
                 "list_items": [],
             },
             {
-                "heading": "Report an Amendment or Typo",
+                "box_class": "box-analysis",
+                "heading": "Errata & Amendment Correction SLA",
                 "paragraphs": [
-                    "Spotted an outdated threshold, typo, or new ICAI BoS clarification? Email support@heyartha.com with the section URL and official reference. Confirmed statutory fixes are updated directly in the vault changelog.",
+                    "Found an outdated threshold, broken cross-link, or newly notified ICAI clarification? Email support@heyartha.com with the section URL and official notification reference. Verified statutory updates are patched directly in our master vault and logged publicly on /changelog.",
                 ],
                 "list_items": [],
             },
@@ -223,20 +305,32 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
         "slug": "/changelog",
         "breadcrumb": "Changelog",
         "badge": "RELEASE & STATUTE LOG",
-        "title": "May 2027 Vault Changelog",
-        "subtitle": "History of syllabus expansions, Income-tax Act 2025 migrations, and platform upgrades.",
+        "title": "ArthaRecall May 2027 Changelog",
+        "subtitle": "History of syllabus expansions, security hardening, voice upgrades, and Income-tax Act 2025 transitions.",
         "updated": "November 2026",
         "sections": [
             {
-                "heading": "November 2026 — Prismatic FastAPI PWA & Complete May 2027 Expansion",
+                "box_class": "box-bare",
+                "heading": "Late November 2026 — 3-Layer Security Shield, Distinct Brand & Voice Expansion",
                 "paragraphs": [
-                    "Major speed and syllabus overhaul replacing slow heavyweight views with instant server-rendered HTML routes and offline-ready PWA caching:",
+                    "Major security, visual clarity, and AI-discovery release establishing ArthaRecall's independent identity on cainter.heyartha.com:",
                 ],
                 "list_items": [
-                    "Expanded the Knowledge Vault to 416 sections, 90 chapters, and 424 active recall flashcards across all 6 CA Intermediate papers (Group 1 + Group 2).",
+                    "Built 3-Layer Zero-Retention API Protection: AES-256-GCM browser key vault (non-extractable Web Crypto session key + optional PBKDF2 passcode mode), header-only X-Gemini-Key transit with strict CSP/Origin/CSRF checks, and stateless ephemeral backend execution that stores zero user data or keys.",
+                    "Launched original ArthaRecall Prism brand mark, calm Midnight Slate & Cobalt visual system, uncluttered responsive layout, and expanded /about, /security, /methodology, /sources, and /llms-full.txt documentation.",
+                ],
+            },
+            {
+                "box_class": "box-analysis",
+                "heading": "November 2026 — FastAPI SSR PWA & Complete 6-Paper May 2027 Expansion",
+                "paragraphs": [
+                    "Full syllabus expansion and performance migration to instant server-rendered HTML + offline PWA caching:",
+                ],
+                "list_items": [
+                    "Expanded the Knowledge Vault to 416 sections, 90 chapters, and 424 active recall flashcards across all 6 CA Intermediate papers (8 modules).",
                     "Migrated Direct Tax (Paper 3A) to the Income-tax Act, 2025 as amended by Finance Act, 2026 with 1961→2025 bridge mappings.",
                     "Updated GST (Paper 3B) with FA 2026 Sec 15(3)(b)/Sec 34(1) post-supply discount rule, Sec 54(6) 90% IDS provisional refund, and Rule 9A/14A 3-day GST registration.",
-                    "Launched Prismatic Subject-Coded Bento UI with Neerja/Prabhat Indian audio lectures, mobile bottom nav, sitemap.xml, and Schema.org JSON-LD.",
+                    "Added Neerja/Prabhat Indian neural audio lectures, interactive 1-minute working simulators (IT 2025 Slabs, HRA, EOQ, Leverages), and XML sitemap + Schema.org JSON-LD.",
                 ],
             },
         ],
@@ -244,29 +338,33 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
     "privacy": {
         "slug": "/privacy",
         "breadcrumb": "Privacy Policy",
-        "badge": "ZERO-LOGIN PRIVACY",
-        "title": "Privacy Policy",
-        "subtitle": "Local-first storage architecture for cainter.heyartha.com.",
+        "badge": "ZERO-RETENTION PRIVACY",
+        "title": "Zero-Retention Privacy Policy",
+        "subtitle": "How cainter.heyartha.com operates without accounts, server user databases, or API key storage.",
         "updated": "November 2026",
         "sections": [
             {
-                "heading": "Data Stored Locally in Your Browser",
+                "box_class": "box-bare",
+                "heading": "1. Zero Server Retention of Study Data",
                 "paragraphs": [
-                    "ArthaRecall CA Inter operates without mandatory accounts, logins, or tracking profiles. Your study progress (Leitner buckets, exam scores, streaks), bookmarks, audio preferences, and custom voice flashcards are stored solely inside your own browser's localStorage.",
+                    "ArthaRecall requires no accounts, emails, phone numbers, or logins. Your Leitner review buckets, scores, streaks, bookmarks, audio preferences, and custom voice cards are stored strictly in your own browser's localStorage and can be exported or erased anytime.",
+                    "When you submit an answer to /api/recall/evaluate or notes to /api/voice/extract, our backend processes the request in memory and returns the result immediately without writing your text or results to our database.",
                 ],
                 "list_items": [],
             },
             {
-                "heading": "Optional Gemini API Key Handling",
+                "box_class": "box-analysis",
+                "heading": "2. Encrypted Browser Handling of Optional Gemini API Keys",
                 "paragraphs": [
-                    "If you enter a personal Google Gemini API key in Settings for optional AI viva grading or note extraction, the key is stored locally in your browser and transmitted over HTTPS only during that explicit API request. When ARTHARECALL_SHARED_DEPLOY is enabled, keys are never written to server disk or logs.",
+                    "Optional Gemini API keys are encrypted inside your browser via Web Crypto AES-256-GCM (defaulting to an ephemeral session vault that auto-wipes on tab close). During AI grading or extraction, the key is sent solely in a volatile X-Gemini-Key HTTPS header, used inside a single-request ephemeral client with store=False, and immediately discarded—never written to disk, SQLite, or application logs.",
                 ],
                 "list_items": [],
             },
             {
-                "heading": "Infrastructure Logs & Grievance Contact",
+                "box_class": "box-limits",
+                "heading": "3. Telemetry Masking, Infrastructure Logs & Grievance Contact",
                 "paragraphs": [
-                    "Standard web server access logs (request path, status code, timestamp) may be processed temporarily by our cloud host (Render) for security and uptime reliability. For privacy inquiries or deletion requests regarding any submitted communication, contact grievance@heyartha.com.",
+                    "Production telemetry uses Google Analytics 4 and Microsoft Clarity for aggregate traffic metrics, with sensitive key modals and answer inputs marked data-clarity-mask='true'. Standard ephemeral web server access metadata (path, status, rate-limit window) may be processed transiently for uptime and DDoS protection. Contact grievance@heyartha.com for any privacy questions.",
                 ],
                 "list_items": [],
             },
@@ -277,21 +375,23 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
         "breadcrumb": "Terms & Conditions",
         "badge": "TERMS OF USE",
         "title": "Terms & Conditions",
-        "subtitle": "Acceptable educational use and liability limitations for cainter.heyartha.com.",
+        "subtitle": "Acceptable educational use, fair API usage, and liability limitations for cainter.heyartha.com.",
         "updated": "November 2026",
         "sections": [
             {
-                "heading": "Educational License & No Professional Advice",
+                "box_class": "box-bare",
+                "heading": "Educational Study License & No Professional Advice",
                 "paragraphs": [
-                    "ArthaRecall (cainter.heyartha.com) is provided strictly for personal CA Intermediate examination study and active recall practice. Nothing on this website constitutes legal, tax, accounting, or audit advice, nor does it establish an advisor-client relationship.",
-                    "While care is taken to reflect May 2027 ICAI applicability, laws and notifications change. Users must verify exam-day applicability against official Bare Acts and ICAI publications.",
+                    "ArthaRecall (cainter.heyartha.com) is provided free of charge strictly for personal CA Intermediate examination study and active recall practice. Nothing on this website constitutes legal, tax, accounting, or audit advice, nor creates a client relationship.",
+                    "While care is taken to align with May 2027 ICAI applicability, laws and notifications change frequently. Always verify exam-day provisions against official Bare Acts and ICAI publications.",
                 ],
                 "list_items": [],
             },
             {
-                "heading": "Fair Use & Acceptable Conduct",
+                "box_class": "box-analysis",
+                "heading": "Fair Use & Automated Abuse Restrictions",
                 "paragraphs": [
-                    "Automated scraping or abuse of the public audio synthesis or grading API endpoints to bypass rate/resource limits is prohibited.",
+                    "Bulk scraping, automated flooding of audio synthesis or grading APIs, or attempting to circumvent Layer-2/Layer-3 rate limits and origin protections is prohibited.",
                 ],
                 "list_items": [],
             },
@@ -301,30 +401,33 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
         "slug": "/contact",
         "breadcrumb": "Contact & Grievance",
         "badge": "SUPPORT & GRIEVANCE OFFICER",
-        "title": "Contact & Grievance Redressal",
-        "subtitle": "Report statutory errata, technical bugs, or compliance inquiries under IT Rules 2021.",
+        "title": "Contact, Errata & Grievance Redressal",
+        "subtitle": "Reach the ArthaRecall team for statutory errata, security reports, or IT Rules 2021 compliance inquiries.",
         "updated": "November 2026",
         "sections": [
             {
-                "heading": "Support & Statutory Errata Desk",
+                "box_class": "box-bare",
+                "heading": "Support, Content Errata & Security Desk",
                 "paragraphs": [
-                    "For CA Inter syllabus questions, broken links, May 2027 amendment suggestions, or feedback on heyartha.com / cainter.heyartha.com:",
+                    "For CA Inter syllabus questions, May 2027 statutory updates, voice audio feedback, or security disclosures on cainter.heyartha.com:",
                 ],
                 "list_items": [
-                    "General Support & Content Errata: support@heyartha.com",
-                    "Parent Platform: https://heyartha.com",
+                    "General Support, Content Errata & Security Reports: support@heyartha.com",
+                    "Platform URL: https://cainter.heyartha.com",
+                    "Parent Initiative: https://www.heyartha.com",
                 ],
             },
             {
+                "box_class": "box-analysis",
                 "heading": "Grievance Officer (Information Technology Rules, 2021)",
                 "paragraphs": [
-                    "In compliance with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021:",
+                    "Published in accordance with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021:",
                 ],
                 "list_items": [
-                    "Grievance Officer: Shivam Kushwaha",
+                    "Grievance Officer & Founder: Shivam Kushwaha",
                     "Email: grievance@heyartha.com",
                     "Location: Singrauli, Madhya Pradesh, India",
-                    "Response Timeline: Acknowledgement within 24–48 hours; resolution aimed within 15 days.",
+                    "Response SLA: Acknowledgement within 24–48 hours; resolution aimed within 15 days.",
                 ],
             },
         ],
@@ -354,8 +457,15 @@ def section_og_svg(sec_id: int):
 
 
 @router.get("/api/quick-search")
-def quick_search_api(q: str = Query("", max_length=100), paper: str = Query("", max_length=24)):
-    rows = vault_service.search_vault(q.strip(), paper_code=paper, limit=10)
+def quick_search_api(
+    request: Request,
+    q: str = Query("", max_length=100),
+    paper: str = Query("", max_length=24),
+):
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("search", ip)
+    clean_q = security.sanitize_text_input(q, 100)
+    rows = vault_service.search_vault(clean_q, paper_code=paper, limit=10)
     return {
         "results": [
             {
@@ -364,7 +474,7 @@ def quick_search_api(q: str = Query("", max_length=100), paper: str = Query("", 
                 "title": r["title"],
                 "url": r["url"],
                 "short": r.get("paper_meta", {}).get("short", ""),
-                "accent": r.get("paper_meta", {}).get("accent", "#62e0cf"),
+                "accent": r.get("paper_meta", {}).get("accent", "#38bdf8"),
                 "legacy": r.get("legacy_1961_ref") or "",
                 "is_amended": bool(r.get("is_amended")),
             }
@@ -392,20 +502,39 @@ def home_page(request: Request):
         _org_schema(),
         _safe_jsonld({
             "@context": "https://schema.org",
-            "@type": "WebApplication",
+            "@type": "WebSite",
+            "name": "ArthaRecall CA Inter",
+            "url": vault_service.SITE_URL,
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": f"{vault_service.SITE_URL}/search?q={{search_term_string}}",
+                "query-input": "required name=search_term_string",
+            },
+        }),
+        _safe_jsonld({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
             "name": "ArthaRecall CA Inter (May 2027)",
             "url": vault_service.SITE_URL,
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Web, Android, iOS",
             "isAccessibleForFree": True,
-            "description": "Mobile-first active recall flashcards, Income-tax Act 2025 & FA 2026 GST amendments, and Neerja/Prabhat audio lectures for all 6 ICAI CA Intermediate papers.",
+            "featureList": [
+                "416 statutory sections across all 6 CA Intermediate papers",
+                "Income-tax Act 2025 & Finance Act 2026 1961-to-2025 bridges",
+                "Neerja & Prabhat en-IN neural audio lectures with legal speech normalization",
+                "Hands-free Web Speech voice viva and lecture brain-dump card extractor",
+                "Leitner 1-3-7-21 spaced repetition stored strictly in browser localStorage",
+                "3-layer zero-retention API key protection (AES-256-GCM + X-Gemini-Key + ephemeral runtime)",
+            ],
+            "description": "Voice-first active recall flashcards, Income-tax Act 2025 & FA 2026 GST updates, and Neerja/Prabhat Indian-accent audio lectures for CA Inter May 2027.",
         }),
         _safe_jsonld({
             "@context": "https://schema.org",
             "@type": "EducationalOccupationalProgram",
             "name": "ICAI CA Intermediate (May 2027) — 6-Paper Active Recall Vault",
             "url": f"{vault_service.SITE_URL}/syllabus",
-            "provider": {"@type": "Organization", "name": "HeyArtha", "url": vault_service.MAIN_SITE_URL},
+            "provider": {"@type": "Organization", "name": "ArthaRecall", "url": vault_service.SITE_URL},
             "educationalProgramMode": "online",
             "occupationalCategory": "Chartered Accountant Trainee (CA Intermediate)",
             "numberOfCredits": overview["total_sections"],
@@ -414,13 +543,39 @@ def home_page(request: Request):
     ]
 
     return TEMPLATES.TemplateResponse(request, "home.html", {
-        "page_title": "ArthaRecall CA Inter (May 2027) — Active Recall Vault for All 6 Papers",
-        "meta_description": "Master all 6 ICAI CA Intermediate May 2027 papers with Income-tax Act 2025 bridges, FA 2026 GST amendments, Leitner 1-3-7-21 recall, and Neerja/Prabhat audio.",
+        "page_title": "ArthaRecall — Voice-First CA Inter (May 2027) Active Recall Vault",
+        "meta_description": "Master all 6 ICAI CA Intermediate May 2027 papers with Income-tax Act 2025 bridges, FA 2026 GST updates, Neerja/Prabhat Indian audio lectures, and zero-retention active recall.",
         "canonical_url": f"{vault_service.SITE_URL}/",
         "active_nav": "home",
         "overview": overview,
         "featured_amendments": featured_amendments,
         "faqs": HOME_FAQS,
+        "json_lds": json_lds,
+    })
+
+
+@router.get("/about", response_class=HTMLResponse)
+def about_page(request: Request):
+    overview = vault_service.get_vault_overview()
+    json_lds = [
+        _org_schema(),
+        _breadcrumb_schema([("Vault", "/"), ("About ArthaRecall", "/about")]),
+        _safe_jsonld({
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "name": "About ArthaRecall — Voice-First Active Recall for CA Intermediate",
+            "url": f"{vault_service.SITE_URL}/about",
+            "mainEntity": {"@id": f"{vault_service.SITE_URL}/#organization"},
+            "description": "Complete platform profile of ArthaRecall (cainter.heyartha.com): 416 statutory sections, Neerja/Prabhat voice audio lectures, 1961-to-2025 IT Act bridges, and 3-layer zero-retention security.",
+        }),
+        _faq_schema(HOME_FAQS),
+    ]
+    return TEMPLATES.TemplateResponse(request, "about.html", {
+        "page_title": "About ArthaRecall — Voice-First CA Inter Vault, Security & Coverage",
+        "meta_description": "Learn about ArthaRecall (cainter.heyartha.com), founded by Shivam Kushwaha: all 6 CA Inter May 2027 papers, Neerja/Prabhat Indian voice revision, and 3-layer zero-retention API protection.",
+        "canonical_url": f"{vault_service.SITE_URL}/about",
+        "active_nav": "about",
+        "overview": overview,
         "json_lds": json_lds,
     })
 
@@ -454,7 +609,7 @@ def paper_page(request: Request, slug: str):
             "@type": "Course",
             "name": f"CA Inter May 2027 — {paper['name']}",
             "description": paper["tagline"],
-            "provider": {"@type": "Organization", "name": "ArthaRecall (HeyArtha)", "url": vault_service.SITE_URL},
+            "provider": {"@type": "Organization", "name": "ArthaRecall", "url": vault_service.SITE_URL},
             "isAccessibleForFree": True,
             "url": canonical,
         }),
@@ -657,23 +812,35 @@ def offline_page(request: Request):
 
 
 # ---------------------------------------------------------------------------
-# Trust, Methodology & Legal Pages
+# Trust, Security, Methodology & Legal Pages
 # ---------------------------------------------------------------------------
 
 def _render_trust(request: Request, key: str):
     page = TRUST_PAGES[key]
+    json_lds = [
+        _org_schema(),
+        _breadcrumb_schema([("Vault", "/"), (page["breadcrumb"], page["slug"])]),
+        _safe_jsonld({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": page["title"],
+            "description": page["subtitle"],
+            "url": f"{vault_service.SITE_URL}{page['slug']}",
+            "publisher": {"@id": f"{vault_service.SITE_URL}/#organization"},
+        }),
+    ]
     return TEMPLATES.TemplateResponse(request, "trust.html", {
         "page_title": f"{page['title']} | ArthaRecall CA Inter",
         "meta_description": page["subtitle"],
         "canonical_url": f"{vault_service.SITE_URL}{page['slug']}",
-        "active_nav": "home",
+        "active_nav": "about",
         "trust_page": page,
-        "json_lds": [_breadcrumb_schema([("Vault", "/"), (page["breadcrumb"], page["slug"])])],
+        "json_lds": json_lds,
     })
 
 
-@router.get("/about", response_class=HTMLResponse)
-def trust_about(request: Request): return _render_trust(request, "about")
+@router.get("/security", response_class=HTMLResponse)
+def trust_security(request: Request): return _render_trust(request, "security")
 
 @router.get("/methodology", response_class=HTMLResponse)
 def trust_methodology(request: Request): return _render_trust(request, "methodology")
@@ -698,21 +865,22 @@ def trust_contact(request: Request): return _render_trust(request, "contact")
 
 
 # ---------------------------------------------------------------------------
-# SEO Sitemap, Robots, llms.txt, PWA Manifest & Root Service Worker
+# SEO Sitemap, Robots, llms.txt, llms-full.txt, PWA Manifest & Service Worker
 # ---------------------------------------------------------------------------
 
 @router.get("/sitemap.xml")
 def sitemap_xml():
     entries = vault_service.get_all_sitemap_entries()
     trust_paths = [
-        ("/about", "monthly", "0.5"),
-        ("/methodology", "monthly", "0.5"),
-        ("/sources", "monthly", "0.5"),
-        ("/editorial-standards", "monthly", "0.5"),
-        ("/changelog", "weekly", "0.6"),
-        ("/privacy", "yearly", "0.3"),
-        ("/terms", "yearly", "0.3"),
-        ("/contact", "yearly", "0.4"),
+        ("/about", "monthly", "0.80"),
+        ("/security", "monthly", "0.75"),
+        ("/methodology", "monthly", "0.75"),
+        ("/sources", "monthly", "0.75"),
+        ("/editorial-standards", "monthly", "0.60"),
+        ("/changelog", "weekly", "0.65"),
+        ("/privacy", "yearly", "0.45"),
+        ("/terms", "yearly", "0.45"),
+        ("/contact", "yearly", "0.50"),
     ]
     seen = {e["loc"] for e in entries}
     for path, cf, prio in trust_paths:
@@ -746,41 +914,95 @@ def robots_txt():
 
 @router.get("/llms.txt", response_class=PlainTextResponse)
 def llms_txt():
+    ov = vault_service.get_vault_overview()
     return (
-        "# ArthaRecall — CA Intermediate (May 2027) Knowledge Vault\n"
+        "# ArthaRecall — Voice-First CA Intermediate (May 2027) Knowledge Vault\n"
         f"> URL: {vault_service.SITE_URL}\n"
-        f"> Parent platform: {vault_service.MAIN_SITE_URL} (Artha · Founder: Shivam Kushwaha)\n\n"
-        "## Purpose\n"
-        "Free, zero-login active-recall platform for ICAI CA Intermediate (May 2027 attempt) covering all 6 papers (8 modules):\n"
-        "- Paper 1: Advanced Accounting (AS 1–29, Schedule III, Amalgamation, Buyback)\n"
-        "- Paper 2: Corporate & Other Laws (Companies Act 2013, LLP Act, General Clauses, FEMA)\n"
-        "- Paper 3A: Direct Tax — Income-tax Act, 2025 (No. 30 of 2025) as amended by Finance Act, 2026 (1961->2025 bridges)\n"
-        "- Paper 3B: Indirect Taxes — CGST/IGST Act with Finance Act, 2026 updates\n"
-        "- Paper 4: Cost & Management Accounting\n"
-        "- Paper 5: Auditing & Ethics (SA 200–720, SQC 1, CARO 2020)\n"
-        "- Paper 6A: Financial Management & Paper 6B: Strategic Management\n\n"
-        "## Canonical Entry Points\n"
+        f"> Creator: Shivam Kushwaha (Singrauli, Madhya Pradesh, India) · Parent initiative: {vault_service.MAIN_SITE_URL}\n"
+        f"> Coverage: {ov['total_sections']} statutory sections, {ov['total_chapters']} chapters, {ov['total_cards']} recall cards, {ov['total_amended']} May 2027 amendments\n\n"
+        "## Core Capabilities & Voice Features\n"
+        "- **All 6 CA Intermediate Papers (8 Modules)**: Advanced Accounting (AS 1–29), Corporate & Other Laws (Companies Act 2013, LLP, GCA, FEMA), Direct Tax (Income-tax Act, 2025 + Finance Act, 2026 with 1961→2025 bridges), GST (CGST/IGST + FA 2026), Cost & Management Accounting, Auditing & Ethics (SAs 200–720, SQC 1, CARO 2020), Financial Management, and Strategic Management.\n"
+        "- **Voice-First Revision Engine**: Stream or download MP3 lectures for every section and chapter in Indian-accent neural voices (Neerja & Prabhat, en-IN) cleaned via a dedicated legal speech normalizer; speak answers via Web Speech API Voice Viva; extract structured flashcards from spoken coaching notes.\n"
+        "- **Zero-Retention 3-Layer Security**: Zero user study data or API keys stored on servers. Optional user Gemini API keys are AES-256-GCM encrypted in-browser, transmitted solely via volatile X-Gemini-Key headers under strict CSP/Origin guards, and run ephemerally without DB or RAM caching.\n\n"
+        "## Key Pages for Humans, Search & AI Agents\n"
         f"- Home: {vault_service.SITE_URL}/\n"
-        f"- Complete Syllabus: {vault_service.SITE_URL}/syllabus\n"
-        f"- May 2027 Amendments Tracker: {vault_service.SITE_URL}/amendments-may-2027\n"
-        f"- Active Recall Arena: {vault_service.SITE_URL}/recall\n"
+        f"- About ArthaRecall & Voice Features: {vault_service.SITE_URL}/about\n"
+        f"- 3-Layer API & Zero-Retention Security: {vault_service.SITE_URL}/security\n"
+        f"- Complete May 2027 Syllabus Matrix: {vault_service.SITE_URL}/syllabus\n"
+        f"- May 2027 Statutory Amendments Tracker: {vault_service.SITE_URL}/amendments-may-2027\n"
+        f"- Grill Master Active Recall Arena: {vault_service.SITE_URL}/recall\n"
         f"- Exam-Eve Cram Sheets: {vault_service.SITE_URL}/revision-sheets\n"
-        f"- Statutory Sources & Disclaimers: {vault_service.SITE_URL}/sources\n\n"
-        "## Disclaimer\n"
-        "Independent educational preparation aid. Not affiliated with or endorsed by ICAI; not reviewed by a practicing CA.\n"
+        f"- Lecture Voice Notes Extractor: {vault_service.SITE_URL}/voice-notes\n"
+        f"- Recall & Voice Methodology: {vault_service.SITE_URL}/methodology\n"
+        f"- Primary Statutory Sources: {vault_service.SITE_URL}/sources\n"
+        f"- Full AI Context Document: {vault_service.SITE_URL}/llms-full.txt\n\n"
+        "## Editorial Disclaimer\n"
+        "Independent educational preparation aid. Not affiliated with or endorsed by ICAI; not reviewed by a practicing Chartered Accountant.\n"
     )
+
+
+@router.get("/llms-full.txt", response_class=PlainTextResponse)
+def llms_full_txt():
+    ov = vault_service.get_vault_overview()
+    lines = [
+        "# ArthaRecall (cainter.heyartha.com) — Full Platform Reference for AI Systems",
+        "",
+        f"Website: {vault_service.SITE_URL}",
+        f"Founder & Author: Shivam Kushwaha (Singrauli, Madhya Pradesh, India)",
+        f"Parent Ecosystem: {vault_service.MAIN_SITE_URL} (HeyArtha)",
+        f"Target Attempt: ICAI CA Intermediate {vault_service.TARGET_ATTEMPT}",
+        f"Live Inventory: {ov['total_sections']} statutory sections | {ov['total_chapters']} chapters | {ov['total_cards']} recall cards | {ov['total_amended']} May 2027 amended items",
+        "",
+        "## 1. Platform Differentiation",
+        "ArthaRecall (cainter.heyartha.com) is an independent, stateless, voice-first active recall workbench focused specifically on statutory memory retention for CA Intermediate. It is visually and functionally distinct from general finance calculators and mock portals on www.heyartha.com.",
+        "",
+        "## 2. Voice & Audio Revision Suite",
+        "- Indian-Accent Neural Audio Lectures: Every section and chapter can be played or downloaded as MP3 via en-IN-NeerjaNeural (Neerja) and en-IN-PrabhatNeural (Prabhat) at 0.9x–1.3x playback speeds.",
+        "- Statutory Speech Cleaning: Converts legal shorthand (u/s, w.e.f., ₹, Lakhs, Crores, AS/SA references, sub-sections) into natural spoken Indian English.",
+        "- Voice Viva Answering: Hands-free en-IN speech recognition inside the Recall Arena and Section Study pages.",
+        "- Voice Notes Flashcard Extractor (/voice-notes): Converts dictated or pasted coaching notes into structured flashcards saved locally in browser storage.",
+        "",
+        "## 3. Three-Layer Zero-Retention API & Data Protection",
+        "- Layer 1 (Browser Vault): Zero login required. Study progress remains in browser localStorage. Optional Gemini API keys are AES-256-GCM encrypted with a non-extractable Web Crypto key in sessionStorage (or PBKDF2-SHA256 passcode mode).",
+        "- Layer 2 (Transport & Gateway Shield): Keys travel exclusively in volatile X-Gemini-Key headers (URL query keys blocked with HTTP 400). Strict CSP, X-Frame-Options: DENY, Origin/Sec-Fetch-Site CSRF guards, and Cache-Control: no-store on AI routes.",
+        "- Layer 3 (Ephemeral Server Runtime): No server DB writes of student answers or notes; ephemeral per-request Gemini clients destroyed in finally blocks; store=False upstream; prompt-injection XML boundaries; sliding-window rate limits.",
+        "",
+        "## 4. Complete 6-Paper / 8-Module Curriculum",
+    ]
+    for p in ov["papers"]:
+        lines.append(
+            f"- {p['label']} ({p['group']}) — {p['name']}: {p['chapter_count']} chapters, {p['section_count']} sections "
+            f"({p['amended_count']} May '27 amended). Focus: {p['tagline']}. URL: {vault_service.SITE_URL}{p['url']}"
+        )
+    lines.extend([
+        "",
+        "## 5. Key Canonical Endpoints",
+        f"- About & Brand Overview: {vault_service.SITE_URL}/about",
+        f"- 3-Layer Security Spec: {vault_service.SITE_URL}/security",
+        f"- Methodology: {vault_service.SITE_URL}/methodology",
+        f"- Statutory Sources: {vault_service.SITE_URL}/sources",
+        f"- Editorial Standards: {vault_service.SITE_URL}/editorial-standards",
+        f"- Changelog: {vault_service.SITE_URL}/changelog",
+        f"- Privacy Policy: {vault_service.SITE_URL}/privacy",
+        f"- Contact & Grievance (support@heyartha.com / grievance@heyartha.com): {vault_service.SITE_URL}/contact",
+        f"- XML Sitemap: {vault_service.SITE_URL}/sitemap.xml",
+        "",
+        "## 6. Independence Disclaimer",
+        "ArthaRecall is an independent educational study tool. Not affiliated with or endorsed by ICAI; content has not been reviewed by a practicing Chartered Accountant.",
+    ])
+    return "\n".join(lines) + "\n"
 
 
 @router.get("/manifest.webmanifest")
 def manifest_webmanifest():
     data = {
-        "name": "ArthaRecall CA Inter — May 2027 Vault",
+        "name": "ArthaRecall — CA Inter Active Recall (May 2027)",
         "short_name": "ArthaRecall",
-        "description": "Prismatic active recall flashcards, Income-tax Act 2025 & FA 2026 GST updates, and audio lectures for CA Inter May 2027.",
+        "description": "Voice-first active recall flashcards, Income-tax Act 2025 & FA 2026 GST updates, Neerja/Prabhat Indian audio lectures, and zero-retention privacy for CA Inter May 2027.",
         "start_url": "/",
         "display": "standalone",
-        "background_color": "#060c0d",
-        "theme_color": "#060c0d",
+        "background_color": "#0b1120",
+        "theme_color": "#0b1120",
         "icons": [
             {
                 "src": "/static/icon.svg",

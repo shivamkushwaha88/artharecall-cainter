@@ -1,55 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
   <defs>
-    <radialGradient id="glow1" cx="18%" cy="15%" r="55%">
-      <stop offset="0%" stop-color="#0E7C72" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#060C0D" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="85%" cy="85%" r="55%">
-      <stop offset="0%" stop-color="#F2B33D" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#060C0D" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accentBar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#62E0CF"/>
-      <stop offset="35%" stop-color="#3B82F6"/>
-      <stop offset="68%" stop-color="#8B5CF6"/>
-      <stop offset="100%" stop-color="#F2B33D"/>
+    <linearGradient id="bgCanvas" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+    <linearGradient id="topStripe" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="630" fill="#060C0D"/>
-  <rect width="1200" height="630" fill="url(#glow1)"/>
-  <rect width="1200" height="630" fill="url(#glow2)"/>
-  <rect x="0" y="0" width="1200" height="6" fill="url(#accentBar)"/>
+  <rect width="1200" height="630" fill="url(#bgCanvas)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#topStripe)"/>
 
-  <!-- Rosette Logo Emblem -->
-  <g transform="translate(76 74) scale(0.9)">
-    <ellipse cx="48" cy="25" rx="13.5" ry="23.5" transform="rotate(0 48 48)" fill="#0E7C72" fill-opacity="0.92"/>
-    <ellipse cx="48" cy="25" rx="13.5" ry="23.5" transform="rotate(45 48 48)" fill="#62E0CF" fill-opacity="0.82"/>
-    <ellipse cx="48" cy="25" rx="13.5" ry="23.5" transform="rotate(90 48 48)" fill="#0E7C72" fill-opacity="0.92"/>
-    <ellipse cx="48" cy="25" rx="13.5" ry="23.5" transform="rotate(135 48 48)" fill="#62E0CF" fill-opacity="0.82"/>
-    <ellipse cx="48" cy="25" rx="13.5" ry="23.5" transform="rotate(180 48 48)" fill="#0E7C72" fill-opacity="0.92"/>
-    <ellipse cx="48" cy="25" rx="13.5" ry="23.5" transform="rotate(225 48 48)" fill="#62E0CF" fill-opacity="0.82"/>
-    <ellipse cx="48" cy="25" rx="13.5" ry="23.5" transform="rotate(270 48 48)" fill="#0E7C72" fill-opacity="0.92"/>
-    <ellipse cx="48" cy="25" rx="13.5" ry="23.5" transform="rotate(315 48 48)" fill="#62E0CF" fill-opacity="0.82"/>
-    <circle cx="48" cy="48" r="19.5" fill="#060C0D" stroke="#F2B33D" stroke-width="1.2"/>
-    <path d="M 40.5 37.5 H 42.2 A 1.3 1.3 0 0 1 43.5 38.8 V 45.2 A 0.8 0.8 0 0 0 44.3 46 H 51.7 A 0.8 0.8 0 0 0 52.5 45.2 V 38.8 A 1.3 1.3 0 0 1 53.8 37.5 H 55.5 A 1.3 1.3 0 0 1 56.8 38.8 V 57.2 A 1.3 1.3 0 0 1 55.5 58.5 H 53.8 A 1.3 1.3 0 0 1 52.5 57.2 V 50.8 A 0.8 0.8 0 0 0 51.7 50 H 44.3 A 0.8 0.8 0 0 0 43.5 50.8 V 57.2 A 1.3 1.3 0 0 1 42.2 58.5 H 40.5 A 1.3 1.3 0 0 1 39.2 57.2 V 38.8 A 1.3 1.3 0 0 1 40.5 37.5 Z" fill="#EDF3F0"/>
+  <!-- Original ArthaRecall Prism Mark -->
+  <g transform="translate(76 68) scale(0.88)">
+    <rect width="96" height="96" rx="22" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M48 18L20 72H33.5L48 43V18Z" fill="#3B82F6"/>
+    <path d="M48 18L76 72H62.5L48 43V18Z" fill="#38BDF8"/>
+    <path d="M48 47L57.5 60.5L48 74L38.5 60.5L48 47Z" fill="#F59E0B"/>
+    <circle cx="48" cy="31" r="3.5" fill="#F8FAFC"/>
   </g>
 
-  <text x="182" y="114" fill="#62E0CF" font-family="Inter, Segoe UI, sans-serif" font-size="24" font-weight="700" letter-spacing="1.8">HEYARTHA × ARTHARECALL</text>
-  <text x="182" y="146" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18">cainter.heyartha.com · ICAI MAY 2027 ATTEMPT</text>
+  <text x="180" y="106" fill="#38BDF8" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="24" font-weight="800" letter-spacing="1.4">ARTHARECALL · CA INTER</text>
+  <text x="180" y="138" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18">cainter.heyartha.com · ICAI MAY 2027 VAULT</text>
 
-  <text x="76" y="250" fill="#EDF3F0" font-family="Georgia, serif" font-size="56" font-weight="700">Master All 6 CA Inter Papers</text>
-  <text x="76" y="316" fill="#F2B33D" font-family="Georgia, serif" font-size="50" font-weight="700">with the Statutory Working Shown.</text>
-  <text x="76" y="378" fill="#CBD5E1" font-family="Inter, Segoe UI, sans-serif" font-size="26">
-    416 Primary Statute Sections · Income-tax Act, 2025 + Finance Act, 2026
+  <text x="76" y="252" fill="#F8FAFC" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="56" font-weight="700">Recall Every CA Inter Section</text>
+  <text x="76" y="318" fill="#FBBF24" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="48" font-weight="700">With Zero Data Stored on Server.</text>
+  <text x="76" y="382" fill="#CBD5E1" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="25">
+    416 Statutory Sections · Income-tax Act, 2025 + Finance Act, 2026
   </text>
-  <text x="76" y="416" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="23">
-    Leitner 1-3-7-21 Active Recall · Blind Mode · Neerja &amp; Prabhat Indian Audio
+  <text x="76" y="420" fill="#94A3B8" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="22">
+    Leitner 1-3-7-21 Active Recall · Neerja &amp; Prabhat Indian Audio · 3-Layer Security
   </text>
 
-  <!-- 8-Module Prismatic Spectrum Pills -->
-  <g transform="translate(76 476)">
+  <g transform="translate(76 480)">
     <rect x="0" y="0" width="128" height="44" rx="10" fill="rgba(59,130,246,0.16)" stroke="#3B82F6"/>
     <text x="64" y="28" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">P1 Accounts</text>
 
