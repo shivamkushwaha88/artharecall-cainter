@@ -1818,11 +1818,13 @@ body.theme-light .btn-revised {
 }
 
 .view-tab {
+  -webkit-appearance: none;
+  appearance: none;
   min-height: 36px;
   padding: 6px 13px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-solid);
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-muted);

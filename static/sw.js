@@ -1,4 +1,4 @@
-const CACHE_NAME = 'artharecall-cainter-v2027-5';
+const CACHE_NAME = 'artharecall-cainter-v2027-6';
 const APP_SHELL = [
   '/',
   '/syllabus',
@@ -10,8 +10,8 @@ const APP_SHELL = [
   '/about',
   '/security',
   '/offline.html',
-  '/static/styles.css',
-  '/static/app.js',
+  '/static/styles.css?v=202706',
+  '/static/app.js?v=202706',
   '/static/icon.svg',
   '/static/og-image.svg',
   '/manifest.webmanifest'
@@ -44,19 +44,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static assets
+  // Network-first for CSS/JS so deploys take effect immediately; cache fallback offline
   if (url.pathname.startsWith('/static/')) {
     event.respondWith(
-      caches.match(req).then((cached) => {
-        const fetched = fetch(req).then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        }).catch(() => cached);
-        return cached || fetched;
-      })
+      fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }
