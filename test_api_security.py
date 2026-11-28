@@ -252,7 +252,13 @@ class ThreeLayerSecurityTests(unittest.TestCase):
         fake_key = "AIzaSyTestTutorKey0000000000000000000000"
 
         class FakeResp:
-            output_text = "1) Provision & Citation: Sec 202.\n2) Legal Interpretation: Slab rates apply."
+            output_text = json.dumps({
+                "provision": "Section 202(1) of the Income-tax Act, 2025.",
+                "analysis": "Tax slabs apply; Sec 156(2) rebate up to 12 lakhs.",
+                "conclusion": "Therefore, no tax is payable up to 12 lakhs.",
+                "memory_hook": "202 Slabs, 156 Rebate 12L.",
+                "exam_trap": "Forgetting 4% cess when income exceeds 12L.",
+            })
             usage = None
 
         class FakeInteractions:

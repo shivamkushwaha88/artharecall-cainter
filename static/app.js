@@ -1060,15 +1060,26 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || ('Error ' + res.status));
         const engineLabel = data.engine === 'gemini-3.8-flash'
-          ? 'Gemini 3.8 Flash · Ephemeral Statutory Interpretation'
+          ? 'Gemini 3.8 Flash · ICAI Exam Format'
           : 'Vault Statutory Reference (Connect Gemini Key for Custom Scenarios)';
+        const b = data.blocks || {};
+        const hasBlocks = !!(b.provision || b.analysis || b.conclusion);
+        const bodyHTML = hasBlocks ? `
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${b.provision ? `<div class="study-box box-bare" style="padding:10px 12px;"><div class="box-label" style="margin-bottom:4px;">Provision of Law</div><div style="white-space:pre-line;font-size:0.88rem;color:var(--text);">${escapeHTML(b.provision)}</div></div>` : ''}
+            ${b.analysis ? `<div class="study-box box-analysis" style="padding:10px 12px;"><div class="box-label" style="margin-bottom:4px;">Legal Analysis &amp; Application</div><div style="white-space:pre-line;font-size:0.88rem;color:var(--text-muted);">${escapeHTML(b.analysis)}</div></div>` : ''}
+            ${b.conclusion ? `<div class="study-box box-limits" style="padding:10px 12px;"><div class="box-label" style="margin-bottom:4px;">ICAI Conclusion</div><div style="white-space:pre-line;font-size:0.89rem;font-weight:700;color:var(--text);">${escapeHTML(b.conclusion)}</div></div>` : ''}
+            ${b.memory_hook ? `<div class="study-box box-hook" style="padding:10px 12px;"><div class="box-label" style="margin-bottom:4px;">How to Remember (Memory Hook)</div><div style="white-space:pre-line;font-size:0.87rem;color:var(--text);">${escapeHTML(b.memory_hook)}</div></div>` : ''}
+            ${b.exam_trap ? `<div class="study-box box-trap" style="padding:10px 12px;"><div class="box-label" style="margin-bottom:4px;">ICAI Exam Trap</div><div style="white-space:pre-line;font-size:0.87rem;color:var(--text-muted);">${escapeHTML(b.exam_trap)}</div></div>` : ''}
+          </div>
+        ` : `<div style="white-space:pre-line;font-size:0.9rem;color:var(--text);line-height:1.58;">${escapeHTML(data.answer)}</div>`;
         outputEl.innerHTML = `
           <div class="tutor-answer-box">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
               <span class="badge badge-paper">${escapeHTML(data.section_code || 'CA Inter')}</span>
               <span style="font-size:0.74rem;color:var(--text-dim);font-weight:700;">${escapeHTML(engineLabel)}</span>
             </div>
-            <div style="white-space:pre-line;font-size:0.9rem;color:var(--text);line-height:1.58;">${escapeHTML(data.answer)}</div>
+            ${bodyHTML}
           </div>
         `;
       } catch (err) {

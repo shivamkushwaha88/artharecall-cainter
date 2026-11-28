@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from typing import List, Optional
 import hashlib
 import os
+import re
 
 import audio_generator
 import config_manager
@@ -627,29 +628,51 @@ def api_voice_extract(
     return {"cards": cards, "engine": "deterministic-extractor"}
 
 
-def _build_offline_tutor_reply(sec: Optional[dict], question: str, key_note: str = "") -> str:
+def _strip_md_noise(text: str) -> str:
+    s = re.sub(r"^#{1,6}\s*", "", str(text or ""), flags=re.MULTILINE)
+    s = s.replace("**", "").replace("__", "")
+    return s.strip()
+
+
+def _build_offline_tutor_reply(sec: Optional[dict], question: str, key_note: str = "") -> dict:
     if not sec:
-        return (
-            "1) Provision & Citation: Open a specific CA Inter section to ground your question.\n"
-            "2) Note: Connect your free Gemini API key in Vault Settings (shield icon) for custom scenario legal interpretation."
-        )
-    parts = [
-        f"1) Provision & Citation: {sec['section_code']} — {sec['title']} ({sec['applicable_act']})"
-        + (f" [Legacy 1961 ref: {sec['legacy_1961_ref']}]" if sec.get("legacy_1961_ref") else ""),
-        f"2) Key Statutory Rule: {(sec.get('key_provisions') or sec.get('bare_act_text') or '').strip()[:520]}",
-    ]
-    if sec.get("thresholds"):
-        th_str = "; ".join(f"{t['label']}: {t['value']}" for t in sec["thresholds"][:5])
-        parts.append(f"3) Statutory Limits & Thresholds: {th_str}")
-    if sec.get("common_mistakes"):
-        parts.append(f"4) ICAI Exam Trap Check: {sec['common_mistakes']}")
-    if sec.get("amendment_note"):
-        parts.append(f"May 2027 Update: {sec['amendment_note']}")
-    parts.append(
-        key_note.strip()
-        or "Tip: Connect your Gemini API key (Vault Settings) to ask custom scenario questions on this section."
+        return {
+            "blocks": {
+                "provision": "Open a specific CA Inter section to ground your question.",
+                "analysis": "Each section card anchors your doubt to the exact Bare Act, thresholds, and May 2027 amendments.",
+                "conclusion": key_note.strip() or "Connect your free Gemini API key in Vault Settings (shield icon) for custom scenario answers.",
+                "memory_hook": "Anchor every answer with: Section + Threshold + Exception.",
+                "exam_trap": "Never cite a repealed 1961 Income-tax section without its 2025 Act equivalent.",
+            },
+            "answer": "Open a section and connect your Gemini API key for custom ICAI-format scenario answers.",
+        }
+    th_str = "; ".join(f"{t['label']}: {t['value']}" for t in (sec.get("thresholds") or [])[:5])
+    prov = (
+        f"{sec['section_code']} — {sec['title']} ({sec['applicable_act']})"
+        + (f" [Legacy 1961 ref: {sec['legacy_1961_ref']}]" if sec.get("legacy_1961_ref") else "")
+        + ("\n" + sec["bare_act_text"][:420] if sec.get("bare_act_text") else "")
     )
-    return "\n\n".join(parts)
+    analysis = (sec.get("key_provisions") or "").strip()[:520]
+    if th_str:
+        analysis += f"\nKey Limits: {th_str}"
+    if sec.get("amendment_note"):
+        analysis += f"\nMay 2027 Update: {sec['amendment_note']}"
+    conclusion = (
+        key_note.strip()
+        or "Connect your Gemini API key (Shield icon) to get a tailored ICAI-format answer for your exact scenario."
+    )
+    hook = sec.get("mnemonic") or "Link the section number directly to its key rupee/day threshold and exception."
+    trap = sec.get("common_mistakes") or "Watch for provisos, 'notwithstanding' overrides, and May 2027 limits."
+    return {
+        "blocks": {
+            "provision": prov,
+            "analysis": analysis,
+            "conclusion": conclusion,
+            "memory_hook": hook,
+            "exam_trap": trap,
+        },
+        "answer": f"Provision: {prov}\nAnalysis: {analysis}\nConclusion: {conclusion}",
+    }
 
 
 @app.post("/api/tutor/ask")
@@ -724,8 +747,28 @@ def api_tutor_ask(
                 ephemeral=True,
                 use_cache=False,
             )
+            parsed = gemini_router.parse_json_response(answer_text)
+            if isinstance(parsed, dict) and any(k in parsed for k in ("provision", "analysis", "conclusion")):
+                blocks = {
+                    "provision": _strip_md_noise(security.scrub_secrets(parsed.get("provision", ""))),
+                    "analysis": _strip_md_noise(security.scrub_secrets(parsed.get("analysis", ""))),
+                    "conclusion": _strip_md_noise(security.scrub_secrets(parsed.get("conclusion", ""))),
+                    "memory_hook": _strip_md_noise(security.scrub_secrets(parsed.get("memory_hook", ""))),
+                    "exam_trap": _strip_md_noise(security.scrub_secrets(parsed.get("exam_trap", ""))),
+                }
+                clean_flat = "\n\n".join(v for v in blocks.values() if v)
+            else:
+                clean_flat = _strip_md_noise(security.scrub_secrets(answer_text))
+                blocks = {
+                    "provision": clean_flat,
+                    "analysis": "",
+                    "conclusion": "",
+                    "memory_hook": sec.get("mnemonic", "") if sec else "",
+                    "exam_trap": sec.get("common_mistakes", "") if sec else "",
+                }
             return {
-                "answer": security.scrub_secrets(answer_text),
+                "answer": clean_flat,
+                "blocks": blocks,
                 "engine": "gemini-3.8-flash",
                 "section_code": sec["section_code"] if sec else "CA Inter",
                 "grounded": bool(sec),
@@ -739,8 +782,10 @@ def api_tutor_ask(
         finally:
             api_key = ""
 
+    offline = _build_offline_tutor_reply(sec, clean_q, key_note=key_note)
     return {
-        "answer": _build_offline_tutor_reply(sec, clean_q, key_note=key_note),
+        "answer": offline["answer"],
+        "blocks": offline["blocks"],
         "engine": "vault-grounded-offline",
         "section_code": sec["section_code"] if sec else "CA Inter",
         "grounded": bool(sec),
