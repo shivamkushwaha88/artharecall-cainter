@@ -14,8 +14,10 @@
     speed: 'artha_audio_speed_v1',
     theme: 'artha_theme_v1',
     legacyPlainApiKey: 'artha_gemini_key',
+    deviceVaultCipher: 'artha_vault_enc_v2',
+    deviceVaultHint: 'artha_vault_hint_v2',
     sessVaultCipher: 'artha_vault_sess_v2',
-    sessVaultHint: 'artha_vault_hint_v2',
+    sessVaultHint: 'artha_vault_sess_hint_v2',
     pinVaultLocal: 'artha_vault_pin_v2',
     customCards: 'artha_custom_cards_v1',
     bundle: 'artha_bundle_cache_v1'
@@ -195,12 +197,13 @@
 
       async purgeLegacyPlaintext() {
         try {
+          localStorage.removeItem(STORAGE_KEYS.pinVaultLocal);
           const legacy = localStorage.getItem(STORAGE_KEYS.legacyPlainApiKey);
           if (legacy) {
             const clean = normalizeApiKeyInput(legacy);
             localStorage.removeItem(STORAGE_KEYS.legacyPlainApiKey);
-            if (this.isValidFormat(clean) && !this.hasSessionKey()) {
-              await this.saveSessionKey(clean);
+            if (this.isValidFormat(clean) && !this.hasSavedKey()) {
+              await this.saveDeviceKey(clean);
             }
           }
         } catch {
@@ -210,37 +213,44 @@
 
       hasSessionKey() {
         try {
-          return !!sessionStorage.getItem(STORAGE_KEYS.sessVaultCipher) || !!memFallbackKey;
+          return !!sessionStorage.getItem(STORAGE_KEYS.sessVaultCipher);
         } catch {
-          return !!memFallbackKey;
+          return false;
         }
       },
 
-      hasPinVault() {
-        const pinObj = readJSON(STORAGE_KEYS.pinVaultLocal, null);
-        return !!(pinObj && pinObj.ct && pinObj.iv && pinObj.salt);
+      hasDeviceKey() {
+        try {
+          return !!localStorage.getItem(STORAGE_KEYS.deviceVaultCipher);
+        } catch {
+          return false;
+        }
+      },
+
+      hasSavedKey() {
+        return this.hasDeviceKey() || this.hasSessionKey() || !!memFallbackKey;
       },
 
       getStatus() {
-        if (this.hasSessionKey()) {
+        if (this.hasDeviceKey()) {
+          const hint = localStorage.getItem(STORAGE_KEYS.deviceVaultHint) || '••••';
+          return {
+            state: 'unlocked',
+            mode: 'device',
+            hint,
+            label: `Encrypted & Saved (${hint}) · AES-256 Browser Vault`
+          };
+        }
+        if (this.hasSessionKey() || memFallbackKey) {
           let hint = '••••';
           try {
             hint = sessionStorage.getItem(STORAGE_KEYS.sessVaultHint) || '••••';
           } catch {}
           return {
             state: 'unlocked',
-            mode: this.hasPinVault() ? 'pin-unlocked' : 'session-aes',
+            mode: 'session',
             hint,
-            label: `Layer-1 Shield Active (${hint}) · AES-256 Encrypted Session`
-          };
-        }
-        if (this.hasPinVault()) {
-          const pinObj = readJSON(STORAGE_KEYS.pinVaultLocal, {});
-          return {
-            state: 'locked',
-            mode: 'pin-locked',
-            hint: pinObj.hint || '••••',
-            label: `Passcode-Locked Key (${pinObj.hint || '••••'}) · Unlock Below`
+            label: `Session Encrypted (${hint}) · Wipes on Tab Close`
           };
         }
         return {
@@ -251,11 +261,37 @@
         };
       },
 
+      async saveDeviceKey(rawKey) {
+        const clean = normalizeApiKeyInput(rawKey);
+        if (!this.isValidFormat(clean)) {
+          throw new Error('Key must be a valid Google Gemini key (AIza... or AQ....) without spaces.');
+        }
+        if (hasWebCrypto()) {
+          try {
+            const aesKey = await getOrCreateSessionAesKey();
+            const env = await encryptWithAesKey(aesKey, clean);
+            localStorage.setItem(STORAGE_KEYS.deviceVaultCipher, JSON.stringify(env));
+            localStorage.setItem(STORAGE_KEYS.deviceVaultHint, maskHint(clean));
+            sessionStorage.removeItem(STORAGE_KEYS.sessVaultCipher);
+            sessionStorage.removeItem(STORAGE_KEYS.sessVaultHint);
+            memFallbackKey = '';
+            return;
+          } catch {
+            // Fall through to session/memory fallback if IndexedDB disabled
+          }
+        }
+        await this.saveSessionKey(clean);
+      },
+
       async saveSessionKey(rawKey) {
         const clean = normalizeApiKeyInput(rawKey);
         if (!this.isValidFormat(clean)) {
           throw new Error('Key must be a valid Google Gemini key (AIza... or AQ....) without spaces.');
         }
+        try {
+          localStorage.removeItem(STORAGE_KEYS.deviceVaultCipher);
+          localStorage.removeItem(STORAGE_KEYS.deviceVaultHint);
+        } catch {}
         if (hasWebCrypto()) {
           try {
             const aesKey = await getOrCreateSessionAesKey();
@@ -274,54 +310,14 @@
         } catch {}
       },
 
-      async savePinVaultKey(rawKey, passcode) {
-        const clean = normalizeApiKeyInput(rawKey);
-        const pin = String(passcode || '');
-        if (!this.isValidFormat(clean)) {
-          throw new Error('Key must be a valid Google Gemini key (AIza... or AQ....) without spaces.');
-        }
-        if (pin.length < 4) {
-          throw new Error('Passcode must be at least 4 characters.');
-        }
-        if (!hasWebCrypto()) {
-          throw new Error('Web Crypto API is required for passcode-encrypted storage.');
-        }
-        const salt = window.crypto.getRandomValues(new Uint8Array(16));
-        const aesKey = await derivePinKey(pin, salt);
-        const env = await encryptWithAesKey(aesKey, clean);
-        writeJSON(STORAGE_KEYS.pinVaultLocal, {
-          v: 2,
-          salt: b64Encode(salt),
-          iv: env.iv,
-          ct: env.ct,
-          hint: maskHint(clean)
-        });
-        await this.saveSessionKey(clean);
-      },
-
-      async unlockWithPin(passcode) {
-        const pinObj = readJSON(STORAGE_KEYS.pinVaultLocal, null);
-        if (!pinObj || !pinObj.salt || !pinObj.iv || !pinObj.ct) {
-          throw new Error('No passcode-protected vault found on this device.');
-        }
-        const saltBytes = b64Decode(pinObj.salt);
-        const aesKey = await derivePinKey(String(passcode || ''), saltBytes);
-        try {
-          const plain = await decryptWithAesKey(aesKey, pinObj.iv, pinObj.ct);
-          if (!this.isValidFormat(plain)) throw new Error('Invalid decrypted key');
-          await this.saveSessionKey(plain);
-          return true;
-        } catch {
-          throw new Error('Incorrect passcode. Unable to unlock key.');
-        }
-      },
-
       async getEphemeralKey() {
         if (memFallbackKey) return memFallbackKey;
         let rawEnv = null;
         try {
+          const d = localStorage.getItem(STORAGE_KEYS.deviceVaultCipher);
           const s = sessionStorage.getItem(STORAGE_KEYS.sessVaultCipher);
-          rawEnv = s ? JSON.parse(s) : null;
+          const raw = s || d;
+          rawEnv = raw ? JSON.parse(raw) : null;
         } catch {
           rawEnv = null;
         }
@@ -342,6 +338,8 @@
           sessionStorage.removeItem(STORAGE_KEYS.sessVaultHint);
         } catch {}
         try {
+          localStorage.removeItem(STORAGE_KEYS.deviceVaultCipher);
+          localStorage.removeItem(STORAGE_KEYS.deviceVaultHint);
           localStorage.removeItem(STORAGE_KEYS.pinVaultLocal);
           localStorage.removeItem(STORAGE_KEYS.legacyPlainApiKey);
         } catch {}
@@ -596,17 +594,14 @@
       const modal = document.getElementById('settings-modal');
       if (!modal) return;
       const keyInput = document.getElementById('settings-gemini-key');
-      const pinInput = document.getElementById('settings-vault-pin');
       const modeSel = document.getElementById('settings-vault-mode');
-      const pinWrap = document.getElementById('settings-pin-wrap');
       const voiceSel = document.getElementById('settings-voice');
       const speedSel = document.getElementById('settings-speed');
       // Security Rule: NEVER repopulate decrypted API key back into DOM input.
       if (keyInput) keyInput.value = '';
-      if (pinInput) pinInput.value = '';
       if (modeSel) {
-        modeSel.value = VaultCrypto.hasPinVault() ? 'pin' : 'session';
-        if (pinWrap) pinWrap.style.display = modeSel.value === 'pin' ? 'flex' : 'none';
+        const st = VaultCrypto.getStatus();
+        modeSel.value = st.mode === 'session' ? 'session' : 'device';
       }
       if (voiceSel) voiceSel.value = this.getVoice();
       if (speedSel) speedSel.value = String(this.getSpeed());
@@ -624,7 +619,6 @@
 
     async saveSettings() {
       const keyInput = document.getElementById('settings-gemini-key');
-      const pinInput = document.getElementById('settings-vault-pin');
       const modeSel = document.getElementById('settings-vault-mode');
       const voiceSel = document.getElementById('settings-voice');
       const speedSel = document.getElementById('settings-speed');
@@ -634,18 +628,16 @@
       if (speedSel) this.setSpeed(parseFloat(speedSel.value || '1.0'));
 
       const rawKey = keyInput ? keyInput.value.trim() : '';
-      const mode = modeSel ? modeSel.value : 'session';
-      const pin = pinInput ? pinInput.value : '';
+      const mode = modeSel ? modeSel.value : 'device';
 
       if (rawKey) {
         try {
-          if (mode === 'pin') {
-            await VaultCrypto.savePinVaultKey(rawKey, pin);
-          } else {
+          if (mode === 'session') {
             await VaultCrypto.saveSessionKey(rawKey);
+          } else {
+            await VaultCrypto.saveDeviceKey(rawKey);
           }
           if (keyInput) keyInput.value = '';
-          if (pinInput) pinInput.value = '';
         } catch (err) {
           if (msg) msg.textContent = err.message || 'Invalid key format';
           return;

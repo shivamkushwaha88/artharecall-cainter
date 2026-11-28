@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles.css?v=202706">
+  <link rel="stylesheet" href="/static/styles.css?v=202707">
 
   {% if paper_meta %}
   <style>
@@ -241,29 +241,19 @@
         <button id="vault-wipe-btn" class="btn btn-sm" type="button" style="display:none;border-color:rgba(251,113,133,0.45);color:#fda4af;" onclick="ArthaApp.wipeApiKey()">Wipe Key</button>
       </div>
 
-      <div id="vault-unlock-row" style="display:none;gap:8px;align-items:center;margin-bottom:12px;" data-clarity-mask="true">
-        <input id="settings-unlock-pin" type="password" autocomplete="off" class="search-box" style="padding:8px 12px;flex:1;" placeholder="Enter vault passcode to unlock key for this session">
-        <button class="btn btn-primary btn-sm" type="button" onclick="ArthaApp.unlockPinVault()">Unlock</button>
-      </div>
-
       <div style="display:flex;flex-direction:column;gap:12px;">
         <label style="display:flex;flex-direction:column;gap:5px;font-size:0.85rem;font-weight:700;">
           Optional Gemini API Key (Optional — Free Deterministic Grading Always Works)
-          <input id="settings-gemini-key" type="password" autocomplete="off" spellcheck="false" data-clarity-mask="true" class="search-box" style="padding:10px 12px;" placeholder="Paste new AIza... key (kept masked, never re-displayed)">
+          <input id="settings-gemini-key" type="password" autocomplete="off" spellcheck="false" data-clarity-mask="true" class="search-box" style="padding:10px 12px;" placeholder="Paste AIza... or AQ.... key (encrypted in browser, never shown again)">
         </label>
 
         <label style="display:flex;flex-direction:column;gap:5px;font-size:0.85rem;font-weight:700;">
-          Browser Vault Protection Mode
+          Save Key Mode
           <select id="settings-vault-mode" class="btn" style="justify-content:flex-start;">
-            <option value="session">Session AES-256 Vault (Auto-Wipes on Tab Close — Recommended)</option>
-            <option value="pin">Passcode-Encrypted Device Vault (PBKDF2 + AES-256-GCM)</option>
+            <option value="device">Stay Saved on This Browser (AES-256 Encrypted — Recommended)</option>
+            <option value="session">This Tab Only (Auto-Wipe When Tab Closes — Public PCs)</option>
           </select>
         </label>
-
-        <div id="settings-pin-wrap" style="display:none;flex-direction:column;gap:5px;font-size:0.85rem;font-weight:700;">
-          <span>Create Device Vault Passcode (min 4 characters)</span>
-          <input id="settings-vault-pin" type="password" autocomplete="new-password" data-clarity-mask="true" class="search-box" style="padding:10px 12px;" placeholder="Passcode to encrypt key in browser">
-        </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:10px;">
           <label style="display:flex;flex-direction:column;gap:5px;font-size:0.84rem;font-weight:700;">
@@ -350,7 +340,7 @@
     })();
   </script>
 
-  <script src="/static/app.js?v=202706" defer></script>
+  <script src="/static/app.js?v=202707" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
