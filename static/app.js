@@ -986,19 +986,48 @@
         alert('Voice microphone input works in Chrome/Edge on Android or Desktop. Type your answer below!');
         return;
       }
+      if (this._activeRec) {
+        try { this._activeRec.stop(); } catch {}
+        return;
+      }
       const rec = new SR();
       rec.lang = 'en-IN';
-      rec.interimResults = false;
+      rec.continuous = true;
+      rec.interimResults = true;
       rec.maxAlternatives = 1;
+      this._activeRec = rec;
+
+      const baseText = box.value.trim();
       const span = statusBtn ? statusBtn.querySelector('span') : null;
       const origText = span ? span.textContent : (statusBtn ? statusBtn.textContent : '');
-      setButtonLabel(statusBtn, 'Listening...');
+      setButtonLabel(statusBtn, 'Listening... (Stop)');
+
       rec.onresult = (e) => {
-        const transcript = (e.results && e.results[0] && e.results[0][0]) ? e.results[0][0].transcript : '';
-        box.value = (box.value ? box.value + ' ' : '') + transcript;
+        const finalParts = [];
+        const interimParts = [];
+        let lastFinal = '';
+        for (let i = 0; i < e.results.length; i++) {
+          const res = e.results[i];
+          const text = (res && res[0] && res[0].transcript) ? res[0].transcript.trim() : '';
+          if (!text) continue;
+          if (res.isFinal) {
+            if (text.toLowerCase() !== lastFinal.toLowerCase()) {
+              finalParts.push(text);
+              lastFinal = text;
+            }
+          } else {
+            interimParts.push(text);
+          }
+        }
+        box.value = [baseText, ...finalParts, ...interimParts].filter(Boolean).join(' ');
       };
-      rec.onerror = () => setButtonLabel(statusBtn, origText);
-      rec.onend = () => setButtonLabel(statusBtn, origText);
+
+      const cleanup = () => {
+        if (this._activeRec === rec) this._activeRec = null;
+        setButtonLabel(statusBtn, origText);
+      };
+      rec.onerror = cleanup;
+      rec.onend = cleanup;
       rec.start();
     },
 
