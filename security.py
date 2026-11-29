@@ -2,9 +2,10 @@
 security.py — Three-Layer API & Zero-Retention Protection Engine for ArthaRecall
 
 Layer 1 (Client Vault — paired with static/app.js):
-    Browser holds optional Gemini keys inside an AES-256-GCM encrypted vault
-    (non-extractable Web Crypto key + ephemeral sessionStorage, or PBKDF2 PIN),
-    never in plaintext localStorage or DOM inputs.
+    Browser holds optional Gemini keys inside a persistent AES-256-GCM encrypted
+    vault (non-extractable Web Crypto key in IndexedDB + encrypted ciphertext in
+    localStorage, or optional tab-only ephemeral sessionStorage mode), never in
+    plaintext localStorage or DOM inputs.
 
 Layer 2 (Transport, Origin & Gateway Shield):
     - Header-only key transit (`X-Gemini-Key`); URL query keys rejected (400).

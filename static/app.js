@@ -97,9 +97,9 @@
   // Layer 1 Protection: Zero-Knowledge AES-256-GCM Client Key Vault
   // --------------------------------------------------------------------------
   // - Never stores plaintext Gemini keys in localStorage or DOM inputs.
-  // - Default mode: non-extractable AES-256-GCM CryptoKey in IndexedDB +
-  //   encrypted ciphertext in sessionStorage (auto-wipes on tab close).
-  // - Optional PIN mode: PBKDF2-SHA256 (150k rounds) + AES-256-GCM in localStorage.
+  // - Default mode ('device'): non-extractable AES-256-GCM CryptoKey in IndexedDB +
+  //   encrypted ciphertext in localStorage (persists across restarts without plaintext).
+  // - Optional mode ('session'): encrypted ciphertext in sessionStorage (auto-wipes on tab close).
   // --------------------------------------------------------------------------
   const VaultCrypto = (() => {
     const IDB_NAME = 'artha_sec_vault';

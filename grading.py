@@ -197,14 +197,56 @@ def threshold_forms(key: str, value: Any) -> List[str]:
     if isinstance(value, str):
         v = value.strip().lower()
         forms.append(v)
-        # "6 months" stored as a string
+        # "6 months" stored as a compact string
         m = re.match(r"^([\d.]+)\s*([a-z]+)$", v)
         if m:
             try:
                 forms.extend(_duration_forms(float(m.group(1)), m.group(2)))
             except Exception:
                 pass
-        return forms
+
+        # Extract embedded Crore / Lakh / Rupee / Percent / Duration thresholds from descriptive strings
+        for num_s in re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(?:crores?|cr)\b", v):
+            try:
+                val = float(num_s.replace(",", "")) * 10_000_000
+                if val == int(val):
+                    forms.extend(_money_forms(val))
+                else:
+                    forms.extend([f"{num_s} cr", f"{num_s} crore", f"{num_s} crores"])
+            except Exception:
+                pass
+
+        for num_s in re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(?:lakhs?|lacs?|l)\b", v):
+            try:
+                val = float(num_s.replace(",", "")) * 100_000
+                if val == int(val):
+                    forms.extend(_money_forms(val))
+                else:
+                    forms.extend([f"{num_s} l", f"{num_s} lakh", f"{num_s} lakhs"])
+            except Exception:
+                pass
+
+        for num_s in re.findall(r"(?:rs\.?|inr|₹)\s*(\d[\d,]*(?:\.\d+)?)(?!\s*(?:crores?|cr|lakhs?|lacs?|l)\b)", v):
+            try:
+                val = float(num_s.replace(",", ""))
+                if val >= 100 and val == int(val):
+                    forms.extend(_money_forms(val))
+            except Exception:
+                pass
+
+        for num_s in re.findall(r"(\d+(?:\.\d+)?)\s*(?:%|percent|pct)\b|(\d+(?:\.\d+)?)%", v):
+            pct_s = num_s[0] or num_s[1]
+            if pct_s:
+                forms.extend([f"{pct_s}%", f"{pct_s} %", f"{pct_s} percent"])
+
+        for num_s, unit in re.findall(r"\b(\d+(?:\.\d+)?)\s+(days?|months?|years?|weeks?|hours?)\b", v):
+            try:
+                base_u = unit.rstrip("s")
+                forms.extend(_duration_forms(float(num_s), base_u))
+            except Exception:
+                pass
+
+        return list(dict.fromkeys(f for f in forms if f))
 
     return forms
 
@@ -224,24 +266,39 @@ def _section_cited(section_code: str, normalized_answer: str,
                    legacy_ref: Optional[str] = None) -> bool:
     """Did the student actually cite the right provision?
 
-    Handles 'Sec 78' vs 'section 78' vs '78 of the Act'. A legacy 1961
-    reference also counts: a student who writes 'Section 54EC' for what is
-    now Sec 78 of the Income-tax Act, 2025 has cited the right thing.
+    Handles 'Sec 78' vs 'section 78' vs '78 of the Act', multi-section codes
+    like 'Sec 126 & 153', and legacy 1961 cross-references.
     """
     if not section_code:
         return False
     code = normalize(section_code)
     if code and code in normalized_answer:
         return True
-    m = re.search(r"(?:sec|section|sa|as|rule|art)\s*\.?\s*([\w()]+)", code)
-    if m:
+
+    # Check all explicit section/SA/AS/Rule numbers in section_code
+    for m in re.finditer(r"(?:sec|section|sa|as|rule|art)\s*\.?\s*([\w()]+)", code):
         num = m.group(1)
+        if len(num) >= 1 and re.search(r"(?<!\w)" + re.escape(num) + r"(?!\w)", normalized_answer):
+            return True
+
+    # Also check trailing numbers in multi-section headings like "126 & 153"
+    for num in re.findall(r"\b(\d{1,3}[a-z]?(?:\(\d+\))?)\b", code):
         if re.search(r"(?<!\w)" + re.escape(num) + r"(?!\w)", normalized_answer):
             return True
+
     if legacy_ref:
         legacy = normalize(str(legacy_ref)).strip()
         if legacy and legacy in normalized_answer:
             return True
+        for part in re.split(r"[,&/;]+", legacy):
+            p = part.strip()
+            if not p:
+                continue
+            if p in normalized_answer:
+                return True
+            for num in re.findall(r"\b(\d{1,3}[a-z]?(?:\(\d+\))?)\b", p):
+                if re.search(r"(?<!\w)" + re.escape(num) + r"(?!\w)", normalized_answer):
+                    return True
     return False
 
 
@@ -420,6 +477,60 @@ class Evaluation:
     cited: bool = False
 
 
+def _offline_keyword_rubric(
+    student_answer: str,
+    required_keywords: str,
+    det: DeterministicResult,
+) -> Tuple[int, List[str], str]:
+    """Deterministic 0-3 legal logic & keyword rubric when no Gemini key is used."""
+    norm_ans = normalize(student_answer)
+    if not norm_ans:
+        return 0, [], "Please write or speak an answer before submitting."
+
+    raw_kws = [k.strip() for k in re.split(r"[,;\n]+", required_keywords or "") if k.strip()]
+    if not raw_kws:
+        score = 1 if len(norm_ans) >= 12 else 0
+        return score, [], DEFAULT_VERDICT
+
+    matched = 0
+    missing: List[str] = []
+    for kw in raw_kws:
+        nk = normalize(kw)
+        if not nk:
+            continue
+        if _contains_form(norm_ans, nk):
+            matched += 1
+            continue
+        # Multi-word keyword phrase: match if >=60% of significant tokens appear
+        tokens = [t for t in nk.split() if len(t) >= 3]
+        if tokens and (sum(1 for t in tokens if _contains_form(norm_ans, t)) / len(tokens)) >= 0.6:
+            matched += 1
+        else:
+            missing.append(kw)
+
+    total_kws = max(1, matched + len(missing))
+    ratio = matched / total_kws
+    if ratio >= 0.65 and len(norm_ans) >= 25:
+        score = 3
+    elif ratio >= 0.35 or (matched >= 1 and det.score >= 1):
+        score = 2
+    elif matched >= 1 or det.score >= 1 or len(norm_ans) >= 25:
+        score = 1
+    else:
+        score = 0
+
+    if score == 3:
+        verdict = "Strong statutory recall covering key provisions and mandatory keywords."
+    elif score == 2:
+        verdict = "Solid partial recall. Review the highlighted missing keywords and exact statutory provisos."
+    elif score == 1:
+        verdict = DEFAULT_VERDICT
+    else:
+        verdict = "Insufficient statutory detail. Cite the exact section, numerical thresholds, and legal conclusion."
+
+    return score, missing[:5], verdict
+
+
 def evaluate(
     *,
     question: str,
@@ -435,8 +546,8 @@ def evaluate(
     """Grade one answer.
 
     ``llm_judge`` is the already-parsed judge result, or None when no API key
-    was available — in that case the student gets the 1 mark the original app
-    awarded for a good-faith attempt.
+    was available — in that case the deterministic keyword rubric grades the
+    3 legal-logic marks offline.
     """
     det = deterministic_score(thresholds_json, section_code, student_answer, legacy_ref)
 
@@ -445,9 +556,9 @@ def evaluate(
         missing = list(llm_judge.get("missing_keywords") or [])
         feedback = str(llm_judge.get("examiner_verdict") or DEFAULT_VERDICT)
     else:
-        llm_score = 1 if student_answer.strip() else 0
-        missing = []
-        feedback = DEFAULT_VERDICT
+        llm_score, missing, feedback = _offline_keyword_rubric(
+            student_answer, required_keywords, det
+        )
 
     llm_score = max(0, min(3, llm_score))
     total = det.score + llm_score

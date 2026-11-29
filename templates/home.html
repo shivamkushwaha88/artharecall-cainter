@@ -173,7 +173,7 @@
   <div class="bento-grid tools-grid-3">
     <div class="study-box box-bare">
       <div class="box-label"><span class="box-label-inner">{{ icon('lock', 14) }} Layer 1 · Browser AES-256 Vault</span></div>
-      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Keys are encrypted client-side with a non-extractable Web Crypto key in session storage (auto-wiped on tab close) or optional passcode PBKDF2.</p>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Keys stay encrypted client-side with AES-256-GCM using a non-extractable Web Crypto key in IndexedDB (or optional tab-only mode that auto-wipes on close).</p>
     </div>
     <div class="study-box box-analysis">
       <div class="box-label"><span class="box-label-inner">{{ icon('shield-check', 14) }} Layer 2 · Header-Only Transit</span></div>

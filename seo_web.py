@@ -316,7 +316,7 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
                     "Major security, visual clarity, and AI-discovery release establishing ArthaRecall's independent identity on cainter.heyartha.com:",
                 ],
                 "list_items": [
-                    "Built 3-Layer Zero-Retention API Protection: AES-256-GCM browser key vault (non-extractable Web Crypto session key + optional PBKDF2 passcode mode), header-only X-Gemini-Key transit with strict CSP/Origin/CSRF checks, and stateless ephemeral backend execution that stores zero user data or keys.",
+                    "Built 3-Layer Zero-Retention API Protection: AES-256-GCM browser key vault (non-extractable Web Crypto key in IndexedDB + encrypted localStorage persistence, plus optional tab-only ephemeral mode), header-only X-Gemini-Key transit with strict CSP/Origin/CSRF checks, and stateless ephemeral backend execution that stores zero user data or keys.",
                     "Launched original ArthaRecall Prism brand mark, calm Midnight Slate & Cobalt visual system, uncluttered responsive layout, and expanded /about, /security, /methodology, /sources, and /llms-full.txt documentation.",
                 ],
             },
@@ -356,7 +356,7 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
                 "box_class": "box-analysis",
                 "heading": "2. Encrypted Browser Handling of Optional Gemini API Keys",
                 "paragraphs": [
-                    "Optional Gemini API keys are encrypted inside your browser via Web Crypto AES-256-GCM (defaulting to an ephemeral session vault that auto-wipes on tab close). During AI grading or extraction, the key is sent solely in a volatile X-Gemini-Key HTTPS header, used inside a single-request ephemeral client with store=False, and immediately discarded—never written to disk, SQLite, or application logs.",
+                    "Optional Gemini API keys are encrypted inside your browser via Web Crypto AES-256-GCM using a non-extractable CryptoKey in IndexedDB (default persistent browser vault, or optional tab-only ephemeral mode that auto-wipes on tab close). During AI grading or extraction, the key is sent solely in a volatile X-Gemini-Key HTTPS header, used inside a single-request ephemeral client with store=False, and immediately discarded—never written to disk, SQLite, or application logs.",
                 ],
                 "list_items": [],
             },
@@ -963,7 +963,7 @@ def llms_full_txt():
         "- Voice Notes Flashcard Extractor (/voice-notes): Converts dictated or pasted coaching notes into structured flashcards saved locally in browser storage.",
         "",
         "## 3. Three-Layer Zero-Retention API & Data Protection",
-        "- Layer 1 (Browser Vault): Zero login required. Study progress remains in browser localStorage. Optional Gemini API keys are AES-256-GCM encrypted with a non-extractable Web Crypto key in sessionStorage (or PBKDF2-SHA256 passcode mode).",
+        "- Layer 1 (Browser Vault): Zero login required. Study progress remains in browser localStorage. Optional Gemini API keys are AES-256-GCM encrypted using a non-extractable Web Crypto key in IndexedDB + encrypted ciphertext in localStorage (or optional tab-only ephemeral mode).",
         "- Layer 2 (Transport & Gateway Shield): Keys travel exclusively in volatile X-Gemini-Key headers (URL query keys blocked with HTTP 400). Strict CSP, X-Frame-Options: DENY, Origin/Sec-Fetch-Site CSRF guards, and Cache-Control: no-store on AI routes.",
         "- Layer 3 (Ephemeral Server Runtime): No server DB writes of student answers or notes; ephemeral per-request Gemini clients destroyed in finally blocks; store=False upstream; prompt-injection XML boundaries; sliding-window rate limits.",
         "",
