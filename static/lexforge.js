@@ -157,12 +157,20 @@
     surgeryActiveLeft: 'L0',
   };
 
+  const CH_ACCENTS = [
+    '#38bdf8', '#34d399', '#a78bfa', '#f59e0b', '#fb7185',
+    '#22d3ee', '#818cf8', '#fb923c', '#2dd4bf', '#f472b6',
+    '#eab308', '#c084fc', '#4ade80', '#38bdf8', '#f59e0b',
+  ];
+
   const els = {};
+  let quoteIdx = 0;
 
   function cacheDom() {
     const ids = [
-      'lf-tab-lobby', 'lf-tab-wall', 'lf-stat-xp', 'lf-stat-mastery',
+      'lf-tab-lobby', 'lf-tab-wall', 'lf-stat-rank', 'lf-stat-xp', 'lf-stat-mastery',
       'lf-stat-streak', 'lf-stat-weak', 'lf-tracker-status', 'lf-recovery-code',
+      'lf-quote-text', 'lf-quote-source', 'lf-rank-next-label', 'lf-rank-fill', 'lf-next-quote-btn',
       'lf-copy-code-btn', 'lf-toggle-restore-btn', 'lf-sound-btn',
       'lf-restore-drawer', 'lf-restore-input', 'lf-restore-submit-btn', 'lf-restore-msg',
       'lf-view-lobby', 'lf-view-arena', 'lf-view-wall',
@@ -216,6 +224,17 @@
     const weakCount = (player.weak_ids || []).length;
 
     els['lf-stat-xp'].querySelector('span').textContent = `${player.xp || 0} XP`;
+    if (els['lf-stat-rank'] && player.rank_title) {
+      els['lf-stat-rank'].querySelector('span').textContent = player.rank_title;
+    }
+    if (els['lf-rank-fill'] && typeof player.rank_progress_pct === 'number') {
+      els['lf-rank-fill'].style.width = `${player.rank_progress_pct}%`;
+    }
+    if (els['lf-rank-next-label']) {
+      els['lf-rank-next-label'].textContent = player.next_rank_title
+        ? `Next: ${player.next_rank_title} (${player.xp_to_next} XP left)`
+        : 'Max Rank Achieved!';
+    }
     els['lf-stat-mastery'].querySelector('span').textContent = `${masteredCount} / ${state.tiles.length || 218} Sharp (${goldCount} Gold)`;
     els['lf-stat-streak'].querySelector('span').textContent = `${player.streak || 0} Day Streak`;
     if (weakCount > 0) {
@@ -302,10 +321,11 @@
         const mastered = chTiles.filter((t) => t.tier >= 2).length;
         const pct = chTiles.length ? Math.round((mastered / chTiles.length) * 100) : 0;
         const isSelected = state.selectedChapters.has(ch.chapter_number);
+        const chAccent = CH_ACCENTS[(ch.chapter_number - 1) % CH_ACCENTS.length];
         return `
-          <div class="lf-ch-card ${isSelected ? 'selected' : ''}" data-ch="${ch.chapter_number}" role="button" tabindex="0" aria-pressed="${isSelected}">
+          <div class="lf-ch-card ${isSelected ? 'selected' : ''}" data-ch="${ch.chapter_number}" style="--ch-accent:${chAccent};" role="button" tabindex="0" aria-pressed="${isSelected}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <span class="row-code">Chapter ${ch.chapter_number}</span>
+              <span class="row-code" style="color:${chAccent};">Chapter ${ch.chapter_number}</span>
               <span class="chip" style="font-size:0.7rem;">${esc(ch.total_sections)} Secs</span>
             </div>
             <div>
@@ -551,7 +571,9 @@
     state.lockedSubmission = false;
     state.pendingNextRound = null;
     els['lf-feedback-card'].style.display = 'none';
-    els['lf-arena-stage'].classList.remove('lf-shake');
+    const stageEl = els['lf-arena-stage'];
+    stageEl.classList.remove('lf-shake', 'mode-detective', 'mode-chain', 'mode-surgery', 'mode-sniper');
+    stageEl.classList.add(`mode-${rnd.mode}`);
 
     const mode = rnd.mode;
     const limitSec = mode === 'surgery' || mode === 'chain' ? 40 : 28;
@@ -888,6 +910,7 @@
       applyPlayerUpdate(res.player);
 
       const sess = res.session;
+      els['lf-arena-stage'].classList.toggle('is-overdrive', sess.combo >= 3);
       updateHud({
         roundIndex: Math.min(sess.total_rounds - 1, res.round_index),
         totalRounds: sess.total_rounds,
@@ -942,14 +965,20 @@
 
     const actionBtnLabel = sess.finished ? 'View Final Scoreboard →' : 'Next Challenge →';
 
+    const quoteHtml =
+      sol.quote && sol.quote.text
+        ? `<div class="lf-quote-callout"><div style="font-size:0.86rem;font-style:italic;line-height:1.42;">“${esc(sol.quote.text)}”</div><div style="font-size:0.74rem;font-weight:700;color:var(--p-violet);margin-top:4px;">— ${esc(sol.quote.source || 'Jurisprudence Maxim')}</div></div>`
+        : '';
+
     els['lf-feedback-card'].style.display = 'block';
     els['lf-feedback-card'].innerHTML = `
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-        <span class="${bannerClass}" style="${res.is_correct ? 'background:rgba(52,211,153,0.18);color:var(--p-emerald);border-color:var(--p-emerald);' : ''}">${esc(headline)}</span>
+        <span class="${res.is_correct ? 'lf-float-pop' : bannerClass}">${esc(headline)}</span>
         <span class="chip">${esc(sol.applicable_act)} · Ch ${sol.chapter_number}</span>
       </div>
       <h3 style="margin:0 0 8px;font-size:1.05rem;">${esc(sol.section_code)} — ${esc(sol.title)}</h3>
       <p style="margin:0 0 10px;line-height:1.5;color:var(--text-muted);">${esc(sol.explanation)}</p>
+      ${quoteHtml}
       ${sol.mnemonic ? `<div class="study-box box-mnemonic" style="margin:8px 0;padding:10px 14px;"><strong>Memory Hook:</strong> ${esc(sol.mnemonic)}</div>` : ''}
       ${sol.exam_trap ? `<div class="study-box box-mistakes" style="margin:8px 0;padding:10px 14px;"><strong>ICAI Watch-Out:</strong> ${esc(sol.exam_trap)}</div>` : ''}
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;">
@@ -986,12 +1015,20 @@
     const acc = sess.answered_count ? Math.round((sess.correct_count / sess.answered_count) * 100) : 0;
     const rankTitle = acc >= 90 ? 'Supreme Bare Act Grandmaster' : acc >= 70 ? 'Chartered Statutory Strategist' : acc >= 50 ? 'Junior Courtroom Counsel' : 'Probationary Trainee — Drill Weak Traps';
 
+    const quotes = (state.overview && state.overview.quotes) || [];
+    const endQuote = quotes.length ? quotes[(sess.score + sess.max_combo) % quotes.length] : null;
+    const endQuoteHtml = endQuote
+      ? `<div class="lf-quote-callout" style="text-align:left;max-width:560px;margin:0 auto 18px;"><div style="font-size:0.9rem;font-style:italic;">“${esc(endQuote.text)}”</div><div style="font-size:0.76rem;font-weight:700;color:var(--p-amber);margin-top:4px;">— ${esc(endQuote.source)}</div></div>`
+      : '';
+
     els['lf-feedback-card'].style.display = 'none';
+    els['lf-arena-stage'].classList.remove('mode-detective', 'mode-chain', 'mode-surgery', 'mode-sniper');
     els['lf-arena-stage'].innerHTML = `
       <div style="text-align:center;padding:10px 6px;">
         <span class="badge badge-amended">${sess.game_over ? 'OUT OF GAVEL LIVES' : 'SESSION COMPLETE · SAVED ON TRACKING SERVER'}</span>
         <h2 style="margin:10px 0 4px;font-size:1.55rem;">${esc(rankTitle)}</h2>
-        <p style="margin:0 0 18px;color:var(--text-dim);">Your 218-section mastery matrix, XP, and weak traps have been persisted.</p>
+        <p style="margin:0 0 14px;color:var(--text-dim);">Chamber Rank: <strong>${esc(state.player.rank_title || 'Counsel')}</strong> · 218-section matrix &amp; XP saved.</p>
+        ${endQuoteHtml}
 
         <div class="bento-grid" style="margin-bottom:18px;">
           <div class="stat-tile"><div class="stat-num">${sess.score}</div><div class="stat-label">Final Arcade Score</div></div>
@@ -1039,6 +1076,17 @@
     });
 
     els['lf-sound-btn'].textContent = SoundFX.enabled ? 'SFX: ON' : 'SFX: OFF';
+    if (els['lf-next-quote-btn']) {
+      els['lf-next-quote-btn'].addEventListener('click', () => {
+        SoundFX.playTap();
+        const quotes = (state.overview && state.overview.quotes) || [];
+        if (!quotes.length) return;
+        quoteIdx = (quoteIdx + 1) % quotes.length;
+        const q = quotes[quoteIdx];
+        if (els['lf-quote-text']) els['lf-quote-text'].textContent = `“${q.text}”`;
+        if (els['lf-quote-source']) els['lf-quote-source'].textContent = `— ${q.source}`;
+      });
+    }
     els['lf-sound-btn'].addEventListener('click', () => {
       const on = SoundFX.toggle();
       els['lf-sound-btn'].textContent = on ? 'SFX: ON' : 'SFX: OFF';
@@ -1154,6 +1202,12 @@
       const data = await apiJson(`/api/lexforge/overview${qs}`);
       state.overview = data;
       state.tiles = data.tiles || [];
+      if (data.quotes && data.quotes.length) {
+        quoteIdx = Math.floor(Math.random() * data.quotes.length);
+        const q = data.quotes[quoteIdx];
+        if (els['lf-quote-text']) els['lf-quote-text'].textContent = `“${q.text}”`;
+        if (els['lf-quote-source']) els['lf-quote-source'].textContent = `— ${q.source}`;
+      }
       applyPlayerUpdate(data.player);
       renderActPills();
       renderChapterGrid();

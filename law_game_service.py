@@ -36,6 +36,30 @@ VALID_SCOPES = {"all", "chapters", "act", "weak", "daily"}
 VALID_MODES = {"mix", "detective", "chain", "surgery", "sniper"}
 VALID_STYLES = {"arcade", "zen"}
 
+LAW_RANKS: List[Tuple[int, str, str]] = [
+    (0, "Articled Clerk", "#38bdf8"),
+    (500, "Statutory Sleuth", "#34d399"),
+    (1500, "Courtroom Counsel", "#a78bfa"),
+    (3500, "Advocate-on-Record", "#f59e0b"),
+    (7000, "Senior Partner", "#fb923c"),
+    (12000, "Supreme Jurisconsult", "#f472b6"),
+]
+
+COUNSEL_QUOTES: List[Dict[str, str]] = [
+    {"text": "Ignorantia juris non excusat — Ignorance of the law excuses no one.", "source": "Foundational Legal Maxim"},
+    {"text": "The company is at law a different person altogether from its subscribers.", "source": "Salomon v. Salomon & Co. Ltd. (1897)"},
+    {"text": "Sunshine is the best of disinfectants; statutory disclosure protects every stakeholder.", "source": "Justice Louis D. Brandeis"},
+    {"text": "One clear section number plus one exact proviso turns an average CA answer into a distinction.", "source": "LexForge Chamber Maxim"},
+    {"text": "Procedure is the handmaid of justice — know both the timeline and the exception.", "source": "Supreme Court of India Dictum"},
+    {"text": "Vigilantibus non dormientibus jura subveniunt — The law aids the vigilant, not those who sleep.", "source": "Classical Equity Maxim"},
+    {"text": "Ultra vires acts bind neither the company nor the statute; memorize the boundaries of capacity.", "source": "Ashbury Railway Carriage Rule (1875)"},
+    {"text": "Verbis legis non est recedendum — From the plain words of the statute there must be no departure.", "source": "Literal Rule of Construction"},
+    {"text": "Read not merely what suits the case, read the proviso that flips the result.", "source": "ICAI Examiner Golden Habit"},
+    {"text": "Precision in law is built one clause, one limit, and one daily drill at a time.", "source": "Nani Palkhivala Tradition"},
+    {"text": "Actus curiae neminem gravabit — An act of the court shall prejudice no one.", "source": "Constitutional & Procedural Maxim"},
+    {"text": "Lex posterior derogat priori — A later specific enactment overrides an earlier general one.", "source": "Statutory Interpretation Principle"},
+]
+
 
 def _section_slug(title: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "-", (title or "").lower()).strip("-")
@@ -64,7 +88,7 @@ def _load_paper2_catalog() -> Dict[str, Any]:
             SELECT s.id, s.chapter_id, s.section_code, s.title, s.applicable_act,
                    s.common_mistakes, s.mnemonic, s.exam_priority, s.is_amended,
                    s.sort_order, c.chapter_number, c.title AS chapter_name,
-                   e.clauses_json, e.clues_json, e.trap_json, e.neighbors_json
+                   e.clauses_json, e.clues_json, e.trap_json, e.neighbors_json, e.quote_json
             FROM sections s
             JOIN chapters c ON s.chapter_id = c.id
             JOIN subjects sub ON c.subject_id = sub.id
@@ -97,6 +121,7 @@ def _load_paper2_catalog() -> Dict[str, Any]:
             "clues": json.loads(r["clues_json"]),
             "trap": json.loads(r["trap_json"]),
             "neighbors": json.loads(r["neighbors_json"]),
+            "quote": json.loads(r["quote_json"]) if r["quote_json"] else {"text": COUNSEL_QUOTES[0]["text"], "source": COUNSEL_QUOTES[0]["source"]},
         }
         sections.append(item)
         by_id[item["id"]] = item
@@ -143,12 +168,45 @@ def _load_paper2_catalog() -> Dict[str, Any]:
     return {"sections": sections, "by_id": by_id, "chapters": chapters}
 
 
+def _compute_rank(xp: int) -> Dict[str, Any]:
+    cur_floor, cur_title, cur_color = LAW_RANKS[0]
+    next_floor: Optional[int] = None
+    next_title: Optional[str] = None
+    for idx, (floor, title, color) in enumerate(LAW_RANKS):
+        if xp >= floor:
+            cur_floor, cur_title, cur_color = floor, title, color
+            if idx + 1 < len(LAW_RANKS):
+                next_floor, next_title, _ = LAW_RANKS[idx + 1]
+            else:
+                next_floor, next_title = None, None
+    if next_floor is not None and next_floor > cur_floor:
+        pct = min(100, max(0, int(round(((xp - cur_floor) / (next_floor - cur_floor)) * 100))))
+        xp_to_next = max(0, next_floor - xp)
+    else:
+        pct = 100
+        xp_to_next = 0
+    return {
+        "rank_title": cur_title,
+        "rank_color": cur_color,
+        "next_rank_title": next_title,
+        "rank_progress_pct": pct,
+        "xp_to_next": xp_to_next,
+    }
+
+
 def _safe_player_summary(profile: Dict[str, Any]) -> Dict[str, Any]:
     today = pps.ist_today_str()
+    xp_val = int(profile["xp"])
+    rank = _compute_rank(xp_val)
     return {
         "player_id": profile["player_id"],
         "recovery_code": profile["recovery_code"],
-        "xp": profile["xp"],
+        "xp": xp_val,
+        "rank_title": rank["rank_title"],
+        "rank_color": rank["rank_color"],
+        "next_rank_title": rank["next_rank_title"],
+        "rank_progress_pct": rank["rank_progress_pct"],
+        "xp_to_next": rank["xp_to_next"],
         "streak": profile["streak"],
         "best_combo": profile["best_combo"],
         "games_played": profile["games_played"],
@@ -190,6 +248,7 @@ def get_overview(player_id: Optional[str]) -> Dict[str, Any]:
         "subtitle": "CA Law Section & Clause IQ Arcade",
         "paper": "Paper 2: Corporate & Other Laws (May 2027)",
         "total_sections": len(cat["sections"]),
+        "quotes": COUNSEL_QUOTES,
         "act_packs": ACT_PACKS,
         "chapters": cat["chapters"],
         "tiles": tiles,
@@ -763,6 +822,7 @@ def submit_answer(
                 "explanation": explanation,
                 "mnemonic": target["mnemonic"],
                 "exam_trap": target["mistake"],
+                "quote": target.get("quote") or COUNSEL_QUOTES[int(target["id"]) % len(COUNSEL_QUOTES)],
                 "url": target["url"],
             },
             "session": {

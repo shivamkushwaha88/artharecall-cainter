@@ -34,6 +34,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <a class="btn btn-sm btn-paper" href="{{ p.url }}">Open Paper Hub →</a>
             <a class="btn btn-sm" href="/recall?paper={{ p.code }}">{{ icon('zap', 14) }} Quiz {{ p.short }}</a>
+            {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade">{{ icon('scale', 14) }} Play LexForge Law Arcade</a>{% endif %}
           </div>
 
           {% if p.weightage %}

@@ -140,7 +140,7 @@ def _get_mongo_collections():
     try:
         if _mongo_client is None:
             _mongo_client = MongoClient(uri, serverSelectionTimeoutMS=2500, connectTimeoutMS=2500)
-        db_name = os.getenv("MONGODB_DB", "artharecall_sync")
+        db_name = (os.getenv("MONGODB_DB") or "artharecall").strip() or "artharecall"
         db = _mongo_client[db_name]
         players_col = db["lexforge_players"]
         sessions_col = db["lexforge_sessions"]

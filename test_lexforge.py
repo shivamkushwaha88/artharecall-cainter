@@ -47,10 +47,20 @@ def test_law_arcade_ssr_page_has_no_spoilers(isolated_client):
     resp = isolated_client.get("/law-arcade")
     assert resp.status_code == 200
     assert "LexForge" in resp.text
-    assert "/static/lexforge.js?v=202711" in resp.text
+    assert "/static/lexforge.js?v=202712" in resp.text
     # Ensure HTML shell contains zero embedded answer keys
     assert '"lie_index"' not in resp.text
     assert '"answer_pairs"' not in resp.text
+
+
+def test_overview_and_quotes_and_rank_fields(isolated_client):
+    law_game_service._load_paper2_catalog.cache_clear()
+    ov_resp = isolated_client.get("/api/lexforge/overview")
+    assert ov_resp.status_code == 200
+    ov = ov_resp.json()
+    assert len(ov.get("quotes", [])) >= 10
+    assert ov["player"]["rank_title"] == "Articled Clerk"
+    assert ov["player"]["next_rank_title"] == "Statutory Sleuth"
 
 
 def test_overview_and_anti_spoiler_session_across_all_chapters(isolated_client):
@@ -143,6 +153,8 @@ def test_detective_clues_progression_and_server_persistence(isolated_client):
         body = res.json()
         assert body["is_correct"] is True
         assert body["session"]["combo"] == r_idx + 1
+        assert body["solution"]["quote"]["text"]
+        assert body["player"]["rank_title"]
 
     # By combo 3, Gavel Shield must activate; intentional wrong answer on Round 3 is absorbed by shield!
     assert body["session"]["shield"] is True

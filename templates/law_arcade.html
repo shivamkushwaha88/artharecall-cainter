@@ -25,6 +25,7 @@
   <!-- Server Progress & Cross-Device Sync Bar -->
   <section class="lf-sync-bar" aria-label="Server progress tracker">
     <div class="lf-stat-pills">
+      <span class="lf-pill lf-pill-rank" id="lf-stat-rank">{{ icon('scale', 14) }} <span>Articled Clerk</span></span>
       <span class="lf-pill lf-pill-gold" id="lf-stat-xp">{{ icon('sparkles', 14) }} <span>0 XP</span></span>
       <span class="lf-pill lf-pill-emerald" id="lf-stat-mastery">{{ icon('shield-check', 14) }} <span>0 / 218 Mastered</span></span>
       <span class="lf-pill" id="lf-stat-streak">{{ icon('flame', 14) }} <span>0 Day Streak</span></span>
@@ -36,6 +37,22 @@
       <button class="btn btn-sm" type="button" id="lf-copy-code-btn" title="Copy recovery code">Copy</button>
       <button class="btn btn-sm" type="button" id="lf-toggle-restore-btn" title="Load progress from another device">Restore</button>
       <button class="btn btn-sm" type="button" id="lf-sound-btn" aria-label="Toggle arcade sound effects">SFX: ON</button>
+    </div>
+  </section>
+
+  <!-- Rotating Legal Maxim Quote Banner + Rank Progress -->
+  <section class="lf-quote-ribbon" aria-label="Counsel legal maxim and rank progress">
+    <div class="lf-quote-body">
+      <span class="badge badge-amended" style="flex-shrink:0;">{{ icon('book-open', 13) }} COUNSEL MAXIM</span>
+      <blockquote id="lf-quote-text" class="lf-quote-blockquote">"Ignorantia juris non excusat — Ignorance of the law excuses no one."</blockquote>
+      <cite id="lf-quote-source" class="lf-quote-cite">— Foundational Legal Maxim</cite>
+    </div>
+    <div class="lf-rank-box">
+      <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:700;margin-bottom:4px;gap:8px;">
+        <span id="lf-rank-next-label" style="color:var(--text-muted);">Next: Statutory Sleuth</span>
+        <button type="button" class="btn btn-sm" id="lf-next-quote-btn" style="padding:2px 8px;font-size:0.7rem;">Next Maxim ↻</button>
+      </div>
+      <div class="lf-prog-track"><div class="lf-prog-fill lf-rank-fill" id="lf-rank-fill" style="width:0%;"></div></div>
     </div>
   </section>
 
@@ -58,7 +75,7 @@
   <div id="lf-view-lobby" style="display:flex;flex-direction:column;gap:18px;">
     <!-- 3 Hero Instant-Launch Cards -->
     <div class="lf-hero-missions">
-      <div class="lf-mission-card" style="border-color:rgba(245,158,11,0.45);">
+      <div class="lf-mission-card lf-mission-gold">
         <div>
           <span class="badge badge-amended">DAILY COURTROOM BLITZ · <span id="lf-daily-date">TODAY</span></span>
           <h2 style="margin:8px 0 4px;font-size:1.12rem;">10-Round Shared Daily Gauntlet</h2>
@@ -70,7 +87,7 @@
         </div>
       </div>
 
-      <div class="lf-mission-card" style="border-color:rgba(56,189,248,0.45);">
+      <div class="lf-mission-card lf-mission-cyan">
         <div>
           <span class="badge badge-paper">FULL SYLLABUS MIX</span>
           <h2 style="margin:8px 0 4px;font-size:1.12rem;">All 15 Chapters IQ Matrix</h2>
@@ -82,7 +99,7 @@
         </div>
       </div>
 
-      <div class="lf-mission-card" style="border-color:rgba(251,113,133,0.45);">
+      <div class="lf-mission-card lf-mission-rose">
         <div>
           <span class="badge badge-high">WEAK SECTION RESCUE</span>
           <h2 style="margin:8px 0 4px;font-size:1.12rem;">Fix Your Statutory Traps</h2>
@@ -216,5 +233,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="/static/lexforge.js?v=202711" defer></script>
+<script src="/static/lexforge.js?v=202712" defer></script>
 {% endblock %}

@@ -1296,6 +1296,16 @@ body.theme-light #theme-toggle-btn .ico-moon {
   }
 }
 
+.hide-sm-label {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .hide-sm-label {
+    display: inline;
+  }
+}
+
 .box-label-inner {
   display: inline-flex;
   align-items: center;
@@ -2447,4 +2457,137 @@ body.theme-light .lf-ch-card.selected {
 .lf-tile.tier-2 { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.12); }
 .lf-tile.tier-3 { border-color: rgba(245, 158, 11, 0.7); background: linear-gradient(145deg, rgba(245, 158, 11, 0.18), rgba(251, 146, 60, 0.08)); }
 .lf-tile.is-weak { border-color: rgba(251, 113, 133, 0.72) !important; box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.35); }
+
+/* Chromatic Polish: Rank Pill, Rotating Quotes Ribbon, Mode & Chapter Accents */
+.lf-pill-rank {
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.22), rgba(56, 189, 248, 0.2));
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #e9d5ff;
+}
+
+body.theme-light .lf-pill-rank {
+  color: #5b21b6;
+  background: linear-gradient(135deg, #ede9fe, #e0f2fe);
+}
+
+.lf-quote-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.08), rgba(167, 139, 250, 0.10));
+}
+
+body.theme-light .lf-quote-ribbon {
+  background: linear-gradient(135deg, #fffbeb, #f0f9ff, #f5f3ff);
+}
+
+.lf-quote-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 380px;
+}
+
+.lf-quote-blockquote {
+  margin: 0;
+  font-size: 0.91rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text);
+}
+
+.lf-quote-cite {
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--p-amber);
+}
+
+.lf-rank-box {
+  flex: 0 1 230px;
+  min-width: 195px;
+}
+
+.lf-rank-fill {
+  background: linear-gradient(90deg, #a78bfa, #38bdf8, #34d399, #f59e0b);
+}
+
+.lf-mission-gold {
+  border-color: rgba(245, 158, 11, 0.52);
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.95));
+}
+
+.lf-mission-cyan {
+  border-color: rgba(56, 189, 248, 0.52);
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.95));
+}
+
+.lf-mission-rose {
+  border-color: rgba(251, 113, 133, 0.52);
+  background: linear-gradient(145deg, rgba(251, 113, 133, 0.15), rgba(15, 23, 42, 0.95));
+}
+
+body.theme-light .lf-mission-gold {
+  background: linear-gradient(145deg, #fffbeb, #ffffff);
+}
+
+body.theme-light .lf-mission-cyan {
+  background: linear-gradient(145deg, #f0f9ff, #ffffff);
+}
+
+body.theme-light .lf-mission-rose {
+  background: linear-gradient(145deg, #fff1f2, #ffffff);
+}
+
+.lf-mode-btn[data-mode="mix"] { border-top: 3px solid #f59e0b; }
+.lf-mode-btn[data-mode="detective"] { border-top: 3px solid #38bdf8; }
+.lf-mode-btn[data-mode="chain"] { border-top: 3px solid #a78bfa; }
+.lf-mode-btn[data-mode="surgery"] { border-top: 3px solid #34d399; }
+.lf-mode-btn[data-mode="sniper"] { border-top: 3px solid #fb7185; }
+
+.lf-ch-card {
+  border-top: 3px solid var(--ch-accent, #38bdf8);
+}
+
+.lf-stage-card.mode-detective { border-top: 4px solid #38bdf8; }
+.lf-stage-card.mode-chain { border-top: 4px solid #a78bfa; }
+.lf-stage-card.mode-surgery { border-top: 4px solid #34d399; }
+.lf-stage-card.mode-sniper { border-top: 4px solid #fb7185; }
+
+.lf-stage-card.is-overdrive {
+  box-shadow: 0 0 28px rgba(245, 158, 11, 0.25), 0 0 0 1px rgba(245, 158, 11, 0.45);
+}
+
+.lf-quote-callout {
+  margin: 10px 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border-left: 4px solid #a78bfa;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(56, 189, 248, 0.08));
+}
+
+.lf-float-pop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: linear-gradient(90deg, #34d399, #38bdf8);
+  color: #0f172a;
+  animation: lfPopBounce 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lfPopBounce {
+  0% { transform: scale(0.75); opacity: 0; }
+  65% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
 

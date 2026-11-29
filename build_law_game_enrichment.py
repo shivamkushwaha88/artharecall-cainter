@@ -393,8 +393,297 @@ CURATED_OVERRIDES: Dict[Tuple[int, str], Dict[str, Any]] = {
             "lie": "Under LLP Act Sec 7, the Resident Designated Partner must have stayed in India for not less than 182 days during the financial year.",
             "why_fake": "Amended LLP Act Sec 7 Explanation reduced the 'resident in India' stay threshold for Designated Partners from 182 days to NOT LESS THAN 120 DAYS during the FY.",
         },
+        "quote": {
+            "text": "LLP blends corporate limited liability with the internal flexibility of a traditional partnership.",
+            "source": "LLP Governance Principle · Sec 7",
+        },
+    },
+    (1, "Sec 2(62)"): {
+        "clauses": [
+            {"label": "Natural Person Gate", "text": "Only natural person (Indian citizen, resident >= 120 days) can form OPC"},
+            {"label": "NRI Eligibility", "text": "Resident OR Non-Resident Indian citizens allowed to incorporate OPC"},
+            {"label": "Single-OPC Limit", "text": "1 natural person cannot incorporate or be nominee in > 1 OPC"},
+            {"label": "Mandatory Nominee", "text": "Named in MOA (Form INC-3) with prior written consent filed with RoC"},
+        ],
+        "trap": {
+            "lie": "A Non-Resident Indian (NRI) is barred from incorporating a One Person Company in India under Rule 3.",
+            "why_fake": "Rule 3 of Companies (Incorporation) Rules was amended: NRIs are ALLOWED and 'resident in India' requires >= 120 days stay.",
+        },
+        "quote": {
+            "text": "The company is at law a different person altogether from the subscribers to the memorandum.",
+            "source": "Lord Macnaghten · Salomon v. Salomon & Co. Ltd. (1897)",
+        },
+    },
+    (2, "Sec 8"): {
+        "clauses": [
+            {"label": "Permitted Objects", "text": "Promotion of commerce, art, science, sports, education, charity, environment"},
+            {"label": "Profit & Dividend Ban", "text": "Profits applied solely to objects; TOTAL ban on payment of dividend to members"},
+            {"label": "Suffix Privilege", "text": "CG licence exempts from 'Limited' or 'Private Limited' suffix"},
+            {"label": "Firm Membership", "text": "A partnership firm may become a member of a Sec 8 company"},
+        ],
+        "trap": {
+            "lie": "A Section 8 charitable company may declare up to 10% dividend to its promoter-members out of surplus funds.",
+            "why_fake": "Sec 8(1)(c) strictly PROHIBITS payment of ANY dividend to members; all surpluses must be reinvested in charitable objects.",
+        },
+        "quote": {
+            "text": "Charity begins with purpose and endures through statutory discipline without private dividend.",
+            "source": "Corporate Philanthropy Doctrine · Sec 8",
+        },
+    },
+    (2, "Sec 12"): {
+        "clauses": [
+            {"label": "Establishment Timeline", "text": "Must have Registered Office within 30 days of incorporation (Form INC-22)"},
+            {"label": "Nameplate Display", "text": "Paint/affix Name, Registered Office address & CIN outside every office"},
+            {"label": "Within-State City Shift", "text": "Shifting outside local city/town limits within same State -> Special Resolution"},
+            {"label": "RoC-to-RoC Shift (MH/TN)", "text": "Requires Regional Director confirmation + CG order in Form INC-23"},
+        ],
+        "trap": {
+            "lie": "A company must establish its registered office within 60 days of incorporation and notify RoC in Form INC-22.",
+            "why_fake": "Sec 12(1)/(2) mandates having a registered office within 30 days (not 60) of incorporation, verified via Form INC-22 within 30 days.",
+        },
+    },
+    (2, "Sec 13"): {
+        "clauses": [
+            {"label": "Core MOA Alteration", "text": "Special Resolution required + compliance with Sec 13 procedure"},
+            {"label": "Object Clause Shift Penalty", "text": "With unutilised IPO money -> SR via Postal Ballot + exit offer to dissenters"},
+            {"label": "Inter-State Office Shift", "text": "Requires Special Resolution + Central Government (RD) approval in INC-23"},
+            {"label": "Name Change Approval", "text": "Special Resolution + Central Government approval (unless just adding/deleting 'Private')"},
+        ],
+        "trap": {
+            "lie": "To shift the registered office from one State to another, an Ordinary Resolution with mere RoC intimation suffices.",
+            "why_fake": "Inter-State shifting under Sec 13(4) requires a SPECIAL RESOLUTION plus prior CENTRAL GOVERNMENT (Regional Director) approval.",
+        },
+        "quote": {
+            "text": "The Memorandum defines the area beyond which the action of the company cannot go.",
+            "source": "Lord Cairns · Ashbury Railway Carriage v. Riche (1875)",
+        },
+    },
+    (3, "Sec 40"): {
+        "clauses": [
+            {"label": "Mandatory SE Permission", "text": "Every public offer must seek permission from >= 1 recognised stock exchange"},
+            {"label": "Separate Bank Account", "text": "Application monies kept in Separate Bank A/c in a Scheduled Bank"},
+            {"label": "Underwriting Commission", "text": "Shares max 5% (or AOA lower); Debentures max 2.5% (or AOA lower)"},
+            {"label": "Allotment Void Rule", "text": "If SE refuses permission before closing, any allotment made is VOID"},
+        ],
+        "trap": {
+            "lie": "A company may freely pay up to 10% underwriting commission on an issue of equity shares if Board approves.",
+            "why_fake": "Rule 13 (Sec 40(6)) caps underwriting commission at MAX 5% on shares and MAX 2.5% on debentures (or AOA ceiling, whichever is lower).",
+        },
+    },
+    (3, "Sec 42"): {
+        "clauses": [
+            {"label": "Maximum Offerees", "text": "Max 200 persons in aggregate in a FY (excluding QIBs & ESOP employees)"},
+            {"label": "Approval & Offer Letter", "text": "Prior Special Resolution + Form PAS-4 offer cum application letter"},
+            {"label": "No Cash & Return Timeline", "text": "Subscription via banking channel only (NEVER cash); file PAS-3 in 15 days"},
+            {"label": "Allotment Deadline", "text": "Allot within 60 days -> else refund in 15 days -> else 12% p.a. interest"},
+        ],
+        "trap": {
+            "lie": "Under Private Placement (Sec 42), application monies may be accepted in cash up to Rs. 2 Lakh and allotted within 90 days.",
+            "why_fake": "Sec 42 strictly BARS cash payments (only cheque/DD/banking channel) and mandates allotment within 60 DAYS (not 90), failing which 12% interest triggers.",
+        },
+    },
+    (4, "Sec 43"): {
+        "clauses": [
+            {"label": "Two Permitted Classes", "text": "Only Equity Share Capital (normal or DVR) & Preference Share Capital"},
+            {"label": "DVR Voting Ceiling", "text": "Differential voting rights shares <= 74% of total post-issue voting power"},
+            {"label": "No Track Record Bar Now", "text": "3-year distributable profit requirement OMITTED from Rule 4"},
+            {"label": "Rule 4 Default Block", "text": "Cannot issue DVR if defaulted on deposits, pref dividend, or term loans"},
+        ],
+        "trap": {
+            "lie": "To issue Equity Shares with Differential Voting Rights (DVR), a company must still prove consistent distributable profits for 3 preceding years.",
+            "why_fake": "Companies (Share Capital & Debentures) Amendment omitted the 3-year profit track record condition and raised the DVR cap to 74% of total voting power.",
+        },
+    },
+    (4, "Sec 53 & 54"): {
+        "clauses": [
+            {"label": "Sec 53 Discount Ban", "text": "Prohibition on issuing shares at discount — any such issue is VOID"},
+            {"label": "Creditor Debt Swap Exception", "text": "Permitted at discount ONLY on debt restructuring/RBI insolvency resolution"},
+            {"label": "Sec 54 Sweat Equity", "text": "Issued at discount/non-cash to directors or employees for know-how/IPRs"},
+            {"label": "Sweat Equity Lock-in & Cap", "text": "Mandatory 3-year lock-in; yearly limit 15% of equity OR Rs. 5 Cr (higher)"},
+        ],
+        "trap": {
+            "lie": "Sweat equity shares issued under Sec 54 carry no lock-in period and can be traded freely from the date of allotment.",
+            "why_fake": "Rule 8(5) under Sec 54 imposes a mandatory 3-YEAR non-transferable LOCK-IN period on sweat equity shares from allotment date.",
+        },
+    },
+    (4, "Sec 62(1)(a)"): {
+        "clauses": [
+            {"label": "Rights Offer Window", "text": "Open for minimum 7 days and maximum 30 days (ICAI Rule 12A 7-day floor)"},
+            {"label": "Dispatch Lead Time", "text": "Offer notice sent at least 3 days before opening of the issue"},
+            {"label": "Private Co Shorter Window", "text": "Allowed < 7 days / 3 days dispatch if 90% members consent"},
+            {"label": "Renunciation Right", "text": "Shareholder holds statutory right to renounce offered shares unless AOA bars"},
+        ],
+        "trap": {
+            "lie": "A Rights Issue offer under Sec 62(1)(a) must stay open for a minimum of 15 days in every public company.",
+            "why_fake": "Under updated Companies (Prospectus & Allotment / Share Capital) Rules, minimum Rights Issue offer period was reduced from 15 days to 7 DAYS (max 30 days).",
+        },
+    },
+    (4, "Sec 63"): {
+        "clauses": [
+            {"label": "Permissible Sources", "text": "Free Reserves, Securities Premium Account, or Capital Redemption Reserve (CRR)"},
+            {"label": "Strict Revaluation Ban", "text": "NEVER capitalise Revaluation Reserves for issuing bonus shares"},
+            {"label": "Pay-up Prerequisite", "text": "Existing partly paid-up shares MUST be made fully paid before bonus issue"},
+            {"label": "Cash Lieu Prohibition", "text": "Bonus shares CANNOT be issued in lieu of dividend"},
+        ],
+        "trap": {
+            "lie": "A company can validly issue fully paid-up bonus shares out of Capital Reserve arising from fixed-asset upward revaluation.",
+            "why_fake": "Sec 63(1) proviso expressly PROHIBITS issuing bonus shares by capitalising reserves created by the revaluation of assets.",
+        },
+    },
+    (4, "Sec 68"): {
+        "clauses": [
+            {"label": "Board vs Special Cap", "text": "Board Resolution <= 10% (Cap+FR); Special Resolution <= 25% of Paid-up Cap+FR"},
+            {"label": "Annual Equity Limit", "text": "Max 25% of paid-up EQUITY capital may be bought back in one financial year"},
+            {"label": "Post-Buyback Debt Ratio", "text": "Secured + unsecured debt <= TWICE (2:1) paid-up capital + free reserves"},
+            {"label": "Completion & Extinguishment", "text": "Complete within 1 year of resolution; extinguish shares within 7 days"},
+        ],
+        "trap": {
+            "lie": "Post buy-back under Sec 68, the ratio of aggregate secured and unsecured debts owed by the company must not exceed 1:1 of paid-up capital and free reserves.",
+            "why_fake": "Sec 68(2)(d) requires post-buyback debt-equity ratio NOT to exceed 2:1 (twice the aggregate of paid-up capital and free reserves).",
+        },
+        "quote": {
+            "text": "A company cannot purchase its own shares without strict statutory safeguards preserving creditor capital.",
+            "source": "Capital Maintenance Rule · Trevor v. Whitworth (1887)",
+        },
+    },
+    (7, "Sec 96"): {
+        "clauses": [
+            {"label": "First AGM Window", "text": "Within 9 months from closing of FIRST financial year (NO extension allowed)"},
+            {"label": "Subsequent AGM Rules", "text": "Within 6 months from FY close AND max 15 months gap between 2 AGMs"},
+            {"label": "RoC Extension Power", "text": "RoC can extend subsequent AGM (NOT first AGM) by up to 3 months"},
+            {"label": "Timing & Venue Mandate", "text": "During business hours (9am–6pm) on non-National Holiday at/within city of RO"},
+        ],
+        "trap": {
+            "lie": "On sufficient cause shown, the Registrar of Companies can extend the deadline for holding a company's FIRST AGM by up to 3 months.",
+            "why_fake": "Sec 96(1) third proviso explicitly allows the RoC to grant up to 3 months extension ONLY for subsequent AGMs — NEVER for the FIRST AGM.",
+        },
+    },
+    (7, "Sec 101"): {
+        "clauses": [
+            {"label": "Standard Clear Notice", "text": "At least 21 CLEAR days notice (excludes date of service + date of meeting)"},
+            {"label": "Postal Deemed Service", "text": "Under Rule 35(6) / General Clauses Sec 27: add 48 hours for postal transit"},
+            {"label": "Shorter AGM Consent", "text": "AGM on shorter notice requires consent of >= 95% of members entitled to vote"},
+            {"label": "EGM Shorter Consent", "text": "Majority in number holding >= 95% paid-up voting capital (if share capital)"},
+        ],
+        "trap": {
+            "lie": "When calculating 21 clear days' notice for an AGM sent by post, both the day of posting and the day of the meeting are included.",
+            "why_fake": "'Clear days' under Sec 101 strictly EXCLUDES the day of deemed delivery (after 48 hours postal rule) AND the day of the general meeting itself.",
+        },
+    },
+    (7, "Sec 103"): {
+        "clauses": [
+            {"label": "Public Co (<= 1,000 Members)", "text": "Minimum 5 members personally present"},
+            {"label": "Public Co (1,001 to 5,000)", "text": "Minimum 15 members personally present"},
+            {"label": "Public Co (> 5,000 Members)", "text": "Minimum 30 members personally present"},
+            {"label": "Private Co & Adjourned", "text": "2 members personally present; adjourned lack of quorum -> present = quorum"},
+        ],
+        "trap": {
+            "lie": "Proxies duly lodged 48 hours before a general meeting are counted towards fulfilling the statutory quorum under Sec 103.",
+            "why_fake": "Sec 103 requires members 'PERSONALLY PRESENT'. Proxies CANNOT be counted to make up the statutory quorum.",
+        },
+    },
+    (7, "Sec 105"): {
+        "clauses": [
+            {"label": "50 Members / 10% Cap", "text": "1 proxy can act for max 50 members AND max 10% of total voting share capital"},
+            {"label": "> 10% Single Member Rule", "text": "Member holding > 10% may appoint single proxy, who CANNOT act for anyone else"},
+            {"label": "Deposit Deadline", "text": "Proxy instrument (Form MGT-11) valid if deposited >= 48 hours before meeting"},
+            {"label": "Inspection Right", "text": "24-hour advance notice required to inspect proxy forms during business hours"},
+        ],
+        "trap": {
+            "lie": "A duly appointed proxy has full right to speak at a general meeting and vote on a show of hands.",
+            "why_fake": "Under Sec 105(1), a proxy SHALL NOT have the right to speak at a general meeting and can vote ONLY on a POLL (not show of hands).",
+        },
+    },
+    (10, "Sec 139"): {
+        "clauses": [
+            {"label": "First Auditor (Non-Govt)", "text": "Board appoints in 30 days -> else EGM Members in 90 days (till 1st AGM)"},
+            {"label": "First Auditor (Govt Co)", "text": "CAG appoints in 60 days -> else Board 30 days -> else Members 60 days"},
+            {"label": "Subsequent Rotation", "text": "Individual: 1 term of 5 years; Audit Firm: 2 terms of 5 years (Listed/Rule 5)"},
+            {"label": "Cooling Period", "text": "Mandatory 5-year cooling period before re-appointment in same company"},
+        ],
+        "trap": {
+            "lie": "For a Government Company, the first auditor is appointed by the Board of Directors within 30 days of registration.",
+            "why_fake": "Under Sec 139(7), the Comptroller and Auditor-General (CAG) has the primary right within 60 DAYS of registration of a Government Company.",
+        },
+        "quote": {
+            "text": "An auditor is a watchdog, but not a bloodhound — duty lies in reasonable skill, care, and statutory independence.",
+            "source": "Lopes L.J. · Re Kingston Cotton Mill Co. (1896)",
+        },
+    },
+    (10, "Sec 141"): {
+        "clauses": [
+            {"label": "Relative Security Holding", "text": "Disqualified if relative holds security > Rs. 1,00,000 Face Value (60-day cure)"},
+            {"label": "Indebtedness Ceiling", "text": "Indebted to company/group > Rs. 5,00,000 (auditor, relative, or partner)"},
+            {"label": "Guarantee Ceiling", "text": "Given guarantee or security for 3rd party > Rs. 1,00,000"},
+            {"label": "20-Company Cap Rule", "text": "Max 20 company audits per CA (EXCLUDING OPC, Dormant, Small Co, Pvt < 100 Cr)"},
+        ],
+        "trap": {
+            "lie": "Small Companies and Private Companies with paid-up capital below Rs. 100 Crore are counted inside the 20-company audit ceiling under Sec 141(3)(g).",
+            "why_fake": "Notification under Sec 141(3)(g) EXCLUDES One Person Companies, Dormant Companies, Small Companies, and non-defaulting Private Companies with paid-up capital < Rs. 100 Crore.",
+        },
+    },
+    (13, "Sec 6"): {
+        "clauses": [
+            {"label": "Core Restriction", "text": "Capital account transactions prohibited UNLESS permitted by RBI regulations"},
+            {"label": "Permissible Non-Debt Cap", "text": "Central Govt (not RBI) regulates non-debt capital instruments (equity FDI)"},
+            {"label": "Schedule I & II Classes", "text": "Classes permitted for Residents (Sch I) and Non-Residents (Sch II)"},
+            {"label": "Exempt Realisations", "text": "Asset acquired outside India while NR or inherited from PRNOI stays exempt"},
+        ],
+        "trap": {
+            "lie": "Under FEMA Sec 6(4), a person resident in India cannot hold or transfer foreign property inherited from a person who was resident outside India.",
+            "why_fake": "Sec 6(4) expressly PERMITS a PRII to hold, own, transfer, or invest in foreign currency/security/immovable property acquired while NR OR inherited from a PRNOI.",
+        },
+    },
+    (15, "Sec 380"): {
+        "clauses": [
+            {"label": "Filing Form & Window", "text": "Deliver documents to RoC in Form FC-1 within 30 days of Indian place of business"},
+            {"label": "English Charter Mandate", "text": "Charter/memorandum + certified English translation if in foreign language"},
+            {"label": "Indian Authorised Person", "text": "Name & address of >= 1 resident person in India authorised to accept notices"},
+            {"label": "Alteration Form FC-2", "text": "Any alteration in delivered particulars filed in Form FC-2 within 30 days"},
+        ],
+        "trap": {
+            "lie": "A Foreign Company establishing a place of business in India files initial registration documents with the RoC in Form FC-3 within 60 days.",
+            "why_fake": "Form FC-1 (NOT FC-3, which is annual accounts!) must be delivered within 30 DAYS (not 60) of establishing a place of business in India.",
+        },
     },
 }
+
+DEFAULT_QUOTES_BY_ACT: Dict[str, List[Tuple[str, str]]] = {
+    "Companies Act, 2013": [
+        ("Separate corporate personality is the cornerstone of modern enterprise and creditor trust.", "Salomon Principle · Company Law"),
+        ("Sunshine is said to be the best of disinfectants; statutory disclosure protects the market.", "Justice Louis D. Brandeis"),
+        ("Statutory compliance is the price society asks for the shield of limited liability.", "Corporate Jurisprudence Maxim"),
+        ("Those who direct a company hold its powers in fiduciary trust for members and stakeholders.", "Fiduciary Duty Principle"),
+    ],
+    "The General Clauses Act, 1897": [
+        ("A statutory dictionary brings uniformity so Parliament need not define the same concept twice.", "General Clauses Principle"),
+        ("Every hour counts in limitation law; the midnight rule turns dates into rights.", "Statutory Time Computation Rule"),
+        ("Repeal does not erase accrued rights or pending remedies unless Parliament clearly says so.", "Effect of Repeal · Sec 6 Maxim"),
+    ],
+    "Interpretation of Statutes": [
+        ("It is a strong thing to read into an Act of Parliament words which are not there.", "Lord Mersey · Thompson v. Goold"),
+        ("We do not inquire what the legislature meant; we only ask what the statute means.", "Oliver Wendell Holmes Jr."),
+        ("Words must be construed ut res magis valeat quam pereat — that the statute survives rather than fails.", "Harmonious Construction Maxim"),
+    ],
+    "Foreign Exchange Management Act, 1999": [
+        ("FEMA treats cross-border trade with trust, shifting from foreign-exchange policing to management.", "Preamble to FEMA, 1999"),
+        ("Current account flows sustain commerce; capital controls guard macroeconomic stability.", "RBI & Central Govt Framework"),
+    ],
+    "Limited Liability Partnership Act, 2008": [
+        ("An LLP carries corporate continuity and limited liability without sacrificing partner agility.", "LLP Act Statement of Objects"),
+        ("Good faith among partners ends where fraud against creditors begins.", "LLP Unlimited Liability Rule · Sec 30"),
+    ],
+}
+
+
+def build_quote_for_row(row: Dict[str, Any]) -> Dict[str, str]:
+    key = (int(row["chapter_number"]), str(row["section_code"]).strip())
+    if key in CURATED_OVERRIDES and "quote" in CURATED_OVERRIDES[key]:
+        return CURATED_OVERRIDES[key]["quote"]
+    act = clean_legal_text(row.get("applicable_act") or "Companies Act, 2013")
+    pool = DEFAULT_QUOTES_BY_ACT.get(act) or DEFAULT_QUOTES_BY_ACT["Companies Act, 2013"]
+    picked = pool[int(row["id"]) % len(pool)]
+    return {"text": picked[0], "source": picked[1]}
 
 # Reversible parameter swaps for generating deterministic ICAI-style statutory lies
 MUTATION_RULES: List[Tuple[str, str, str]] = [
@@ -794,10 +1083,14 @@ def enrich_paper2(db_path: str = DB_PATH) -> Dict[str, Any]:
             clues_json TEXT NOT NULL,
             trap_json TEXT NOT NULL,
             neighbors_json TEXT NOT NULL,
+            quote_json TEXT NOT NULL DEFAULT '{}',
             updated_at TEXT NOT NULL
         )
         """
     )
+    existing_cols = {r[1] for r in cur.execute("PRAGMA table_info(law_game_enrichment)")}
+    if "quote_json" not in existing_cols:
+        cur.execute("ALTER TABLE law_game_enrichment ADD COLUMN quote_json TEXT NOT NULL DEFAULT '{}'")
 
     rows = [
         dict(r)
@@ -828,6 +1121,7 @@ def enrich_paper2(db_path: str = DB_PATH) -> Dict[str, Any]:
             clauses = build_clauses_for_row(row)
             clues = build_clues_for_row(row, prev_row, next_row)
             trap = build_trap_for_row(row, prev_row, next_row)
+            quote = build_quote_for_row(row)
             neighbors = {
                 "prev_id": prev_row["id"] if prev_row else None,
                 "prev_code": prev_row["section_code"] if prev_row else None,
@@ -856,13 +1150,14 @@ def enrich_paper2(db_path: str = DB_PATH) -> Dict[str, Any]:
             cur.execute(
                 """
                 INSERT INTO law_game_enrichment
-                    (section_id, clauses_json, clues_json, trap_json, neighbors_json, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?)
+                    (section_id, clauses_json, clues_json, trap_json, neighbors_json, quote_json, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(section_id) DO UPDATE SET
                     clauses_json = excluded.clauses_json,
                     clues_json = excluded.clues_json,
                     trap_json = excluded.trap_json,
                     neighbors_json = excluded.neighbors_json,
+                    quote_json = excluded.quote_json,
                     updated_at = excluded.updated_at
                 """,
                 (
@@ -871,6 +1166,7 @@ def enrich_paper2(db_path: str = DB_PATH) -> Dict[str, Any]:
                     json.dumps(clues, ensure_ascii=False),
                     json.dumps(trap, ensure_ascii=False),
                     json.dumps(neighbors, ensure_ascii=False),
+                    json.dumps(quote, ensure_ascii=False),
                     now,
                 ),
             )

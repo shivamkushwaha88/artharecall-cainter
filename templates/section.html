@@ -58,6 +58,7 @@
     <a class="btn btn-sm" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&download=1" download>{{ icon('download', 14) }} MP3</a>
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall Mode</span></button>
     <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
+    {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ sec.chapter_number }}">{{ icon('scale', 14) }} Play LexForge Ch {{ sec.chapter_number }}</a>{% endif %}
   </div>
 
   <!-- Zero-Scroll Panel Switcher -->
