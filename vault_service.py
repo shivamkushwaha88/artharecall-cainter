@@ -667,6 +667,7 @@ def get_all_sitemap_entries() -> List[Dict[str, str]]:
         {"loc": f"{SITE_URL}/syllabus", "changefreq": "weekly", "priority": "0.95"},
         {"loc": f"{SITE_URL}/amendments-may-2027", "changefreq": "weekly", "priority": "0.95"},
         {"loc": f"{SITE_URL}/recall", "changefreq": "daily", "priority": "0.90"},
+        {"loc": f"{SITE_URL}/law-arcade", "changefreq": "weekly", "priority": "0.92"},
         {"loc": f"{SITE_URL}/search", "changefreq": "weekly", "priority": "0.85"},
         {"loc": f"{SITE_URL}/revision-sheets", "changefreq": "weekly", "priority": "0.90"},
         {"loc": f"{SITE_URL}/voice-notes", "changefreq": "monthly", "priority": "0.75"},

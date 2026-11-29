@@ -184,6 +184,7 @@ RATE_LIMITS: Dict[str, Tuple[int, int]] = {
     "audio": (30, 60),        # 30 requests / 60s per IP
     "search": (60, 60),       # 60 requests / 60s per IP
     "sync": (15, 60),         # 15 encrypted sync operations / 60s per IP
+    "lexforge": (90, 60),     # 90 game actions / 60s per IP
 }
 
 BAD_KEY_MAX_FAILS = 5
@@ -329,6 +330,7 @@ def apply_security_headers(request: Request, response: Response) -> None:
             or path.startswith("/api/tutor/")
             or path.startswith("/api/sync/")
             or path.startswith("/api/security/")
+            or path.startswith("/api/lexforge/")
         ):
             response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
             response.headers["Pragma"] = "no-cache"

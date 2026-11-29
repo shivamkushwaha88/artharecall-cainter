@@ -20,6 +20,7 @@ phone_memos/
 *.bak-*
 *.pdf
 project88.db
+player_progress.db
 *.db-wal
 *.db-shm
 

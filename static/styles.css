@@ -1931,3 +1931,520 @@ body.theme-light .tutor-answer-box {
     box-shadow: none !important;
   }
 }
+
+/* ==========================================================================
+   LexForge — CA Law Section & Clause IQ Arcade (/law-arcade)
+   ========================================================================== */
+
+.lf-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lf-sync-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.88));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: var(--shadow);
+}
+
+body.theme-light .lf-sync-bar {
+  background: linear-gradient(135deg, #ffffff, #f0f9ff);
+}
+
+.lf-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.lf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: var(--text);
+}
+
+.lf-pill-gold {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: var(--p-amber);
+}
+
+.lf-pill-emerald {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: var(--p-emerald);
+}
+
+.lf-pill-rose {
+  background: rgba(251, 113, 133, 0.14);
+  border-color: rgba(251, 113, 133, 0.35);
+  color: var(--p-rose);
+}
+
+.lf-code-badge {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  color: var(--p-cyan);
+}
+
+body.theme-light .lf-code-badge {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.lf-hero-missions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .lf-hero-missions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lf-mission-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.84));
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.theme-light .lf-mission-card {
+  background: linear-gradient(155deg, #ffffff, #f8fafc);
+}
+
+.lf-mission-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--p-cyan);
+}
+
+.lf-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.lf-mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lf-mode-btn:hover {
+  border-color: var(--p-cyan);
+  background: var(--surface-hover);
+}
+
+.lf-mode-btn.active {
+  border-color: var(--p-cyan);
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.18), rgba(37, 99, 235, 0.14));
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+}
+
+.lf-ch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 10px;
+}
+
+.lf-ch-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.lf-ch-card:hover {
+  border-color: rgba(56, 189, 248, 0.48);
+  transform: translateY(-1px);
+}
+
+.lf-ch-card.selected {
+  border-color: var(--p-amber);
+  background: linear-gradient(155deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.92));
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+}
+
+body.theme-light .lf-ch-card.selected {
+  background: linear-gradient(155deg, #fffbeb, #ffffff);
+}
+
+.lf-prog-track {
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.lf-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--p-cyan), var(--p-emerald));
+  transition: width 0.3s ease;
+}
+
+/* HUD & Arena */
+.lf-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+}
+
+.lf-timer-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.lf-timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--p-emerald), var(--p-cyan), var(--p-amber));
+  transition: width 0.25s linear;
+}
+
+.lf-stage-card {
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  animation: lfFadeSlide 0.22s ease;
+}
+
+@keyframes lfFadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lfShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.lf-shake {
+  animation: lfShake 0.34s ease;
+}
+
+.lf-clue-card {
+  padding: 13px 16px;
+  border-radius: 13px;
+  border-left: 4px solid var(--p-cyan);
+  background: rgba(56, 189, 248, 0.08);
+  margin-bottom: 10px;
+}
+
+.lf-clue-card.clue-2 {
+  border-left-color: var(--p-amber);
+  background: rgba(245, 158, 11, 0.09);
+}
+
+.lf-clue-card.clue-3 {
+  border-left-color: var(--p-violet);
+  background: rgba(167, 139, 250, 0.09);
+}
+
+.lf-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .lf-opt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lf-opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.lf-opt-btn:hover:not(:disabled) {
+  border-color: var(--p-cyan);
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.lf-opt-btn.is-correct {
+  border-color: var(--p-emerald) !important;
+  background: rgba(52, 211, 153, 0.16) !important;
+}
+
+.lf-opt-btn.is-wrong {
+  border-color: var(--p-rose) !important;
+  background: rgba(251, 113, 133, 0.16) !important;
+}
+
+.lf-key-cap {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--p-cyan);
+}
+
+/* Chain Link Slots & Bank */
+.lf-chain-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.lf-chain-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 98px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.lf-chain-slot.is-blank {
+  border: 2px dashed rgba(56, 189, 248, 0.45);
+  cursor: pointer;
+}
+
+.lf-chain-slot.is-blank.active-slot {
+  border-color: var(--p-amber);
+  background: rgba(245, 158, 11, 0.10);
+}
+
+.lf-chain-slot.is-blank.filled {
+  border-style: solid;
+  border-color: var(--p-cyan);
+}
+
+.lf-chip-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.lf-bank-chip {
+  padding: 9px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.lf-bank-chip:hover:not(:disabled) {
+  border-color: var(--p-cyan);
+  transform: translateY(-1px);
+}
+
+.lf-bank-chip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Clause Surgery 2-column Pair Matcher */
+.lf-surgery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .lf-surgery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lf-pair-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lf-pair-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: all 0.14s ease;
+}
+
+.lf-pair-item.active-left {
+  border-color: var(--p-amber);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+
+.lf-pair-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--p-cyan);
+  color: #0f172a;
+}
+
+/* Trap Sniper 4 cards */
+.lf-sniper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.lf-sniper-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.48;
+  transition: all 0.15s ease;
+}
+
+.lf-sniper-card:hover:not(:disabled) {
+  border-color: var(--p-rose);
+  background: rgba(251, 113, 133, 0.08);
+}
+
+.lf-sniper-card.is-correct {
+  border-color: var(--p-emerald) !important;
+  background: rgba(52, 211, 153, 0.15) !important;
+}
+
+.lf-sniper-card.is-wrong {
+  border-color: var(--p-rose) !important;
+  background: rgba(251, 113, 133, 0.15) !important;
+}
+
+/* 218-Tile Bare Act Mastery Wall */
+.lf-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.lf-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.lf-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--p-cyan);
+}
+
+.lf-tile.tier-0 { opacity: 0.78; }
+.lf-tile.tier-1 { border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08); }
+.lf-tile.tier-2 { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.12); }
+.lf-tile.tier-3 { border-color: rgba(245, 158, 11, 0.7); background: linear-gradient(145deg, rgba(245, 158, 11, 0.18), rgba(251, 146, 60, 0.08)); }
+.lf-tile.is-weak { border-color: rgba(251, 113, 133, 0.72) !important; box-shadow: inset 0 0 0 1px rgba(251, 113, 133, 0.35); }
+

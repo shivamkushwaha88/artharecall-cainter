@@ -52,6 +52,7 @@ def main() -> int:
     html_routes = [
         "/",
         "/syllabus",
+        "/law-arcade",
         "/amendments-may-2027",
         "/recall",
         "/search",

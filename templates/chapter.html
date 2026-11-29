@@ -30,6 +30,7 @@
     </button>
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall</span></button>
     <a class="btn btn-sm" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">{{ icon('zap', 15) }} Quiz Ch {{ ch.chapter_number }}</a>
+    {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ ch.chapter_number }}">{{ icon('scale', 15) }} Play LexForge Ch {{ ch.chapter_number }}</a>{% endif %}
   </div>
 </section>
 

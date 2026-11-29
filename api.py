@@ -17,7 +17,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 import hashlib
 import os
 import re
@@ -25,6 +25,7 @@ import re
 import audio_generator
 import config_manager
 import grading
+import law_game_service
 import security
 import seo_web
 import speech_cleaner
@@ -847,6 +848,106 @@ def api_sync_restore(request: Request, req: SyncRestoreRequest):
     if not doc:
         raise HTTPException(status_code=404, detail="No synced study vault found for this Sync Code.")
     return doc
+
+
+# ---------------------------------------------------------------------------
+# LexForge: Paper 2 Law Section & Clause IQ Arcade (Anti-Spoiler + Server Tracker)
+# ---------------------------------------------------------------------------
+
+class LexForgeStartRequest(BaseModel):
+    player_id: Optional[str] = Field(default=None, max_length=80)
+    scope: str = Field(default="all", max_length=24)
+    chapters: List[int] = Field(default_factory=list, max_length=20)
+    act_pack: str = Field(default="all", max_length=32)
+    mode: str = Field(default="mix", max_length=24)
+    style: str = Field(default="arcade", max_length=16)
+    num_rounds: int = Field(default=10, ge=4, le=15)
+
+
+class LexForgeClueRequest(BaseModel):
+    player_id: str = Field(..., min_length=12, max_length=80)
+    session_id: str = Field(..., min_length=10, max_length=80)
+    round_index: int = Field(..., ge=0, le=20)
+
+
+class LexForgeAnswerRequest(BaseModel):
+    player_id: str = Field(..., min_length=12, max_length=80)
+    session_id: str = Field(..., min_length=10, max_length=80)
+    round_index: int = Field(..., ge=0, le=20)
+    elapsed_ms: int = Field(default=8000, ge=0, le=600000)
+    answer: Dict[str, Any] = Field(default_factory=dict)
+
+
+class LexForgeRestoreRequest(BaseModel):
+    recovery_code: str = Field(..., min_length=6, max_length=24)
+
+
+@app.get("/api/lexforge/overview")
+def api_lexforge_overview(request: Request, player_id: Optional[str] = Query(default=None, max_length=80)):
+    """Spoiler-free Paper 2 catalog skeleton + persistent anonymous player mastery state."""
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("lexforge", ip)
+    return law_game_service.get_overview(player_id)
+
+
+@app.post("/api/lexforge/session/start")
+def api_lexforge_session_start(request: Request, req: LexForgeStartRequest):
+    """Create authoritative game session server-side and return only Round 0's stripped prompt."""
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("lexforge", ip)
+    clean_chapters = [c for c in req.chapters if 1 <= int(c) <= 15]
+    return law_game_service.start_session(
+        player_id=req.player_id,
+        scope=req.scope,
+        chapters=clean_chapters,
+        act_pack=req.act_pack,
+        mode=req.mode,
+        style=req.style,
+        num_rounds=req.num_rounds,
+    )
+
+
+@app.post("/api/lexforge/round/clue")
+def api_lexforge_round_clue(request: Request, req: LexForgeClueRequest):
+    """Unlock next clue in Section Detective mode server-side (adjusting round score cap)."""
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("lexforge", ip)
+    rnd, err = law_game_service.reveal_clue(req.session_id, req.player_id, req.round_index)
+    if err or not rnd:
+        raise HTTPException(status_code=400, detail=err or "Unable to reveal clue.")
+    return {"round": rnd}
+
+
+@app.post("/api/lexforge/round/answer")
+def api_lexforge_round_answer(request: Request, req: LexForgeAnswerRequest):
+    """Verify player answer on server, update persistent progress, and advance to next round."""
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("lexforge", ip)
+    result, err = law_game_service.submit_answer(
+        session_id=req.session_id,
+        player_id=req.player_id,
+        round_index=req.round_index,
+        answer=req.answer,
+        elapsed_ms=req.elapsed_ms,
+    )
+    if err or not result:
+        raise HTTPException(status_code=400, detail=err or "Unable to score round.")
+    return result
+
+
+@app.post("/api/lexforge/progress/restore")
+def api_lexforge_progress_restore(request: Request, req: LexForgeRestoreRequest):
+    """Restore server-persisted anonymous progress across browsers/devices using Recovery Code."""
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("sync", ip)
+    restored = law_game_service.restore_by_code(req.recovery_code)
+    if not restored:
+        raise HTTPException(status_code=404, detail="No LexForge progress found for that Recovery Code.")
+    return restored
 
 
 app.include_router(seo_web.router)

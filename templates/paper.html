@@ -18,7 +18,8 @@
   <h1 class="study-title">{{ paper.name }}</h1>
   <p style="margin:0;color:var(--text-muted);">{{ paper.tagline }}</p>
   <div class="study-toolbar">
-    <a class="btn btn-paper" href="/recall?paper={{ paper.code }}">{{ icon('zap', 16) }} Practice {{ paper.short }} Recall</a>
+    {% if paper.code == 'PAPER_2' %}<a class="btn btn-paper" href="/law-arcade">{{ icon('scale', 16) }} Play LexForge Law IQ Arcade</a>{% endif %}
+    <a class="btn {% if paper.code != 'PAPER_2' %}btn-paper{% endif %}" href="/recall?paper={{ paper.code }}">{{ icon('zap', 16) }} Practice {{ paper.short }} Recall</a>
     <a class="btn" href="/revision-sheets?paper={{ paper.code }}">{{ icon('file-text', 16) }} Exam-Eve Cram Sheet</a>
     <a class="btn" href="/search?paper={{ paper.code }}">{{ icon('search', 16) }} Search inside {{ paper.short }}</a>
   </div>

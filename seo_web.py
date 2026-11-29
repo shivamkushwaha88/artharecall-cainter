@@ -349,6 +349,7 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
                 "paragraphs": [
                     "ArthaRecall requires no accounts, emails, phone numbers, or logins. Your Leitner review buckets, scores, streaks, bookmarks, audio preferences, and custom voice cards are stored strictly in your own browser's localStorage and can be exported or erased anytime.",
                     "When you submit an answer to /api/recall/evaluate or notes to /api/voice/extract, our backend processes the request in memory and returns the result immediately without writing your text or results to our database.",
+                    "For the LexForge Paper 2 Law IQ Arcade (/law-arcade), your XP, daily streaks, weak traps, and 218-section mastery map sync across sessions under a randomly generated anonymous Player ID and copyable LF-XXXX-XXXX Recovery Code — stored in an isolated progress tracker with zero PII, zero passwords, and zero API keys.",
                 ],
                 "list_items": [],
             },
@@ -755,6 +756,33 @@ def recall_page(request: Request):
     })
 
 
+@router.get("/law-arcade", response_class=HTMLResponse)
+def law_arcade_page(request: Request):
+    game_schema = _safe_jsonld({
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "LexForge — CA Law Section & Clause IQ Arcade",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "url": f"{vault_service.SITE_URL}/law-arcade",
+        "description": "Interactive 4-mode IQ arcade for mastering all 218 CA Intermediate Paper 2 Corporate & Other Laws sections, sub-clauses, sequences, and May 2027 ICAI traps across 15 chapters.",
+    })
+    return TEMPLATES.TemplateResponse(request, "law_arcade.html", {
+        "page_title": "LexForge — CA Inter Law Section & Clause IQ Arcade (May 2027) | ArthaRecall",
+        "meta_description": "Master all 218 CA Intermediate Paper 2 Law sections, sub-sections, sequences, and May 2027 statutory traps through Section Detective, Chain Link, Clause Surgery, and Trap Sniper.",
+        "canonical_url": f"{vault_service.SITE_URL}/law-arcade",
+        "active_nav": "law_arcade",
+        "json_lds": [
+            game_schema,
+            _breadcrumb_schema([
+                ("Vault", "/"),
+                ("Paper 2: Law", "/paper/corporate-and-other-laws"),
+                ("LexForge Law Arcade", "/law-arcade"),
+            ]),
+        ],
+    })
+
+
 @router.get("/search", response_class=HTMLResponse)
 def search_page(
     request: Request,
@@ -931,6 +959,7 @@ def llms_txt():
         f"- Complete May 2027 Syllabus Matrix: {vault_service.SITE_URL}/syllabus\n"
         f"- May 2027 Statutory Amendments Tracker: {vault_service.SITE_URL}/amendments-may-2027\n"
         f"- Grill Master Active Recall Arena: {vault_service.SITE_URL}/recall\n"
+        f"- LexForge CA Law Section & Clause IQ Arcade (218 Sections, 4 IQ Modes): {vault_service.SITE_URL}/law-arcade\n"
         f"- Exam-Eve Cram Sheets: {vault_service.SITE_URL}/revision-sheets\n"
         f"- Lecture Voice Notes Extractor: {vault_service.SITE_URL}/voice-notes\n"
         f"- Recall & Voice Methodology: {vault_service.SITE_URL}/methodology\n"

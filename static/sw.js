@@ -1,7 +1,8 @@
-const CACHE_NAME = 'artharecall-cainter-v2027-10';
+const CACHE_NAME = 'artharecall-cainter-v2027-11';
 const APP_SHELL = [
   '/',
   '/syllabus',
+  '/law-arcade',
   '/amendments-may-2027',
   '/recall',
   '/search',
@@ -10,8 +11,9 @@ const APP_SHELL = [
   '/about',
   '/security',
   '/offline.html',
-  '/static/styles.css?v=202710',
-  '/static/app.js?v=202710',
+  '/static/styles.css?v=202711',
+  '/static/app.js?v=202711',
+  '/static/lexforge.js?v=202711',
   '/static/icon.svg',
   '/static/og-image.svg',
   '/manifest.webmanifest'

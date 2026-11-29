@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles.css?v=202710">
+  <link rel="stylesheet" href="/static/styles.css?v=202711">
 
   {% if paper_meta %}
   <style>
@@ -63,6 +63,7 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/syllabus" class="{% if active_nav == 'syllabus' %}active{% endif %}">Syllabus</a>
+        <a href="/law-arcade" class="{% if active_nav == 'law_arcade' %}active{% endif %}">Law Arcade</a>
         <a href="/amendments-may-2027" class="{% if active_nav == 'amendments' %}active{% endif %}">May '27 Updates</a>
         <a href="/recall" class="{% if active_nav == 'recall' %}active{% endif %}">Recall Arena</a>
         <a href="/revision-sheets" class="{% if active_nav == 'sheets' %}active{% endif %}">Cram Sheets</a>
@@ -126,6 +127,7 @@
             <span class="footer-caret" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
           </summary>
           <div class="footer-links">
+            <a href="/law-arcade">LexForge Law IQ Arcade</a>
             <a href="/recall">Grill Master Recall Arena</a>
             <a href="/revision-sheets">Exam-Eve Cram Sheets</a>
             <a href="/voice-notes">Voice Notes Extractor</a>
@@ -340,7 +342,7 @@
     })();
   </script>
 
-  <script src="/static/app.js?v=202710" defer></script>
+  <script src="/static/app.js?v=202711" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
