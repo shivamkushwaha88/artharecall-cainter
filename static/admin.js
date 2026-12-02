@@ -940,6 +940,21 @@
       if (state.activeTab !== 'overview') loadActiveTab();
     });
 
+    function applyTheme(theme) {
+      const isLight = theme === 'light';
+      document.body.classList.toggle('theme-light', isLight);
+      const btn = document.getElementById('adm-theme-btn');
+      if (btn) btn.textContent = isLight ? 'Dark' : 'Light';
+    }
+
+    applyTheme(localStorage.getItem('artha_theme_v1') === 'light' ? 'light' : 'dark');
+
+    document.getElementById('adm-theme-btn')?.addEventListener('click', () => {
+      const next = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+      localStorage.setItem('artha_theme_v1', next);
+      applyTheme(next);
+    });
+
     document.getElementById('adm-logout-btn')?.addEventListener('click', async () => {
       await apiJson('/api/admin/logout', 'POST', {});
       window.location.reload();
@@ -950,6 +965,9 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('artha_theme_v1') === 'light') {
+      document.body.classList.add('theme-light');
+    }
     wireAuthGate();
     wireDashboard();
   });

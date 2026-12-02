@@ -44,6 +44,15 @@ def test_public_admin_shell_is_sealed_and_noindex(admin_env):
     assert "noindex" in r_page.headers["X-Robots-Tag"]
     assert "no-store" in r_page.headers.get("cache-control", "")
     assert "ArthaRecall Growth, Engagement" not in r_page.text
+    assert 'class="admin-standalone"' in r_page.text
+    for student_chrome in (
+        'class="topbar"',
+        'class="site-footer',
+        'class="bottom-nav"',
+        'id="global-feedback-fab"',
+        '/static/app.js',
+    ):
+        assert student_chrome not in r_page.text, f"Student chrome leaked into /admin: {student_chrome}"
 
     # robots.txt disallows /admin and sitemap excludes /admin
     robots = client.get("/robots.txt")

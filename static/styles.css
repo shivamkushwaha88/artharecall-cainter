@@ -2724,6 +2724,14 @@ body.theme-light .feedback-fab {
 }
 
 /* Minimal Monochrome Admin Console (/admin) */
+body.admin-standalone {
+  padding-bottom: 24px;
+}
+
+.adm-container {
+  max-width: 1360px;
+}
+
 .adm-shell {
   --adm-surface: rgba(13, 20, 36, 0.94);
   --adm-elev: #0b1120;

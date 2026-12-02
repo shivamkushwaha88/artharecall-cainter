@@ -851,6 +851,7 @@ def admin_dashboard_page(request: Request):
         "meta_description": "Protected zero-PII analytics and feedback triage dashboard.",
         "canonical_url": f"{vault_service.SITE_URL}/admin",
         "active_nav": "admin",
+        "is_admin_page": True,
         "noindex": True,
         "hide_feedback_fab": True,
         "is_admin": security.is_admin_authenticated(request),
