@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import logging
 import os
 import re
 import sqlite3
@@ -32,16 +33,24 @@ try:
 except ImportError:  # pragma: no cover
     MongoClient = None  # type: ignore
 
+try:
+    import certifi
+except ImportError:  # pragma: no cover
+    certifi = None  # type: ignore
+
 import init_db
 import security
 import vault_service
 
 IST = timezone(timedelta(hours=5, minutes=30))
 DEFAULT_SQLITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "admin_telemetry.db")
+logger = logging.getLogger("artharecall.telemetry")
 
 _MONGO_LOCK = threading.Lock()
 _MONGO_CLIENT: Optional[Any] = None
+_MONGO_INDEXED: bool = False
 _MONGO_DISABLED_UNTIL: float = 0.0
+_LAST_MONGO_ERROR: str = ""
 _SQLITE_LOCK = threading.Lock()
 _SQLITE_INIT_PATHS: set[str] = set()
 
@@ -187,8 +196,13 @@ def backend_name() -> str:
     return "mongodb" if _get_mongo_db() is not None else "sqlite"
 
 
+def _format_mongo_error(exc: Exception) -> str:
+    msg = re.sub(r"mongodb(?:\+srv)?://[^\s@]+@", "mongodb://***@", str(exc))
+    return f"{type(exc).__name__}: {msg[:180]}"
+
+
 def _get_mongo_db():
-    global _MONGO_CLIENT, _MONGO_DISABLED_UNTIL
+    global _MONGO_CLIENT, _MONGO_INDEXED, _MONGO_DISABLED_UNTIL, _LAST_MONGO_ERROR
     uri = os.getenv("MONGODB_URI", "").strip()
     if not uri or MongoClient is None:
         return None
@@ -198,25 +212,45 @@ def _get_mongo_db():
     with _MONGO_LOCK:
         if _MONGO_CLIENT is None:
             try:
-                _MONGO_CLIENT = MongoClient(uri, serverSelectionTimeoutMS=2500, connectTimeoutMS=2500)
-            except Exception:
+                kwargs: Dict[str, Any] = {
+                    "serverSelectionTimeoutMS": 5000,
+                    "connectTimeoutMS": 5000,
+                }
+                if certifi is not None and (uri.startswith("mongodb+srv://") or "tls=true" in uri.lower() or "ssl=true" in uri.lower()):
+                    kwargs["tlsCAFile"] = certifi.where()
+                _MONGO_CLIENT = MongoClient(uri, **kwargs)
+                _MONGO_INDEXED = False
+            except Exception as exc:
+                _LAST_MONGO_ERROR = _format_mongo_error(exc)
+                logger.warning("MongoDB client init failed (%s); using SQLite fallback", _LAST_MONGO_ERROR)
                 _MONGO_DISABLED_UNTIL = now + 30.0
                 return None
         try:
             db_name = (os.getenv("MONGODB_DB") or "artharecall").strip() or "artharecall"
             db = _MONGO_CLIENT[db_name]
-            db["telemetry_daily"].create_index("ist_date", unique=True)
-            db["telemetry_pages"].create_index([("ist_date", 1), ("path", 1)], unique=True)
-            db["telemetry_sections"].create_index([("ist_date", 1), ("section_id", 1)], unique=True)
-            db["telemetry_searches"].create_index([("ist_date", 1), ("query_norm", 1)], unique=True)
-            db["telemetry_hours"].create_index([("ist_date", 1), ("hour_ist", 1)], unique=True)
-            db["telemetry_game_daily"].create_index("ist_date", unique=True)
-            db["telemetry_game_modes"].create_index([("ist_date", 1), ("mode", 1)], unique=True)
-            db["telemetry_game_sections"].create_index([("ist_date", 1), ("section_id", 1)], unique=True)
-            db["feedback_reports"].create_index("id", unique=True)
-            db["feedback_reports"].create_index([("status", 1), ("created_at", -1)])
+            if not _MONGO_INDEXED:
+                db["telemetry_daily"].create_index("ist_date", unique=True)
+                db["telemetry_pages"].create_index([("ist_date", 1), ("path", 1)], unique=True)
+                db["telemetry_sections"].create_index([("ist_date", 1), ("section_id", 1)], unique=True)
+                db["telemetry_searches"].create_index([("ist_date", 1), ("query_norm", 1)], unique=True)
+                db["telemetry_hours"].create_index([("ist_date", 1), ("hour_ist", 1)], unique=True)
+                db["telemetry_game_daily"].create_index("ist_date", unique=True)
+                db["telemetry_game_modes"].create_index([("ist_date", 1), ("mode", 1)], unique=True)
+                db["telemetry_game_sections"].create_index([("ist_date", 1), ("section_id", 1)], unique=True)
+                db["feedback_reports"].create_index("id", unique=True)
+                db["feedback_reports"].create_index([("status", 1), ("created_at", -1)])
+                _MONGO_INDEXED = True
+            _LAST_MONGO_ERROR = ""
             return db
-        except Exception:
+        except Exception as exc:
+            _LAST_MONGO_ERROR = _format_mongo_error(exc)
+            logger.warning("MongoDB operation failed (%s); using SQLite fallback", _LAST_MONGO_ERROR)
+            try:
+                _MONGO_CLIENT.close()
+            except Exception:
+                pass
+            _MONGO_CLIENT = None
+            _MONGO_INDEXED = False
             _MONGO_DISABLED_UNTIL = now + 30.0
             return None
 
@@ -1698,6 +1732,7 @@ def get_admin_overview(days: int = 30, paper_code: str = "ALL") -> Dict[str, Any
         "window_days": days,
         "paper_filter": paper_code,
         "storage_backend": backend_name(),
+        "storage_detail": _LAST_MONGO_ERROR,
         "vault_totals": {
             "sections": vault_ov["total_sections"],
             "chapters": vault_ov["total_chapters"],
