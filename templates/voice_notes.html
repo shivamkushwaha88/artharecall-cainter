@@ -17,8 +17,15 @@
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
     <button id="voice-extract-btn" class="btn btn-primary" type="button">{{ icon('sparkles', 16) }} Extract Recall Cards</button>
     <button id="voice-mic-btn" class="btn btn-violet" type="button">{{ icon('mic', 16) }} <span>Start Voice Dictation</span></button>
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'voice_notes', kind:'feedback', label:'Voice Notes Extractor'})">{{ icon('message-square', 14) }} Feedback</button>
+    <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'voice_notes', kind:'report', label:'Voice Notes Extractor'})">{{ icon('flag', 14) }} Report Extraction Issue</button>
   </div>
   <div id="voice-extract-status" style="margin-top:10px;font-size:0.88rem;color:var(--text-muted);"></div>
+  <div id="voice-feedback-strip" style="display:none;margin-top:10px;" class="fb-micro-row">
+    <span style="font-size:0.78rem;color:var(--text-dim);">Were the extracted flashcards accurate?</span>
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.submitQuickReaction({surface:'voice_notes', sentiment:'positive'}, this)">{{ icon('thumbs-up', 13) }} <span>Accurate</span></button>
+    <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'voice_notes', kind:'report', label:'Voice Notes Card Extraction'})">{{ icon('flag', 13) }} Report Issue</button>
+  </div>
 </section>
 
 <section class="section-block">
@@ -99,6 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const cards = data.cards || [];
       ArthaApp.addCustomCards(cards);
       statusEl.textContent = `Added ${cards.length} flashcard(s) (${data.engine || 'extractor'}) to your browser deck.`;
+      const vfStrip = document.getElementById('voice-feedback-strip');
+      if (vfStrip) vfStrip.style.display = 'flex';
       txt.value = '';
       renderCustomList();
     } catch (e) {

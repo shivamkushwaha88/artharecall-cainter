@@ -14,7 +14,7 @@ Security & Zero-Retention Architecture (3 Protection Layers):
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from typing import Any, Dict, List, Optional
@@ -30,6 +30,7 @@ import security
 import seo_web
 import speech_cleaner
 import sync_store
+import telemetry_store
 import vault_service
 from app_helpers import build_fts_query
 from init_db import get_db
@@ -356,6 +357,8 @@ def search_sections(
         rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
     finally:
         conn.close()
+    if len(clean_q) >= 2 and not security.is_admin_authenticated(request):
+        telemetry_store.record_search_query(clean_q, len(rows))
     return {"query": clean_q, "fts": match, "count": len(rows), "results": rows}
 
 
@@ -457,6 +460,13 @@ def evaluate_card(
     if key_warning:
         feedback = feedback + key_warning
 
+    if not security.is_admin_authenticated(request):
+        telemetry_store.record_recall_outcome(
+            section_id=int(card["section_id"]),
+            score=evaluation.total_score,
+            used_gemini=bool(judge),
+        )
+
     return EvaluationResult(
         deterministic_score=evaluation.deterministic_score,
         llm_score=evaluation.llm_score,
@@ -556,6 +566,15 @@ def api_audio_synthesize(
     if not mp3_path or not os.path.exists(mp3_path):
         raise HTTPException(status_code=503, detail="Audio generation returned empty file")
 
+    if not security.is_admin_authenticated(request):
+        telemetry_store.record_audio_serve(
+            section_id=section_id,
+            paper_code=paper_code,
+            chapter_number=chapter_number,
+            voice=v_norm,
+            is_download=bool(download),
+        )
+
     headers = {}
     if download:
         headers["Content-Disposition"] = f'attachment; filename="{safe_base}.mp3"'
@@ -618,6 +637,8 @@ def api_voice_extract(
                         "required_keywords": str(c.get("required_keywords", ""))[:400],
                     })
                 if sanitized_cards:
+                    if not security.is_admin_authenticated(request):
+                        telemetry_store.record_voice_extract(used_gemini=True)
                     return {"cards": sanitized_cards, "engine": "gemini-flash-ephemeral"}
         except Exception as exc:
             if supplied_by_user and _is_auth_failure(exc):
@@ -626,6 +647,8 @@ def api_voice_extract(
             api_key = ""
 
     cards = vault_service.heuristic_extract_cards(clean_text)
+    if not security.is_admin_authenticated(request):
+        telemetry_store.record_voice_extract(used_gemini=False)
     return {"cards": cards, "engine": "deterministic-extractor"}
 
 
@@ -767,6 +790,8 @@ def api_tutor_ask(
                     "memory_hook": sec.get("mnemonic", "") if sec else "",
                     "exam_trap": sec.get("common_mistakes", "") if sec else "",
                 }
+            if not security.is_admin_authenticated(request):
+                telemetry_store.record_tutor_ask(section_id=sec_id, used_gemini=True)
             return {
                 "answer": clean_flat,
                 "blocks": blocks,
@@ -784,6 +809,8 @@ def api_tutor_ask(
             api_key = ""
 
     offline = _build_offline_tutor_reply(sec, clean_q, key_note=key_note)
+    if not security.is_admin_authenticated(request):
+        telemetry_store.record_tutor_ask(section_id=sec_id, used_gemini=False)
     return {
         "answer": offline["answer"],
         "blocks": offline["blocks"],
@@ -897,7 +924,7 @@ def api_lexforge_session_start(request: Request, req: LexForgeStartRequest):
     ip = security.extract_client_ip(request)
     security.RATE_LIMITER.check("lexforge", ip)
     clean_chapters = [c for c in req.chapters if 1 <= int(c) <= 15]
-    return law_game_service.start_session(
+    started = law_game_service.start_session(
         player_id=req.player_id,
         scope=req.scope,
         chapters=clean_chapters,
@@ -906,6 +933,9 @@ def api_lexforge_session_start(request: Request, req: LexForgeStartRequest):
         style=req.style,
         num_rounds=req.num_rounds,
     )
+    if not security.is_admin_authenticated(request):
+        telemetry_store.record_lexforge_start(scope=req.scope, style=req.style)
+    return started
 
 
 @app.post("/api/lexforge/round/clue")
@@ -917,6 +947,8 @@ def api_lexforge_round_clue(request: Request, req: LexForgeClueRequest):
     rnd, err = law_game_service.reveal_clue(req.session_id, req.player_id, req.round_index)
     if err or not rnd:
         raise HTTPException(status_code=400, detail=err or "Unable to reveal clue.")
+    if not security.is_admin_authenticated(request):
+        telemetry_store.record_lexforge_clue(mode=str(rnd.get("mode") or "detective"), section_id=rnd.get("target_id"))
     return {"round": rnd}
 
 
@@ -935,6 +967,18 @@ def api_lexforge_round_answer(request: Request, req: LexForgeAnswerRequest):
     )
     if err or not result:
         raise HTTPException(status_code=400, detail=err or "Unable to score round.")
+    if not security.is_admin_authenticated(request):
+        sess = result.get("session") or {}
+        sol = result.get("solution") or {}
+        telemetry_store.record_lexforge_round(
+            mode=str(result.get("mode") or "detective"),
+            section_id=sol.get("section_id"),
+            is_correct=bool(result.get("is_correct")),
+            elapsed_ms=req.elapsed_ms,
+            shield_used=bool(result.get("shield_used")),
+            finished=bool(sess.get("finished")),
+            game_over=bool(sess.get("game_over")),
+        )
     return result
 
 
@@ -948,6 +992,244 @@ def api_lexforge_progress_restore(request: Request, req: LexForgeRestoreRequest)
     if not restored:
         raise HTTPException(status_code=404, detail="No LexForge progress found for that Recovery Code.")
     return restored
+
+
+# ---------------------------------------------------------------------------
+# Zero-PII Telemetry, Universal Feedback/Reports & Protected Admin APIs
+# ---------------------------------------------------------------------------
+
+class TelemetryBatchRequest(BaseModel):
+    events: List[Dict[str, Any]] = Field(default_factory=list, max_length=25)
+
+
+class FeedbackSubmitRequest(BaseModel):
+    kind: str = Field(default="feedback", max_length=24)
+    surface: str = Field(default="general", max_length=40)
+    sentiment: str = Field(default="", max_length=16)
+    rating: int = Field(default=0, ge=0, le=5)
+    category: str = Field(default="", max_length=48)
+    tags: List[str] = Field(default_factory=list, max_length=8)
+    message: str = Field(default="", max_length=1500)
+    page_path: str = Field(default="/", max_length=180)
+    paper_code: str = Field(default="", max_length=24)
+    chapter_number: int = Field(default=0, ge=0, le=50)
+    section_id: int = Field(default=0, ge=0)
+    section_code: str = Field(default="", max_length=64)
+    card_id: int = Field(default=0, ge=0)
+    meta: Dict[str, Any] = Field(default_factory=dict)
+
+
+class AdminLoginRequest(BaseModel):
+    passcode: str = Field(..., min_length=1, max_length=128)
+
+
+class AdminFeedbackUpdateRequest(BaseModel):
+    status: str = Field(..., max_length=16)
+    admin_note: str = Field(default="", max_length=500)
+
+
+@app.post("/api/telemetry/batch")
+def api_telemetry_batch(request: Request, req: TelemetryBatchRequest):
+    """Ingest batched anonymous aggregate engagement events (zero PII, skips admin sessions)."""
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("telemetry", ip)
+    if security.is_admin_authenticated(request):
+        return {"ok": True, "accepted": 0, "skipped": "admin"}
+    accepted = telemetry_store.ingest_batch(req.events)
+    return {"ok": True, "accepted": accepted}
+
+
+@app.post("/api/feedback/submit")
+def api_feedback_submit(request: Request, req: FeedbackSubmitRequest):
+    """Save universal feedback, quick reaction, post-game pulse, or content error report (zero PII)."""
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("feedback", ip)
+    has_signal = bool(req.message.strip() or req.rating > 0 or req.sentiment or req.tags or req.category)
+    if not has_signal:
+        raise HTTPException(status_code=400, detail="Please pick a rating/option or write a brief note before submitting.")
+    saved = telemetry_store.save_feedback(req.model_dump())
+    return {
+        "ok": True,
+        "item": saved,
+        "message": "Thank you! Your feedback has been logged for product & syllabus improvement.",
+    }
+
+
+@app.get("/api/admin/session")
+def api_admin_session(request: Request):
+    return {
+        "authenticated": security.is_admin_authenticated(request),
+        "configured": security.is_admin_configured(),
+        "can_local_setup": security.can_setup_local_admin(request),
+        "storage_backend": telemetry_store.backend_name(),
+    }
+
+
+@app.post("/api/admin/setup-local")
+def api_admin_setup_local(request: Request, req: AdminLoginRequest):
+    """One-time localhost setup of ARTHARECALL_ADMIN_KEY when running locally without shared deploy."""
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin_auth", ip)
+    if not security.can_setup_local_admin(request):
+        raise HTTPException(status_code=403, detail="Local admin setup is disabled.")
+    clean = req.passcode.strip()
+    if len(clean) < 8:
+        raise HTTPException(status_code=400, detail="Admin passcode must be at least 8 characters.")
+    if not config_manager.save_local_admin_key(clean):
+        raise HTTPException(status_code=500, detail="Unable to persist local admin passcode.")
+    token = security.create_admin_session_token()
+    resp = JSONResponse({"ok": True, "authenticated": True})
+    security.set_admin_session_cookie(request, resp, token)
+    return resp
+
+
+@app.post("/api/admin/login")
+def api_admin_login(request: Request, req: AdminLoginRequest):
+    security.enforce_trusted_origin(request, _allowed_origins())
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin_auth", ip)
+    if not security.is_admin_configured():
+        raise HTTPException(status_code=503, detail="ARTHARECALL_ADMIN_KEY is not configured in environment.")
+    if not security.verify_admin_passcode(req.passcode):
+        raise HTTPException(status_code=401, detail="Invalid admin passcode.")
+    token = security.create_admin_session_token()
+    resp = JSONResponse({"ok": True, "authenticated": True})
+    security.set_admin_session_cookie(request, resp, token)
+    return resp
+
+
+@app.post("/api/admin/logout")
+def api_admin_logout(request: Request):
+    security.enforce_trusted_origin(request, _allowed_origins())
+    resp = JSONResponse({"ok": True, "authenticated": False})
+    security.clear_admin_session_cookie(resp)
+    return resp
+
+
+@app.get("/api/admin/overview")
+def api_admin_overview(
+    request: Request,
+    days: int = Query(default=30, ge=0, le=365),
+    paper: str = Query(default="ALL", max_length=24),
+):
+    security.require_admin(request)
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin", ip)
+    return telemetry_store.get_admin_overview(days=days, paper_code=paper)
+
+
+@app.get("/api/admin/pages")
+def api_admin_pages(
+    request: Request,
+    days: int = Query(default=30, ge=0, le=365),
+    group: str = Query(default="ALL", max_length=24),
+    sort: str = Query(default="views", max_length=24),
+):
+    security.require_admin(request)
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin", ip)
+    return telemetry_store.get_pages_report(days=days, route_group=group, sort_by=sort)
+
+
+@app.get("/api/admin/opportunities")
+def api_admin_opportunities(
+    request: Request,
+    days: int = Query(default=30, ge=0, le=365),
+    paper: str = Query(default="ALL", max_length=24),
+):
+    security.require_admin(request)
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin", ip)
+    return telemetry_store.get_improvement_opportunities(days=days, paper_code=paper)
+
+
+@app.get("/api/admin/tools-and-game")
+def api_admin_tools_and_game(
+    request: Request,
+    days: int = Query(default=30, ge=0, le=365),
+):
+    security.require_admin(request)
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin", ip)
+    return telemetry_store.get_tools_and_game_analytics(days=days)
+
+
+@app.get("/api/admin/feedback")
+def api_admin_feedback_list(
+    request: Request,
+    status: str = Query(default="ALL", max_length=16),
+    kind: str = Query(default="ALL", max_length=24),
+    surface: str = Query(default="ALL", max_length=40),
+    paper: str = Query(default="ALL", max_length=24),
+    q: str = Query(default="", max_length=100),
+    limit: int = Query(default=100, ge=1, le=250),
+    offset: int = Query(default=0, ge=0),
+):
+    security.require_admin(request)
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin", ip)
+    return telemetry_store.list_feedback(
+        status=status,
+        kind=kind,
+        surface=surface,
+        paper_code=paper,
+        q=q,
+        limit=limit,
+        offset=offset,
+    )
+
+
+@app.post("/api/admin/feedback/{item_id}/status")
+def api_admin_feedback_update(request: Request, item_id: str, req: AdminFeedbackUpdateRequest):
+    security.enforce_trusted_origin(request, _allowed_origins())
+    security.require_admin(request)
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin", ip)
+    try:
+        updated = telemetry_store.update_feedback_status(item_id, req.status, req.admin_note)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    if not updated:
+        raise HTTPException(status_code=404, detail="Feedback entry not found.")
+    return {"ok": True, "item": updated}
+
+
+@app.delete("/api/admin/feedback/{item_id}")
+def api_admin_feedback_delete(request: Request, item_id: str):
+    security.enforce_trusted_origin(request, _allowed_origins())
+    security.require_admin(request)
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin", ip)
+    deleted = telemetry_store.delete_feedback(item_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Feedback entry not found.")
+    return {"ok": True}
+
+
+@app.get("/api/admin/export")
+def api_admin_export(
+    request: Request,
+    days: int = Query(default=30, ge=0, le=365),
+    fmt: str = Query(default="json", max_length=8),
+):
+    security.require_admin(request)
+    ip = security.extract_client_ip(request)
+    security.RATE_LIMITER.check("admin", ip)
+    if fmt.lower() == "csv":
+        csv_text = telemetry_store.export_feedback_csv()
+        return PlainTextResponse(
+            content=csv_text,
+            media_type="text/csv; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="artharecall-feedback-reports.csv"'},
+        )
+    snap = telemetry_store.export_analytics_snapshot(days=days)
+    return JSONResponse(
+        content=snap,
+        headers={"Content-Disposition": f'attachment; filename="artharecall-analytics-{days}d.json"'},
+    )
 
 
 app.include_router(seo_web.router)

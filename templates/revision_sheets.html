@@ -10,10 +10,12 @@
     All statutory limits, rupee thresholds, memory hooks, and exam traps compiled cleanly for fast scanning or PDF printing.
   </p>
   <div class="study-toolbar">
-    <button class="btn btn-paper" type="button" onclick="window.print()">{{ icon('printer', 16) }} Print / Save PDF</button>
+    <button class="btn btn-paper" type="button" onclick="ArthaApp.track('tool_action',{action:'cram_export'});window.print()">{{ icon('printer', 16) }} Print / Save PDF</button>
     <button id="export-md-btn" class="btn" type="button">{{ icon('download', 16) }} Export Markdown</button>
     <button id="export-csv-btn" class="btn" type="button">{{ icon('download', 16) }} Export CSV</button>
     <a class="btn" href="/law-arcade">{{ icon('scale', 16) }} LexForge Law IQ Arcade</a>
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'cram_sheet', kind:'feedback', label:'Exam-Eve Cram Sheets'})">{{ icon('message-square', 14) }} Feedback</button>
+    <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'cram_sheet', kind:'report', label:'Cram Sheet Limits / Table'})">{{ icon('flag', 14) }} Report Limit Error</button>
     <select id="sheet-priority-filter" class="btn btn-sm" aria-label="Priority filter">
       <option value="HIGH">HIGH Exam Priority Only</option>
       <option value="AMENDED">May 2027 Amended Only</option>
@@ -118,6 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.getElementById('export-md-btn').onclick = () => {
+    ArthaApp.track('tool_action', { action: 'cram_export' });
     const lines = ['# ArthaRecall CA Inter May 2027 Revision Sheet\n'];
     visibleRows().forEach((tr) => {
       const cols = Array.from(tr.children).map((td) => td.innerText.replace(/\s+/g, ' ').trim());
@@ -127,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.getElementById('export-csv-btn').onclick = () => {
+    ArthaApp.track('tool_action', { action: 'cram_export' });
     const csvCell = (s) => '"' + String(s).replace(/"/g, '""') + '"';
     const lines = ['Paper_Code,Section,Limits,Hooks_Traps'];
     visibleRows().forEach((tr) => {

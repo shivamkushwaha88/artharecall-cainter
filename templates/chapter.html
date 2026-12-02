@@ -52,7 +52,7 @@
 <section id="study-recall-root" class="section-block card-list">
   <div id="chapter-focus-root" class="card-list">
   {% for sec in detail.sections %}
-  <article class="study-box box-bare chapter-sec-card" data-ch-sec-id="{{ sec.id }}" style="--box-color:{{ p.accent }};">
+  <article class="study-box box-bare chapter-sec-card" data-ch-sec-id="{{ sec.id }}" data-imp-sec="{{ sec.id }}" style="--box-color:{{ p.accent }};">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;">
       <div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;">
@@ -68,6 +68,8 @@
         <button class="btn btn-sm" type="button" data-revise-sec="{{ sec.id }}">{{ icon('check', 14) }} <span>Mark Revised</span></button>
         <button class="btn btn-sm" type="button" aria-label="Play audio for {{ sec.section_code }}" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},title:'{{ sec.section_code | replace("'", "") }}'})">{{ icon('headphones', 15) }}</button>
         <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
+        <button class="btn btn-sm" type="button" title="Give feedback on {{ sec.section_code }}" onclick="ArthaApp.openFeedbackModal({surface:'chapter', kind:'feedback', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', paperCode:'{{ p.code }}', chapterNumber:{{ ch.chapter_number }}, label:'{{ sec.section_code | replace("'", "") }} — Ch {{ ch.chapter_number }}'})">{{ icon('message-square', 14) }}</button>
+        <button class="btn btn-sm fb-report-btn" type="button" title="Report error in {{ sec.section_code }}" onclick="ArthaApp.openFeedbackModal({surface:'chapter', kind:'report', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', paperCode:'{{ p.code }}', chapterNumber:{{ ch.chapter_number }}, label:'{{ sec.section_code | replace("'", "") }} — Ch {{ ch.chapter_number }}'})">{{ icon('flag', 14) }}</button>
         <a class="btn btn-sm btn-paper" href="{{ sec.url }}">Full Workbench →</a>
       </div>
     </div>

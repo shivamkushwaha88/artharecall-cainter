@@ -807,6 +807,7 @@ def submit_answer(
     return (
         {
             "round_index": round_index,
+            "mode": mode,
             "is_correct": is_correct,
             "partial_ratio": round(partial_ratio, 2),
             "shield_used": shield_used,

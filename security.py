@@ -24,8 +24,12 @@ Layer 3 (Stateless Zero-Retention Runtime & Abuse Shield):
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import ipaddress
+import os
 import re
+import secrets
 import threading
 import time
 from collections import deque
@@ -33,6 +37,8 @@ from typing import Any, Deque, Dict, Iterable, Optional, Tuple
 from urllib.parse import urlparse
 
 from fastapi import HTTPException, Request, Response
+
+import config_manager
 
 # Valid Google AI Studio / Gemini API keys start with AIza... or AQ....
 GEMINI_KEY_RE = re.compile(r"^(?:AIza[0-9A-Za-z_\-]{25,140}|AQ\.[0-9A-Za-z_\-\.]{20,160})$")
@@ -185,6 +191,10 @@ RATE_LIMITS: Dict[str, Tuple[int, int]] = {
     "search": (60, 60),       # 60 requests / 60s per IP
     "sync": (15, 60),         # 15 encrypted sync operations / 60s per IP
     "lexforge": (90, 60),     # 90 game actions / 60s per IP
+    "telemetry": (120, 60),   # 120 batched telemetry posts / 60s per IP
+    "feedback": (12, 60),     # 12 feedback/report submissions / 60s per IP
+    "admin_auth": (10, 300),  # 10 login attempts / 5 min per IP
+    "admin": (120, 60),       # 120 dashboard API calls / 60s per IP
 }
 
 BAD_KEY_MAX_FAILS = 5
@@ -331,6 +341,9 @@ def apply_security_headers(request: Request, response: Response) -> None:
             or path.startswith("/api/sync/")
             or path.startswith("/api/security/")
             or path.startswith("/api/lexforge/")
+            or path.startswith("/api/admin/")
+            or path.startswith("/api/feedback/")
+            or path.startswith("/api/telemetry/")
         ):
             response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
             response.headers["Pragma"] = "no-cache"
@@ -339,6 +352,13 @@ def apply_security_headers(request: Request, response: Response) -> None:
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         if not path.startswith("/static/") and not path.startswith("/og/"):
             response.headers.setdefault("Content-Security-Policy", _CSP_POLICY)
+        if path == "/admin" or path.startswith("/admin/"):
+            response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
+            response.headers["Pragma"] = "no-cache"
+            response.headers["Expires"] = "0"
+
+    if path == "/admin" or path.startswith("/admin/") or path.startswith("/api/admin"):
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
 
     is_https = (
         request.url.scheme == "https"
@@ -392,3 +412,101 @@ def get_security_posture() -> Dict[str, Any]:
             },
         ],
     }
+
+
+# ---------------------------------------------------------------------------
+# Admin Tab Authentication (Stateless HMAC-SHA256 HttpOnly Cookie)
+# ---------------------------------------------------------------------------
+
+ADMIN_COOKIE_NAME = "artha_admin_session"
+ADMIN_SESSION_TTL_SEC = 12 * 3600
+
+
+def is_admin_configured() -> bool:
+    return bool(config_manager.load_admin_key())
+
+
+def can_setup_local_admin(request: Request) -> bool:
+    """Allow one-time passcode creation in browser ONLY on localhost non-shared dev runs."""
+    if config_manager.is_shared_deploy() or is_admin_configured():
+        return False
+    host = (request.url.hostname or "").lower()
+    client_host = (request.client.host if request.client else "").lower()
+    return host in ("localhost", "127.0.0.1") or client_host in ("127.0.0.1", "::1", "testclient")
+
+
+def _admin_signing_secret() -> bytes:
+    explicit = os.environ.get("ARTHARECALL_ADMIN_SESSION_SECRET", "").strip()
+    if explicit:
+        return hashlib.sha256(explicit.encode("utf-8")).digest()
+    admin_key = config_manager.load_admin_key()
+    return hashlib.sha256(f"artha-admin-cookie-v1:{admin_key}".encode("utf-8")).digest()
+
+
+def verify_admin_passcode(candidate: Optional[str]) -> bool:
+    expected = config_manager.load_admin_key()
+    if not expected or candidate is None:
+        return False
+    cand = str(candidate).strip()
+    if not cand:
+        return False
+    return hmac.compare_digest(cand.encode("utf-8"), expected.encode("utf-8"))
+
+
+def create_admin_session_token(ttl_seconds: int = ADMIN_SESSION_TTL_SEC) -> str:
+    if not is_admin_configured():
+        raise HTTPException(status_code=503, detail="Admin passcode is not configured.")
+    exp = int(time.time()) + max(300, int(ttl_seconds))
+    nonce = secrets.token_hex(12)
+    payload = f"{exp}.{nonce}"
+    sig = hmac.new(_admin_signing_secret(), payload.encode("utf-8"), hashlib.sha256).hexdigest()
+    return f"{payload}.{sig}"
+
+
+def verify_admin_session_token(token: Optional[str]) -> bool:
+    if not token or not is_admin_configured():
+        return False
+    parts = str(token).strip().split(".")
+    if len(parts) != 3:
+        return False
+    exp_s, nonce, sig = parts
+    if not exp_s.isdigit() or not nonce or not sig:
+        return False
+    if int(exp_s) < int(time.time()):
+        return False
+    payload = f"{exp_s}.{nonce}"
+    expected_sig = hmac.new(_admin_signing_secret(), payload.encode("utf-8"), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(sig, expected_sig)
+
+
+def is_admin_authenticated(request: Request) -> bool:
+    token = request.cookies.get(ADMIN_COOKIE_NAME)
+    return verify_admin_session_token(token)
+
+
+def require_admin(request: Request) -> None:
+    if not is_admin_configured():
+        raise HTTPException(status_code=503, detail="Admin dashboard is locked until ARTHARECALL_ADMIN_KEY is configured.")
+    if not is_admin_authenticated(request):
+        raise HTTPException(status_code=401, detail="Admin authentication required.")
+
+
+def set_admin_session_cookie(request: Request, response: Response, token: str, ttl_seconds: int = ADMIN_SESSION_TTL_SEC) -> None:
+    is_https = (
+        request.url.scheme == "https"
+        or (request.headers.get("x-forwarded-proto") or "").strip().lower() == "https"
+    )
+    response.set_cookie(
+        key=ADMIN_COOKIE_NAME,
+        value=token,
+        max_age=ttl_seconds,
+        httponly=True,
+        samesite="strict",
+        secure=is_https,
+        path="/",
+    )
+
+
+def clear_admin_session_cookie(response: Response) -> None:
+    response.delete_cookie(key=ADMIN_COOKIE_NAME, path="/")
+

@@ -20,8 +20,197 @@
     sessVaultHint: 'artha_vault_sess_hint_v2',
     pinVaultLocal: 'artha_vault_pin_v2',
     customCards: 'artha_custom_cards_v1',
-    bundle: 'artha_bundle_cache_v1'
+    bundle: 'artha_bundle_cache_v1',
+    visitDay: 'artha_v_day_v1',
+    visitEver: 'artha_v_ever_v1'
   };
+
+  // --------------------------------------------------------------------------
+  // Zero-PII First-Party Telemetry Queue (Aggregate Counters Only; Never /admin)
+  // --------------------------------------------------------------------------
+  const TelemetryQueue = (() => {
+    let queue = [];
+    let flushTimer = null;
+    const seenImpressions = new Set();
+    let impBatch = [];
+    let impTimer = null;
+    const startMs = Date.now();
+    let dwellFlushed = false;
+
+    function isDisabled() {
+      return window.location.pathname.startsWith('/admin');
+    }
+
+    function istToday() {
+      return new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+    }
+
+    function deviceType() {
+      try {
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return 'pwa';
+      } catch {}
+      return window.innerWidth < 768 ? 'mobile' : 'desktop';
+    }
+
+    function referrerBucket() {
+      try {
+        const ref = document.referrer || '';
+        if (!ref) return 'direct';
+        const host = new URL(ref).hostname.toLowerCase();
+        if (host.includes('google.')) return 'google';
+        if (host.includes('heyartha.com')) return 'heyartha';
+        if (/(t\.me|telegram|whatsapp|youtube|instagram|linkedin|reddit|x\.com|twitter|facebook)/.test(host)) {
+          return 'social';
+        }
+        return 'other';
+      } catch {
+        return 'direct';
+      }
+    }
+
+    function flush(useKeepalive = false) {
+      if (isDisabled() || !queue.length) return;
+      const batch = queue.splice(0, 25);
+      try {
+        fetch('/api/telemetry/batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Artha-Guard': '1' },
+          body: JSON.stringify({ events: batch }),
+          keepalive: Boolean(useKeepalive)
+        }).catch(() => {});
+      } catch {}
+    }
+
+    function push(type, payload = {}) {
+      if (isDisabled()) return;
+      queue.push({
+        type,
+        path: window.location.pathname,
+        title: (document.title || '').slice(0, 110),
+        ...payload
+      });
+      if (queue.length >= 10) {
+        flush(false);
+      } else if (!flushTimer) {
+        flushTimer = setTimeout(() => {
+          flushTimer = null;
+          flush(false);
+        }, 5500);
+      }
+    }
+
+    function queueImpression(sectionId) {
+      const sid = Number(sectionId || 0);
+      if (!sid || seenImpressions.has(sid) || isDisabled()) return;
+      seenImpressions.add(sid);
+      impBatch.push(sid);
+      if (!impTimer) {
+        impTimer = setTimeout(() => {
+          impTimer = null;
+          if (impBatch.length) {
+            const ids = impBatch.splice(0, 25);
+            push('impression', { section_ids: ids, count: ids.length });
+          }
+        }, 1200);
+      }
+    }
+
+    function initPageTracking() {
+      if (isDisabled()) return;
+      const day = istToday();
+      let isDailyNew = false;
+      let isReturning = false;
+      try {
+        isReturning = Boolean(localStorage.getItem(STORAGE_KEYS.visitEver));
+        if (localStorage.getItem(STORAGE_KEYS.visitDay) !== day) {
+          isDailyNew = true;
+          localStorage.setItem(STORAGE_KEYS.visitDay, day);
+        }
+        localStorage.setItem(STORAGE_KEYS.visitEver, '1');
+      } catch {}
+
+      let isSessionStart = false;
+      let isMultiPage = false;
+      try {
+        if (!sessionStorage.getItem('artha_s_active')) {
+          isSessionStart = true;
+          sessionStorage.setItem('artha_s_active', '1');
+        }
+        const prevPages = Number(sessionStorage.getItem('artha_s_pages') || '0');
+        const nextPages = prevPages + 1;
+        sessionStorage.setItem('artha_s_pages', String(nextPages));
+        if (nextPages === 2) isMultiPage = true;
+      } catch {}
+
+      const secHeader = document.querySelector('[data-sec-page-id]');
+      const secId = secHeader ? Number(secHeader.dataset.secPageId || 0) : 0;
+      const paperCode = secHeader ? (secHeader.dataset.paperCode || '') : '';
+
+      push('page_view', {
+        is_daily_new: isDailyNew,
+        is_returning: isReturning,
+        is_session_start: isSessionStart,
+        is_multi_page: isMultiPage,
+        device: deviceType(),
+        ref: referrerBucket(),
+        section_id: secId || 0,
+        paper_code: paperCode
+      });
+
+      // Observe visible section cards for real on-site impressions
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('data-imp-sec');
+              if (id) queueImpression(id);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+        document.querySelectorAll('[data-imp-sec]').forEach((el) => io.observe(el));
+      }
+
+      // Scroll depth milestones (50% and 90%)
+      let hit50 = false;
+      let hit90 = false;
+      window.addEventListener('scroll', () => {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.round((window.scrollY / docH) * 100);
+        if (!hit50 && pct >= 50) {
+          hit50 = true;
+          push('scroll', { depth: 50, section_id: secId || 0, paper_code: paperCode });
+        }
+        if (!hit90 && pct >= 90) {
+          hit90 = true;
+          push('scroll', { depth: 90, section_id: secId || 0, paper_code: paperCode });
+        }
+      }, { passive: true });
+
+      const sendDwell = () => {
+        if (dwellFlushed) return;
+        dwellFlushed = true;
+        const ms = Math.max(0, Date.now() - startMs);
+        if (ms >= 1200) {
+          push('dwell', { dwell_ms: ms, engaged: ms >= 30000 || hit50, section_id: secId || 0, paper_code: paperCode });
+        }
+        flush(true);
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') sendDwell();
+      });
+      window.addEventListener('pagehide', sendDwell);
+
+      const audioEl = document.getElementById('global-audio-el');
+      if (audioEl) {
+        audioEl.addEventListener('ended', () => {
+          push('audio_event', { action: 'ended' });
+        });
+      }
+    }
+
+    return { push, flush, initPageTracking };
+  })();
 
   const GEMINI_KEY_REGEX = /^(?:AIza[0-9A-Za-z_\-]{25,140}|AQ\.[0-9A-Za-z_\-\.]{20,160})$/;
 
@@ -359,7 +548,171 @@
     };
   })();
 
+  const FEEDBACK_CHIPS = {
+    feedback: {
+      default: ['Clear & Accurate', 'Love Voice Audio', 'Great Memory Hook', 'Need Worked Example', 'Want More Chapters', 'UI Polish'],
+      lexforge_lobby: ['Love the Game Modes', 'Want Paper 3A/3B Game', 'Great Quotes & Ranks', 'Timer Suggestion', 'Mobile UI Idea'],
+      lexforge_complete: ['Loved the Flow', 'More Chapters / Papers', 'Timer Too Fast', 'Need Better Clues', 'More Trap Sniper'],
+      recall_flip: ['Fast & Helpful', 'Need Shorter Model Answer', 'Add Mnemonic', 'More Difficult Cards'],
+      recall_exam: ['Fair Examiner Scoring', 'Great Limit Check', 'Need Clearer Scenario'],
+      audio: ['Voice Sounds Crisp', 'Too Fast / Slow', 'Need Chapter Summary'],
+      cram_sheet: ['Saved Me Pre-Exam', 'Add More Thresholds', 'PDF Print Polish'],
+      voice_notes: ['Clean Extraction', 'Improve Legal Keywords', 'Add Paper Selector']
+    },
+    report: {
+      default: ['Wrong Statutory Limit', 'Outdated May 27 Amendment', 'Wrong 1961 to 2025 Bridge', 'Typo / Unclear Text', 'Broken Link / UI Bug'],
+      audio: ['Wrong Pronunciation', 'Cut Off / No Audio', 'Wrong Section Read Out', 'Playback Glitch'],
+      lexforge_round: ['Wrong Trap / Lie', 'Ambiguous Clue', 'Wrong Sub-section Match', 'Timer / UI Bug'],
+      lexforge_complete: ['Scoring Glitch', 'Wrong Weak Rescue Queue', 'UI / Display Bug'],
+      recall_exam: ['Wrong Model Answer', 'Valid Citation Marked Missing', 'Wrong Threshold Check'],
+      recall_flip: ['Wrong Answer Text', 'Outdated Amendment', 'Card Mismatch'],
+      simulator: ['Wrong Tax / Formula Math', 'Outdated Slab / Limit', 'Input Bug'],
+      ai_tutor: ['Inaccurate Legal Conclusion', 'Missed May 27 Amendment', 'Hallucinated Section']
+    }
+  };
+
+  let _fbCtx = { surface: 'general', kind: 'feedback', rating: 0, tags: new Set() };
+
   const ArthaApp = {
+    track(type, payload) {
+      TelemetryQueue.push(type, payload || {});
+    },
+
+    openFeedbackModal(ctx = {}) {
+      const modal = document.getElementById('artha-feedback-modal');
+      if (!modal) return;
+      _fbCtx = {
+        surface: ctx.surface || 'general',
+        kind: ctx.kind === 'report' ? 'report' : 'feedback',
+        sectionId: Number(ctx.sectionId || 0),
+        sectionCode: ctx.sectionCode || '',
+        cardId: Number(ctx.cardId || 0),
+        paperCode: ctx.paperCode || '',
+        chapterNumber: Number(ctx.chapterNumber || 0),
+        meta: ctx.meta || {},
+        label: ctx.label || '',
+        rating: 0,
+        tags: new Set()
+      };
+      const badge = document.getElementById('fb-context-badge');
+      if (badge) {
+        const parts = [];
+        if (_fbCtx.paperCode) parts.push(_fbCtx.paperCode);
+        if (_fbCtx.sectionCode) parts.push(_fbCtx.sectionCode);
+        const labelTxt = _fbCtx.label || (parts.length ? parts.join(' · ') : (window.location.pathname || 'General'));
+        badge.textContent = 'Context: ' + labelTxt;
+      }
+      const msgEl = document.getElementById('fb-message');
+      const statusEl = document.getElementById('fb-status-msg');
+      if (msgEl) msgEl.value = '';
+      if (statusEl) statusEl.textContent = '';
+      this.switchFeedbackTab(_fbCtx.kind);
+      modal.classList.add('open');
+    },
+
+    closeFeedbackModal() {
+      const modal = document.getElementById('artha-feedback-modal');
+      if (modal) modal.classList.remove('open');
+    },
+
+    switchFeedbackTab(kind) {
+      _fbCtx.kind = kind === 'report' ? 'report' : 'feedback';
+      _fbCtx.tags.clear();
+      const tabFb = document.getElementById('fb-tab-feedback');
+      const tabRp = document.getElementById('fb-tab-report');
+      const ratingBlock = document.getElementById('fb-rating-block');
+      const chipsLabel = document.getElementById('fb-chips-label');
+      const msgLabel = document.getElementById('fb-msg-label');
+      const msgEl = document.getElementById('fb-message');
+      const subBtn = document.getElementById('fb-submit-btn');
+
+      if (tabFb) tabFb.classList.toggle('active', _fbCtx.kind === 'feedback');
+      if (tabRp) tabRp.classList.toggle('active', _fbCtx.kind === 'report');
+      if (ratingBlock) ratingBlock.style.display = _fbCtx.kind === 'feedback' ? 'block' : 'none';
+      if (chipsLabel) chipsLabel.textContent = _fbCtx.kind === 'report' ? 'What is wrong? (Pick one or more)' : 'Quick Tags (Optional)';
+      if (msgLabel) msgLabel.textContent = _fbCtx.kind === 'report'
+        ? 'Describe the error (and optional ICAI/Bare Act correction)'
+        : 'What did you like or what should we improve?';
+      if (msgEl) {
+        msgEl.placeholder = _fbCtx.kind === 'report'
+          ? 'e.g. Threshold should be ₹10 Cr, or Neerja pronounced Sec 194C incorrectly...'
+          : 'Tell us what helped most or what feature/chapter you want next...';
+      }
+      if (subBtn) subBtn.textContent = _fbCtx.kind === 'report' ? 'Submit Error Report' : 'Submit Feedback';
+
+      document.querySelectorAll('#fb-stars-row [data-fb-star]').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.fbStar) <= _fbCtx.rating);
+      });
+
+      const chipsRow = document.getElementById('fb-chips-row');
+      if (chipsRow) {
+        const bank = FEEDBACK_CHIPS[_fbCtx.kind];
+        const list = bank[_fbCtx.surface] || bank.default;
+        chipsRow.innerHTML = list.map((tag) =>
+          `<button type="button" class="filter-pill" data-fb-tag="${escapeHTML(tag)}">${escapeHTML(tag)}</button>`
+        ).join('');
+        chipsRow.querySelectorAll('[data-fb-tag]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const t = btn.dataset.fbTag;
+            if (_fbCtx.tags.has(t)) _fbCtx.tags.delete(t);
+            else _fbCtx.tags.add(t);
+            btn.classList.toggle('active', _fbCtx.tags.has(t));
+          });
+        });
+      }
+    },
+
+    reportAudioIssue() {
+      const dock = document.getElementById('audio-dock');
+      const voiceSel = document.getElementById('audio-dock-voice');
+      let q = {};
+      try {
+        if (dock && dock.dataset.lastQuery) q = JSON.parse(dock.dataset.lastQuery);
+      } catch {}
+      this.openFeedbackModal({
+        surface: 'audio',
+        kind: 'report',
+        sectionId: q.sectionId || 0,
+        paperCode: q.paperCode || '',
+        chapterNumber: q.chapterNum || 0,
+        meta: { voice: voiceSel ? voiceSel.value : this.getVoice() },
+        label: `Audio (${voiceSel ? voiceSel.value : 'neerja'}): ${q.title || 'Lecture'}`
+      });
+    },
+
+    async submitQuickReaction(ctx = {}, btnEl = null) {
+      if (btnEl && btnEl.dataset.reacted === '1') return;
+      if (btnEl) {
+        btnEl.dataset.reacted = '1';
+        btnEl.disabled = true;
+      }
+      try {
+        await fetch('/api/feedback/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Artha-Guard': '1' },
+          body: JSON.stringify({
+            kind: 'reaction',
+            surface: ctx.surface || 'section',
+            sentiment: ctx.sentiment || 'positive',
+            category: ctx.sentiment === 'negative' ? 'needs_clarity' : 'helpful',
+            page_path: window.location.pathname,
+            paper_code: ctx.paperCode || '',
+            chapter_number: Number(ctx.chapterNumber || 0),
+            section_id: Number(ctx.sectionId || 0),
+            section_code: ctx.sectionCode || '',
+            card_id: Number(ctx.cardId || 0),
+            meta: ctx.meta || {}
+          })
+        });
+        if (btnEl) {
+          setButtonLabel(btnEl, ctx.sentiment === 'negative' ? 'Noted ✓' : 'Thanks ✓');
+          btnEl.classList.add(ctx.sentiment === 'negative' ? 'btn-amber' : 'btn-revised');
+        }
+      } catch {
+        if (btnEl) btnEl.disabled = false;
+      }
+    },
+
     getProgressMap() {
       return readJSON(STORAGE_KEYS.progress, {});
     },
@@ -402,6 +755,7 @@
         list = list.filter((x) => x !== id);
       } else {
         list.push(id);
+        this.track('section_action', { action: 'bookmark', section_id: id });
       }
       writeJSON(STORAGE_KEYS.bookmarks, list);
       return list.includes(id);
@@ -422,6 +776,7 @@
       const nextState = typeof forceState === 'boolean' ? forceState : !exists;
       if (nextState && !exists) list.push(id);
       else if (!nextState && exists) list = list.filter((x) => x !== id);
+      if (nextState) this.track('section_action', { action: 'revise', section_id: id });
       writeJSON(STORAGE_KEYS.revised, list);
       this.refreshRevisedUI();
       return nextState;
@@ -996,6 +1351,7 @@
       rec.interimResults = true;
       rec.maxAlternatives = 1;
       this._activeRec = rec;
+      this.track('tool_action', { action: 'voice_mic' });
 
       const baseText = box.value.trim();
       const span = statusBtn ? statusBtn.querySelector('span') : null;
@@ -1080,8 +1436,27 @@
               <span style="font-size:0.74rem;color:var(--text-dim);font-weight:700;">${escapeHTML(engineLabel)}</span>
             </div>
             ${bodyHTML}
+            <div class="fb-micro-row" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+              <span style="font-size:0.76rem;color:var(--text-dim);">AI Tutor reply helpful?</span>
+              <button class="btn btn-sm" type="button" data-tutor-fb="up">Helpful</button>
+              <button class="btn btn-sm" type="button" data-tutor-fb="down">Unclear</button>
+              <button class="btn btn-sm fb-report-btn" type="button" data-tutor-fb="report">Report Answer</button>
+            </div>
           </div>
         `;
+        const upB = outputEl.querySelector('[data-tutor-fb="up"]');
+        const dnB = outputEl.querySelector('[data-tutor-fb="down"]');
+        const rpB = outputEl.querySelector('[data-tutor-fb="report"]');
+        const tCtx = {
+          surface: 'ai_tutor',
+          sectionId: sectionId ? Number(sectionId) : 0,
+          cardId: cardId ? Number(cardId) : 0,
+          sectionCode: data.section_code || '',
+          meta: { engine: data.engine || '' }
+        };
+        if (upB) upB.addEventListener('click', () => this.submitQuickReaction({ ...tCtx, sentiment: 'positive' }, upB));
+        if (dnB) dnB.addEventListener('click', () => this.submitQuickReaction({ ...tCtx, sentiment: 'negative' }, dnB));
+        if (rpB) rpB.addEventListener('click', () => this.openFeedbackModal({ ...tCtx, kind: 'report', label: `AI Tutor: ${data.section_code || 'CA Inter'}` }));
       } catch (err) {
         outputEl.innerHTML = `<p style="margin:8px 0 0;font-size:0.86rem;color:#fda4af;">${escapeHTML(err.message || 'Unable to reach AI Tutor right now.')}</p>`;
       }
@@ -1141,14 +1516,22 @@
       }
     },
 
-    renderVerdictHTML(res, modelAnswer) {
+    renderVerdictHTML(res, modelAnswer, ctx = {}) {
       const pass = res.total_score >= 3;
       const badgeCls = pass ? 'badge-amended' : 'badge-high';
       const hits = (res.limit_hits || []).map((x) => `<span class="chip">Hit: ${escapeHTML(x)}</span>`).join(' ');
       const misses = (res.missing_keywords || []).concat(res.limit_misses || [])
         .map((x) => `<span class="chip">Missing: ${escapeHTML(x)}</span>`).join(' ');
+      const cMeta = escapeHTML(JSON.stringify({
+        surface: ctx.surface || 'recall_exam',
+        sectionId: Number(ctx.sectionId || 0),
+        sectionCode: ctx.sectionCode || '',
+        cardId: Number(ctx.cardId || 0),
+        paperCode: ctx.paperCode || '',
+        score: res.total_score
+      }));
       return `
-        <div class="verdict-box">
+        <div class="verdict-box" data-verdict-ctx="${cMeta}">
           <div class="score-row">
             <span class="badge ${badgeCls}">${res.total_score} / 5 Marks · ${pass ? 'PASSED' : 'REVISE AGAIN'}</span>
             <span class="chip">Limits: ${res.deterministic_score}/2</span>
@@ -1158,6 +1541,12 @@
           <p style="margin:6px 0;font-size:0.92rem;"><strong>Examiner Verdict:</strong> ${escapeHTML(res.examiner_feedback)}</p>
           ${hits || misses ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">${hits} ${misses}</div>` : ''}
           ${modelAnswer ? `<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:700;color:var(--p-cyan);">View ICAI Model Answer</summary><p style="margin:8px 0 0;white-space:pre-line;font-size:0.9rem;color:var(--text-muted);">${escapeHTML(modelAnswer)}</p></details>` : ''}
+          <div class="fb-micro-row" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+            <span style="font-size:0.76rem;color:var(--text-dim);">Fair grading &amp; clear rubric?</span>
+            <button class="btn btn-sm" type="button" data-verdict-fb="up">Fair Score</button>
+            <button class="btn btn-sm" type="button" data-verdict-fb="down">Unfair Grading</button>
+            <button class="btn btn-sm fb-report-btn" type="button" data-verdict-fb="report">Report Question / Limit</button>
+          </div>
         </div>
       `;
     }
@@ -1189,13 +1578,21 @@
     return tax;
   }
 
+  function trackSimulatorRun(simKey) {
+    const secHeader = document.querySelector('[data-sec-page-id]');
+    const secId = secHeader ? Number(secHeader.dataset.secPageId || 0) : 0;
+    const paperCode = secHeader ? (secHeader.dataset.paperCode || '') : '';
+    ArthaApp.track('section_action', { action: 'simulator_run', section_id: secId, paper_code: paperCode, sim: simKey });
+  }
+
   function initSimulators() {
     const itCard = document.querySelector('[data-sim="it-regime"]');
     if (itCard) {
       const gEl = document.getElementById('sim-it-gross');
       const sEl = document.getElementById('sim-it-salaried');
       const out = document.getElementById('sim-it-out');
-      const runIT = () => {
+      let tmr = null;
+      const runIT = (userTriggered) => {
         const gross = Math.max(0, Number(gEl.value || 0));
         const stdDed = Math.min(gross, Number(sEl.value || 0));
         const netTI = Math.max(0, gross - stdDed);
@@ -1221,10 +1618,14 @@
           <div>3. Sec 156(2) Rebate / Marginal Relief: <strong>-${formatINR(rebate + marginalRelief)}</strong> ${marginalRelief > 0 ? '<span class="badge badge-amended">Marginal Relief Active</span>' : ''}</div>
           <div>4. Tax + 4% H&amp;EC (${formatINR(cess)}): <strong style="color:var(--p-cyan);font-size:1rem;">${formatINR(total)}</strong></div>
         `;
+        if (userTriggered) {
+          clearTimeout(tmr);
+          tmr = setTimeout(() => trackSimulatorRun('it-regime'), 1200);
+        }
       };
-      gEl.addEventListener('input', runIT);
-      sEl.addEventListener('change', runIT);
-      runIT();
+      gEl.addEventListener('input', () => runIT(true));
+      sEl.addEventListener('change', () => runIT(true));
+      runIT(false);
     }
 
     const hraCard = document.querySelector('[data-sim="hra"]');
@@ -1234,7 +1635,8 @@
       const rntEl = document.getElementById('sim-hra-rent');
       const ctyEl = document.getElementById('sim-hra-city');
       const out = document.getElementById('sim-hra-out');
-      const runHRA = () => {
+      let tmr = null;
+      const runHRA = (userTriggered) => {
         const sal = Math.max(0, Number(salEl.value || 0));
         const rec = Math.max(0, Number(recEl.value || 0));
         const rent = Math.max(0, Number(rntEl.value || 0));
@@ -1250,9 +1652,13 @@
           <div>(c) ${Math.round(pct * 100)}% of Salary: <strong>${formatINR(l3)}/mo</strong></div>
           <div><strong>Exempt = ${formatINR(exempt)}/mo</strong> · <span style="color:var(--p-amber);">Taxable HRA = ${formatINR(taxable)}/mo</span></div>
         `;
+        if (userTriggered) {
+          clearTimeout(tmr);
+          tmr = setTimeout(() => trackSimulatorRun('hra'), 1200);
+        }
       };
-      [salEl, recEl, rntEl, ctyEl].forEach((el) => el.addEventListener('input', runHRA));
-      runHRA();
+      [salEl, recEl, rntEl, ctyEl].forEach((el) => el.addEventListener('input', () => runHRA(true)));
+      runHRA(false);
     }
 
     const eoqCard = document.querySelector('[data-sim="eoq"]');
@@ -1261,7 +1667,8 @@
       const oEl = document.getElementById('sim-eoq-o');
       const cEl = document.getElementById('sim-eoq-c');
       const out = document.getElementById('sim-eoq-out');
-      const runEOQ = () => {
+      let tmr = null;
+      const runEOQ = (userTriggered) => {
         const A = Math.max(1, Number(aEl.value || 1));
         const O = Math.max(1, Number(oEl.value || 1));
         const C = Math.max(0.01, Number(cEl.value || 1));
@@ -1274,9 +1681,13 @@
           <div>2. Optimal Orders / yr: <strong>${orders.toFixed(2)} orders</strong> (every ${(365 / orders).toFixed(0)} days)</div>
           <div>3. Ordering Cost (${formatINR(orderCost)}) = Carrying Cost (${formatINR(carryCost)}) → Combined = <strong>${formatINR(orderCost + carryCost)}/yr</strong></div>
         `;
+        if (userTriggered) {
+          clearTimeout(tmr);
+          tmr = setTimeout(() => trackSimulatorRun('eoq'), 1200);
+        }
       };
-      [aEl, oEl, cEl].forEach((el) => el.addEventListener('input', runEOQ));
-      runEOQ();
+      [aEl, oEl, cEl].forEach((el) => el.addEventListener('input', () => runEOQ(true)));
+      runEOQ(false);
     }
 
     const levCard = document.querySelector('[data-sim="leverage"]');
@@ -1286,7 +1697,8 @@
       const iEl = document.getElementById('sim-lev-int');
       const pdEl = document.getElementById('sim-lev-pd');
       const out = document.getElementById('sim-lev-out');
-      const runLev = () => {
+      let tmr = null;
+      const runLev = (userTriggered) => {
         const C = Number(cEl.value || 0);
         const FC = Number(fcEl.value || 0);
         const I = Number(iEl.value || 0);
@@ -1301,9 +1713,13 @@
           <div>DOL (C / EBIT) = <strong>${Number.isFinite(dol) ? dol.toFixed(2) + 'x' : 'Undefined'}</strong> · DFL = <strong>${Number.isFinite(dfl) ? dfl.toFixed(2) + 'x' : 'Undefined'}</strong></div>
           <div>Combined DCL (DOL × DFL) = <strong style="color:var(--p-cyan);">${Number.isFinite(dcl) ? dcl.toFixed(2) + 'x' : 'Undefined'}</strong> (10% Sales ↑ → ${Number.isFinite(dcl) ? (dcl * 10).toFixed(1) : '—'}% EPS ↑)</div>
         `;
+        if (userTriggered) {
+          clearTimeout(tmr);
+          tmr = setTimeout(() => trackSimulatorRun('leverage'), 1200);
+        }
       };
-      [cEl, fcEl, iEl, pdEl].forEach((el) => el.addEventListener('input', runLev));
-      runLev();
+      [cEl, fcEl, iEl, pdEl].forEach((el) => el.addEventListener('input', () => runLev(true)));
+      runLev(false);
     }
   }
 
@@ -1327,6 +1743,108 @@
     ArthaApp.refreshRevisedUI();
     syncDesktopFooterAccordions();
     initSimulators();
+    TelemetryQueue.initPageTracking();
+
+    // Wire Universal Feedback & Report Modal
+    document.querySelectorAll('#fb-stars-row [data-fb-star]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        _fbCtx.rating = Number(btn.dataset.fbStar || 0);
+        document.querySelectorAll('#fb-stars-row [data-fb-star]').forEach((sb) => {
+          sb.classList.toggle('active', Number(sb.dataset.fbStar) <= _fbCtx.rating);
+        });
+      });
+    });
+
+    const fbForm = document.getElementById('artha-feedback-form');
+    if (fbForm) {
+      fbForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msgEl = document.getElementById('fb-message');
+        const stEl = document.getElementById('fb-status-msg');
+        const subBtn = document.getElementById('fb-submit-btn');
+        const msg = msgEl ? msgEl.value.trim() : '';
+        if (!msg && !_fbCtx.rating && !_fbCtx.tags.size) {
+          if (stEl) {
+            stEl.style.color = '#fda4af';
+            stEl.textContent = 'Please select a tag/star rating or write a quick message.';
+          }
+          return;
+        }
+        if (subBtn) subBtn.disabled = true;
+        if (stEl) {
+          stEl.style.color = 'var(--p-cyan)';
+          stEl.textContent = 'Saving...';
+        }
+        try {
+          const tagsArr = Array.from(_fbCtx.tags);
+          const category = _fbCtx.kind === 'report'
+            ? (tagsArr[0] ? tagsArr[0].toLowerCase().replace(/[^a-z0-9]+/g, '_') : 'content_report')
+            : (_fbCtx.meta?.category || (tagsArr[0] ? tagsArr[0].toLowerCase().replace(/[^a-z0-9]+/g, '_') : 'general_feedback'));
+          const resp = await fetch('/api/feedback/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Artha-Guard': '1' },
+            body: JSON.stringify({
+              kind: _fbCtx.kind,
+              surface: _fbCtx.surface,
+              sentiment: _fbCtx.rating >= 4 ? 'positive' : (_fbCtx.rating === 3 ? 'neutral' : (_fbCtx.rating > 0 ? 'negative' : (_fbCtx.kind === 'report' ? 'negative' : ''))),
+              rating: _fbCtx.rating,
+              category,
+              tags: tagsArr,
+              message: msg,
+              page_path: window.location.pathname,
+              paper_code: _fbCtx.paperCode || '',
+              chapter_number: _fbCtx.chapterNumber || 0,
+              section_id: _fbCtx.sectionId || 0,
+              section_code: _fbCtx.sectionCode || '',
+              card_id: _fbCtx.cardId || 0,
+              meta: _fbCtx.meta || {}
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.detail || 'Unable to submit');
+          if (stEl) {
+            stEl.style.color = 'var(--p-emerald)';
+            stEl.textContent = data.message || 'Thank you! Saved.';
+          }
+          setTimeout(() => {
+            if (subBtn) subBtn.disabled = false;
+            ArthaApp.closeFeedbackModal();
+          }, 950);
+        } catch (err) {
+          if (stEl) {
+            stEl.style.color = '#fda4af';
+            stEl.textContent = err.message || 'Submission failed. Please try again.';
+          }
+          if (subBtn) subBtn.disabled = false;
+        }
+      });
+    }
+
+    // Delegated Verdict Box feedback/report handler (Recall Arena + Section Inline Test)
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-verdict-fb]');
+      if (!btn) return;
+      const box = btn.closest('[data-verdict-ctx]');
+      if (!box) return;
+      let ctx = {};
+      try {
+        ctx = JSON.parse(box.getAttribute('data-verdict-ctx') || '{}');
+      } catch {}
+      const act = btn.dataset.verdictFb;
+      if (act === 'report') {
+        ArthaApp.openFeedbackModal({
+          ...ctx,
+          kind: 'report',
+          label: `Recall Question: ${ctx.sectionCode || 'Card'}`
+        });
+      } else {
+        ArthaApp.submitQuickReaction({
+          ...ctx,
+          sentiment: act === 'up' ? 'positive' : 'negative',
+          meta: { score: ctx.score }
+        }, btn);
+      }
+    });
 
     const modeSel = document.getElementById('settings-vault-mode');
     const pinWrap = document.getElementById('settings-pin-wrap');
@@ -1347,10 +1865,11 @@
       } else if (e.key === 'Escape') {
         ArthaApp.closeSearchModal();
         ArthaApp.closeSettingsModal();
+        ArthaApp.closeFeedbackModal();
       }
     });
 
-    ['cmd-search-modal', 'settings-modal'].forEach((id) => {
+    ['cmd-search-modal', 'settings-modal', 'artha-feedback-modal'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('click', (e) => {
@@ -1411,7 +1930,14 @@
         const active = studyRoot.classList.toggle('blind-active');
         setButtonLabel(blindBtn, active ? 'Reveal All' : 'Blind Recall Mode');
         blindBtn.classList.toggle('btn-violet', active);
-        if (!active) {
+        if (active) {
+          const secHeader = document.querySelector('[data-sec-page-id]');
+          ArthaApp.track('section_action', {
+            action: 'blind_toggle',
+            section_id: secHeader ? Number(secHeader.dataset.secPageId || 0) : 0,
+            paper_code: secHeader ? (secHeader.dataset.paperCode || '') : ''
+          });
+        } else {
           studyRoot.querySelectorAll('.blind-target').forEach((el) => el.classList.remove('revealed'));
         }
       });
@@ -1573,7 +2099,13 @@
           modelAnswer: modelAns,
           requiredKeywords: kws
         });
-        out.innerHTML = ArthaApp.renderVerdictHTML(res, modelAns);
+        const secHeader = document.querySelector('[data-sec-page-id]');
+        out.innerHTML = ArthaApp.renderVerdictHTML(res, modelAns, {
+          surface: 'recall_exam',
+          sectionId: secHeader ? Number(secHeader.dataset.secPageId || 0) : 0,
+          paperCode: secHeader ? (secHeader.dataset.paperCode || '') : '',
+          cardId: Number(cardId || 0)
+        });
         if (submitBtn) submitBtn.disabled = false;
       });
     }

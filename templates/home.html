@@ -111,7 +111,7 @@
 
   <div class="card-list">
     {% for item in featured_amendments[:5] %}
-    <a class="row-card" href="{{ item.url }}" style="--paper-accent:{{ item.paper_meta.accent }};">
+    <a class="row-card" href="{{ item.url }}" data-imp-sec="{{ item.id }}" style="--paper-accent:{{ item.paper_meta.accent }};">
       <div class="row-main">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
           <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ item.paper_meta.short }}</span>

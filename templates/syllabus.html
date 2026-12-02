@@ -9,6 +9,10 @@
   <p style="margin:0;color:var(--text-muted);font-size:0.94rem;">
     {{ overview.total_chapters }} chapters and {{ overview.total_sections }} curated sections across all 6 papers (8 modules), including full Income-tax Act, 2025 and Finance Act, 2026 coverage.
   </p>
+  <div class="study-toolbar">
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'syllabus', kind:'feedback', label:'Complete May 2027 Syllabus'})">{{ icon('message-square', 14) }} Request Topic / Feedback</button>
+    <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'syllabus', kind:'report', label:'Syllabus Coverage / Mapping Error'})">{{ icon('flag', 14) }} Report Syllabus Error</button>
+  </div>
 </section>
 
 {% for grp_name in ["Group 1", "Group 2"] %}

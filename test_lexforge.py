@@ -47,7 +47,7 @@ def test_law_arcade_ssr_page_has_no_spoilers(isolated_client):
     resp = isolated_client.get("/law-arcade")
     assert resp.status_code == 200
     assert "LexForge" in resp.text
-    assert "/static/lexforge.js?v=202712" in resp.text
+    assert "/static/lexforge.js?v=202713" in resp.text
     # Ensure HTML shell contains zero embedded answer keys
     assert '"lie_index"' not in resp.text
     assert '"answer_pairs"' not in resp.text

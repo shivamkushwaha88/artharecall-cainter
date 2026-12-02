@@ -110,7 +110,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     check: svgIco('<polyline points="20 6 9 17 4 12"/>'),
     reset: svgIco('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
     mic: svgIco('<rect width="6" height="11" x="9" y="2" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" x2="12" y1="17" y2="22"/>'),
-    bulb: svgIco('<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>')
+    bulb: svgIco('<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>'),
+    flag: svgIco('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>'),
+    msg: svgIco('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')
   };
 
   function applyFilter() {
@@ -159,6 +161,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       stage.innerHTML = `<div style="text-align:center;padding:24px 8px;">
         <h3>All Caught Up for This Filter!</h3>
         <p style="color:var(--text-dim);">Try switching filter to "All Cards in Scope" or pick another paper above.</p>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn btn-sm btn-paper" type="button" onclick="ArthaApp.openFeedbackModal({surface:'recall_session', kind:'feedback', paperCode:'${escapeH(activePaper === 'ALL' ? '' : activePaper)}', label:'Recall Arena Session'})">${ICO.msg} How was this Recall Session?</button>
+          <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'recall_session', kind:'report', paperCode:'${escapeH(activePaper === 'ALL' ? '' : activePaper)}', label:'Recall Arena Deck / Filter'})">${ICO.flag} Report Issue</button>
+        </div>
       </div>`;
       return;
     }
@@ -168,6 +174,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const item = filtered[idx];
     const prog = ArthaApp.getProgressMap()[String(item.card_id)] || {};
     counterEl.textContent = (idx + 1) + ' / ' + filtered.length + ' cards';
+    if (window.ArthaApp && ArthaApp.track) {
+      ArthaApp.track('impression', {
+        section_id: item.section_id || 0,
+        paper_code: item.paper_code || '',
+        count: 1
+      });
+    }
 
     const thList = Array.isArray(item.thresholds)
       ? item.thresholds
@@ -188,8 +201,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           ${item.legacy_1961_ref ? `<span class="badge badge-bridge">1961: ${escapeH(item.legacy_1961_ref)}</span>` : ''}
           <span class="chip">Bucket ${prog.bucket || 1}</span>
         </div>
-        <div style="display:flex;gap:6px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
           ${item.section_id ? `<button class="btn btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:${item.section_id},title:'${escapeH(item.section_code)}'})">${ICO.listen} Listen</button>` : ''}
+          <button id="arena-fb-card-btn" class="btn btn-sm" type="button">${ICO.msg} Feedback</button>
+          <button id="arena-report-card-btn" class="btn btn-sm fb-report-btn" type="button">${ICO.flag} Report</button>
           <a class="btn btn-sm" href="${escapeH(item.url)}">Full Note ↗</a>
         </div>
       </div>
@@ -235,6 +250,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
+    function bindCardFeedbackButtons(currentItem, modeName) {
+      const fbBtn = document.getElementById('arena-fb-card-btn');
+      const rpBtn = document.getElementById('arena-report-card-btn');
+      const ctxBase = {
+        surface: modeName,
+        sectionId: currentItem.section_id || 0,
+        sectionCode: currentItem.section_code || '',
+        cardId: currentItem.is_custom ? 0 : (currentItem.card_id || 0),
+        paperCode: currentItem.paper_code || '',
+        label: `Recall (${modeName === 'recall_flip' ? 'Rapid Flip' : 'Examiner'}): ${currentItem.section_code}`
+      };
+      if (fbBtn) fbBtn.onclick = () => ArthaApp.openFeedbackModal({ ...ctxBase, kind: 'feedback' });
+      if (rpBtn) rpBtn.onclick = () => ArthaApp.openFeedbackModal({ ...ctxBase, kind: 'report' });
+    }
+
     if (studyMode === 'flip') {
       stage.innerHTML = headerHTML + `
         <div id="flip-answer-box" style="display:none;margin-top:12px;padding:14px;border-radius:14px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.32);">
@@ -242,6 +272,11 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div style="white-space:pre-line;font-size:0.93rem;">${escapeH(item.model_answer || item.key_provisions)}</div>
           ${limitsHTML}
           ${item.mnemonic ? `<p style="margin:8px 0 0;font-size:0.86rem;color:#c084fc;"><strong>Memory Hook:</strong> ${escapeH(item.mnemonic)}</p>` : ''}
+          <div class="fb-micro-row" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+            <span style="font-size:0.76rem;color:var(--text-dim);">Card accuracy?</span>
+            <button id="flip-up-btn" class="btn btn-sm" type="button">Helpful</button>
+            <button id="flip-err-btn" class="btn btn-sm fb-report-btn" type="button">${ICO.flag} Report Card Error</button>
+          </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
           <button id="flip-reveal-btn" class="btn btn-primary" type="button">${ICO.eye} Reveal Answer</button>
@@ -253,17 +288,42 @@ document.addEventListener('DOMContentLoaded', async () => {
       ` + tutorBlockHTML;
       document.getElementById('flip-reveal-btn').onclick = () => {
         document.getElementById('flip-answer-box').style.display = 'block';
+        ArthaApp.track('tool_action', { action: 'flip_reveal', section_id: item.section_id || 0, paper_code: item.paper_code || '' });
+      };
+      document.getElementById('flip-up-btn').onclick = function () {
+        ArthaApp.submitQuickReaction({
+          surface: 'recall_flip',
+          sentiment: 'positive',
+          sectionId: item.section_id || 0,
+          sectionCode: item.section_code || '',
+          cardId: item.is_custom ? 0 : (item.card_id || 0),
+          paperCode: item.paper_code || ''
+        }, this);
+      };
+      document.getElementById('flip-err-btn').onclick = () => {
+        ArthaApp.openFeedbackModal({
+          surface: 'recall_flip',
+          kind: 'report',
+          sectionId: item.section_id || 0,
+          sectionCode: item.section_code || '',
+          cardId: item.is_custom ? 0 : (item.card_id || 0),
+          paperCode: item.paper_code || '',
+          label: `Rapid Flip Card: ${item.section_code}`
+        });
       };
       document.getElementById('flip-knew-btn').onclick = () => {
+        ArthaApp.track('tool_action', { action: 'flip_mastered', section_id: item.section_id || 0, paper_code: item.paper_code || '' });
         ArthaApp.saveCardResult(item.card_id, 5, Math.min(4, (prog.bucket || 1) + 1));
         idx++; renderCard();
       };
       document.getElementById('flip-miss-btn').onclick = () => {
+        ArthaApp.track('tool_action', { action: 'flip_missed', section_id: item.section_id || 0, paper_code: item.paper_code || '' });
         ArthaApp.saveCardResult(item.card_id, 1, 1);
         idx++; renderCard();
       };
       document.getElementById('flip-prev-btn').onclick = () => { idx--; renderCard(); };
       document.getElementById('flip-next-btn').onclick = () => { idx++; renderCard(); };
+      bindCardFeedbackButtons(item, 'recall_flip');
       bindTutor(item);
     } else {
       stage.innerHTML = headerHTML + `
@@ -289,6 +349,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       };
       document.getElementById('arena-prev-btn').onclick = () => { idx--; renderCard(); };
       document.getElementById('arena-next-btn').onclick = () => { idx++; renderCard(); };
+      bindCardFeedbackButtons(item, 'recall_exam');
       bindTutor(item);
       document.getElementById('arena-submit-btn').onclick = async () => {
         const ans = document.getElementById('arena-answer-input').value.trim();
@@ -312,7 +373,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             missing_keywords: misses,
             limit_hits: hits,
             limit_misses: misses
-          }, item.model_answer);
+          }, item.model_answer, {
+            surface: 'recall_exam',
+            sectionId: item.section_id || 0,
+            sectionCode: item.section_code || '',
+            cardId: 0,
+            paperCode: item.paper_code || ''
+          });
         } else {
           const res = await ArthaApp.evaluateAnswer({
             cardId: item.card_id,
@@ -320,7 +387,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             modelAnswer: item.model_answer || item.key_provisions,
             requiredKeywords: item.required_keywords
           });
-          out.innerHTML = ArthaApp.renderVerdictHTML(res, item.model_answer || item.key_provisions);
+          out.innerHTML = ArthaApp.renderVerdictHTML(res, item.model_answer || item.key_provisions, {
+            surface: 'recall_exam',
+            sectionId: item.section_id || 0,
+            sectionCode: item.section_code || '',
+            cardId: item.card_id || 0,
+            paperCode: item.paper_code || ''
+          });
         }
       };
     }

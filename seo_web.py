@@ -17,6 +17,7 @@ from fastapi.templating import Jinja2Templates
 
 import og_svg
 import security
+import telemetry_store
 import vault_service
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -792,6 +793,8 @@ def search_page(
     overview = vault_service.get_vault_overview()
     query = q.strip()
     results = vault_service.search_vault(query, paper_code=paper, limit=45)
+    if len(query) >= 2 and not security.is_admin_authenticated(request):
+        telemetry_store.record_search_query(query, len(results))
     return TEMPLATES.TemplateResponse(request, "search.html", {
         "page_title": f"Search{' ' + query if query else ''} — CA Inter May 2027 Vault | ArthaRecall",
         "meta_description": "Instant FTS5 search across 416 CA Inter May 2027 sections, 1961→2025 Income-tax Act bridges, GST rules, AS, and SA.",
@@ -836,6 +839,25 @@ def offline_page(request: Request):
         "meta_description": "Study cached CA Intermediate flashcards offline.",
         "canonical_url": f"{vault_service.SITE_URL}/offline.html",
         "active_nav": "home",
+    })
+
+
+@router.get("/admin", response_class=HTMLResponse)
+def admin_dashboard_page(request: Request):
+    """Protected Founder Analytics & Feedback Command Center (noindex, zero data in unauthenticated HTML)."""
+    overview = vault_service.get_vault_overview()
+    return TEMPLATES.TemplateResponse(request, "admin.html", {
+        "page_title": "Founder Analytics & Feedback Command Center | ArthaRecall",
+        "meta_description": "Protected zero-PII analytics and feedback triage dashboard.",
+        "canonical_url": f"{vault_service.SITE_URL}/admin",
+        "active_nav": "admin",
+        "noindex": True,
+        "hide_feedback_fab": True,
+        "is_admin": security.is_admin_authenticated(request),
+        "admin_configured": security.is_admin_configured(),
+        "can_local_setup": security.can_setup_local_admin(request),
+        "storage_backend": telemetry_store.backend_name(),
+        "papers": overview["papers"],
     })
 
 
@@ -935,6 +957,7 @@ def robots_txt():
         "User-agent: *\n"
         "Allow: /\n"
         "Disallow: /api/\n"
+        "Disallow: /admin\n"
         "Disallow: /_stcore/\n"
         f"Sitemap: {vault_service.SITE_URL}/sitemap.xml\n"
     )

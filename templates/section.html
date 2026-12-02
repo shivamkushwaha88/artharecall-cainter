@@ -36,7 +36,7 @@
   {% endif %}
 </nav>
 
-<article class="study-header" style="margin-top:12px;">
+<article class="study-header" style="margin-top:12px;" data-sec-page-id="{{ sec.id }}" data-paper-code="{{ p.code }}" data-ch-num="{{ sec.chapter_number }}">
   <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
     <span class="badge badge-paper">{{ icon(p.icon, 14) }} {{ p.short }} · Ch {{ sec.chapter_number }}</span>
     <span class="row-code" style="font-size:0.95rem;">{{ sec.section_code }}</span>
@@ -124,6 +124,18 @@
   {% endif %}
 </div>
 
+<section class="fb-inline-bar no-print" aria-label="Section accuracy and feedback">
+  <div class="fb-inline-copy">
+    <strong>Is {{ sec.section_code }} clear &amp; accurate for May 2027?</strong>
+    <span>Help us spot wrong limits, outdated 1961 refs, or missing examples.</span>
+  </div>
+  <div class="fb-inline-actions">
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.submitQuickReaction({surface:'section', sentiment:'positive', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', paperCode:'{{ p.code }}', chapterNumber:{{ sec.chapter_number }}}, this)">{{ icon('thumbs-up', 14) }} <span>Helpful</span></button>
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'section', kind:'feedback', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', paperCode:'{{ p.code }}', chapterNumber:{{ sec.chapter_number }}, label:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(40) }}'})">{{ icon('message-square', 14) }} Feedback</button>
+    <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'section', kind:'report', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', paperCode:'{{ p.code }}', chapterNumber:{{ sec.chapter_number }}, label:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(40) }}'})">{{ icon('flag', 14) }} Report Error</button>
+  </div>
+</section>
+
 {# Interactive 1-Minute "Show the Working" Mini-Simulators for High-Value Numeric Provisions #}
 {% if sec.section_code in ('Sec 202', 'Sec 156') %}
 <section class="section-block sim-card" data-sim="it-regime" data-sec-panel="study">
@@ -147,6 +159,9 @@
     </label>
   </div>
   <div id="sim-it-out" class="sim-steps"></div>
+  <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'simulator', kind:'report', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', paperCode:'{{ p.code }}', meta:{simulator:'it-regime'}, label:'Sec 202/156 Tax Simulator'})">{{ icon('flag', 13) }} Report Formula / Simulator Issue</button>
+  </div>
 </section>
 {% elif sec.section_code == 'Sec 19 & Sch III (HRA)' %}
 <section class="section-block sim-card" data-sim="hra" data-sec-panel="study">
@@ -163,6 +178,9 @@
     <label class="sim-field"><span>City Category</span><select id="sim-hra-city"><option value="0.5" selected>Metro 50% (Del/Mum/Kol/Chn)</option><option value="0.4">Non-Metro 40%</option></select></label>
   </div>
   <div id="sim-hra-out" class="sim-steps"></div>
+  <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'simulator', kind:'report', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', paperCode:'{{ p.code }}', meta:{simulator:'hra'}, label:'HRA Calculator Simulator'})">{{ icon('flag', 13) }} Report Formula / Simulator Issue</button>
+  </div>
 </section>
 {% elif sec.section_code == 'COST-EOQ' %}
 <section class="section-block sim-card" data-sim="eoq" data-sec-panel="study">
@@ -178,6 +196,9 @@
     <label class="sim-field"><span>Carrying Cost C (₹/unit/yr)</span><input type="number" id="sim-eoq-c" value="16" min="0.1" step="0.5"></label>
   </div>
   <div id="sim-eoq-out" class="sim-steps"></div>
+  <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'simulator', kind:'report', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', paperCode:'{{ p.code }}', meta:{simulator:'eoq'}, label:'EOQ Simulator'})">{{ icon('flag', 13) }} Report Formula / Simulator Issue</button>
+  </div>
 </section>
 {% elif sec.section_code in ('FM-LEVERAGES', 'FM-LEVERAGE-CORE') %}
 <section class="section-block sim-card" data-sim="leverage" data-sec-panel="study">
@@ -194,6 +215,9 @@
     <label class="sim-field"><span>Pref. Div / (1-t)</span><input type="number" id="sim-lev-pd" value="10" min="0" step="2"></label>
   </div>
   <div id="sim-lev-out" class="sim-steps"></div>
+  <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'simulator', kind:'report', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', paperCode:'{{ p.code }}', meta:{simulator:'leverage'}, label:'DOL/DFL/DCL Leverage Simulator'})">{{ icon('flag', 13) }} Report Formula / Simulator Issue</button>
+  </div>
 </section>
 {% endif %}
 
@@ -227,7 +251,10 @@
 <section class="section-block arena-card" data-sec-panel="practice" style="border-color:var(--paper-glow);">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
     <span class="badge badge-paper">{{ icon('zap', 13) }} 30-SECOND ACTIVE RECALL TEST</span>
-    <span class="chip">5 Marks · 2 Statutory Limits + 3 Legal Logic</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+      <span class="chip">5 Marks · 2 Statutory Limits + 3 Legal Logic</span>
+      <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'recall_exam', kind:'report', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', cardId:{{ sec.card.id }}, paperCode:'{{ p.code }}', chapterNumber:{{ sec.chapter_number }}, label:'Recall Test: {{ sec.section_code | replace("'", "") }}'})">{{ icon('flag', 13) }} Report Card</button>
+    </div>
   </div>
   <h2 style="margin:10px 0 6px;font-size:1.12rem;">Test Yourself on {{ sec.section_code }}</h2>
   <p class="arena-q" style="margin-top:4px;">{{ sec.card.scenario_question }}</p>

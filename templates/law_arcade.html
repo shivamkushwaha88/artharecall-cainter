@@ -13,6 +13,8 @@
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button id="lf-tab-lobby" class="btn btn-sm btn-paper" type="button">{{ icon('zap', 14) }} Play Lobby</button>
       <button id="lf-tab-wall" class="btn btn-sm" type="button">{{ icon('layers', 14) }} 218-Tile Mastery Wall</button>
+      <button id="lf-lobby-feedback-btn" class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'lexforge_lobby', kind:'feedback', paperCode:'PAPER_2', label:'LexForge Paper 2 Law Arcade'})">{{ icon('message-square', 14) }} Game Feedback</button>
+      <button id="lf-lobby-report-btn" class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'lexforge_lobby', kind:'report', paperCode:'PAPER_2', label:'LexForge Paper 2 Law Arcade'})">{{ icon('flag', 14) }} Report Bug</button>
     </div>
   </div>
   <h1 class="study-title">{{ icon('scale', 24) }} LexForge — CA Law Section &amp; Clause IQ Arcade</h1>
@@ -185,6 +187,7 @@
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <span class="lf-pill" id="lf-hud-timer">25s</span>
+        <button class="btn btn-sm fb-report-btn" type="button" id="lf-round-report-btn" title="Report error or ambiguity in this round">{{ icon('flag', 13) }} Report</button>
         <button class="btn btn-sm" type="button" id="lf-quit-run-btn">Exit Run</button>
       </div>
     </div>
@@ -233,5 +236,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="/static/lexforge.js?v=202712" defer></script>
+<script src="/static/lexforge.js?v=202713" defer></script>
 {% endblock %}

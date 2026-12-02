@@ -180,7 +180,7 @@
       'lf-select-all-ch', 'lf-clear-ch', 'lf-launch-custom', 'lf-selected-summary',
       'lf-act-pills', 'lf-chapter-grid',
       'lf-hud-round', 'lf-hud-score', 'lf-hud-combo', 'lf-hud-shield', 'lf-hud-lives',
-      'lf-hud-timer', 'lf-timer-bar', 'lf-quit-run-btn',
+      'lf-hud-timer', 'lf-timer-bar', 'lf-quit-run-btn', 'lf-round-report-btn',
       'lf-arena-stage', 'lf-feedback-card',
       'lf-wall-ch-filter', 'lf-wall-status-filter', 'lf-wall-inspector', 'lf-wall-grid',
     ];
@@ -985,6 +985,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-sm" type="button" id="lf-fb-audio">Listen Neerja Audio</button>
           <a class="btn btn-sm" href="${esc(sol.url)}" target="_blank" rel="noopener">Open Full Section ↗</a>
+          <button class="btn btn-sm fb-report-btn" type="button" id="lf-fb-report">Report Trap / Question</button>
         </div>
         <button class="btn btn-paper" type="button" id="lf-next-btn">${actionBtnLabel}</button>
       </div>
@@ -995,6 +996,25 @@
         ArthaApp.playAudio({ sectionId: sol.section_id, voice: 'neerja', title: `${sol.section_code} — ${sol.title}` });
       }
     });
+
+    const fbReportBtn = document.getElementById('lf-fb-report');
+    if (fbReportBtn && window.ArthaApp && ArthaApp.openFeedbackModal) {
+      fbReportBtn.addEventListener('click', () => {
+        ArthaApp.openFeedbackModal({
+          surface: 'lexforge_round',
+          kind: 'report',
+          paperCode: 'PAPER_2',
+          chapterNumber: sol.chapter_number || 0,
+          sectionId: sol.section_id || 0,
+          sectionCode: sol.section_code || '',
+          meta: {
+            mode: res.mode || state.currentRound?.mode || '',
+            round_index: res.round_index
+          },
+          label: `LexForge (${res.mode || state.currentRound?.mode || 'round'}): ${sol.section_code}`
+        });
+      });
+    }
 
     document.getElementById('lf-next-btn').addEventListener('click', () => {
       SoundFX.playTap();
@@ -1037,6 +1057,31 @@
           <div class="stat-tile"><div class="stat-num">${state.player.xp}</div><div class="stat-label">Cumulative Server XP</div></div>
         </div>
 
+        <div id="lf-postgame-pulse" class="lf-postgame-pulse">
+          <div style="font-size:0.78rem;font-weight:800;color:var(--p-cyan);text-transform:uppercase;letter-spacing:0.05em;">Quick Improvement Pulse (Zero Personal Data)</div>
+          <h3 style="margin:4px 0 8px;font-size:1.02rem;">How was this LexForge run? Help us build what you want next</h3>
+          <div class="fb-stars-row" id="lf-end-stars" style="justify-content:center;margin-bottom:10px;">
+            <button type="button" class="fb-star-btn" data-lf-star="1">★</button>
+            <button type="button" class="fb-star-btn" data-lf-star="2">★</button>
+            <button type="button" class="fb-star-btn" data-lf-star="3">★</button>
+            <button type="button" class="fb-star-btn" data-lf-star="4">★</button>
+            <button type="button" class="fb-star-btn" data-lf-star="5">★</button>
+          </div>
+          <div class="filter-strip" id="lf-end-tags" style="justify-content:center;margin:0 0 10px;">
+            <button type="button" class="filter-pill" data-lf-tag="Loved the Flow">Loved the Flow</button>
+            <button type="button" class="filter-pill" data-lf-tag="More Chapters / Papers">More Chapters / Papers</button>
+            <button type="button" class="filter-pill" data-lf-tag="Timer Too Fast">Timer Too Fast</button>
+            <button type="button" class="filter-pill" data-lf-tag="Need Better Clues">Need Better Clues</button>
+            <button type="button" class="filter-pill" data-lf-tag="More Trap Sniper">More Trap Sniper</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;max-width:560px;margin:0 auto;">
+            <input id="lf-end-fb-note" type="text" maxlength="500" class="tutor-input" style="flex:1;min-width:210px;" placeholder="Optional: what should we add or fix in LexForge?">
+            <button id="lf-end-fb-submit" type="button" class="btn btn-sm btn-primary">Send Feedback</button>
+            <button id="lf-end-fb-report" type="button" class="btn btn-sm fb-report-btn">Report Bug in Run</button>
+          </div>
+          <div id="lf-end-fb-msg" style="margin-top:8px;font-size:0.82rem;font-weight:700;color:var(--p-emerald);"></div>
+        </div>
+
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
           <button type="button" class="btn btn-paper" id="lf-end-replay">Play Same Setup Again →</button>
           ${(state.player.weak_ids || []).length ? `<button type="button" class="btn" id="lf-end-weak">Drill ${state.player.weak_ids.length} Weak Traps →</button>` : ''}
@@ -1060,6 +1105,75 @@
     }
     document.getElementById('lf-end-wall').addEventListener('click', () => switchView('wall'));
     document.getElementById('lf-end-lobby').addEventListener('click', () => switchView('lobby'));
+
+    // Wire Post-Game Completion Pulse
+    let endRating = 0;
+    const endTags = new Set();
+    const starBtns = document.querySelectorAll('#lf-end-stars [data-lf-star]');
+    starBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        endRating = Number(b.dataset.lfStar || 0);
+        starBtns.forEach((sb) => sb.classList.toggle('active', Number(sb.dataset.lfStar) <= endRating));
+      });
+    });
+    document.querySelectorAll('#lf-end-tags [data-lf-tag]').forEach((tBtn) => {
+      tBtn.addEventListener('click', () => {
+        const tag = tBtn.dataset.lfTag;
+        if (endTags.has(tag)) endTags.delete(tag);
+        else endTags.add(tag);
+        tBtn.classList.toggle('active', endTags.has(tag));
+      });
+    });
+    const endFbSubmit = document.getElementById('lf-end-fb-submit');
+    const endFbMsg = document.getElementById('lf-end-fb-msg');
+    if (endFbSubmit) {
+      endFbSubmit.addEventListener('click', async () => {
+        const note = (document.getElementById('lf-end-fb-note')?.value || '').trim();
+        if (!endRating && !endTags.size && !note) {
+          if (endFbMsg) endFbMsg.textContent = 'Pick a star rating, tag, or note first.';
+          return;
+        }
+        endFbSubmit.disabled = true;
+        try {
+          await apiJson('/api/feedback/submit', 'POST', {
+            kind: 'game_feedback',
+            surface: 'lexforge_complete',
+            rating: endRating,
+            sentiment: endRating >= 4 ? 'positive' : endRating === 3 ? 'neutral' : (endRating > 0 ? 'negative' : ''),
+            category: 'post_game_pulse',
+            tags: Array.from(endTags),
+            message: note,
+            page_path: '/law-arcade',
+            paper_code: 'PAPER_2',
+            meta: {
+              scope: state.runMeta?.scope || '',
+              mode: state.runMeta?.mode || '',
+              style: state.runMeta?.style || '',
+              score: sess.score,
+              accuracy_pct: acc,
+              max_combo: sess.max_combo
+            }
+          });
+          if (endFbMsg) endFbMsg.textContent = 'Thank you! Feedback saved — helps us build a better LexForge.';
+          endFbSubmit.textContent = 'Sent ✓';
+        } catch (err) {
+          if (endFbMsg) endFbMsg.textContent = err.message || 'Could not submit right now.';
+          endFbSubmit.disabled = false;
+        }
+      });
+    }
+    const endReportBtn = document.getElementById('lf-end-fb-report');
+    if (endReportBtn && window.ArthaApp && ArthaApp.openFeedbackModal) {
+      endReportBtn.addEventListener('click', () => {
+        ArthaApp.openFeedbackModal({
+          surface: 'lexforge_complete',
+          kind: 'report',
+          paperCode: 'PAPER_2',
+          meta: { scope: state.runMeta?.scope || '', mode: state.runMeta?.mode || '', accuracy_pct: acc },
+          label: `LexForge End Screen (${state.runMeta?.mode || 'mix'})`
+        });
+      });
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -1172,6 +1286,27 @@
       state.currentRound = null;
       switchView('lobby');
     });
+
+    if (els['lf-round-report-btn']) {
+      els['lf-round-report-btn'].addEventListener('click', () => {
+        if (!window.ArthaApp || !ArthaApp.openFeedbackModal) return;
+        const sol = state.lastResult?.solution;
+        const rnd = state.currentRound;
+        ArthaApp.openFeedbackModal({
+          surface: 'lexforge_round',
+          kind: 'report',
+          paperCode: 'PAPER_2',
+          chapterNumber: sol?.chapter_number || 0,
+          sectionId: sol?.section_id || 0,
+          sectionCode: sol?.section_code || rnd?.section_code || '',
+          meta: {
+            mode: rnd?.mode || state.runMeta?.mode || '',
+            round_index: rnd ? rnd.round_index : ''
+          },
+          label: `LexForge Round (${rnd?.mode || 'active'}): ${sol?.section_code || rnd?.section_code || 'Question'}`
+        });
+      });
+    }
 
     els['lf-wall-ch-filter'].addEventListener('change', renderWall);
     els['lf-wall-status-filter'].addEventListener('change', renderWall);

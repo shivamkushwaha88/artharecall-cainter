@@ -22,6 +22,8 @@
     <a class="btn {% if paper.code != 'PAPER_2' %}btn-paper{% endif %}" href="/recall?paper={{ paper.code }}">{{ icon('zap', 16) }} Practice {{ paper.short }} Recall</a>
     <a class="btn" href="/revision-sheets?paper={{ paper.code }}">{{ icon('file-text', 16) }} Exam-Eve Cram Sheet</a>
     <a class="btn" href="/search?paper={{ paper.code }}">{{ icon('search', 16) }} Search inside {{ paper.short }}</a>
+    <button class="btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'paper', kind:'feedback', paperCode:'{{ paper.code }}', label:'{{ paper.short }}: {{ paper.name | replace("'", "") }}'})">{{ icon('message-square', 15) }} Feedback</button>
+    <button class="btn fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'paper', kind:'report', paperCode:'{{ paper.code }}', label:'{{ paper.short }} Syllabus / Missing Section'})">{{ icon('flag', 15) }} Report Issue</button>
   </div>
 </section>
 
@@ -60,7 +62,7 @@
 
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
         {% for sec in ch.sections %}
-        <a class="chip" href="{{ sec.url }}" title="{{ sec.title }}">
+        <a class="chip" href="{{ sec.url }}" data-imp-sec="{{ sec.id }}" title="{{ sec.title }}">
           <strong>{{ sec.section_code }}</strong> · {{ sec.title | truncate(42) }}
           {% if sec.is_amended %}<span class="badge badge-amended" style="padding:1px 6px;font-size:0.62rem;">May '27</span>{% endif %}
         </a>

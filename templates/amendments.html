@@ -14,6 +14,8 @@
     <a class="btn btn-paper" href="/law-arcade">{{ icon('scale', 16) }} Play Law IQ Arcade (May '27)</a>
     <a class="btn" href="/paper/income-tax-act-2025">{{ icon('landmark', 16) }} Paper 3A: IT Act 2025</a>
     <a class="btn" href="/paper/goods-and-services-tax">{{ icon('package', 16) }} Paper 3B: GST Updates</a>
+    <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'amendments', kind:'feedback', label:'May 2027 Amendments Tracker'})">{{ icon('message-square', 14) }} Feedback</button>
+    <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'amendments', kind:'report', label:'May 2027 Amendments Tracker'})">{{ icon('flag', 14) }} Report Missing Amendment</button>
   </div>
 </section>
 
@@ -44,7 +46,7 @@
         </div>
         <div class="card-list">
           {% for item in g["items"] %}
-          <article class="study-box box-amend" style="--box-color:{{ g.paper.accent }};">
+          <article class="study-box box-amend" data-imp-sec="{{ item.id }}" style="--box-color:{{ g.paper.accent }};">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;">
               <div>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
@@ -55,7 +57,10 @@
                 </div>
                 <h3 style="margin:2px 0 6px;font-size:1.05rem;"><a href="{{ item.url }}">{{ item.title }}</a></h3>
               </div>
-              <a class="btn btn-sm btn-paper" style="--paper-accent:{{ g.paper.accent }};--paper-accent2:{{ g.paper.accent2 }};--paper-glow:{{ g.paper.glow }};" href="{{ item.url }}">Open Section →</a>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm fb-report-btn" type="button" title="Report errata in {{ item.section_code }}" onclick="ArthaApp.openFeedbackModal({surface:'amendments', kind:'report', sectionId:{{ item.id }}, sectionCode:'{{ item.section_code | replace("'", "") }}', paperCode:'{{ g.paper.code }}', chapterNumber:{{ item.chapter_number }}, label:'Amendment: {{ item.section_code | replace("'", "") }}'})">{{ icon('flag', 13) }} Report</button>
+                <a class="btn btn-sm btn-paper" style="--paper-accent:{{ g.paper.accent }};--paper-accent2:{{ g.paper.accent2 }};--paper-glow:{{ g.paper.glow }};" href="{{ item.url }}">Open Section →</a>
+              </div>
             </div>
 
             {% if item.amendment_note %}

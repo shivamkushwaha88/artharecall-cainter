@@ -21,6 +21,7 @@ phone_memos/
 *.pdf
 project88.db
 player_progress.db
+admin_telemetry.db
 *.db-wal
 *.db-shm
 

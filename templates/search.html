@@ -30,10 +30,14 @@
 <section class="section-block">
   <div class="section-head">
     <h2>{% if query %}Results for "{{ query }}" ({{ results | length }}){% else %}Popular Exam-High Sections{% endif %}</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'search', kind:'feedback', meta:{query:'{{ query | replace("'", "") }}'}, label:'Search: {{ (query or 'Vault') | replace("'", "") }}'})">{{ icon('message-square', 14) }} Request Missing Section</button>
+      <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'search', kind:'report', meta:{query:'{{ query | replace("'", "") }}'}, label:'Search Issue'})">{{ icon('flag', 14) }} Report Search Bug</button>
+    </div>
   </div>
   <div class="card-list">
     {% for item in results %}
-    <a class="row-card" href="{{ item.url }}" style="--paper-accent:{{ item.paper_meta.accent }};">
+    <a class="row-card" href="{{ item.url }}" data-imp-sec="{{ item.id }}" style="--paper-accent:{{ item.paper_meta.accent }};">
       <div class="row-main">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
           <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ icon(item.paper_meta.icon, 13) }} {{ item.paper_meta.short }}</span>
@@ -48,7 +52,8 @@
     </a>
     {% else %}
     <div class="arena-card">
-      <p style="margin:0;">No sections matched <strong>{{ query }}</strong>. Try searching by section number (e.g. <code>194C</code>, <code>393</code>, <code>SA 315</code>) or keyword (e.g. <code>gratuity</code>, <code>amalgamation</code>).</p>
+      <p style="margin:0 0 10px;">No sections matched <strong>{{ query }}</strong>. Try searching by section number (e.g. <code>194C</code>, <code>393</code>, <code>SA 315</code>) or keyword (e.g. <code>gratuity</code>, <code>amalgamation</code>).</p>
+      <button class="btn btn-sm btn-paper" type="button" onclick="ArthaApp.openFeedbackModal({surface:'search', kind:'feedback', category:'content_request', meta:{query:'{{ query | replace("'", "") }}'}, label:'Missing Section Request: {{ query | replace("'", "") }}'})">{{ icon('message-square', 14) }} Request "{{ query }}" to be Added</button>
     </div>
     {% endfor %}
   </div>

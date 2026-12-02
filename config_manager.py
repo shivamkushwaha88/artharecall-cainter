@@ -181,6 +181,58 @@ def delete_persistent_api_key() -> bool:
     return True
 
 
+def load_admin_key() -> str:
+    """Resolve admin passcode from environment (or local .env only when non-shared)."""
+    key = os.environ.get("ARTHARECALL_ADMIN_KEY", "").strip()
+    if key:
+        return key
+    if is_shared_deploy():
+        return ""
+    if ENV_PATH.exists():
+        try:
+            with open(ENV_PATH, "r", encoding="utf-8") as f:
+                for line in f:
+                    s = line.strip()
+                    if s.startswith("ARTHARECALL_ADMIN_KEY="):
+                        val = s.split("=", 1)[1].strip().strip('"').strip("'")
+                        if val:
+                            os.environ["ARTHARECALL_ADMIN_KEY"] = val
+                            return val
+        except Exception:
+            pass
+    return ""
+
+
+def save_local_admin_key(passcode: str) -> bool:
+    """Persist ARTHARECALL_ADMIN_KEY to local .env ONLY on single-user local dev machines."""
+    if is_shared_deploy():
+        return False
+    clean = (passcode or "").strip()
+    if len(clean) < 8 or any(ch in clean for ch in ("\r", "\n")):
+        return False
+    os.environ["ARTHARECALL_ADMIN_KEY"] = clean
+    try:
+        env_lines: list[str] = []
+        found = False
+        if ENV_PATH.exists():
+            with open(ENV_PATH, "r", encoding="utf-8") as f:
+                env_lines = f.readlines()
+            for idx, line in enumerate(env_lines):
+                if line.strip().startswith("ARTHARECALL_ADMIN_KEY="):
+                    env_lines[idx] = f"ARTHARECALL_ADMIN_KEY={clean}\n"
+                    found = True
+                    break
+        if not found:
+            if env_lines and not env_lines[-1].endswith("\n"):
+                env_lines[-1] += "\n"
+            env_lines.append(f"ARTHARECALL_ADMIN_KEY={clean}\n")
+        with open(ENV_PATH, "w", encoding="utf-8") as f:
+            f.writelines(env_lines)
+        return True
+    except Exception:
+        return False
+
+
 if __name__ == "__main__":
     print("base dir   :", BASE_DIR)
     print("env path   :", ENV_PATH)

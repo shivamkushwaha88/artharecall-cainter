@@ -6,7 +6,9 @@ Zero-Retention Guarantees, Brand Differentiation, and Expanded SEO/AI Surfaces.
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -17,16 +19,27 @@ import gemini_router
 import grading
 import og_svg
 import security
+import telemetry_store
 import vault_service
 
 
 class ThreeLayerSecurityTests(unittest.TestCase):
     def setUp(self) -> None:
+        self._tmp_dir = tempfile.TemporaryDirectory()
+        self._orig_tel_env = os.environ.get("ARTHARECALL_TELEMETRY_DB_PATH")
+        os.environ["ARTHARECALL_TELEMETRY_DB_PATH"] = os.path.join(self._tmp_dir.name, "sec_tel.db")
+        telemetry_store._SQLITE_INIT_PATHS.clear()
         security.RATE_LIMITER.reset()
         self.client = TestClient(api.app)
 
     def tearDown(self) -> None:
         security.RATE_LIMITER.reset()
+        telemetry_store._SQLITE_INIT_PATHS.clear()
+        if self._orig_tel_env is None:
+            os.environ.pop("ARTHARECALL_TELEMETRY_DB_PATH", None)
+        else:
+            os.environ["ARTHARECALL_TELEMETRY_DB_PATH"] = self._orig_tel_env
+        self._tmp_dir.cleanup()
 
     def test_layer2_rejects_query_param_api_key_leak(self) -> None:
         resp = self.client.get("/api/search?q=202&api_key=AIzaSyDummySecretValue1234567890123456")

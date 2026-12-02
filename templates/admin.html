@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
+{% block content %}
+<div class="adm-shell">
+  {% if not is_admin %}
+  <section class="adm-auth-wrap" id="admin-login-gate">
+    <div class="adm-auth-card">
+      <div class="adm-auth-eyebrow">
+        <span>{{ icon('shield-check', 14) }} Protected Workspace</span>
+        <span>Zero-PII</span>
+      </div>
+      <h1 class="adm-auth-title">ArthaRecall Admin</h1>
+
+      {% if can_local_setup %}
+      <p class="adm-auth-sub">
+        First-time local setup: set an Admin Passcode (8+ chars). Saved locally to <code>.env</code> as <code>ARTHARECALL_ADMIN_KEY</code>.
+      </p>
+      <form id="admin-local-setup-form" class="adm-auth-form">
+        <label class="adm-field-lbl">
+          <span>Create Local Passcode</span>
+          <input id="admin-setup-pass" type="password" minlength="8" required autocomplete="new-password" class="adm-input" placeholder="8+ characters...">
+        </label>
+        <button class="adm-btn-primary" type="submit">{{ icon('key', 15) }} Save &amp; Open Admin</button>
+        <div id="admin-auth-msg" class="adm-auth-msg"></div>
+      </form>
+      {% elif not admin_configured %}
+      <div class="adm-notice">
+        {{ icon('lock', 15) }}
+        <span>Set <code>ARTHARECALL_ADMIN_KEY</code> in your hosting environment variables (Render/Railway) to unlock <code>/admin</code>.</span>
+      </div>
+      {% else %}
+      <p class="adm-auth-sub">
+        Enter your founder passcode to view traffic, impressions, product opportunities, and feedback.
+      </p>
+      <form id="admin-login-form" class="adm-auth-form">
+        <label class="adm-field-lbl">
+          <span>Admin Passcode</span>
+          <input id="admin-login-pass" type="password" required autocomplete="current-password" class="adm-input" placeholder="Enter passcode...">
+        </label>
+        <button class="adm-btn-primary" type="submit">{{ icon('lock', 15) }} Unlock Command Center</button>
+        <div id="admin-auth-msg" class="adm-auth-msg"></div>
+      </form>
+      {% endif %}
+    </div>
+  </section>
+  {% else %}
+  <div class="adm-layout">
+    <!-- Minimal Monochrome Navigation Rail -->
+    <aside class="adm-sidebar" aria-label="Admin Sections">
+      <div class="adm-brand-block">
+        <div class="adm-brand-title">ArthaRecall</div>
+        <div class="adm-brand-meta">Founder Console · Zero-PII</div>
+      </div>
+
+      <nav id="adm-tab-strip" class="adm-nav" role="tablist">
+        <button class="adm-nav-item active" type="button" data-adm-tab="overview">
+          {{ icon('activity', 15) }} <span>Overview</span>
+        </button>
+        <button class="adm-nav-item" type="button" data-adm-tab="pages">
+          {{ icon('eye', 15) }} <span>Pages &amp; Views</span>
+        </button>
+        <button class="adm-nav-item" type="button" data-adm-tab="opportunities">
+          {{ icon('trending-up', 15) }} <span>Improve Most</span>
+          <span id="adm-badge-opp" class="adm-nav-count" style="display:none;">0</span>
+        </button>
+        <button class="adm-nav-item" type="button" data-adm-tab="tools">
+          {{ icon('headphones', 15) }} <span>Recall, Audio &amp; AI</span>
+        </button>
+        <button class="adm-nav-item" type="button" data-adm-tab="game">
+          {{ icon('scale', 15) }} <span>LexForge IQ</span>
+        </button>
+        <button class="adm-nav-item" type="button" data-adm-tab="feedback">
+          {{ icon('inbox', 15) }} <span>Feedback Inbox</span>
+          <span id="adm-badge-fb" class="adm-nav-count" style="display:none;">0</span>
+        </button>
+      </nav>
+
+      <div class="adm-sidebar-foot">
+        <div class="adm-storage-line" title="{% if storage_backend != 'mongodb' %}Local SQLite (admin_telemetry.db). Set MONGODB_URI for cloud persistence across deploys.{% else %}MongoDB Persistent{% endif %}">
+          <span class="adm-dot {% if storage_backend == 'mongodb' %}is-ok{% endif %}"></span>
+          <span>Storage: {{ storage_backend | upper }}</span>
+        </div>
+        <div class="adm-side-actions">
+          <a id="adm-export-json" class="adm-btn-ghost" href="/api/admin/export?days=30&fmt=json">{{ icon('download', 13) }} JSON</a>
+          <a id="adm-export-csv" class="adm-btn-ghost" href="/api/admin/export?days=30&fmt=csv">{{ icon('download', 13) }} CSV</a>
+          <button id="adm-logout-btn" class="adm-btn-ghost" type="button">{{ icon('lock', 13) }} Lock</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Spacious Single-Focus Workspace -->
+    <div class="adm-main">
+      <header class="adm-topbar">
+        <div>
+          <h1 id="adm-page-heading" class="adm-page-title">Overview</h1>
+          <p id="adm-page-sub" class="adm-page-sub">Loading vault status...</p>
+        </div>
+
+        <div class="adm-toolbar">
+          <div class="adm-seg" id="adm-window-pills" role="group" aria-label="Timeframe">
+            <button class="adm-seg-btn" type="button" data-days="1">1D</button>
+            <button class="adm-seg-btn" type="button" data-days="7">7D</button>
+            <button class="adm-seg-btn active" type="button" data-days="30">30D</button>
+            <button class="adm-seg-btn" type="button" data-days="90">90D</button>
+            <button class="adm-seg-btn" type="button" data-days="0">All</button>
+          </div>
+          <select id="adm-paper-filter" class="adm-select" aria-label="Filter by paper">
+            <option value="ALL">All Papers</option>
+            {% for p in papers %}
+            <option value="{{ p.code }}">{{ p.short }}</option>
+            {% endfor %}
+          </select>
+          <button id="adm-live-toggle" class="adm-btn-ghost" type="button" title="Auto-refresh every 30s">Live: OFF</button>
+          <button id="adm-refresh-btn" class="adm-btn-ghost" type="button" aria-label="Refresh">{{ icon('rotate-ccw', 14) }}</button>
+        </div>
+      </header>
+
+      <section id="adm-panel-overview" class="adm-panel"></section>
+      <section id="adm-panel-pages" class="adm-panel" style="display:none;"></section>
+      <section id="adm-panel-opportunities" class="adm-panel" style="display:none;"></section>
+      <section id="adm-panel-tools" class="adm-panel" style="display:none;"></section>
+      <section id="adm-panel-game" class="adm-panel" style="display:none;"></section>
+      <section id="adm-panel-feedback" class="adm-panel" style="display:none;"></section>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/admin.js?v=202714" defer></script>
+{% endblock %}
