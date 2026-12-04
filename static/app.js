@@ -11,6 +11,7 @@
     bookmarks: 'artha_bookmarks_v1',
     meta: 'artha_meta_v1',
     voice: 'artha_voice_v1',
+    audioParts: 'artha_audio_parts_v1',
     speed: 'artha_audio_speed_v1',
     theme: 'artha_theme_v1',
     legacyPlainApiKey: 'artha_gemini_key',
@@ -808,6 +809,63 @@
 
     setVoice(v) {
       localStorage.setItem(STORAGE_KEYS.voice, v === 'prabhat' ? 'prabhat' : 'neerja');
+      this.syncAudioPartsUI();
+    },
+
+    getAudioParts() {
+      const allowed = ['bare_act', 'decoder', 'analysis', 'examples', 'limits', 'hooks'];
+      const def = ['bare_act', 'decoder', 'analysis', 'hooks'];
+      const raw = readJSON(STORAGE_KEYS.audioParts, null);
+      if (!Array.isArray(raw) || !raw.length) return def;
+      const cleaned = allowed.filter((p) => raw.includes(p));
+      return cleaned.length ? cleaned : def;
+    },
+
+    setAudioParts(parts) {
+      const allowed = ['bare_act', 'decoder', 'analysis', 'examples', 'limits', 'hooks'];
+      const list = Array.isArray(parts)
+        ? parts
+        : String(parts || '').split(',').map((s) => s.trim().toLowerCase());
+      const cleaned = allowed.filter((p) => list.includes(p));
+      const finalParts = cleaned.length ? cleaned : ['bare_act'];
+      writeJSON(STORAGE_KEYS.audioParts, finalParts);
+      this.syncAudioPartsUI();
+      return finalParts;
+    },
+
+    syncAudioPartsUI() {
+      const active = this.getAudioParts();
+      const joined = active.join(',');
+      const voice = this.getVoice();
+
+      document.querySelectorAll('#sec-audio-scope [data-audio-part]').forEach((btn) => {
+        const isOn = active.includes(btn.dataset.audioPart);
+        btn.classList.toggle('active', isOn);
+        btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
+
+      const dlLink = document.getElementById('sec-audio-dl-link');
+      if (dlLink && dlLink.dataset.secId) {
+        const p = new URLSearchParams({
+          section_id: dlLink.dataset.secId,
+          voice,
+          parts: joined,
+          download: '1'
+        });
+        dlLink.href = '/api/audio/synthesize?' + p.toString();
+      }
+
+      const dockPartsSel = document.getElementById('audio-dock-parts');
+      if (dockPartsSel) {
+        const optExists = Array.from(dockPartsSel.options).some((o) => o.value === joined);
+        dockPartsSel.value = optExists ? joined : 'custom';
+      }
+
+      const chPartsSel = document.getElementById('ch-audio-scope');
+      if (chPartsSel) {
+        const optExists = Array.from(chPartsSel.options).some((o) => o.value === joined);
+        if (optExists) chPartsSel.value = joined;
+      }
     },
 
     getSpeed() {
@@ -1275,7 +1333,7 @@
     // ------------------------------------------------------------------------
     // Sticky Audio Dock (Neerja & Prabhat Indian Neural Voices)
     // ------------------------------------------------------------------------
-    playAudio({ sectionId, paperCode, chapterNum, title, voice }) {
+    playAudio({ sectionId, paperCode, chapterNum, title, voice, parts }) {
       const dock = document.getElementById('audio-dock');
       const audio = document.getElementById('global-audio-el');
       const titleTextEl = document.getElementById('audio-dock-title-text');
@@ -1284,6 +1342,9 @@
       if (!dock || !audio) return;
 
       const chosenVoice = voice || (voiceSel ? voiceSel.value : this.getVoice()) || 'neerja';
+      const chosenParts = parts
+        ? this.setAudioParts(parts)
+        : this.getAudioParts();
       this.setVoice(chosenVoice);
       if (voiceSel) voiceSel.value = chosenVoice;
 
@@ -1294,9 +1355,10 @@
         params.set('chapter_number', String(chapterNum));
       }
       params.set('voice', chosenVoice);
+      params.set('parts', chosenParts.join(','));
 
       const srcUrl = '/api/audio/synthesize?' + params.toString();
-      dock.dataset.lastQuery = JSON.stringify({ sectionId, paperCode, chapterNum, title });
+      dock.dataset.lastQuery = JSON.stringify({ sectionId, paperCode, chapterNum, title, parts: chosenParts });
       dock.classList.add('open');
       document.body.classList.add('audio-dock-open');
       if (titleTextEl) {
@@ -1319,6 +1381,16 @@
       }
       const meta = JSON.parse(dock.dataset.lastQuery);
       meta.voice = voice;
+      this.playAudio(meta);
+    },
+
+    switchDockParts(partsVal) {
+      if (!partsVal || partsVal === 'custom') return;
+      const chosenParts = this.setAudioParts(partsVal);
+      const dock = document.getElementById('audio-dock');
+      if (!dock || !dock.dataset.lastQuery) return;
+      const meta = JSON.parse(dock.dataset.lastQuery);
+      meta.parts = chosenParts;
       this.playAudio(meta);
     },
 
@@ -1922,6 +1994,41 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
+
+    const audioScopeBar = document.getElementById('sec-audio-scope');
+    if (audioScopeBar) {
+      const partBtns = Array.from(audioScopeBar.querySelectorAll('[data-audio-part]'));
+      const availableParts = partBtns.map((b) => b.dataset.audioPart);
+
+      partBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const part = btn.dataset.audioPart;
+          const currentVisibleActive = partBtns
+            .filter((b) => b.classList.contains('active'))
+            .map((b) => b.dataset.audioPart);
+          let next;
+          if (currentVisibleActive.includes(part)) {
+            if (currentVisibleActive.length <= 1) return; // keep at least 1 selected
+            next = ArthaApp.getAudioParts().filter((p) => p !== part);
+          } else {
+            next = [...ArthaApp.getAudioParts(), part];
+          }
+          ArthaApp.setAudioParts(next);
+        });
+      });
+
+      audioScopeBar.querySelectorAll('[data-audio-preset]').forEach((presetBtn) => {
+        presetBtn.addEventListener('click', () => {
+          const val = presetBtn.dataset.audioPreset;
+          if (val === 'all') {
+            ArthaApp.setAudioParts(availableParts.length ? availableParts : ['bare_act', 'decoder', 'analysis', 'examples', 'limits', 'hooks']);
+          } else {
+            ArthaApp.setAudioParts(val.split(','));
+          }
+        });
+      });
+    }
+    ArthaApp.syncAudioPartsUI();
 
     const blindBtn = document.getElementById('blind-recall-btn');
     const studyRoot = document.getElementById('study-recall-root');

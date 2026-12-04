@@ -197,6 +197,14 @@
         <option value="neerja">Neerja (IN)</option>
         <option value="prabhat">Prabhat (IN)</option>
       </select>
+      <select id="audio-dock-parts" class="btn btn-sm" aria-label="What to Read" onchange="ArthaApp.switchDockParts(this.value)">
+        <option value="bare_act,decoder,analysis,hooks">Read: Bare Act + Summary + Hooks</option>
+        <option value="bare_act">Read: Bare Act Only</option>
+        <option value="bare_act,analysis">Read: Bare Act + Summary</option>
+        <option value="analysis,hooks">Read: Summary + Hooks</option>
+        <option value="bare_act,decoder,analysis,examples,limits,hooks">Read: Everything (+ Examples &amp; Limits)</option>
+        <option value="custom" hidden>Read: Custom Selection</option>
+      </select>
       <select class="btn btn-sm" aria-label="Playback Speed" onchange="ArthaApp.setSpeed(parseFloat(this.value))">
         <option value="0.9">0.9x</option>
         <option value="1.0" selected>1.0x</option>

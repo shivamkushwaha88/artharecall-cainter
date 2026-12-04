@@ -18,6 +18,7 @@ from init_db import get_db, init_database
 import gemini_router
 import grading
 import audio_generator
+import speech_cleaner
 
 def render_html(html_str):
     """Renders pure HTML without Markdown converting indented lines to code blocks."""
@@ -517,252 +518,37 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Helper function for Advanced Legal Speech Synthesis Cleansing & Phonetics
-def advanced_legal_speech_cleaner(text, is_definition_section=False):
-    if not text:
-        return ""
-
-    # Normalize newlines and spaces
-    text = text.replace('\r\n', '\n').replace('\r', '\n')
-
-    # Detect if text is from Section 2 or General Clauses Act Section 3 or a definitions section
-    if re.search(r'\b(?:Sec\.?|Section)\s*2\b|\bSec 2\(', text, flags=re.I) or "Definitions" in text:
-        is_definition_section = True
-
-    # 0. Mathematical and relational operators
-    text = re.sub(r'<=|≤', ' less than or equal to ', text)
-    text = re.sub(r'>=|≥', ' at least ', text)
-    text = re.sub(r'<', ' less than ', text)
-    text = re.sub(r'>', ' more than ', text)
-    text = re.sub(r'=', ' equals ', text)
-    text = re.sub(r'%', ' percent ', text)
-
-    # 1. Spoken statutory cross-references (e.g., "sub-section (1)", "clause (a)")
-    text = re.sub(r'\bsub-?sections?\s*\(([0-9]{1,3})\)', r'Subsection \1', text, flags=re.I)
-    text = re.sub(r'\bsub-?sections?\s*([0-9]{1,3})\b', r'Subsection \1', text, flags=re.I)
-    text = re.sub(r'\bthis\s+sub-?section\b', 'this Subsection', text, flags=re.I)
-    text = re.sub(r'\bclauses?\s*\(([a-zA-Z0-9]+)\)', r'Clause \1', text, flags=re.I)
-    text = re.sub(r'\bthis\s+clause\b', 'this Clause', text, flags=re.I)
-    text = re.sub(r'\bsub-?clauses?\s*\(([a-zA-Z0-9ivxIVX]+)\)', r'Sub-clause \1', text, flags=re.I)
-
-    # 2. Legal Citations: Section 2 Clauses (Definitions in Companies Act)
-    # Sec 2(85) -> Section 2, Clause 85
-    text = re.sub(r'\b(?:Sec\.?|Section)\s*2\((\d+[A-Za-z]?)\)', r'Section 2, Clause \1. ', text, flags=re.I)
-
-    # 3. Quad/Triple nested sections: Sec 141(3)(d)(i) -> Section 141, Subsection 3, Clause d, Sub-clause 1
-    roman_map = {'i':'1', 'ii':'2', 'iii':'3', 'iv':'4', 'v':'5', 'vi':'6', 'vii':'7', 'viii':'8', 'ix':'9', 'x':'10'}
-    def format_quad_sec(m):
-        sec, sub, cl, sub_cl = m.group(1), m.group(2), m.group(3), m.group(4)
-        sub_cl_clean = roman_map.get(sub_cl.lower(), sub_cl)
-        return f"Section {sec}, Subsection {sub}, Clause {cl}, Sub-clause {sub_cl_clean}. "
-
-    text = re.sub(r'\b(?:Sec\.?|Section)\s*(\d+[A-Z]*)\((\d+[A-Z]*)\)\(([a-zA-Z]+|\d+)\)\(([ivxIVX]+|\d+)\)',
-                  format_quad_sec, text, flags=re.I)
-
-    # 4. Double nested sections: Sec 62(1)(a) -> Section 62, Subsection 1, Clause a
-    text = re.sub(r'\b(?:Sec\.?|Section)\s*(\d+[A-Z]*)\((\d+[A-Z]*)\)\(([a-zA-Z]+|\d+|[ivxIVX]+)\)',
-                  r'Section \1, Subsection \2, Clause \3. ', text, flags=re.I)
-
-    # 5. Single nested sections: Sec 135(5) -> Section 135, Subsection 5
-    text = re.sub(r'\b(?:Sec\.?|Section)\s*(\d+[A-Z]*)\((\d+[A-Za-z]*)\)',
-                  r'Section \1, Subsection \2. ', text, flags=re.I)
-
-    # 6. Standalone sections: Sec 1 -> Section 1
-    text = re.sub(r'\b(?:Sec\.?|Section)\s*(\d+[A-Za-z]*)\b', r'Section \1, ', text, flags=re.I)
-
-    # 7. Rules: Rule 3(7)(i) -> Rule 3, Subrule 7, Clause 1
-    def format_rule(m):
-        rule, subrule, cl = m.group(1), m.group(2), m.group(3)
-        cl_clean = roman_map.get(cl.lower(), cl)
-        return f"Rule {rule}, Subrule {subrule}, Clause {cl_clean}. "
-
-    text = re.sub(r'\bRule\s*(\d+[A-Z]*)\((\d+[A-Z]*)\)\(([a-zA-Z]+|\d+|[ivxIVX]+)\)',
-                  format_rule, text, flags=re.I)
-    text = re.sub(r'\bRule\s*(\d+[A-Z]*)\((\d+[A-Z]*)\)',
-                  r'Rule \1, Subrule \2. ', text, flags=re.I)
-
-    # 8. Statutory divisions: Provisos & Explanations with breathing pauses
-    text = re.sub(r'\bProvided\s+further\s+that\b', '. Provided further that, ', text, flags=re.I)
-    text = re.sub(r'\bProvided\s+also\s+that\b', '. Provided also that, ', text, flags=re.I)
-    text = re.sub(r'\bProvided\s+that\b', '. Provided that, ', text, flags=re.I)
-    def clean_expl(m):
-        num = m.group(1).strip()
-        return f". Explanation {num}: " if num else ". Explanation: "
-    text = re.sub(r'\bExplanation\s*([0-9]*)\s*[:.—–-]+\s*', clean_expl, text, flags=re.I)
-
-    # 9. Divisions inside text: Subsections, Clauses, Sub-clauses
-    if is_definition_section:
-        # In definition sections: numbered items (1), (85) are CLAUSES
-        text = re.sub(r'(?:^|\n|;\s*|\.\s*)\(([0-9]{1,3})\)\s*', r'. Clause \1. ', text)
-        text = re.sub(r'(?:^|\n|;\s*|\.\s*)([0-9]{1,3})\.\s+', r'. Clause \1. ', text)
-    else:
-        # In operational sections: numbered items (1), (2) are SUBSECTIONS
-        text = re.sub(r'(?:^|\n|;\s*|\.\s*)\(([0-9]{1,2})\)\s*', r'. Subsection \1. ', text)
-        text = re.sub(r'(?:^|\n|;\s*|\.\s*)([0-9]{1,2})\.\s+', r'. Subsection \1. ', text)
-
-    # Roman numeral items (i), (ii), (iii) are SUB-CLAUSES (Must run before single letter clauses)
-    def format_roman(m):
-        rom = m.group(1).lower()
-        num = roman_map.get(rom, rom)
-        return f". Sub-clause {num}. "
-    text = re.sub(r'(?:^|\n|;\s*|\.\s*)\(([ivxIVX]+)\)\s*', format_roman, text)
-
-    # Alphabetical items (a), (b), (c) are CLAUSES
-    text = re.sub(r'(?:^|\n|;\s*|\.\s*)\(([a-zA-Z])\)\s*', r'. Clause (\1). ', text)
-
-    # 10. Currency with clean Indian pronunciation (Rupees 50 Lakh, Rupees 10 Crore, etc.):
-    def number_to_indian_spoken(num_str):
-        raw = float(num_str.replace(',', ''))
-        if raw >= 10000000:
-            cr = raw / 10000000
-            clean_cr = int(cr) if cr.is_integer() else round(cr, 2)
-            return f"{clean_cr} Crore"
-        if raw >= 100000:
-            lakh = raw / 100000
-            clean_lakh = int(lakh) if lakh.is_integer() else round(lakh, 2)
-            return f"{clean_lakh} Lakh"
-        if raw >= 1000:
-            th = raw / 1000
-            clean_th = int(th) if th.is_integer() else round(th, 2)
-            return f"{clean_th} Thousand"
-        return num_str
-
-    # Explicit units: ₹50 Lakh, Rs. 10 Cr -> Rupees 50 Lakh, Rupees 10 Crore
-    text = re.sub(r'(?:Rs\.?|₹|INR)\s*(\d+(?:\.\d+)?)\s*(?:cr(?:ore)?s?)\b', r'Rupees \1 Crore, ', text, flags=re.I)
-    text = re.sub(r'(?:Rs\.?|₹|INR)\s*(\d+(?:\.\d+)?)\s*(?:lakh?s?|lacs?)\b', r'Rupees \1 Lakh, ', text, flags=re.I)
-    text = re.sub(r'(?:Rs\.?|₹|INR)\s*(\d+(?:\.\d+)?)\s*(?:k|thousands?)\b', r'Rupees \1 Thousand, ', text, flags=re.I)
-
-    # Shorthand 50L, 10Cr
-    text = re.sub(r'(?:Rs\.?|₹|INR)\s*(\d+(?:\.\d+)?)\s*l\b', r'Rupees \1 Lakh, ', text, flags=re.I)
-    text = re.sub(r'(?:Rs\.?|₹|INR)\s*(\d+(?:\.\d+)?)\s*cr\b', r'Rupees \1 Crore, ', text, flags=re.I)
-
-    # Bare numbers: ₹50,00,000 -> Rupees 50 Lakh
-    def clean_currency_num(m):
-        num_str = m.group(1)
-        try:
-            return f"Rupees {number_to_indian_spoken(num_str)}, "
-        except Exception:
-            return f"Rupees {num_str}, "
-
-    text = re.sub(r'(?:Rs\.?|₹|INR)\s*([0-9]{1,3}(?:,[0-9]{2,3})*(?:\.[0-9]+)?|[0-9]{4,})(?:\s*(?:rupees?))?', clean_currency_num, text, flags=re.I)
-    text = re.sub(r'₹\s*', 'Rupees ', text)
-    text = re.sub(r'\bRs\.?\s*', 'Rupees ', text, flags=re.I)
-
-    def format_bare_unit(m):
-        prefix = m.group(1) or ""
-        num = m.group(2)
-        unit = "Crore" if "cr" in m.group(3).lower() else "Lakh"
-        return f"{prefix}{num} {unit}"
-
-    text = re.sub(r'(\bRupees\s+)?\b(\d+(?:\.\d+)?)\s*(cr(?:ore)?s?|lakh?s?|lacs?)\b', format_bare_unit, text, flags=re.I)
-
-    # Remove duplicate Rupees
-    text = re.sub(r'\b(Rupees\s+)+', 'Rupees ', text, flags=re.I)
-    text = re.sub(r'\b(Rupees\s+)([\w\s.,]+?)\s+rupees\b', r'\1\2', text, flags=re.I)
-
-    # 11. Statutory abbreviations with phonetic spacing:
-    abbr_map = {
-        r'\b(?:under\s+)?u/s\.?\s*': 'under Section ',
-        r'\br/w\.?\s*': 'read with ',
-        r'\bw\.e\.f\.?\s*': 'with effect from ',
-        r'\bCh\.\s*': 'Chapter ',
-        r'\bCh\s+': 'Chapter ',
-        r'\bLtd\.\s*': 'Limited, ',
-        r'\bPvt\.\s*': 'Private, ',
-        r'\bCo\.\s*': 'Company, ',
-        r'\bFY\b': 'Financial Year',
-        r'\bP&L\b': 'Profit and Loss account',
-        r'\bBS\b': 'Balance Sheet',
-        r'\bAGM\b': 'A G M',
-        r'\bEGM\b': 'E G M',
-        r'\bROC\b': 'R O C',
-        r'\bMOA\b': 'M O A',
-        r'\bAOA\b': 'A O A',
-        r'\bCSR\b': 'C S R',
-        r'\bPGBP\b': 'P-G-B-P',
-        r'\bTDS\b': 'T D S',
-        r'\bTCS\b': 'T C S',
-        r'\bITC\b': 'I-T-C',
-        r'\bGTA\b': 'G-T-A',
-        r'\bGST\b': 'G S T',
-        r'\bCGST\b': 'C G S T',
-        r'\bSGST\b': 'S G S T',
-        r'\bIGST\b': 'I G S T',
-        r'\bECO\b': 'E C O',
-        r'\bUPS\b': 'U P S',
-        r'\bNPS\b': 'N P S',
-        r'\bSEBI\b': 'S E B I',
-        r'\bWACC\b': 'W A C C',
-        r'\bNPV\b': 'N P V',
-        r'\bIRR\b': 'I R R',
-        r'\bBCG\b': 'B C G',
-        r'\bADL\b': 'A D L',
-        r'\bCARO\b': 'C A R O',
-        r'\bNCDs?\b': 'N C D s',
-        r'\bOPC\b': 'O P C',
-        r'\bCAG\b': 'C A G',
-        r'\bNCLT\b': 'N C L T',
-        r'\bMCA\b': 'M C A',
-        r'\bRD\b': 'Regional Director',
-        r'\bJV\b': 'Joint Venture',
-        r'\bLLP\b': 'L L P',
-        r'\bFEMA\b': 'F E M A',
-        r'\bRule\s*(\d+)([A-Za-z]+)\b': r'Rule \1 \2',
-        r'\bSA\s*(\d+)\b': r'Standard on Auditing \1, ',
-        r'\bAS\s*(\d+)\b': r'Accounting Standard \1, '
-    }
-    for pat, rep in abbr_map.items():
-        text = re.sub(pat, rep, text, flags=re.I)
-
-    # 12. Natural punctuation breath pacing:
-    text = re.sub(r':', ', ', text)
-    text = re.sub(r';', '. ', text)
-    text = re.sub(r'\s+[—–-]+\s+', ', ', text)
-
-    # Remove markdown formatting & quotes
-    text = re.sub(r'[*_#~`"\'\[\]{}]', ' ', text)
-    text = re.sub(r'\((?![a-zA-Z]\))', ' ', text)
-    text = re.sub(r'(?<!\([a-zA-Z])\)', ' ', text)
-
-    # 13. Normalize commas and dots
-    text = re.sub(r',\s*,+', ', ', text)
-    text = re.sub(r',\s*\.', '. ', text)
-    text = re.sub(r'\.\s*,', '. ', text)
-    text = re.sub(r'\.\s*\.+', '. ', text)
-    text = re.sub(r'\s+', ' ', text).strip()
-    return text
+# Shared Legal Speech Synthesis Cleansing & Phonetics (from speech_cleaner.py)
+advanced_legal_speech_cleaner = speech_cleaner.advanced_legal_speech_cleaner
+split_into_speech_chunks = speech_cleaner.split_into_speech_chunks
 
 def clean_for_speech(text):
     return advanced_legal_speech_cleaner(text)
 
-def split_into_speech_chunks(cleaned_text, max_len=140):
-    """Splits cleaned text into bite-sized sentences/clauses for Chrome resilience."""
-    if not cleaned_text:
-        return []
-    raw_sentences = re.split(r'(?<=[.!?])\s+', cleaned_text)
-    chunks = []
-    for s in raw_sentences:
-        s = s.strip()
-        if not s:
-            continue
-        if len(s) <= max_len:
-            chunks.append(s)
-        else:
-            sub_parts = re.split(r'(?<=,)\s+', s)
-            curr = ""
-            for sp in sub_parts:
-                sp = sp.strip()
-                if not sp:
-                    continue
-                if len(curr) + len(sp) + 1 <= max_len:
-                    curr = f"{curr} {sp}".strip()
-                else:
-                    if curr:
-                        chunks.append(curr)
-                    curr = sp
-            if curr:
-                chunks.append(curr)
-    return chunks
+
+def build_section_audio_script(s, selected_parts=None):
+    """Build a section audio script according to the user's selected content layers."""
+    if not selected_parts:
+        selected_parts = ["Bare Act", "Summary & Analysis", "Memory Hooks & Traps"]
+    parts = [f"{s['section_code']}. {s['title']}."]
+    if "Bare Act" in selected_parts and s.get("bare_act_text"):
+        parts.append(f"Statutory Bare Act. {s['bare_act_text']}.")
+    if "Plain-English Decoder" in selected_parts and s.get("decoder_text"):
+        parts.append(f"Plain-English Decoder. {s['decoder_text']}.")
+    if "Summary & Analysis" in selected_parts and s.get("key_provisions"):
+        parts.append(f"Summary and Legal Analysis. {s['key_provisions']}.")
+    if "Worked Examples" in selected_parts and s.get("examples_text"):
+        parts.append(f"Worked Examples. {s['examples_text']}.")
+    if "Memory Hooks & Traps" in selected_parts:
+        if s.get("mnemonic"):
+            parts.append(f"Memory Hook: {s['mnemonic']}.")
+        if s.get("common_mistakes"):
+            parts.append(f"ICAI Exam Trap: {s['common_mistakes']}.")
+    if len(parts) == 1:
+        fallback = s.get("bare_act_text") or s.get("key_provisions") or ""
+        if fallback:
+            parts.append(fallback)
+    return " ".join(parts)
 
 def build_chapter_masterclass_script(ch_num, ch_title, sections_in_ch):
     """Builds an exhaustive legal audio masterclass script covering provisions, detailed legal explanations, limits, and traps."""
@@ -1193,13 +979,13 @@ st.sidebar.markdown("""
 """, unsafe_allow_html=True)
 
 voice_options = {
-    "👩‍💼 Neerja (Studio Female — Fluent Indian English)": "en-IN-NeerjaNeural",
-    "👨‍💼 Prabhat (Studio Male — Fluent Indian English)": "en-IN-PrabhatNeural",
+    "👩‍💼 Neerja (Studio Female — Expressive Indian English)": audio_generator.VOICE_PRIMARY,
+    "👨‍💼 Prabhat (Studio Male — Fluent Indian English)": audio_generator.VOICE_MALE,
 }
 
-default_voice_label = st.session_state.get("selected_voice_label", "👩‍💼 Neerja (Studio Female — Fluent Indian English)")
+default_voice_label = st.session_state.get("selected_voice_label", "👩‍💼 Neerja (Studio Female — Expressive Indian English)")
 if default_voice_label not in voice_options:
-    default_voice_label = "👩‍💼 Neerja (Studio Female — Fluent Indian English)"
+    default_voice_label = "👩‍💼 Neerja (Studio Female — Expressive Indian English)"
 
 selected_voice_label = st.sidebar.radio(
     "Active Narrator Voice:",
@@ -1469,7 +1255,8 @@ if active_tab == "🏛️ Memory Vault":
                         clean_ch_name = re.sub(r'[^a-zA-Z0-9]', '_', ch_title)[:25]
                         active_v = st.session_state.get('selected_voice_model', audio_generator.VOICE_PRIMARY)
                         active_r = st.session_state.get('selected_voice_rate', '-2%')
-                        mp3_file = audio_generator.generate_audio_file(cleaned_script, f"chapter_{ch_id}_{clean_ch_name}", voice=active_v, rate=active_r)
+                        ch_hash = hashlib.md5(f"{cleaned_script}_{active_v}_{active_r}".encode("utf-8")).hexdigest()[:10]
+                        mp3_file = audio_generator.generate_audio_file(cleaned_script, f"chapter_{ch_id}_{clean_ch_name}_{ch_hash}", voice=active_v, rate=active_r)
                         if mp3_file and os.path.exists(mp3_file):
                             with open(mp3_file, "rb") as f_aud:
                                 mp3_bytes = f_aud.read()
@@ -1608,6 +1395,21 @@ if active_tab == "🏛️ Memory Vault":
                     # 4. Two-Column Split Bento Layout (1 Screen • Zero Inner Scrollbox)
                     col_bento_left, col_bento_right = st.columns([1.15, 0.85])
                     with col_bento_left:
+                        if s.get('decoder_text'):
+                            render_html(f"""
+                            <div class='bare-act-box' style='border-left:3px solid #2dd4bf;'>
+                                <div style='font-weight:700; color:#2dd4bf; font-size:0.78rem; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:4px; font-family:Inter, sans-serif;'>🧭 Plain-English Decoder:</div>
+                                <div style='white-space:pre-wrap; line-height: 1.55;'>{s['decoder_text']}</div>
+                            </div>
+                            """)
+                            if s.get('examples_text'):
+                                render_html(f"""
+                                <div class='bare-act-box' style='border-left:3px solid #a3e635;'>
+                                    <div style='font-weight:700; color:#a3e635; font-size:0.78rem; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:4px; font-family:Inter, sans-serif;'>🧪 Worked Examples:</div>
+                                    <div style='white-space:pre-wrap; line-height: 1.55;'>{s['examples_text']}</div>
+                                </div>
+                                """)
+
                         if s.get('bare_act_text'):
                             if quiz_mode:
                                 with st.expander("📜 Reveal Verbatim Bare Act Provision"):
@@ -1639,21 +1441,34 @@ if active_tab == "🏛️ Memory Vault":
                     clean_code = re.sub(r'[^a-zA-Z0-9]', '_', s['section_code'])
                     active_v = st.session_state.get('selected_voice_model', audio_generator.VOICE_PRIMARY)
                     active_r = st.session_state.get('selected_voice_rate', '-2%')
+                    avail_parts = []
+                    if s.get("bare_act_text"):
+                        avail_parts.append("Bare Act")
+                    if s.get("decoder_text"):
+                        avail_parts.append("Plain-English Decoder")
+                    if s.get("key_provisions"):
+                        avail_parts.append("Summary & Analysis")
+                    if s.get("mnemonic") or s.get("common_mistakes"):
+                        avail_parts.append("Memory Hooks & Traps")
+                    if s.get("examples_text"):
+                        avail_parts.append("Worked Examples")
+                    default_parts = [p for p in ["Bare Act", "Plain-English Decoder", "Summary & Analysis", "Memory Hooks & Traps"] if p in avail_parts]
+                    chosen_parts = st.multiselect(
+                        "🎙️ Choose what Neerja / Prabhat should read:",
+                        options=avail_parts or ["Bare Act", "Summary & Analysis"],
+                        default=default_parts or avail_parts[:2],
+                        key=f"s_tts_parts_{s['id']}",
+                    )
+
                     col_act1, col_act2, col_act3 = st.columns([1.4, 1.4, 1.2])
                     with col_act1:
-                        if st.button("🎧 Read Provision & Analysis Aloud", key=f"s_tts_full_{s['id']}", use_container_width=True, type="primary"):
-                            audio_script = f"{s['section_code']}. {s['title']}. "
-                            if s.get('bare_act_text'):
-                                audio_script += f"Statutory Provision: {s['bare_act_text']}. "
-                            audio_script += f"Legal Analysis: {s['key_provisions']}."
-                            if s.get('common_mistakes'):
-                                audio_script += f" ICAI Exam Trap: {s['common_mistakes']}."
-
+                        if st.button("🎧 Read Selected Aloud", key=f"s_tts_full_{s['id']}", use_container_width=True, type="primary"):
+                            audio_script = build_section_audio_script(s, chosen_parts)
                             st.session_state["spotlight_audio"] = {
                                 "sec_id": s['id'],
                                 "title": f"{s['section_code']}: {s['title']}",
                                 "text": audio_script,
-                                "filename_override": f"sec_{s['id']}_{clean_code}" if not s.get('common_mistakes') else None
+                                "filename_override": None
                             }
                             st.rerun()
 
@@ -1663,19 +1478,17 @@ if active_tab == "🏛️ Memory Vault":
                                 st.session_state["spotlight_audio"] = {
                                     "sec_id": s['id'],
                                     "title": f"{s['section_code']} — Bare Act Text",
-                                    "text": f"{s['section_code']}. {s['title']}. Statutory text: {s['bare_act_text']}",
+                                    "text": f"{s['section_code']}. {s['title']}. Statutory Bare Act. {s['bare_act_text']}",
                                     "filename_override": None
                                 }
                                 st.rerun()
 
                     with col_act3:
                         if st.session_state.get("ready_sec_dl_id") == s['id']:
-                            sec_spoken = f"{s['section_code']}. {s['title']}. "
-                            if s.get('bare_act_text'):
-                                sec_spoken += f"Statutory Provision: {s['bare_act_text']}. "
-                            sec_spoken += f"Legal Analysis: {s['key_provisions']}."
+                            sec_spoken = build_section_audio_script(s, chosen_parts)
                             sec_clean_txt = advanced_legal_speech_cleaner(sec_spoken)
-                            dl_base = f"sec_{s['id']}_{clean_code}"
+                            dl_hash = hashlib.md5(f"{sec_clean_txt}_{active_v}_{active_r}".encode("utf-8")).hexdigest()[:10]
+                            dl_base = f"sec_{s['id']}_{clean_code}_{dl_hash}"
                             with st.spinner("Preparing MP3..."):
                                 sec_mp3 = audio_generator.generate_audio_file(sec_clean_txt, dl_base, voice=active_v, rate=active_r)
                             if sec_mp3 and os.path.exists(sec_mp3) and os.path.getsize(sec_mp3) > 100:
@@ -1809,11 +1622,11 @@ if active_tab == "🏛️ Memory Vault":
 
                         col_act1, col_act2, col_act3 = st.columns([1.2, 1.2, 1.6])
                         with col_act1:
-                            if st.button("🔊 Read Analysis", key=f"s_tts_{s['id']}", use_container_width=True):
-                                spoken = f"{s['section_code']}. {s['title']}. {s['key_provisions']}"
+                            if st.button("🔊 Read Full Provision", key=f"s_tts_{s['id']}", use_container_width=True):
+                                spoken = build_section_audio_script(s, ["Bare Act", "Plain-English Decoder", "Summary & Analysis", "Memory Hooks & Traps"])
                                 st.session_state["spotlight_audio"] = {
                                     "sec_id": s['id'],
-                                    "title": f"{s['section_code']} — Analysis",
+                                    "title": f"{s['section_code']} — Full Provision",
                                     "text": spoken,
                                     "filename_override": None
                                 }
@@ -2270,7 +2083,7 @@ elif active_tab == "🔍 Statutory Search":
                 st.session_state["search_audio_sec"] = {
                     "sec_id": sec['id'],
                     "title": f"{sec['section_code']}: {sec['title']}",
-                    "text": f"{sec['section_code']}. {sec['title']}. {sec['key_provisions']}"
+                    "text": build_section_audio_script(sec, ["Bare Act", "Plain-English Decoder", "Summary & Analysis", "Memory Hooks & Traps"])
                 }
                 st.rerun()
 

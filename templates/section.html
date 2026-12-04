@@ -55,10 +55,37 @@
     <button class="btn btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'prabhat',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
       {{ icon('mic', 15) }} Listen (Prabhat)
     </button>
-    <a class="btn btn-sm" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&download=1" download>{{ icon('download', 14) }} MP3</a>
+    <a id="sec-audio-dl-link" class="btn btn-sm" data-sec-id="{{ sec.id }}" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&parts=bare_act,decoder,analysis,hooks&download=1" download>{{ icon('download', 14) }} MP3</a>
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall Mode</span></button>
     <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
     {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ sec.chapter_number }}">{{ icon('scale', 14) }} Play LexForge Ch {{ sec.chapter_number }}</a>{% endif %}
+  </div>
+
+  <div id="sec-audio-scope" class="audio-scope-bar no-print" role="group" aria-label="Choose what Neerja or Prabhat reads">
+    <span class="audio-scope-label">{{ icon('headphones', 13) }} Read Aloud:</span>
+    {% if sec.bare_act_text %}
+    <button class="filter-pill audio-part-pill active" type="button" data-audio-part="bare_act" aria-pressed="true">Bare Act</button>
+    {% endif %}
+    {% if sec.decoder_text %}
+    <button class="filter-pill audio-part-pill active" type="button" data-audio-part="decoder" aria-pressed="true">Decoder</button>
+    {% endif %}
+    {% if sec.key_provisions %}
+    <button class="filter-pill audio-part-pill active" type="button" data-audio-part="analysis" aria-pressed="true">Summary &amp; Analysis</button>
+    {% endif %}
+    {% if sec.examples_text %}
+    <button class="filter-pill audio-part-pill" type="button" data-audio-part="examples" aria-pressed="false">Examples</button>
+    {% endif %}
+    {% if sec.thresholds %}
+    <button class="filter-pill audio-part-pill" type="button" data-audio-part="limits" aria-pressed="false">Limits</button>
+    {% endif %}
+    {% if sec.mnemonic or sec.common_mistakes %}
+    <button class="filter-pill audio-part-pill active" type="button" data-audio-part="hooks" aria-pressed="true">Memory Hooks &amp; Traps</button>
+    {% endif %}
+    <span class="audio-scope-presets">
+      {% if sec.bare_act_text %}<button class="audio-preset-link" type="button" data-audio-preset="bare_act">Bare Act Only</button>{% endif %}
+      <button class="audio-preset-link" type="button" data-audio-preset="bare_act,decoder,analysis,hooks">Default</button>
+      <button class="audio-preset-link" type="button" data-audio-preset="all">All</button>
+    </span>
   </div>
 
   <!-- Zero-Scroll Panel Switcher -->
@@ -81,10 +108,24 @@
   </section>
   {% endif %}
 
+  {% if sec.decoder_text %}
+  <section class="study-box box-decoder" data-sec-panel="study">
+    <div class="box-label"><span class="box-label-inner">{{ icon('sparkles', 15) }} Plain-English Decoder — What This Provision Actually Says</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
+    <div class="box-body blind-target decoder-body">{{ sec.decoder_text }}</div>
+  </section>
+  {% endif %}
+
   {% if sec.bare_act_text %}
   <section class="study-box box-bare" data-sec-panel="study">
     <div class="box-label"><span class="box-label-inner">{{ icon('book-open', 15) }} Statutory Bare Act / Standard Anchor</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
     <div class="box-body blind-target">{{ sec.bare_act_text }}</div>
+  </section>
+  {% endif %}
+
+  {% if sec.examples_text %}
+  <section class="study-box box-examples" data-sec-panel="study">
+    <div class="box-label"><span class="box-label-inner">{{ icon('lightbulb', 15) }} Worked Examples — Apply It</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
+    <div class="box-body blind-target decoder-body">{{ sec.examples_text }}</div>
   </section>
   {% endif %}
 

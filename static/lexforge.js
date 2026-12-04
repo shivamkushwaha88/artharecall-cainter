@@ -451,7 +451,7 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-sm btn-paper" type="button" id="lf-insp-drill">Drill Ch ${item.ch} Now →</button>
-              <button class="btn btn-sm" type="button" id="lf-insp-audio">Listen Neerja Audio</button>
+              <button class="btn btn-sm" type="button" id="lf-insp-audio">Listen Provision Audio</button>
               <a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener">Full Bare Act ↗</a>
             </div>
           </div>`;
@@ -460,7 +460,7 @@
         });
         document.getElementById('lf-insp-audio').addEventListener('click', () => {
           if (window.ArthaApp && ArthaApp.playAudio) {
-            ArthaApp.playAudio({ sectionId: item.id, voice: 'neerja', title: `${item.code} — ${item.title}` });
+            ArthaApp.playAudio({ sectionId: item.id, title: `${item.code} — ${item.title}` });
           }
         });
       });
@@ -983,7 +983,7 @@
       ${sol.exam_trap ? `<div class="study-box box-mistakes" style="margin:8px 0;padding:10px 14px;"><strong>ICAI Watch-Out:</strong> ${esc(sol.exam_trap)}</div>` : ''}
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-sm" type="button" id="lf-fb-audio">Listen Neerja Audio</button>
+          <button class="btn btn-sm" type="button" id="lf-fb-audio">Listen Provision Audio</button>
           <a class="btn btn-sm" href="${esc(sol.url)}" target="_blank" rel="noopener">Open Full Section ↗</a>
           <button class="btn btn-sm fb-report-btn" type="button" id="lf-fb-report">Report Trap / Question</button>
         </div>
@@ -993,7 +993,7 @@
 
     document.getElementById('lf-fb-audio').addEventListener('click', () => {
       if (window.ArthaApp && ArthaApp.playAudio) {
-        ArthaApp.playAudio({ sectionId: sol.section_id, voice: 'neerja', title: `${sol.section_code} — ${sol.title}` });
+        ArthaApp.playAudio({ sectionId: sol.section_id, title: `${sol.section_code} — ${sol.title}` });
       }
     });
 

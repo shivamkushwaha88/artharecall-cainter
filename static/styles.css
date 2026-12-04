@@ -816,6 +816,20 @@ body.theme-light .filter-pill:hover {
 
 .box-bare { --box-color: #38bdf8; }
 .box-analysis { --box-color: #34d399; }
+.box-decoder {
+  --box-color: #2dd4bf;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.13), rgba(15, 23, 42, 0.85));
+}
+.box-examples {
+  --box-color: #a3e635;
+  background: linear-gradient(135deg, rgba(163, 230, 53, 0.12), rgba(15, 23, 42, 0.85));
+}
+.decoder-body {
+  white-space: pre-line;
+  line-height: 1.62;
+}
+body.theme-light .box-decoder { background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), #ffffff); }
+body.theme-light .box-examples { background: linear-gradient(135deg, rgba(163, 230, 53, 0.10), #ffffff); }
 .box-limits { --box-color: #fbbf24; }
 .box-hook {
   --box-color: #c084fc;
@@ -3462,6 +3476,62 @@ body.theme-light .adm-status-tag.st-new { color: #be123c; }
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Audio Scope Selector (Choose Bare Act / Decoder / Summary / Hooks)
+   ========================================================================== */
+.audio-scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.audio-scope-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  margin-right: 2px;
+}
+
+.audio-part-pill {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+}
+
+.audio-scope-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.74rem;
+}
+
+.audio-preset-link {
+  background: transparent;
+  border: none;
+  color: var(--p-cyan);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.74rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.audio-preset-link:hover {
+  background: rgba(56, 189, 248, 0.14);
+}
+
 
 
 

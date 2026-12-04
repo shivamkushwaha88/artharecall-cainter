@@ -1,7 +1,7 @@
 """
 audio_generator.py — Studio-grade Indian English Speech Synthesis & Offline Audio Downloader
-Uses edge-tts (Microsoft Neural Voices: en-IN-NeerjaNeural & en-IN-PrabhatNeural)
-with offline Windows SAPI fallback.
+Uses edge-tts (Microsoft Neural Voices: en-IN-NeerjaExpressiveNeural / en-IN-NeerjaNeural
+& en-IN-PrabhatNeural) with automatic retry/fallback and offline Windows SAPI fallback.
 """
 
 import os
@@ -13,8 +13,9 @@ import subprocess
 CACHE_DIR = os.path.join(os.path.dirname(__file__), "audio_cache")
 os.makedirs(CACHE_DIR, exist_ok=True)
 
-VOICE_PRIMARY = "en-IN-NeerjaNeural"   # Natural, fluent Indian English female
-VOICE_MALE = "en-IN-PrabhatNeural"      # Natural, fluent Indian English male
+VOICE_PRIMARY = "en-IN-NeerjaExpressiveNeural"   # Expressive, natural Indian English female
+VOICE_PRIMARY_FALLBACK = "en-IN-NeerjaNeural"    # Standard Indian English female fallback
+VOICE_MALE = "en-IN-PrabhatNeural"               # Natural, fluent Indian English male
 
 
 def split_text_into_chunks(text: str, max_chars: int = 1800) -> list:
@@ -55,10 +56,37 @@ def _run_coro(coro):
 
 
 def resolve_voice_and_tag(voice: str = VOICE_PRIMARY) -> tuple[str, str]:
-    """Resolve any requested voice into Neerja (female) or Prabhat (male)."""
+    """Resolve any requested voice into Neerja Expressive (female) or Prabhat (male)."""
     if voice and "Prabhat" in voice:
         return VOICE_MALE, "male"
+    if voice == VOICE_PRIMARY_FALLBACK:
+        return VOICE_PRIMARY_FALLBACK, "female"
     return VOICE_PRIMARY, "female"
+
+
+async def _synthesize_chunk(edge_tts_mod, chunk: str, voice_name: str, rate: str) -> bytes:
+    """Synthesize a single chunk with short retries and fallback voice for female."""
+    candidate_voices = [voice_name]
+    if voice_name == VOICE_PRIMARY and VOICE_PRIMARY_FALLBACK not in candidate_voices:
+        candidate_voices.append(VOICE_PRIMARY_FALLBACK)
+
+    last_err = None
+    for v in candidate_voices:
+        for attempt in range(2):
+            try:
+                communicate = edge_tts_mod.Communicate(chunk, voice=v, rate=rate)
+                buf = bytearray()
+                async for packet in communicate.stream():
+                    if packet["type"] == "audio":
+                        buf.extend(packet["data"])
+                if len(buf) > 0:
+                    return bytes(buf)
+            except Exception as exc:
+                last_err = exc
+                await asyncio.sleep(0.35 * (attempt + 1))
+    if last_err:
+        raise last_err
+    return b""
 
 
 def generate_audio_file(
@@ -89,16 +117,22 @@ def generate_audio_file(
 
         async def _speak():
             temp_mp3 = mp3_path + ".tmp"
-            with open(temp_mp3, "wb") as f_out:
-                for chunk in chunks:
-                    communicate = edge_tts.Communicate(chunk, voice=resolved_voice, rate=rate)
-                    async for packet in communicate.stream():
-                        if packet["type"] == "audio":
-                            f_out.write(packet["data"])
-            if os.path.exists(temp_mp3) and os.path.getsize(temp_mp3) > 1000:
-                if os.path.exists(mp3_path):
-                    os.remove(mp3_path)
-                os.rename(temp_mp3, mp3_path)
+            try:
+                with open(temp_mp3, "wb") as f_out:
+                    for chunk in chunks:
+                        audio_bytes = await _synthesize_chunk(edge_tts, chunk, resolved_voice, rate)
+                        if audio_bytes:
+                            f_out.write(audio_bytes)
+                if os.path.exists(temp_mp3) and os.path.getsize(temp_mp3) > 1000:
+                    if os.path.exists(mp3_path):
+                        os.remove(mp3_path)
+                    os.rename(temp_mp3, mp3_path)
+            finally:
+                if os.path.exists(temp_mp3):
+                    try:
+                        os.remove(temp_mp3)
+                    except OSError:
+                        pass
 
         _run_coro(_speak())
         if os.path.exists(mp3_path) and os.path.getsize(mp3_path) > 1000:

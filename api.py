@@ -343,7 +343,8 @@ def search_sections(
         match = build_fts_query(clean_q)
         sql = """
         SELECT s.id, s.section_code, s.title, s.applicable_act,
-               s.key_provisions, s.common_mistakes, s.mnemonic, s.exam_priority
+               s.key_provisions, s.common_mistakes, s.mnemonic, s.decoder_text,
+               s.exam_priority
         FROM sections s
         JOIN vault_fts f ON s.id = f.rowid
         WHERE vault_fts MATCH ?
@@ -500,6 +501,54 @@ def api_vault_bundle(request: Request):
     return vault_service.get_recall_bundle()
 
 
+ALLOWED_AUDIO_PARTS = ("bare_act", "decoder", "analysis", "examples", "limits", "hooks")
+DEFAULT_SECTION_AUDIO_PARTS = ["bare_act", "decoder", "analysis", "hooks"]
+
+
+def _parse_audio_parts(parts_param: Optional[str]) -> List[str]:
+    if not parts_param or not parts_param.strip():
+        return list(DEFAULT_SECTION_AUDIO_PARTS)
+    norm = parts_param.strip().lower()
+    if norm == "all":
+        return list(ALLOWED_AUDIO_PARTS)
+    raw_tokens = [tok.strip().lower() for tok in norm.split(",") if tok.strip()]
+    if not raw_tokens:
+        raise HTTPException(status_code=422, detail="Invalid parts selection.")
+    for tok in raw_tokens:
+        if tok not in ALLOWED_AUDIO_PARTS:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Invalid audio part '{tok}'. Allowed: {', '.join(ALLOWED_AUDIO_PARTS)}.",
+            )
+    return [p for p in ALLOWED_AUDIO_PARTS if p in raw_tokens]
+
+
+def _build_section_speech_text(sec: Dict[str, Any], selected_parts: List[str]) -> str:
+    parts_txt: List[str] = [f"{sec['section_code']}. {sec['title']}."]
+    if "bare_act" in selected_parts and sec.get("bare_act_text"):
+        parts_txt.append(f"Statutory Bare Act. {sec['bare_act_text']}.")
+    if "decoder" in selected_parts and sec.get("decoder_text"):
+        parts_txt.append(f"Plain-English Decoder. {sec['decoder_text']}.")
+    if "analysis" in selected_parts and sec.get("key_provisions"):
+        parts_txt.append(f"Summary and Legal Analysis. {sec['key_provisions']}.")
+    if "examples" in selected_parts and sec.get("examples_text"):
+        parts_txt.append(f"Worked Examples. {sec['examples_text']}.")
+    if "limits" in selected_parts and sec.get("thresholds"):
+        th_str = ". ".join(f"{th['label']}: {th['value']}" for th in sec["thresholds"] if th.get("value"))
+        if th_str:
+            parts_txt.append(f"Statutory Limits and Thresholds. {th_str}.")
+    if "hooks" in selected_parts:
+        if sec.get("mnemonic"):
+            parts_txt.append(f"Memory Hook: {sec['mnemonic']}.")
+        if sec.get("common_mistakes"):
+            parts_txt.append(f"Exam Trap: {sec['common_mistakes']}.")
+    if len(parts_txt) == 1:
+        fallback = sec.get("bare_act_text") or sec.get("key_provisions") or ""
+        if fallback:
+            parts_txt.append(fallback)
+    return " ".join(parts_txt)
+
+
 @app.get("/api/audio/synthesize")
 def api_audio_synthesize(
     request: Request,
@@ -507,6 +556,7 @@ def api_audio_synthesize(
     paper_code: Optional[str] = Query(None, max_length=24),
     chapter_number: Optional[int] = Query(None, ge=1),
     voice: str = Query("neerja", max_length=16),
+    parts: Optional[str] = Query(None, max_length=120),
     download: int = Query(0, ge=0, le=1),
 ):
     """Synthesize Indian-accent Neerja or Prabhat MP3 audio for a section or chapter."""
@@ -516,6 +566,8 @@ def api_audio_synthesize(
     v_norm = voice.strip().lower()
     if v_norm not in ("neerja", "prabhat"):
         raise HTTPException(status_code=422, detail="Invalid voice selection. Choose 'neerja' or 'prabhat'.")
+
+    selected_parts = _parse_audio_parts(parts)
 
     chosen_voice = (
         audio_generator.VOICE_MALE
@@ -530,12 +582,7 @@ def api_audio_synthesize(
         if not sec:
             raise HTTPException(status_code=404, detail="Section not found")
         label = f"sec_{sec['id']}_{sec['section_code']}"
-        raw_text = (
-            f"{sec['section_code']}. {sec['title']}. "
-            f"{sec['key_provisions'] or sec['bare_act_text']}. "
-            + (f"Memory Hook: {sec['mnemonic']}. " if sec.get("mnemonic") else "")
-            + (f"Exam Trap: {sec['common_mistakes']}." if sec.get("common_mistakes") else "")
-        )
+        raw_text = _build_section_speech_text(sec, selected_parts)
         speech_parts.append(speech_cleaner.advanced_legal_speech_cleaner(raw_text))
     elif paper_code and chapter_number:
         chap = vault_service.get_chapter_detail(paper_code.upper(), chapter_number)
@@ -545,8 +592,9 @@ def api_audio_synthesize(
         speech_parts.append(
             f"{chap['paper']['name']}, Chapter {chapter_number}: {chap['chapter']['title']}."
         )
+        ch_parts = selected_parts if parts else ["bare_act", "analysis"]
         for s in chap["sections"][:12]:
-            snippet = f"{s['section_code']}. {s['title']}. {s['key_provisions'] or s['bare_act_text']}"
+            snippet = _build_section_speech_text(s, ch_parts)
             speech_parts.append(speech_cleaner.advanced_legal_speech_cleaner(snippet))
     else:
         raise HTTPException(status_code=400, detail="Provide section_id or paper_code + chapter_number")
@@ -558,7 +606,7 @@ def api_audio_synthesize(
     try:
         with security.AUDIO_FLIGHT.lock_for(safe_base):
             mp3_path = audio_generator.generate_audio_file(
-                spoken_text[:4500], safe_base, voice=chosen_voice, rate="-2%"
+                spoken_text[:24000], safe_base, voice=chosen_voice, rate="-2%"
             )
     except Exception:
         raise HTTPException(status_code=503, detail="Audio synthesis temporarily unavailable")

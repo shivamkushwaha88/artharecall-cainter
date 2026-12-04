@@ -28,6 +28,13 @@
     <button class="btn btn-paper btn-sm" type="button" onclick="ArthaApp.playAudio({paperCode:'{{ p.code }}',chapterNum:{{ ch.chapter_number }},title:'Ch {{ ch.chapter_number }}: {{ ch.title | replace("'", "") }}'})">
       {{ icon('headphones', 15) }} Chapter Audio
     </button>
+    <select id="ch-audio-scope" class="btn btn-sm" aria-label="Choose what narrator reads" onchange="ArthaApp.setAudioParts(this.value.split(','))">
+      <option value="bare_act,decoder,analysis,hooks">Read: Bare Act + Summary + Hooks</option>
+      <option value="bare_act">Read: Bare Act Only</option>
+      <option value="bare_act,analysis">Read: Bare Act + Summary</option>
+      <option value="analysis,hooks">Read: Summary + Hooks</option>
+      <option value="bare_act,decoder,analysis,examples,limits,hooks">Read: Everything</option>
+    </select>
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall</span></button>
     <a class="btn btn-sm" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">{{ icon('zap', 15) }} Quiz Ch {{ ch.chapter_number }}</a>
     {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ ch.chapter_number }}">{{ icon('scale', 15) }} Play LexForge Ch {{ ch.chapter_number }}</a>{% endif %}
@@ -82,6 +89,12 @@
         <span class="limit-v">{{ th.value }}</span>
       </div>
       {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if sec.decoder_text %}
+    <div class="blind-target" style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(45,212,191,0.10);border:1px solid rgba(45,212,191,0.28);font-size:0.9rem;white-space:pre-line;">
+      <strong style="color:#2dd4bf;">Decoder:</strong> {{ sec.decoder_text }}
     </div>
     {% endif %}
 
