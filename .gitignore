@@ -25,6 +25,21 @@ admin_telemetry.db
 *.db-wal
 *.db-shm
 
+# ICAI May 2027 module PDFs pulled for scope reference (ICAI copyright, local only)
+_icai_may2027/
+_icai_scope/
+_bare_acts/
+
+# Decoder authoring working sets (briefs in, authored JSON out)
+_decoder_briefs/
+_decoder_out/
+
+# One-off analysis probes used while expanding the vault (local only)
+_scratch/
+/_[a-z]*.py
+/_tax_scope_matrix.json
+/_git_vault_snapshot.db
+
 # OS / Editor
 .DS_Store
 Thumbs.db

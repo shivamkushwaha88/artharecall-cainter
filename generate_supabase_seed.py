@@ -124,7 +124,8 @@ for s in sections:
 links = []
 for s in sections:
     blob = " ".join(str(x or "") for x in (
-        s["title"], s["key_provisions"], s["common_mistakes"], s["bare_act_text"], s["mnemonic"]
+        s["title"], s["key_provisions"], s["common_mistakes"], s["bare_act_text"], s["mnemonic"],
+        s["decoder_text"], s["examples_text"], s["exam_angle"]
     ))
     refs = extract_refs(blob)
     targets = set()
@@ -142,16 +143,26 @@ for s in sections:
             targets.add((tid, "READ_WITH"))
 
     for tid, rel in sorted(targets)[:6]:
-        links.append((s["id"], tid, rel))
+        links.append((s["id"], tid, rel, None))
+
+# Hand-authored cross-links (the decoder layer states which provisions must be
+# read together). They are preserved as-is, note included.
+manual = cur.execute(
+    "SELECT source_section_id, target_section_id, relation_type, note FROM section_links"
+).fetchall()
+for m in manual:
+    if m["source_section_id"] in section_ids and m["target_section_id"] in section_ids:
+        links.append((m["source_section_id"], m["target_section_id"], m["relation_type"], m["note"]))
+print(f"merged {len(manual)} hand-authored cross-link(s) from section_links")
 
 # de-duplicate
 seen = set()
 unique_links = []
-for a, b, rel in links:
+for a, b, rel, note in links:
     if (a, b, rel) in seen:
         continue
     seen.add((a, b, rel))
-    unique_links.append((a, b, rel))
+    unique_links.append((a, b, rel, note))
 
 print(f"generated {len(unique_links)} cross-links")
 
@@ -221,24 +232,37 @@ SEC_HDR = [
     "insert into sections (id, chapter_id, section_code, title, applicable_act, tax_year,",
     "                       legacy_1961_ref, key_provisions, thresholds_json, common_mistakes,",
     "                       exam_priority, source_verified, item_type, mnemonic, sort_order,",
-    "                       bare_act_text, is_amended, amendment_note, created_at, updated_at) values",
+    "                       bare_act_text, is_amended, amendment_note, decoder_text,",
+    "                       examples_text, exam_angle, created_at, updated_at) values",
 ]
 
 
 def section_rows(items):
     out = []
+    cols = [
+        "id", "chapter_id", "section_code", "title", "applicable_act", "tax_year",
+        "legacy_1961_ref", "key_provisions", "thresholds_json", "common_mistakes",
+        "exam_priority", "source_verified", "item_type", "mnemonic", "sort_order",
+        "bare_act_text", "is_amended", "amendment_note", "decoder_text",
+        "examples_text", "exam_angle", "created_at", "updated_at",
+    ]
+    template = "  (" + ", ".join(["%s"] * len(cols)) + ")"
     for s in items:
-        out.append(
-            "  (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)" % (
-                lit(s["id"]), lit(s["chapter_id"]), lit(s["section_code"]), lit(s["title"]),
-                lit(s["applicable_act"]), lit(s["tax_year"]), lit(s["legacy_1961_ref"]),
-                lit(s["key_provisions"]), jsonb(s["thresholds_json"]), lit(s["common_mistakes"]),
-                lit(s["exam_priority"]), lit(s["source_verified"]), lit(s["item_type"]),
-                lit(s["mnemonic"]), lit(s["sort_order"]), lit(s["bare_act_text"]),
-                lit(bool(s["is_amended"])), lit(s["amendment_note"]),
-                lit(s["created_at"]), lit(s["updated_at"]),
-            )
-        )
+        vals = []
+        for c in cols:
+            v = s[c]
+            if c == "thresholds_json":
+                v = jsonb(v)
+            elif c == "is_amended":
+                v = lit(bool(v))
+            elif c == "key_provisions" and not (v or "").strip():
+                # a provision whose analyst summary has not been written yet
+                # still has to carry meaningful text in the seed
+                v = ((s["bare_act_text"] or s["title"] or "").strip()[:800])
+            else:
+                v = lit(v)
+            vals.append(v)
+        out.append(template % tuple(vals))
     return out
 
 
@@ -276,8 +300,8 @@ if unique_links:
     c5.append("-- Auto-generated cross-references between provisions.")
     c5.append("insert into section_links (source_section_id, target_section_id, relation_type, note) values")
     rows = [
-        "  (%s, %s, %s, null)" % (lit(a), lit(b), lit(rel))
-        for a, b, rel in unique_links
+        "  (%s, %s, %s, %s)" % (lit(a), lit(b), lit(rel), lit(note))
+        for a, b, rel, note in unique_links
     ]
     c5 += sub_lines([], rows)
     c5.append("")

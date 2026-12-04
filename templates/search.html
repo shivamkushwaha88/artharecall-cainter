@@ -46,7 +46,7 @@
           {% if item.is_amended %}<span class="badge badge-amended">May '27 Amended</span>{% endif %}
         </div>
         <div class="row-title">{{ item.title }}</div>
-        <div class="row-snippet">{{ item.key_provisions }}</div>
+        <div class="row-snippet">{{ item.decoder_text or item.key_provisions }}</div>
       </div>
       <span class="chip">Ch {{ item.chapter_number }} →</span>
     </a>

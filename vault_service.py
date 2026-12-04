@@ -614,6 +614,7 @@ def search_vault(query: str, paper_code: str = "", limit: int = 50) -> List[Dict
             sql = """
             SELECT s.id, s.section_code, s.title, s.applicable_act, s.legacy_1961_ref,
                    s.key_provisions, s.thresholds_json, s.mnemonic, s.common_mistakes,
+                   s.decoder_text, s.exam_angle,
                    s.exam_priority, s.is_amended, ch.chapter_number, ch.title AS chapter_title,
                    sub.paper_code
             FROM sections s
@@ -633,6 +634,7 @@ def search_vault(query: str, paper_code: str = "", limit: int = 50) -> List[Dict
             sql = """
             SELECT s.id, s.section_code, s.title, s.applicable_act, s.legacy_1961_ref,
                    s.key_provisions, s.thresholds_json, s.mnemonic, s.common_mistakes,
+                   s.decoder_text, s.exam_angle,
                    s.exam_priority, s.is_amended, ch.chapter_number, ch.title AS chapter_title,
                    sub.paper_code
             FROM sections s

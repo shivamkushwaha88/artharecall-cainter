@@ -35,6 +35,9 @@ SECTION_COLUMNS = [
     ("bare_act_text", "TEXT"),
     ("is_amended", "INTEGER DEFAULT 0"),
     ("amendment_note", "TEXT"),
+    ("decoder_text", "TEXT"),
+    ("examples_text", "TEXT"),
+    ("exam_angle", "TEXT"),
 ]
 
 #: (version, name, callable) — run in order, tracked by PRAGMA user_version.
@@ -125,16 +128,16 @@ def migrate_database(conn=None):
     DROP TRIGGER IF EXISTS sections_ad;
     DROP TRIGGER IF EXISTS sections_au;
     CREATE TRIGGER sections_ai AFTER INSERT ON sections BEGIN
-        INSERT INTO vault_fts(rowid, section_code, title, applicable_act, key_provisions, legacy_1961_ref, common_mistakes)
-        VALUES (new.id, new.section_code, new.title, new.applicable_act, new.key_provisions, coalesce(new.legacy_1961_ref, ''), coalesce(new.common_mistakes, ''));
+        INSERT INTO vault_fts(rowid, section_code, title, applicable_act, key_provisions, legacy_1961_ref, common_mistakes, decoder_text, examples_text, exam_angle)
+        VALUES (new.id, new.section_code, new.title, new.applicable_act, new.key_provisions, coalesce(new.legacy_1961_ref, ''), coalesce(new.common_mistakes, ''), coalesce(new.decoder_text, ''), coalesce(new.examples_text, ''), coalesce(new.exam_angle, ''));
     END;
     CREATE TRIGGER sections_ad AFTER DELETE ON sections BEGIN
         DELETE FROM vault_fts WHERE rowid = old.id;
     END;
     CREATE TRIGGER sections_au AFTER UPDATE ON sections BEGIN
         DELETE FROM vault_fts WHERE rowid = old.id;
-        INSERT INTO vault_fts(rowid, section_code, title, applicable_act, key_provisions, legacy_1961_ref, common_mistakes)
-        VALUES (new.id, new.section_code, new.title, new.applicable_act, new.key_provisions, coalesce(new.legacy_1961_ref, ''), coalesce(new.common_mistakes, ''));
+        INSERT INTO vault_fts(rowid, section_code, title, applicable_act, key_provisions, legacy_1961_ref, common_mistakes, decoder_text, examples_text, exam_angle)
+        VALUES (new.id, new.section_code, new.title, new.applicable_act, new.key_provisions, coalesce(new.legacy_1961_ref, ''), coalesce(new.common_mistakes, ''), coalesce(new.decoder_text, ''), coalesce(new.examples_text, ''), coalesce(new.exam_angle, ''));
     END;
     """)
     applied.append("vault_fts triggers")
@@ -147,9 +150,10 @@ def migrate_database(conn=None):
     cursor.execute("DELETE FROM vault_fts WHERE rowid NOT IN (SELECT id FROM sections)")
     orphans_removed = cursor.rowcount
     cursor.execute("""
-    INSERT INTO vault_fts(rowid, section_code, title, applicable_act, key_provisions, legacy_1961_ref, common_mistakes)
+    INSERT INTO vault_fts(rowid, section_code, title, applicable_act, key_provisions, legacy_1961_ref, common_mistakes, decoder_text, examples_text, exam_angle)
     SELECT s.id, s.section_code, s.title, s.applicable_act, s.key_provisions,
-           coalesce(s.legacy_1961_ref, ''), coalesce(s.common_mistakes, '')
+           coalesce(s.legacy_1961_ref, ''), coalesce(s.common_mistakes, ''),
+           coalesce(s.decoder_text, ''), coalesce(s.examples_text, ''), coalesce(s.exam_angle, '')
     FROM sections s
     WHERE s.id NOT IN (SELECT rowid FROM vault_fts)
     """)
@@ -220,6 +224,9 @@ def init_database():
         bare_act_text TEXT,
         is_amended INTEGER DEFAULT 0,
         amendment_note TEXT,
+        decoder_text TEXT,                         -- plain-English reading of the provision
+        examples_text TEXT,                        -- worked examples, one per line
+        exam_angle TEXT,                           -- how ICAI usually questions it
         FOREIGN KEY(chapter_id) REFERENCES chapters(id) ON DELETE CASCADE,
         UNIQUE(applicable_act, section_code)
     );
@@ -293,6 +300,9 @@ def init_database():
         key_provisions,
         legacy_1961_ref,
         common_mistakes,
+        decoder_text,
+        examples_text,
+        exam_angle,
         content=sections,
         content_rowid=id
     );

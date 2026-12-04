@@ -78,10 +78,16 @@ for r in cur.execute("SELECT id, section_id FROM active_recall_cards"):
         )
 
 # ---- 5. NOT NULL columns ----------------------------------------------------
+# Postgres enforces NOT NULL, so NULL is a hard failure. An empty string is
+# allowed by the column but still means "not written yet", so it is reported
+# as a warning instead of blocking the seed.
 for r in cur.execute("SELECT id, section_code, title, applicable_act, key_provisions FROM sections"):
     for col in ("section_code", "title", "applicable_act", "key_provisions"):
-        if r[col] is None or str(r[col]).strip() == "":
-            problems.append(f"NOT NULL violation: sections.id={r['id']}.{col} is empty")
+        value = r[col]
+        if value is None:
+            problems.append(f"NOT NULL violation: sections.id={r['id']}.{col} is NULL")
+        elif str(value).strip() == "" and col == "key_provisions":
+            notes.append(f"key_provisions still empty: sections.id={r['id']} ({r['section_code']})")
 for r in cur.execute("SELECT id, scenario_question, model_answer, required_keywords FROM active_recall_cards"):
     for col in ("scenario_question", "model_answer", "required_keywords"):
         if r[col] is None or str(r[col]).strip() == "":

@@ -203,6 +203,23 @@ begin
                    and column_name='amendment_note') then
     alter table sections add column amendment_note text;
   end if;
+  -- Decoder layer: the plain-English reading of each provision, the worked
+  -- examples that apply it, and the angle ICAI usually questions it from.
+  if not exists (select 1 from information_schema.columns
+                 where table_schema='public' and table_name='sections'
+                   and column_name='decoder_text') then
+    alter table sections add column decoder_text text;
+  end if;
+  if not exists (select 1 from information_schema.columns
+                 where table_schema='public' and table_name='sections'
+                   and column_name='examples_text') then
+    alter table sections add column examples_text text;
+  end if;
+  if not exists (select 1 from information_schema.columns
+                 where table_schema='public' and table_name='sections'
+                   and column_name='exam_angle') then
+    alter table sections add column exam_angle text;
+  end if;
 end $$;
 
 -- =============================================================================
@@ -213,18 +230,23 @@ end $$;
 -- =============================================================================
 do $$
 begin
-  if not exists (select 1 from information_schema.columns
-                 where table_schema='public' and table_name='sections'
-                   and column_name='search_vector') then
-    alter table sections add column search_vector tsvector
-      generated always as (
-        to_tsvector('english'::regconfig,
-          coalesce(section_code,'') || ' ' || coalesce(title,'') || ' ' ||
-          coalesce(applicable_act,'') || ' ' || coalesce(key_provisions,'') || ' ' ||
-          coalesce(bare_act_text,'') || ' ' || coalesce(common_mistakes,'') || ' ' ||
-          coalesce(mnemonic,'') || ' ' || coalesce(legacy_1961_ref,''))
-      ) stored;
+  -- The decoder text is part of what a student searches for, so the generated
+  -- column is rebuilt (a generated column's expression cannot be ALTERed).
+  if exists (select 1 from information_schema.columns
+             where table_schema='public' and table_name='sections'
+               and column_name='search_vector') then
+    alter table sections drop column search_vector;
   end if;
+  alter table sections add column search_vector tsvector
+    generated always as (
+      to_tsvector('english'::regconfig,
+        coalesce(section_code,'') || ' ' || coalesce(title,'') || ' ' ||
+        coalesce(applicable_act,'') || ' ' || coalesce(key_provisions,'') || ' ' ||
+        coalesce(bare_act_text,'') || ' ' || coalesce(common_mistakes,'') || ' ' ||
+        coalesce(mnemonic,'') || ' ' || coalesce(legacy_1961_ref,'') || ' ' ||
+        coalesce(decoder_text,'') || ' ' || coalesce(examples_text,'') || ' ' ||
+        coalesce(exam_angle,''))
+    ) stored;
 end $$;
 
 -- =============================================================================
@@ -392,6 +414,9 @@ returns table (
   bare_act_text text,
   common_mistakes text,
   mnemonic text,
+  decoder_text text,
+  examples_text text,
+  exam_angle text,
   exam_priority text,
   relevance real
 )
@@ -423,7 +448,8 @@ begin
   return query
     select
       s.id, s.section_code, s.title, s.applicable_act, s.key_provisions,
-      s.bare_act_text, s.common_mistakes, s.mnemonic, s.exam_priority,
+      s.bare_act_text, s.common_mistakes, s.mnemonic,
+      s.decoder_text, s.examples_text, s.exam_angle, s.exam_priority,
       ts_rank(s.search_vector, v_tsquery)::real
     from sections s
     where s.search_vector @@ v_tsquery
@@ -542,6 +568,9 @@ select
   s.common_mistakes,
   s.mnemonic,
   s.bare_act_text,
+  s.decoder_text,
+  s.examples_text,
+  s.exam_angle,
   s.exam_priority,
   s.source_verified,
   s.is_amended,
