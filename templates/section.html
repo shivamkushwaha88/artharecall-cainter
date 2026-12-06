@@ -59,6 +59,7 @@
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall Mode</span></button>
     <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
     {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ sec.chapter_number }}">{{ icon('scale', 14) }} Play LexForge Ch {{ sec.chapter_number }}</a>{% endif %}
+    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
   </div>
 
   <div id="sec-audio-scope" class="audio-scope-bar no-print" role="group" aria-label="Choose what Neerja or Prabhat reads">
@@ -311,8 +312,18 @@
     </div>
   </form>
   <div id="section-recall-output"></div>
+  <div class="checker-action-bar no-print">
+    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    {% if sec.is_amended %}
+    <a class="btn btn-sm" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">{{ icon('sparkles', 14) }} May 2027 Amendments Diff Guide</a>
+    {% else %}
+    <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">{{ icon('book-open', 14) }} 416-Section ICAI Vault</a>
+    {% endif %}
+  </div>
 </section>
 {% endif %}
+
+{% include "_synergy_banner.html" %}
 
 <div class="pagination-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;">
   {% if sec.prev_section %}

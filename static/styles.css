@@ -3532,6 +3532,200 @@ body.theme-light .adm-status-tag.st-new { color: #be123c; }
   background: rgba(56, 189, 248, 0.14);
 }
 
+/* ==========================================================================
+   HeyArtha Ecosystem Bar (Top & Footer) + ArthaChecker Synergy & CTAs
+   ========================================================================== */
+.ecosystem-bar {
+  background: rgba(6, 10, 22, 0.96);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+  font-size: 0.76rem;
+  position: relative;
+  z-index: 61;
+}
+
+body.theme-light .ecosystem-bar {
+  background: #f1f5f9;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+.ecosystem-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ecosystem-bar-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.ecosystem-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--p-cyan);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ecosystem-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.ecosystem-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+body.theme-light .ecosystem-pill {
+  background: #ffffff;
+  color: #334155;
+}
+
+.ecosystem-pill:hover {
+  border-color: var(--p-cyan);
+  color: var(--text);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.ecosystem-pill-accent {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--p-amber);
+  font-weight: 700;
+}
+
+body.theme-light .ecosystem-pill-accent {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+.ecosystem-pill-accent:hover {
+  border-color: var(--p-amber);
+  background: rgba(245, 158, 11, 0.22);
+  color: var(--text);
+}
+
+.footer-ecosystem-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+body.theme-light .footer-ecosystem-strip {
+  background: rgba(37, 99, 235, 0.05);
+  border-color: rgba(37, 99, 235, 0.18);
+}
+
+.checker-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.btn-checker {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.16));
+  border-color: rgba(245, 158, 11, 0.48);
+  color: #fde68a;
+  font-weight: 700;
+}
+
+body.theme-light .btn-checker {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(37, 99, 235, 0.1));
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #92400e;
+}
+
+.btn-checker:hover {
+  border-color: var(--p-amber);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+}
+
+.synergy-banner {
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(245, 158, 11, 0.16), transparent 48%),
+    radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.14), transparent 50%),
+    var(--surface);
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  box-shadow: var(--shadow);
+}
+
+body.theme-light .synergy-banner {
+  border-color: rgba(217, 119, 6, 0.32);
+}
+
+.synergy-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.synergy-banner-title {
+  margin: 6px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 2.2vw, 1.38rem);
+  line-height: 1.25;
+}
+
+.synergy-banner-copy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 72ch;
+}
+
+.synergy-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+@media print {
+  .ecosystem-bar,
+  .footer-ecosystem-strip,
+  .checker-action-bar,
+  .synergy-banner {
+    display: none !important;
+  }
+}
+
 
 
 

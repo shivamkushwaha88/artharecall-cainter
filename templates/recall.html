@@ -43,6 +43,8 @@
     <p style="color:var(--text-dim);">Loading curated CA Inter May 2027 recall cards...</p>
   </div>
 </section>
+
+{% include "_synergy_banner.html" %}
 {% endblock %}
 
 {% block scripts %}
@@ -212,6 +214,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       <p class="arena-q">${escapeH(item.scenario_question || ('State the statutory provisions, thresholds, and exam traps of ' + item.section_code + '.'))}</p>
     `;
 
+    const checkerBarHTML = `
+      <div class="checker-action-bar no-print">
+        <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+        ${item.is_amended
+          ? '<a class="btn btn-sm" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">May 2027 Amendments Diff Guide</a>'
+          : '<a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">416-Section ICAI Vault</a>'}
+      </div>
+    `;
+
     const tutorBlockHTML = item.section_id ? `
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
         <div style="font-size:0.78rem;font-weight:800;color:var(--p-cyan);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">
@@ -285,7 +296,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <button id="flip-prev-btn" class="btn btn-sm" type="button">← Prev</button>
           <button id="flip-next-btn" class="btn btn-sm" type="button">Next →</button>
         </div>
-      ` + tutorBlockHTML;
+      ` + checkerBarHTML + tutorBlockHTML;
       document.getElementById('flip-reveal-btn').onclick = () => {
         document.getElementById('flip-answer-box').style.display = 'block';
         ArthaApp.track('tool_action', { action: 'flip_reveal', section_id: item.section_id || 0, paper_code: item.paper_code || '' });
@@ -339,7 +350,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <strong>Memory Hook:</strong> ${escapeH(item.mnemonic || 'Focus on section number + threshold + exception.')}
         </div>
         <div id="arena-verdict-out"></div>
-      ` + tutorBlockHTML;
+      ` + checkerBarHTML + tutorBlockHTML;
       document.getElementById('arena-mic-btn').onclick = function () {
         ArthaApp.startSpeechToInput('arena-answer-input', this);
       };

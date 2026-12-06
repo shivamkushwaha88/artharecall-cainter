@@ -24,6 +24,7 @@
     <a class="btn" href="/search?paper={{ paper.code }}">{{ icon('search', 16) }} Search inside {{ paper.short }}</a>
     <button class="btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'paper', kind:'feedback', paperCode:'{{ paper.code }}', label:'{{ paper.short }}: {{ paper.name | replace("'", "") }}'})">{{ icon('message-square', 15) }} Feedback</button>
     <button class="btn fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'paper', kind:'report', paperCode:'{{ paper.code }}', label:'{{ paper.short }} Syllabus / Missing Section'})">{{ icon('flag', 15) }} Report Issue</button>
+    <a class="btn btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 15) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
   </div>
 </section>
 
@@ -68,8 +69,15 @@
         </a>
         {% endfor %}
       </div>
+
+      <div class="checker-action-bar no-print">
+        <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+        <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">{{ icon('book-open', 14) }} 416-Section ICAI Vault</a>
+      </div>
     </article>
     {% endfor %}
   </div>
 </section>
+
+{% include "_synergy_banner.html" %}
 {% endblock %}

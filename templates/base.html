@@ -53,6 +53,17 @@
 </head>
 <body{% if is_admin_page %} class="admin-standalone"{% endif %}>
   {% if not is_admin_page %}
+  <div class="ecosystem-bar no-print" role="region" aria-label="HeyArtha Ecosystem Navigation">
+    <div class="container ecosystem-bar-inner">
+      <span class="ecosystem-label">{{ icon('compass', 13) }} HeyArtha Ecosystem</span>
+      <nav class="ecosystem-links" aria-label="HeyArtha Ecosystem Links">
+        <a class="ecosystem-pill" href="https://www.heyartha.com/products" target="_blank" rel="noopener">HeyArtha Main &amp; Products {{ icon('external-link', 11) }}</a>
+        <a class="ecosystem-pill ecosystem-pill-accent" href="https://checker.heyartha.com" target="_blank" rel="noopener">ArthaChecker (Handwritten Mock Grader) {{ icon('external-link', 11) }}</a>
+        <a class="ecosystem-pill" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">May 2027 Amendments Diff Guide {{ icon('external-link', 11) }}</a>
+        <a class="ecosystem-pill" href="https://checker.heyartha.com/icai-step-marking-guide" target="_blank" rel="noopener">ICAI Step-Marking Guide {{ icon('external-link', 11) }}</a>
+      </nav>
+    </div>
+  </div>
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/">
@@ -115,6 +126,16 @@
         <a class="chip" href="/security">{{ icon('shield-check', 14) }} 3-Layer Security Verified</a>
       </div>
 
+      <div class="footer-ecosystem-strip no-print" aria-label="HeyArtha Ecosystem Bar">
+        <span class="ecosystem-label">{{ icon('compass', 14) }} HeyArtha Ecosystem</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <a class="ecosystem-pill" href="https://www.heyartha.com/products" target="_blank" rel="noopener">HeyArtha Main &amp; Products {{ icon('external-link', 11) }}</a>
+          <a class="ecosystem-pill ecosystem-pill-accent" href="https://checker.heyartha.com" target="_blank" rel="noopener">ArthaChecker (Handwritten Mock Grader) {{ icon('external-link', 11) }}</a>
+          <a class="ecosystem-pill" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">May 2027 Amendments Diff Guide {{ icon('external-link', 11) }}</a>
+          <a class="ecosystem-pill" href="https://checker.heyartha.com/icai-step-marking-guide" target="_blank" rel="noopener">ICAI Step-Marking Guide {{ icon('external-link', 11) }}</a>
+        </div>
+      </div>
+
       <div class="footer-grid">
         <details class="footer-col-group">
           <summary class="footer-summary">
@@ -166,6 +187,19 @@
             <a href="/privacy">Zero-Retention Privacy</a>
             <a href="/terms">Terms &amp; Contact</a>
             <a href="/llms.txt">AI Index (llms.txt)</a>
+          </div>
+        </details>
+
+        <details class="footer-col-group">
+          <summary class="footer-summary">
+            <span>HeyArtha Ecosystem</span>
+            <span class="footer-caret" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
+          </summary>
+          <div class="footer-links">
+            <a href="https://www.heyartha.com/products" target="_blank" rel="noopener">HeyArtha Main &amp; Products</a>
+            <a href="https://checker.heyartha.com" target="_blank" rel="noopener">ArthaChecker (Handwritten Mock Grader)</a>
+            <a href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">May 2027 Amendments Diff Guide</a>
+            <a href="https://checker.heyartha.com/icai-step-marking-guide" target="_blank" rel="noopener">ICAI Step-Marking Guide</a>
           </div>
         </details>
       </div>

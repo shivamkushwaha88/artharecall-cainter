@@ -38,6 +38,7 @@
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall</span></button>
     <a class="btn btn-sm" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">{{ icon('zap', 15) }} Quiz Ch {{ ch.chapter_number }}</a>
     {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ ch.chapter_number }}">{{ icon('scale', 15) }} Play LexForge Ch {{ ch.chapter_number }}</a>{% endif %}
+    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
   </div>
 </section>
 
@@ -127,6 +128,15 @@
       <button class="btn btn-primary btn-sm" type="button" data-ch-revise-next="{{ sec.id }}">{{ icon('check', 14) }} Mark Revised &amp; Next →</button>
       <button class="btn btn-sm" type="button" data-ch-next {% if loop.last %}disabled{% endif %}>Next Section →</button>
     </div>
+
+    <div class="checker-action-bar no-print">
+      <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+      {% if sec.is_amended %}
+      <a class="btn btn-sm" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">{{ icon('sparkles', 14) }} May 2027 Amendments Diff Guide</a>
+      {% else %}
+      <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">{{ icon('book-open', 14) }} 416-Section ICAI Vault</a>
+      {% endif %}
+    </div>
   </article>
   {% endfor %}
   </div>
@@ -140,4 +150,6 @@
   <a class="btn btn-paper" href="{{ detail.next_chapter.url }}">Ch {{ detail.next_chapter.chapter_number }}: {{ detail.next_chapter.title | truncate(30) }} →</a>
   {% endif %}
 </div>
+
+{% include "_synergy_banner.html" %}
 {% endblock %}

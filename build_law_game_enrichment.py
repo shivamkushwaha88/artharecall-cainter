@@ -403,7 +403,7 @@ CURATED_OVERRIDES: Dict[Tuple[int, str], Dict[str, Any]] = {
             {"label": "Natural Person Gate", "text": "Only natural person (Indian citizen, resident >= 120 days) can form OPC"},
             {"label": "NRI Eligibility", "text": "Resident OR Non-Resident Indian citizens allowed to incorporate OPC"},
             {"label": "Single-OPC Limit", "text": "1 natural person cannot incorporate or be nominee in > 1 OPC"},
-            {"label": "Mandatory Nominee", "text": "Named in MOA (Form INC-3) with prior written consent filed with RoC"},
+            {"label": "Mandatory Nominee", "text": "Named in MOA with prior written consent filed with RoC"},
         ],
         "trap": {
             "lie": "A Non-Resident Indian (NRI) is barred from incorporating a One Person Company in India under Rule 3.",
@@ -494,28 +494,40 @@ CURATED_OVERRIDES: Dict[Tuple[int, str], Dict[str, Any]] = {
             "why_fake": "Companies (Share Capital & Debentures) Amendment omitted the 3-year profit track record condition and raised the DVR cap to 74% of total voting power.",
         },
     },
-    (4, "Sec 53 & 54"): {
+    (4, "Sec 53"): {
         "clauses": [
-            {"label": "Sec 53 Discount Ban", "text": "Prohibition on issuing shares at discount — any such issue is VOID"},
-            {"label": "Creditor Debt Swap Exception", "text": "Permitted at discount ONLY on debt restructuring/RBI insolvency resolution"},
-            {"label": "Sec 54 Sweat Equity", "text": "Issued at discount/non-cash to directors or employees for know-how/IPRs"},
-            {"label": "Sweat Equity Lock-in & Cap", "text": "Mandatory 3-year lock-in; yearly limit 15% of equity OR Rs. 5 Cr (higher)"},
+            {"label": "Discount Issue Void", "text": "Prohibition on issuing shares at discount — any such share is VOID"},
+            {"label": "Sweat Equity Exception", "text": "Allowed at discount ONLY under Sec 54 Sweat Equity Shares"},
+            {"label": "Creditor Debt Swap", "text": "Allowed at discount on debt-to-equity under RBI resolution/restructuring"},
+            {"label": "Penalty & 12% Refund", "text": "Penalty <= lower(Raised, Rs 5L) + refund monies with 12% p.a. interest"},
+        ],
+        "trap": {
+            "lie": "A company can issue equity shares at a 10% discount to public subscribers if authorised by a Special Resolution.",
+            "why_fake": "Sec 53 strictly prohibits issuing shares at a discount (even with Special Resolution) except u/s 54 Sweat Equity or Sec 53(2A) RBI creditor debt conversion.",
+        },
+    },
+    (4, "Sec 54"): {
+        "clauses": [
+            {"label": "Know-how / IPR Purpose", "text": "Issued to directors/employees at discount/non-cash for know-how or IPRs"},
+            {"label": "No 1-Year Age Bar", "text": "Sec 54(1)(c) 1-year business age limit OMITTED by 2017 Amendment"},
+            {"label": "Annual & Total Caps", "text": "Yearly <= higher(15% equity, Rs 5 Cr); Cumulative <= 25% (50% Startups 10y)"},
+            {"label": "3-Year Lock-in", "text": "Mandatory 3-year non-transferable lock-in from allotment date (Rule 8(5))"},
         ],
         "trap": {
             "lie": "Sweat equity shares issued under Sec 54 carry no lock-in period and can be traded freely from the date of allotment.",
             "why_fake": "Rule 8(5) under Sec 54 imposes a mandatory 3-YEAR non-transferable LOCK-IN period on sweat equity shares from allotment date.",
         },
     },
-    (4, "Sec 62(1)(a)"): {
+    (4, "Sec 62"): {
         "clauses": [
-            {"label": "Rights Offer Window", "text": "Open for minimum 7 days and maximum 30 days (ICAI Rule 12A 7-day floor)"},
+            {"label": "Rights Offer Window", "text": "Open for minimum 7 days and maximum 30 days (Rule 12A 7-day floor)"},
             {"label": "Dispatch Lead Time", "text": "Offer notice sent at least 3 days before opening of the issue"},
-            {"label": "Private Co Shorter Window", "text": "Allowed < 7 days / 3 days dispatch if 90% members consent"},
+            {"label": "Private Co Shorter Window", "text": "Allowed < 7 days / 3 days dispatch if 90% of members (headcount) consent"},
             {"label": "Renunciation Right", "text": "Shareholder holds statutory right to renounce offered shares unless AOA bars"},
         ],
         "trap": {
             "lie": "A Rights Issue offer under Sec 62(1)(a) must stay open for a minimum of 15 days in every public company.",
-            "why_fake": "Under updated Companies (Prospectus & Allotment / Share Capital) Rules, minimum Rights Issue offer period was reduced from 15 days to 7 DAYS (max 30 days).",
+            "why_fake": "Under Rule 12A (Share Capital & Debentures Rules), minimum Rights Issue offer period was reduced from 15 days to 7 DAYS (max 30 days).",
         },
     },
     (4, "Sec 63"): {

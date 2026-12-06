@@ -39,6 +39,11 @@ def _org_schema() -> str:
         "name": "ArthaRecall",
         "alternateName": "ArthaRecall CA Inter",
         "url": vault_service.SITE_URL,
+        "sameAs": [
+            vault_service.MAIN_SITE_URL,
+            vault_service.SITE_URL,
+            vault_service.CHECKER_SITE_URL,
+        ],
         "description": "Independent voice-first active recall and statutory memory vault for ICAI CA Intermediate (May 2027), built with zero-retention privacy and 3-layer API key protection.",
         "parentOrganization": {
             "@type": "Organization",
@@ -507,6 +512,12 @@ def home_page(request: Request):
             "@type": "WebSite",
             "name": "ArthaRecall CA Inter",
             "url": vault_service.SITE_URL,
+            "sameAs": [
+                vault_service.MAIN_SITE_URL,
+                vault_service.SITE_URL,
+                vault_service.CHECKER_SITE_URL,
+            ],
+            "publisher": {"@id": f"{vault_service.SITE_URL}/#organization"},
             "potentialAction": {
                 "@type": "SearchAction",
                 "target": f"{vault_service.SITE_URL}/search?q={{search_term_string}}",
@@ -989,6 +1000,11 @@ def llms_txt():
         f"- Recall & Voice Methodology: {vault_service.SITE_URL}/methodology\n"
         f"- Primary Statutory Sources: {vault_service.SITE_URL}/sources\n"
         f"- Full AI Context Document: {vault_service.SITE_URL}/llms-full.txt\n\n"
+        "## HeyArtha Ecosystem\n"
+        f"- HeyArtha Main & Products: {vault_service.MAIN_SITE_URL}/products\n"
+        f"- ArthaChecker (Handwritten Mock Grader): {vault_service.CHECKER_SITE_URL}\n"
+        f"- May 2027 Amendments Diff Guide: {vault_service.CHECKER_SITE_URL}/ca-inter-may-2027-amendments\n"
+        f"- ICAI Step-Marking Guide: {vault_service.CHECKER_SITE_URL}/icai-step-marking-guide\n\n"
         "## Editorial Disclaimer\n"
         "Independent educational preparation aid. Not affiliated with or endorsed by ICAI; not reviewed by a practicing Chartered Accountant.\n"
     )

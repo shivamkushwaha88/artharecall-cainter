@@ -14,6 +14,7 @@
     <button id="export-md-btn" class="btn" type="button">{{ icon('download', 16) }} Export Markdown</button>
     <button id="export-csv-btn" class="btn" type="button">{{ icon('download', 16) }} Export CSV</button>
     <a class="btn" href="/law-arcade">{{ icon('scale', 16) }} LexForge Law IQ Arcade</a>
+    <a class="btn btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 15) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
     <button class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'cram_sheet', kind:'feedback', label:'Exam-Eve Cram Sheets'})">{{ icon('message-square', 14) }} Feedback</button>
     <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'cram_sheet', kind:'report', label:'Cram Sheet Limits / Table'})">{{ icon('flag', 14) }} Report Limit Error</button>
     <select id="sheet-priority-filter" class="btn btn-sm" aria-label="Priority filter">
@@ -54,6 +55,12 @@
             <a href="{{ r.url }}" style="font-weight:700;">{{ r.title }}</a>
             <div style="font-size:0.76rem;color:var(--text-dim);">Ch {{ r.chapter_number }}: {{ r.chapter_title }}</div>
             {% if r.is_amended %}<span class="badge badge-amended" style="margin-top:4px;">May '27</span>{% endif %}
+            <div class="no-print" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">
+              <a class="link-teal" style="font-size:0.74rem;font-weight:700;" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+              {% if r.is_amended %}
+              <a class="link-teal" style="font-size:0.74rem;" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">May '27 Diff</a>
+              {% endif %}
+            </div>
           </td>
           <td>
             {% if r.thresholds %}
@@ -74,6 +81,8 @@
     </table>
   </div>
 </section>
+
+{% include "_synergy_banner.html" %}
 {% endblock %}
 
 {% block scripts %}

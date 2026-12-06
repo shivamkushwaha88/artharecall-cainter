@@ -17,6 +17,7 @@ from init_db import get_db
 
 SITE_URL = "https://cainter.heyartha.com"
 MAIN_SITE_URL = "https://www.heyartha.com"
+CHECKER_SITE_URL = "https://checker.heyartha.com"
 TARGET_ATTEMPT = "May 2027"
 EXAM_START_DATE = date(2027, 5, 1)
 

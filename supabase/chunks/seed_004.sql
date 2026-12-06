@@ -1,367 +1,16 @@
 -- =============================================================================
--- ArthaRecall seed — 004  |  Sections 340-515
+-- ArthaRecall seed — 004  |  Sections 362-548
 -- Paste into the Supabase SQL Editor and Run.
 -- =============================================================================
 
 begin;
 
--- Sections 340..515
+-- Sections 362..548
 insert into sections (id, chapter_id, section_code, title, applicable_act, tax_year,
                        legacy_1961_ref, key_provisions, thresholds_json, common_mistakes,
                        exam_priority, source_verified, item_type, mnemonic, sort_order,
                        bare_act_text, is_amended, amendment_note, decoder_text,
                        examples_text, exam_angle, created_at, updated_at) values
-  (340, 17, 'Sec 86', 'Punishment for Contravention (Charges)', 'Companies Act, 2013', '2026-27', null, 'Contravention of Chapter VI: **Company = Rs. 5,00,000** fine; **Every Officer in Default = Rs. 50,000** fine (Sec 86(1) fixed penalty post-2020 Amendment!). Willfully furnishing false/incorrect information or suppressing material info for ROC charge register attracts **Section 447** fraud liability!', null, 'Writing pre-2020 imprisonment or percentage ranges instead of fixed **₹5 Lakh (Company) / ₹50,000 (Officer)**!', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 86 = Charge Default Fixed Fine: Co ₹5L, Officer ₹50K (+ Sec 447 for Lies)!', 10, 'Section 86. Punishment for contravention.—If any company contravenes any provision of this Chapter, the
-company shall be punishable with fine which shall not be less than one lakh rupees but which may extend
-to ten lakh rupees and every officer of the company who is in default shall be punishable with
-imprisonment for a term which may extend to six months or with fine which shall not be less than twentyfive thousand rupees but which may extend to one lakh rupees, or with both.', false, null, 'What it does: this is the penalty section for the whole Chapter on charges, so a contravention of any provision of the Chapter carries the same consequence.
-Who it binds: the company that contravenes, and separately every officer of the company who is in default.
-What happens to the company: the company is punishable with a fine which shall not be less than one lakh rupees but which may extend to ten lakh rupees.
-What happens to the officer: an officer in default is punishable with imprisonment for a term which may extend to six months, or with a fine which shall not be less than twenty-five thousand rupees but which may extend to one lakh rupees, or with both.
-How the two run: the company is fined and the officer is punished; the officer''s liability sits on top of the company''s, and the words or with both mean imprisonment and fine can be imposed together on the officer.
-No exception: the section draws no distinction between a technical default and a substantive contravention of the Chapter.', 'Example 1 - A company fails to file the intimation of satisfaction in Form CHG-4 within the period allowed. The company is punishable with a fine of not less than one lakh rupees and up to ten lakh rupees, and the officer in default faces imprisonment for a term which may extend to six months, or a fine of not less than twenty-five thousand rupees and up to one lakh rupees, or both.
-Example 2 - A question asks for the exposure of the company and of an officer in default. For the company the floor is one lakh rupees and the ceiling ten lakh rupees; for the officer the fine runs from twenty-five thousand rupees to one lakh rupees and the imprisonment ceiling is six months, and the officer can be punished on both counts.', 'ICAI asks you to state the two-tier penalty and to note that both the company and every officer in default are punished. The trap is quoting a single amount instead of the ranges in the section, or writing the officer''s sentence without noting that imprisonment and fine may be combined and that the officer''s liability is additional to the company''s.', '2026-11-25 06:55:56', '2026-12-04 16:42:13'),
-  (341, 17, 'Sec 87', 'Rectification by Central Government in Register of Charges', 'Companies Act, 2013', '2026-27', null, 'Central Government (power delegated to **Regional Director** via Form **CHG-8**) may extend time for filing satisfaction/omission u/s 82 or order rectification of omission/misstatement in register of charges if omission was **accidental, due to inadvertence, or just & equitable**, and does not prejudice creditors/shareholders.', null, 'CRITICAL TRAP: Since 2019 Amendment, **Sec 87 NO LONGER allows CG/RD condonation for delayed registration of NEW charges beyond 120 days u/s 77** — Sec 87 covers ONLY satisfaction delays (u/s 82) and omission/misstatement rectification!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 87 = RD Rectifies Misstatements / Satisfaction in CHG-8 (NO 120+ Day Excuse for Sec 77 Creation)!', 11, 'Section 87. Rectification by Central Government in register of charges.—(1) The Central Government on
-being satisfied that—
-(i) (a) the omission to file with the Registrar the particulars of any charge created by a company
-or any charge subject to which any property has been acquired by a company or any modification of
-such charge; or
-(b) the omission to register any charge within the time required under this Chapter or the
-omission to give intimation to the Registrar of the payment or the satisfaction of a charge, within the
-time required under this Chapter; or
-(c) the omission or mis-statement of any particular with respect to any such charge or
-modification or with respect to any memorandum of satisfaction or other entry made in pursuance of
-section 82 or section 83,
-was accidental or due to inadvertence or some other sufficient cause or it is not of a nature to prejudice
-the position of creditors or shareholders of the company; or
-(ii) on any other grounds, it is just and equitable to grant relief,
-it may on the application of the company or any person interested and on such terms and conditions as it
-may seem to the Central Government just and expedient, direct that the time for the filing of the
-particulars or for the registration of the charge or for the giving of intimation of payment or satisfaction
-shall be extended or, as the case may require, that the omission or mis-statement shall be rectified.
-(2) Where the Central Government extends the time for the registration of a charge, the order shall
-not prejudice any rights acquired in respect of the property concerned before the charge is actually
-registered.', false, null, 'What it does: the Central Government can direct that the time for filing the particulars of a charge, for registering the charge, or for giving intimation of payment or satisfaction be extended, or that an omission or mis-statement be rectified.
-Who it binds: the company or any person interested applies, and the Central Government makes the order on such terms and conditions as it considers just and expedient; the power is delegated to the Regional Director acting through Form CHG-8.
-When it bites: three defaults are covered, namely the omission to file the particulars of a charge created by the company or of a charge over property acquired by it, or a modification of such charge; the omission to register any charge within the time required under the Chapter or the omission to give intimation of payment or satisfaction within the time required; and the omission or mis-statement of any particular in respect of the charge, its modification, or a memorandum of satisfaction or other entry made under section 82 or section 83.
-The conditions: relief where the omission was accidental or due to inadvertence or some other sufficient cause, or is not of a nature to prejudice the position of creditors or shareholders, or on any other grounds where it is just and equitable to grant relief.
-The saving: where time for the registration of a charge is extended, the order shall not prejudice any rights acquired in respect of the property concerned before the charge is actually registered.', 'Example 1 - The particulars of a charge and the memorandum of satisfaction in the register of charges contain an error in the description of the property. On the company''s application the Central Government, being satisfied that the error was accidental or due to inadvertence and does not prejudice the position of creditors or shareholders, directs that the mis-statement be rectified.
-Example 2 - The Central Government extends the time for giving the intimation of payment or satisfaction of a charge. The order is made on such terms and conditions as it thinks just and expedient, and because time for the registration of a charge has been extended, the order must not prejudice any rights acquired in respect of the property concerned before the charge was actually registered.', 'ICAI frames this as a discretion with conditions: you must state the grounds (accidental or inadvertence or other sufficient cause, no prejudice to the position of creditors or shareholders, or just and equitable), that the application comes from the company or a person interested, and the saving that an extension order cannot prejudice rights already acquired in the property. The trap is writing the section as a general amnesty for every late filing.', '2026-11-25 06:55:56', '2026-12-04 16:42:13'),
-  (342, 26, 'Sec 91', 'Power to Close Register of Members or Debenture-Holders or Other Security Holders', 'Companies Act, 2013', '2026-27', null, 'Company may close Register of Members / Debenture-holders / Security-holders after giving **at least 7 DAYS'' PREVIOUS NOTICE** (or shorter period as SEBI specifies for listed cos) for an aggregate period NOT exceeding **45 DAYS in each year**, and NOT exceeding **30 DAYS at any one time**! Penalty: Rs. 5,000/day (capped at Rs. 1,00,000).', null, 'Allowing 45 continuous days at one stretch — maximum at ANY ONE TIME is **30 days**, aggregate in a year is **45 days**!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 91 = 7 Days Notice, Max 30 Days at Once, Max 45 Days/Year!', 3, 'Section 91. Power to close register of members or debenture-holders or other security holders.—(1) A
-company may close the register of members or the register of debenture-holders or the register of other
-security holders for any period or periods not exceeding in the aggregate forty-five days in each year, but
-not exceeding thirty days at any one time, subject to giving of previous notice of at least seven days or
-such lesser period as may be specified by Securities and Exchange Board for listed companies or the
-companies which intend to get their securities listed, in such manner as may be prescribed.
-(2) If the register of members or of debenture-holders or of other security holders is closed without
-giving the notice as provided in sub-section (1), or after giving shorter notice than that so provided, or for
-a continuous or an aggregate period in excess of the limits specified in that sub-section, the company and
-every officer of the company who is in default shall be liable to a penalty of five thousand rupees for
-every day subject to a maximum of one lakh rupees during which the register is kept closed.', false, null, 'What it does: a company may close the register of members, or the register of debenture-holders, or the register of other security holders, for a period or periods during the year.
-Who it binds: the company, which must keep the closure inside the statutory limits and give the prescribed notice.
-The limits: the closure must not exceed forty-five days in aggregate in each year, and must not exceed thirty days at any one time.
-The notice: previous notice of at least seven days, or such lesser period as the Securities and Exchange Board may specify for listed companies and for companies intending to get their securities listed, given in the prescribed manner.
-What happens on breach: if the register is closed without the notice, or after a shorter notice, or for a continuous or aggregate period in excess of the limits, the company and every officer of the company who is in default are liable to a penalty of five thousand rupees for every day, subject to a maximum of one lakh rupees, during which the register is kept closed.
-No exception: closure is permitted in itself; the limits and the notice are the whole of the discipline.', 'Example 1 - A company closes the register of members from 1 April to 30 April, that is thirty days at one time, after giving fourteen days'' previous notice. Thirty days is within the ceiling of thirty days at any one time and the notice is longer than the seven days required, so the closure is valid.
-Example 2 - A company closes the register of members for fifty consecutive days, which exceeds the ceiling of thirty days at any one time and also the aggregate limit of forty-five days in a year. The company and every officer in default are liable to a penalty of five thousand rupees for every day during which the register is kept closed, subject to a maximum of one lakh rupees.', 'ICAI sets this as a limits question: forty-five days in aggregate in a year, thirty days at any one time, seven days'' previous notice, and a penalty of five thousand rupees per day capped at one lakh rupees. The trap is reading forty-five days as the limit for one continuous closure, and forgetting the notice requirement and the daily penalty that follows a breach.', '2026-11-25 06:55:56', '2026-12-04 16:42:13'),
-  (343, 26, 'Sec 94', 'Place of Keeping and Inspection of Registers, Returns, etc.', 'Companies Act, 2013', '2026-27', null, 'Registers u/s 88 and Annual Return u/s 92 kept at **Registered Office**. Proviso: May be kept at **any other place in India** where **> 1/10th (more than 10%)** of total members entered in Register reside, IF approved by **Special Resolution** passed in GM! Extracts/copies furnished within 7 days of request (fee max Rs. 10/page; inspection free for members/security holders, max Rs. 50/inspection for others). Annual return & MGT-7 preserved 8 yrs from filing date; Register of Members preserved PERMANENTLY!', null, 'ICAI Traps: (1) Thinking shifting register to another place in India needs only a Board Resolution — requires **Special Resolution** AND **> 10% member residence**! (Note: MGT-14 filing requirement was relaxed/Rule 15); (2) Confusing 8-year Annual Return retention with PERMANENT Register of Members!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 94 = >10% Members + SR to Shift Register! Register Lives Forever, Annual Return 8 Yrs!', 4, 'Section 94. Place of keeping and inspection of registers, returns, etc.—(1) The registers required to be kept
-and maintained by a company under section 88 and copies of the annual return filed under section 92 shall
-be kept at the registered office of the company:
-Provided that such registers or copies of return may also be kept at any other place in India in which
-more than one-tenth of the total number of members entered in the register of members reside, if
-approved by a special resolution passed at a general meeting of the company and the Registrar has been
-given a copy of the proposed special resolution in advance:
-Provided further that the period for which the registers, returns and records are required to be kept
-shall be such as may be prescribed.
-(2) The registers and their indices, except when they are closed under the provisions of this Act, and
-the copies of all the returns shall be open for inspection by any member, debenture-holder, other security
-holder or beneficial owner, during business hours without payment of any fees and by any other person on
-payment of such fees as may be prescribed.
-(3) Any such member, debenture-holder, other security holder or beneficial owner or any other person
-may—
-(a) take extracts from any register, or index or return without payment of any fee; or
-(b) require a copy of any such register or entries therein or return on payment of such fees as may
-be prescribed.
-(4) If any inspection or the making of any extract or copy required under this section is refused, the
-company and every officer of the company who is in default shall be liable, for each such default, to a
-penalty of one thousand rupees for every day subject to a maximum of one lakh rupees during which the
-refusal or default continues.
-(5) The Central Government may also, by order, direct an immediate inspection of the document, or
-direct that the extract required shall forthwith be allowed to be taken by the person requiring it.', false, null, 'What it does: the registers kept under section 88 and the copies of the annual return filed under section 92 must be kept at the registered office of the company.
-The permitted shift: they may also be kept at any other place in India in which more than one-tenth of the total number of members entered in the register of members reside, if a special resolution passed at a general meeting approves it and the Registrar has been given a copy of the proposed special resolution in advance.
-Inspection: the registers and their indices, except while they are closed under the Act, and the copies of all returns are open for inspection during business hours, without any fee by a member, debenture-holder, other security holder or beneficial owner, and on payment of the prescribed fees by any other person.
-Extracts and copies: extracts may be taken without any fee and copies may be required on payment of the prescribed fees, and the company must furnish them within seven days of the request.
-Retention: the register of members is preserved permanently, and the annual return and the MGT-7 filed with it for eight years from the date of filing.
-Refusal: if an inspection or the making of an extract or copy is refused, the company and every officer in default are liable to a penalty of one thousand rupees for every day, capped at one lakh rupees, for the period of refusal, and the Central Government may direct an immediate inspection.', 'Example 1 - A company has 100 members and 12 of them reside at another place in India. More than one-tenth of the members, that is more than 10, reside there, so the registers may be kept at that place if a special resolution passed at the general meeting approves the shift and a copy of the proposed special resolution is given to the Registrar in advance.
-Example 2 - A member asks the company for a copy of the register of members on 3 March. The company must furnish the copy within seven days of the request, that is by 10 March; extracts may be taken without any fee, while copies are on payment of the prescribed fees.
-Example 3 - The company refuses inspection of the register of members from 1 June. The company and every officer in default are liable to a penalty of one thousand rupees for every day of the refusal, subject to a maximum of one lakh rupees, and the Central Government may direct an immediate inspection of the document.', 'ICAI asks you to state the default place of keeping and the two conditions for shifting the registers, namely more than one-tenth of the members residing at the other place and a special resolution passed at the general meeting with a copy of the proposed resolution given to the Registrar in advance. The trap is that a board resolution will not shift the registers, and confusing the eight-year retention of the annual return with the permanent preservation of the register of members.', '2026-11-25 06:55:56', '2026-12-04 16:42:13'),
-  (344, 26, 'Sec 95', 'Registers, etc., to be Evidence', 'Companies Act, 2013', '2026-27', null, 'The registers, their indices and copies of annual returns maintained u/s 88 and 94 shall be **prima facie evidence** of any matter directed or authorised to be inserted therein by this Act.', null, 'Treating Register of Members as conclusive irrefutable evidence — it is **prima facie** (rebuttable u/s 59), NOT conclusive!', 'LOW', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 95 = Registers = Prima Facie Evidence!', 5, 'Section 95. Registers, etc., to be evidence.—The registers, their indices and copies of annual returns
-maintained under sections 88 and 94 shall be prima facie evidence of any matter directed or authorised to
-be inserted therein by or under this Act.', false, null, 'What it does: the registers, their indices and the copies of annual returns maintained under sections 88 and 94 are prima facie evidence of any matter directed or authorised to be inserted in them by or under the Act.
-Who it is for: whoever relies on the entries, be it the Registrar, the company, a shareholder or a court, may start from the register without separate proof of the entry itself.
-How strong it is: prima facie means a rebuttable presumption. The fact recorded in the register is presumed correct unless the other side proves otherwise, so the register is not conclusive on its own.
-What it covers: only matters that the Act directs or authorises to be inserted in the register; it says nothing about entries made outside the Act.
-No exception: the section provides no exception to the evidentiary character of the registers it lists.', 'Example 1 - The register of members records that a particular person holds 1,000 shares. In a proceeding, that entry is prima facie evidence that he holds 1,000 shares, and the other side must produce evidence to displace the presumption, since the register is not conclusive proof.
-Example 2 - A question asks whether the register of members is conclusive proof of membership. The answer is no; it is prima facie evidence only, and the presumption can be rebutted, which is exactly the distinction this section draws.', 'ICAI frames this as a short evidence question: the registers under sections 88 and 94 are prima facie evidence of the matters inserted in them. The trap is writing conclusive evidence and losing the mark, and forgetting that the privilege covers only matters the Act directs or authorises to be inserted in the register.', '2026-11-25 06:55:56', '2026-12-04 16:42:13'),
-  (345, 26, 'Sec 97', 'Power of Tribunal to Call Annual General Meeting', 'Companies Act, 2013', '2026-27', null, 'If default is made in holding AGM u/s 96, **Tribunal (NCLT)** may, on application of **ANY MEMBER** of the company, call or direct calling of AGM and give ancillary directions INCLUDING directing that **1 MEMBER present in person or by proxy** shall be deemed to constitute a meeting!', null, 'Thinking Tribunal calls AGM suo motu or needs minimum 100 members to apply — ANY 1 member can apply u/s 97!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 97 = Co Misses AGM -> 1 Member Requests NCLT -> 1 Member Can Make Quorum!', 7, 'Section 97. Power of Tribunal to call annual general meeting.—(1) If any default is made in holding the
-annual general meeting of a company under section 96, the Tribunal may, notwithstanding anything
-contained in this Act or the articles of the company, on the application of any member of the company,
-call, or direct the calling of, an annual general meeting of the company and give such ancillary or
-consequential directions as the Tribunal thinks expedient:
-Provided that such directions may include a direction that one member of the company present in
-person or by proxy shall be deemed to constitute a meeting.
-(2) A general meeting held in pursuance of sub-section (1) shall, subject to any directions of the
-Tribunal, be deemed to be an annual general meeting of the company under this Act.', false, null, 'What it does: it lets the Tribunal put an AGM back on track when the company has defaulted in holding it, and it can say how that meeting is to be run.
-Who it binds: the company and its members, and it works notwithstanding anything contained in the Act or in the articles.
-When it bites: when a default is made in holding the annual general meeting under section 96.
-What happens: on the application of any member of the company, the Tribunal may call, or direct the calling of, an annual general meeting and give such ancillary or consequential directions as it thinks expedient.
-The escape valve: those directions may include a direction that one member present in person or by proxy is deemed to constitute the meeting.
-Status of the meeting: a meeting held in pursuance of sub-section (1) is deemed to be an annual general meeting, subject to any directions of the Tribunal.
-Exception: there is none. The Tribunal cannot act here on its own motion, and a member''s application is the trigger.', 'Example 1 - A company failed to hold its AGM under section 96. One member applies to the Tribunal. The Tribunal calls the AGM and directs that the single member present in person shall be deemed to constitute the meeting, and that meeting is then deemed to be an AGM subject to the Tribunal''s directions.
-Example 2 - The articles require 100 members to be present for any meeting. The Tribunal''s direction that one member present shall be deemed to constitute the meeting prevails, because the Tribunal acts notwithstanding the articles.', 'ICAI usually places Sections 97 and 98 side by side and asks how the Tribunal may step in when a meeting fails. The trap: under Section 97 the Tribunal acts only on the application of any member, never on its own motion, and it may deem a single member present in person or by proxy to constitute the meeting.', '2026-11-25 06:55:56', '2026-12-04 16:39:35'),
-  (346, 26, 'Sec 98', 'Power of Tribunal to Call Meetings of Members, etc. (Other Than AGM)', 'Companies Act, 2013', '2026-27', null, 'If for any reason it is **impracticable** to call or conduct a meeting of company **other than an AGM** (i.e. EGM), Tribunal may either **suo motu** OR on application of **any director or voting member** order a meeting; may direct **1 member present in person or proxy** to constitute a meeting.', null, 'ICAI Distinction: Under Sec 97 (AGM), NCLT acts ONLY on member''s application (NOT suo motu or director). Under Sec 98 (EGM), NCLT CAN act **suo motu** OR on **Director/Member** application!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 98 = EGM Stuck -> NCLT Suo Motu / Director / Member -> 1 Person Quorum!', 8, 'Section 98. Power of Tribunal to call meetings of members, etc.—(1) If for any reason it is impracticable
-to call a meeting of a company, other than an annual general meeting, in any manner in which meetings of
-the company may be called, or to hold or conduct the meeting of the company in the manner prescribed
-by this Act or the articles of the company, the Tribunal may, either suo motu or on the application of any
-director or member of the company who would be entitled to vote at the meeting,—
-(a) order a meeting of the company to be called, held and conducted in such manner as the
-Tribunal thinks fit; and
-(b) give such ancillary or consequential directions as the Tribunal thinks expedient, including
-directions modifying or supplementing in relation to the calling, holding and conducting of the
-meeting, the operation of the provisions of this Act or articles of the company:
-Provided that such directions may include a direction that one member of the company present in
-person or by proxy shall be deemed to constitute a meeting.
-(2) Any meeting called, held and conducted in accordance with any order made under sub-section (1)
-shall, for all purposes, be deemed to be a meeting of the company duly called, held and conducted.', false, null, 'What it does: it lets the Tribunal call, hold and conduct a meeting other than an AGM when it is impracticable in the prescribed manner.
-Who it binds: the company and those entitled to vote at the meeting.
-When it bites: when, for any reason, it is impracticable to call the meeting in the manner in which meetings may be called, or to hold or conduct it in the manner prescribed by the Act or the articles.
-What happens: the Tribunal may, either suo motu or on the application of any director or member who would be entitled to vote at the meeting, order the meeting to be called, held and conducted in the manner it thinks fit, and give ancillary or consequential directions, including directions modifying or supplementing the operation of the Act or the articles in relation to that meeting.
-The escape valve: those directions may include a direction that one member present in person or by proxy is deemed to constitute the meeting.
-Status of the meeting: a meeting called under sub-section (1) is deemed, for all purposes, duly called, held and conducted.
-Exception: none; here the Tribunal may act on its own motion.', 'Example 1 - An EGM cannot be convened because the company has failed to circulate the notice in the prescribed manner. The Tribunal acts suo motu, orders the meeting to be called and conducted in the manner it thinks fit, and directs that one member present in person shall be deemed to constitute the meeting. That meeting is deemed a meeting of the company duly called, held and conducted.
-Example 2 - A director who would be entitled to vote at the EGM applies to the Tribunal because the meeting cannot be held in the manner prescribed by the articles. The Tribunal orders the meeting and may modify the operation of the articles in relation to how it is called and conducted.', 'ICAI contrasts the two Tribunal powers: for an AGM the Tribunal moves only on a member''s application, but for any other meeting it can act suo motu or on the application of a director or a member entitled to vote. The trap is carrying the Section 97 restriction into Section 98.', '2026-11-25 06:55:56', '2026-12-04 16:39:35'),
-  (347, 26, 'Sec 99', 'Punishment for Default in Complying with Sections 96 to 98', 'Companies Act, 2013', '2026-27', null, 'Default in holding AGM u/s 96 or complying with NCLT directions u/s 97/98: Company AND every officer in default punishable with fine up to **Rs. 1,00,000** PLUS continuing default fine up to **Rs. 5,000 per day**.', null, 'Confusing daily continuing fine (`5,000/day`) with one-time defaults elsewhere.', 'LOW', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 99 = No AGM/NCLT Default = Up to 1 Lakh + 5,000/day!', 9, 'Section 99. Punishment for default in complying with provisions of sections 96 to 98.—If any default is
-made in holding a meeting of the company in accordance with section 96 or section 97 or section 98 or in
-complying with any directions of the Tribunal, the company and every officer of the company who is in
-default shall be punishable with fine which may extend to one lakh rupees and in the case of a continuing
-default, with a further fine which may extend to five thousand rupees for every day during which such
-default continues.', false, null, 'What it does: it attaches a fine to a default in holding the meeting or in complying with the directions of the Tribunal.
-Who it binds: the company itself and every officer of the company who is in default.
-When it bites: when a default is made in holding a meeting in accordance with section 96, section 97 or section 98, or in complying with any directions of the Tribunal.
-What happens: the company and the officer in default are punishable with a fine which may extend to one lakh rupees.
-Continuing default: in the case of a continuing default there is a further fine which may extend to five thousand rupees for every day during which the default continues.
-How the two limbs stack up: the daily fine is additional to the one-time fine and runs for each day of the continuing default.
-Exception: none. The section carries no carve-out for the company or for the officer.', 'Example 1 - A company failed to hold its AGM under section 96 and the default continues for 10 days. The company and the officer in default are punishable with a fine of up to Rs. 1,00,000 plus a further fine of up to Rs. 5,000 for each of the 10 days, that is Rs. 50,000. Total exposure is up to Rs. 1,50,000.
-Example 2 - The Tribunal under section 97 directed the company to call an AGM, but the company did not comply and the default has continued for 6 days. The fine may extend to Rs. 1,00,000, and the further fine at Rs. 5,000 per day for 6 days is up to Rs. 30,000, making the total up to Rs. 1,30,000.', 'ICAI asks for the punishment and expects both limbs: a fine up to one lakh rupees for the company and the officer in default, plus a further fine up to five thousand rupees for each day of a continuing default. The trap is quoting only the one-time fine, or mixing the daily figure with penalties elsewhere in the Act.', '2026-11-25 06:55:56', '2026-12-04 16:39:35'),
-  (348, 26, 'Sec 104', 'Chairman of Meetings', 'Companies Act, 2013', '2026-27', null, 'Unless AOA provides otherwise, members **personally present** at the meeting shall elect one of themselves to be Chairman thereof on a **show of hands**. If a poll is demanded on election of Chairman, it is taken forthwith and Chairman elected on show of hands presides until poll decides (new Chairman if elected takes over for remainder of meeting).', null, 'Letting a Proxy elect the Chairman u/s 104(1) — only members **personally present** elect the Chairman by show of hands!', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 104 = Present Members Pick Chairman by Hands (Check AOA First)!', 14, 'Section 104. Chairman of meetings.—(1) Unless the articles of the company otherwise provide, the
-members personally present at the meeting shall elect one of themselves to be the Chairman thereof on a
-show of hands.
-(2) If a poll is demanded on the election of the Chairman, it shall be taken forthwith in accordance
-with the provisions of this Act and the Chairman elected on a show of hands under sub-section (1) shall
-continue to be the Chairman of the meeting until some other person is elected as Chairman as a result of
-the poll, and such other person shall be the Chairman for the rest of the meeting.', false, null, 'What it does: it gives the default rule for who chairs a general meeting.
-Who it binds: the members personally present at the meeting.
-When it bites: unless the articles of the company otherwise provide.
-What happens: the members personally present shall elect one of themselves to be the Chairman of the meeting, on a show of hands.
-If a poll is demanded on the election of the Chairman: the poll is taken forthwith in accordance with the Act; the Chairman elected on the show of hands continues to be the Chairman until some other person is elected as a result of the poll, and that other person is the Chairman for the rest of the meeting.
-Exception: the articles may provide otherwise.
-The one limit worth holding on to: a proxy cannot elect the Chairman, since the election is by the members personally present.', 'Example 1 - The articles are silent on the chair and no chairman has been appointed. Ten members are personally present at the EGM, and they elect one of themselves as Chairman by a show of hands.
-Example 2 - A poll is demanded on the election of the Chairman and the poll is taken forthwith. Mr. A, elected on the show of hands, chairs the meeting until the poll result is declared; if Mr. B is elected on the poll, Mr. B is Chairman for the remainder of the meeting.', 'ICAI tests who chairs the meeting and what happens when a poll is demanded on the chair''s election. The trap is letting a proxy elect the Chairman, or forgetting that the show-of-hands Chairman keeps chairing until the poll decides.', '2026-11-25 06:55:56', '2026-12-04 16:39:35'),
-  (349, 26, 'Sec 106', 'Restriction on Voting Rights', 'Companies Act, 2013', '2026-27', null, 'Company shall NOT prohibit any member from voting EXCEPT on grounds expressly allowed by Sec 106(1): (a) **Calls or other sums presently payable** by him have NOT been paid; OR (b) Company has exercised any **right of lien** on such shares! A company CANNOT restrict voting rights on any other ground (e.g., minimum holding period of 1 year in AOA is VOID u/s 106(2)!). On poll, member with multiple votes need not cast all votes the same way!', null, 'ICAI Exam Classic: AOA clause barring a new shareholder from voting unless shares were held for >= 1 year — **COMPLETELY VOID** under Sec 106(2)! Only unpaid calls or lien can pause voting!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 106 = Block Vote ONLY for Unpaid Calls or Lien! Split Vote Allowed on Poll!', 16, 'Section 106. Restriction on voting rights.—(1) Notwithstanding anything contained in this Act, the articles
-of a company may provide that no member shall exercise any voting right in respect of any shares
-registered in his name on which any calls or other sums presently payable by him have not been paid, or
-in regard to which the company has exercised any right of lien.
-(2) A company shall not, except on the grounds specified in sub-section (1), prohibit any member
-from exercising his voting right on any other ground.
-(3) On a poll taken at a meeting of a company, a member entitled to more than one vote, or his proxy,
-where allowed, or other person entitled to vote for him, as the case may be, need not, if he votes, use all
-his votes or cast in the same way all the votes he uses.', false, null, 'What it does: it identifies the only grounds on which a company may stop a member from voting.
-Who it binds: every member of the company; the articles cannot go beyond these grounds.
-When it bites: whenever the articles are framed and whenever the company runs a meeting.
-The two permitted grounds: the articles may provide that no member shall exercise any voting right in respect of shares registered in his name on which calls or other sums presently payable by him have not been paid, or in regard to which the company has exercised any right of lien.
-Beyond that: a company shall not, except on the grounds specified, prohibit any member from exercising his voting right on any other ground. So a minimum holding period written into the articles does not bite.
-Split voting: on a poll, a member entitled to more than one vote need not, if he votes, use all his votes or cast in the same way all the votes he uses.
-Exception: none beyond the two grounds in sub-section (1).', 'Example 1 - The articles of a public company say a member may vote only after holding the shares for at least one year. A shareholder who bought shares last week is not stopped from voting on that ground, because a company cannot prohibit voting on any ground other than unpaid calls or an exercised lien.
-Example 2 - A member has not paid a call of Rs. 10 per share on 1,000 shares, and the company has also exercised its lien over those shares. The company may withhold his voting rights on those shares, since both permitted grounds apply.
-Example 3 - A member holds 1,000 shares and, on a poll, has 1,000 votes. He votes 600 in favour and 400 against. This is valid, because on a poll he need not use all his votes or cast them in the same way.', 'ICAI''s classic question is an articles clause barring a shareholder who bought recently from voting until the shares are held for a year. The answer: it does not bite, because only unpaid calls or an exercised lien can stop a member voting. Add split voting on a poll and you have the full answer.', '2026-11-25 06:55:56', '2026-12-04 16:39:35'),
-  (350, 26, 'Sec 107', 'Voting by Show of Hands', 'Companies Act, 2013', '2026-27', null, 'At any general meeting, a resolution put to vote shall, **UNLESS A POLL IS DEMANDED u/s 109 OR VOTING IS CARRIED OUT ELECTRONICALLY**, be decided on a **show of hands** (1 person = 1 vote). Chairman''s declaration of result & entry in minutes is conclusive evidence.', null, 'Allowing Proxies to vote on a Show of Hands u/s 107 — Proxies can ONLY vote on a **Poll**!', 'LOW', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 107 = Show of Hands = 1 Head, 1 Vote (NO Proxies, NO E-Voting Conflict)!', 17, 'Section 107. Voting by show of hands.—(1) At any general meeting, a resolution put to the vote of the
-meeting shall, unless a poll is demanded under section 109 or the voting is carried out electronically, be
-decided on a show of hands.
-(2) A declaration by the Chairman of the meeting of the passing of a resolution or otherwise by show
-of hands under sub-section (1) and an entry to that effect in the books containing the minutes of the
-meeting of the company shall be conclusive evidence of the fact of passing of such resolution or
-otherwise.', false, null, 'What it does: it sets the default way in which a resolution passed at a general meeting is decided.
-Who it binds: the meeting and the members who vote on it.
-When it bites: whenever a resolution is put to the vote at a general meeting.
-What happens: unless a poll is demanded under section 109 or the voting is carried out electronically, the resolution is decided on a show of hands, that is, one member present counts as one vote.
-Evidence: the Chairman''s declaration of the passing of the resolution, and an entry to that effect in the books containing the minutes, is conclusive evidence of the fact of passing of the resolution.
-Exception: both a poll demanded under section 109 and voting carried out electronically take the resolution off the show of hands.
-The one limit worth holding on to: a proxy cannot vote on a show of hands, since a proxy votes only on a poll.', 'Example 1 - At an AGM a resolution is put to the vote, no poll is demanded and there is no electronic voting. The resolution is decided on a show of hands, so each member present has one vote whatever the size of his holding.
-Example 2 - A poll is demanded on the resolution. The resolution is not decided on a show of hands; the poll is taken instead, and the Chairman''s declaration on a show of hands is therefore not the conclusive evidence of the passing of the resolution.
-Example 3 - A proxy holder raises his hand for a resolution being decided on a show of hands. His vote does not count, because a proxy may vote only on a poll.', 'ICAI asks when a resolution is decided on a show of hands and when it is not. The trap is leaving out the two carve-outs, a poll demanded under Section 109 and voting carried out electronically, or allowing a proxy to vote on a show of hands.', '2026-11-25 06:55:56', '2026-12-04 16:39:35'),
-  (351, 26, 'Sec 109', 'Demand for Poll', 'Companies Act, 2013', '2026-27', null, 'Before or on declaration of result on show of hands, Chairman may order poll suo motu AND **MUST** order poll if demanded by: (a) Co having share capital -> members present in person/proxy holding >= **1/10th (10%) total voting power** OR paid-up capital >= **Rs. 5,00,000**; (b) Other companies -> >= **1/10th total voting power**. Poll on adjournment/election of Chairman taken **forthwith**; on any other question within **48 HOURS** of demand! Proxies CAN demand & vote on poll; demand can be withdrawn anytime before poll!', null, 'ICAI Traps: (1) Thinking a Proxy CANNOT join in demanding a poll — Sec 109(1) EXPLICITLY allows members present **in person OR by proxy** to demand poll; (2) Allowing 48 hours for Chairman-election poll (it MUST be held **forthwith**!).', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 109 = 10% Vote OR 5 Lakh Paid-Up Demands Poll! Immediate for Chair/Adjourn, 48 Hrs Otherwise!', 19, 'Section 109. Demand for poll.—(1) Before or on the declaration of the result of the voting on any resolution
-on show of hands, a poll may be ordered to be taken by the Chairman of the meeting on his own motion,
-and shall be ordered to be taken by him on a demand made in that behalf,—
-(a) in the case a company having a share capital, by the members present in person or by proxy,
-where allowed, and having not less than one-tenth of the total voting power or holding shares on
-which an aggregate sum of not less than five lakh rupees or such higher amount as may be prescribed
-has been paid-up; and
-(b) in the case of any other company, by any member or members present in person or by proxy,
-where allowed, and having not less than one-tenth of the total voting power.
-(2) The demand for a poll may be withdrawn at any time by the persons who made the demand.
-(3) A poll demanded for adjournment of the meeting or appointment of Chairman of the meeting shall
-be taken forthwith.
-(4) A poll demanded on any question other than adjournment of the meeting or appointment of
-Chairman shall be taken at such time, not being later than forty-eight hours from the time when the
-demand was made, as the Chairman of the meeting may direct.
-(5) Where a poll is to be taken, the Chairman of the meeting shall appoint such number of persons, as
-he deems necessary, to scrutinise the poll process and votes given on the poll and to report thereon to him
-in the manner as may be prescribed.
-(6) Subject to the provisions of this section, the Chairman of the meeting shall have power to regulate
-the manner in which the poll shall be taken.
-(7) The result of the poll shall be deemed to be the decision of the meeting on the resolution on which
-the poll was taken.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (352, 26, 'Sec 111', 'Circulation of Members'' Resolution', 'Companies Act, 2013', '2026-27', null, 'On written requisition by specified number of members (Sec 100 eligible requisitionists: **10% paid-up voting capital** or **10% voting power**), company MUST give notice of proposed resolution and circulate a **<= 1,000 word statement** to members. Deposit reasonable sum >= **6 weeks before** meeting (or 2 weeks before for simple statement circulation). NCLT/CG may exempt defamatory/publicity abuse statements.', null, 'Confusing the 6-week advance requisition lead time for new member resolutions with 2 weeks for statements on already-notified business!', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 111 = 10% Members Circulate <=1,000-Word Note (6 Wks Resolution / 2 Wks Statement)!', 20, 'Section 111. Circulation of members'' resolution.—(1) A company shall, on requisition in writing of such
-number of members, as required in section 100,—
-(a) give notice to members of any resolution which may properly be moved and is intended to be
-moved at a meeting; and
-(b) circulate to members any statement with respect to the matters referred to in proposed
-resolution or business to be dealt with at that meeting.
-(2) A company shall not be bound under this section to give notice of any resolution or to circulate
-any statement unless—
-(a) a copy of the requisition signed by the requisitionists (or two or more copies which, between
-them, contain the signatures of all the requisitionists) is deposited at the registered office of the
-company,—
-(i) in the case of a requisition requiring notice of a resolution, not less than six weeks before
-the meeting;
-(ii) in the case of any other requisition, not less than two weeks before the meeting; and
-(b) there is deposited or tendered with the requisition, a sum reasonably sufficient to meet the
-company''s expenses in giving effect thereto:
-Provided that if, after a copy of a requisition requiring notice of a resolution has been deposited at the
-registered office of the company, an annual general meeting is called on a date within six weeks after the
-copy has been deposited, the copy, although not deposited within the time required by this sub-section,
-shall be deemed to have been properly deposited for the purposes thereof.
-(3) The company shall not be bound to circulate any statement as required by clause (b) of subsection (1), if on the application either of the company or of any other person who claims to be aggrieved,
-the Central Government, by order, declares that the rights conferred by this section are being abused to
-secure needless publicity for defamatory matter.
-(4) An order made under sub-section (3) may also direct that the cost incurred by the company by
-virtue of this section shall be paid to the company by the requisitionists, notwithstanding that they are not
-parties to the application.
-(5) If any default is made in complying with the provisions of this section, the company and every
-officer of the company who is in default shall be liable to a penalty of twenty-five thousand rupees.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (353, 26, 'Sec 112', 'Representation of President and Governors in Meetings', 'Companies Act, 2013', '2026-27', null, 'President of India or Governor of a State, if a member of a company, may appoint any person to act as his representative at any GM; such representative is **deemed to be a member PERSONALLY PRESENT** (counts in quorum, can vote on show of hands, demand poll, and appoint proxy!).', null, 'Treating Governor''s/President''s nominee u/s 112 as an ordinary proxy who cannot count in quorum or speak — Sec 112 representative is a **deemed member personally present**!', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 112 = President/Governor Rep = Deemed Personally Present (Quorum + Hands + Appoint Proxy)!', 21, 'Section 112. Representation of President and Governors in meetings.—(1) The President of India or the
-Governor of a State, if he is a member of a company, may appoint such person as he thinks fit to act as his
-representative at any meeting of the company or at any meeting of any class of members of the company.
-(2) A person appointed to act under sub-section (1) shall, for the purposes of this Act, be deemed to
-be a member of such a company and shall be entitled to exercise the same rights and powers, including
-the right to vote by proxy and postal ballot, as the President or, as the case may be, the Governor could
-exercise as a member of the company.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (354, 26, 'Sec 113', 'Representation of Corporations at Meeting of Companies and of Creditors', 'Companies Act, 2013', '2026-27', null, 'A **body corporate** (wherever incorporated), if a member or creditor of a company, may by **Board/governing resolution** authorise any person to act as its representative at any member or creditor meeting; authorised person holds the **same powers as individual member** including voting by proxy and counting in **Quorum** as personally present!', null, 'ICAI Favorite: Checking quorum with 3 individual members + 2 corporate Board-resolution reps in a public co (need 5!) -> YES, corporate reps u/s 113 COUNT toward quorum!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 113 = Body Corp Sends Rep via Board Resolution -> Counts in Quorum!', 22, 'Section 113. Representation of corporations at meeting of companies and of creditors.—(1) A body
-corporate, whether a company within the meaning of this Act or not, may, —
-(a) if it is a member of a company within the meaning of this Act, by resolution of its Board of
-Directors or other governing body, authorise such person as it thinks fit to act as its representative at
-any meeting of the company, or at any meeting of any class of members of the company;
-(b) if it is a creditor, including a holder of debentures, of a company within the meaning of this
-Act, by resolution of its directors or other governing body, authorise such person as it thinks fit to act
-as its representative at any meeting of any creditors of the company held in pursuance of this Act or
-of any rules made thereunder, or in pursuance of the provisions contained in any debenture or trust
-deed, as the case may be.
-(2) A person authorised by resolution under sub-section (1) shall be entitled to exercise the same
-rights and powers, including the right to vote by proxy and by postal ballot, on behalf of the body
-corporate which he represents as that body could exercise if it were an individual member, creditor or
-holder of debentures of the company.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (355, 26, 'Sec 115', 'Resolutions Requiring Special Notice', 'Companies Act, 2013', '2026-27', null, 'Where special notice is required by Act (Sec 140(4) auditor removal/other than retiring, Sec 169 director removal) or AOA: Notice of intention must be given to company by members holding >= **1% of total voting power** OR paid-up shares >= **Rs. 5,00,000** **not earlier than 3 months** and at least **14 CLEAR DAYS before** the meeting! Company must forward notice to members at least **7 clear days** before meeting (or publish in newspapers 7 days prior if impracticable).', null, 'ICAI Double Trap: Confusing Special **Resolution** (75% majority) with Special **Notice** (14-day advance requisition by 1% / Rs. 5L movers -> decision usually by **Ordinary Resolution**!), or swapping 14 days (member -> co) vs 7 days (co -> members)!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 115 = Special NOTICE != Special Resolution! 1% or 5L Moves It (14 Days -> Co -> 7 Days -> All)!', 24, 'Section 115. Resolutions requiring special notice.—Where, by any provision contained in this Act or in the
-articles of a company, special notice is required of any resolution, notice of the intention to move such
-resolution shall be given to the company by such number of members holding not less than one per cent.
-of total voting power or holding shares on which such aggregate sum not exceeding five lakh rupees, as
-may be prescribed, has been paid-up and the company shall give its members notice of the resolution in
-such manner as may be prescribed.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (356, 26, 'Sec 116', 'Resolutions Passed at Adjourned Meeting', 'Companies Act, 2013', '2026-27', null, 'Where a resolution is passed at an adjourned meeting of (a) a company, (b) holders of any class of shares, or (c) Board of Directors, the resolution shall be treated as having been passed on the **DATE ON WHICH IT WAS ACTUALLY PASSED**, and NOT on any earlier original meeting date!', null, 'Exam Question Trap: Computing MGT-14''s 30-day filing deadline from the original adjourned meeting date instead of the **actual adjourned date on which resolution passed**!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 116 = Resolution Born on ACTUAL Pass Date (Not Original Postponed Date)!', 25, 'Section 116. Resolutions passed at adjourned meeting.—Where a resolution is passed at an adjourned
-meeting of—
-(a) a company; or
-(b) the holders of any class of shares in a company; or
-(c) the Board of Directors of a company,
-the resolution shall, for all purposes, be treated as having been passed on the date on which it was in fact
-passed, and shall not be deemed to have been passed on any earlier date.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (357, 26, 'Sec 117', 'Resolutions and Agreements to be Filed (Form MGT-14)', 'Companies Act, 2013', '2026-27', null, 'Copy of every specified resolution/agreement (ALL **Special Resolutions**, resolutions agreed by all members, Board resolutions for MD appointment/re-appointment, Sec 179(3) Board resolutions — *exempt for Banking/NBFC/Housing Finance in ordinary course*, Sec 180, voluntary winding up) MUST be filed with ROC in **Form MGT-14 within 30 DAYS** of passing! Private Companies are **exempt** from filing Sec 179(3) Board resolutions! Default penalty: Co Rs. 10,000 + Rs. 100/day (max Rs. 2L); Officer Rs. 10,000 + Rs. 100/day (max Rs. 50K).', null, 'ICAI Traps: (1) Claiming Private Companies must file Sec 179(3) Board resolutions in MGT-14 (EXEMPT since 2015 Notification!); (2) Claiming ALL Ordinary Resolutions require MGT-14 — only specific resolutions listed in Sec 117(3) do!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 117 = MGT-14 in 30 Days for Every SR & Sec 179(3) (Private Co Exempt from 179(3))!', 26, 'Section 117. Resolutions and agreements to be filed.—(1) A copy of every resolution or any agreement, in
-respect of matters specified in sub-section (3) together with the explanatory statement under section 102,
-if any, annexed to the notice calling the meeting in which the resolution is proposed, shall be filed with
-the Registrar within thirty days of the passing or making thereof in such manner and with such fees as
-may be prescribed within the time specified under section 403:
-Provided that the copy of every resolution which has the effect of altering the articles and the copy of
-every agreement referred to in sub-section (3) shall be embodied in or annexed to every copy of the
-articles issued after passing of the resolution or making of the agreement.
-(2) If a company fails to file the resolution or the agreement under sub-section (1) before the expiry of
-the period specified under section 403 with additional fees, the company shall be punishable with fine
-which shall not be less than five lakh rupees but which may extend to twenty-five lakh rupees and every
-officer of the company who is in default, including liquidator of the company, if any, shall be punishable
-with fine which shall not be less than one lakh rupees but which may extend to five lakh rupees.
-(3) The provisions of this section shall apply to—
-(a) special resolutions;
-(b) resolutions which have been agreed to by all the members of a company, but which, if not so
-agreed to, would not have been effective for their purpose unless they had been passed as special
-resolutions;
-(c) any resolution of the Board of Directors of a company or agreement executed by a company,
-relating to the appointment, re-appointment or renewal of the appointment, or variation of the terms
-of appointment, of a managing director;
-(d) resolutions or agreements which have been agreed to by any class of members but which, if
-not so agreed to, would not have been effective for their purpose unless they had been passed by a
-specified majority or otherwise in some particular manner; and all resolutions or agreements which
-effectively bind such class of members though not agreed to by all those members;
-(e) resolutions passed by a company according consent to the exercise by its Board of Directors
-of any of the powers under clause (a) and clause (c) of sub-section (1) of section 180;
-(f) resolution', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (358, 26, 'Sec 119', 'Inspection of Minute-Books of General Meeting', 'Companies Act, 2013', '2026-27', null, 'GM minute-books kept at **Registered Office**, open to inspection of **ANY MEMBER without charge** during business hours (**>= 2 hours daily** per AOA/GM). Member entitled to copy within **7 WORKING DAYS** of request (fee max **Rs. 10/page**, soft copy of past 3 FYs FREE!). Default penalty: Co Rs. 25,000 + Officer Rs. 5,000 per refusal; NCLT can compel immediate inspection!', null, 'Allowing **NON-members** to inspect GM minute-books u/s 119 or letting Board Minutes be inspected by shareholders (shareholders can ONLY inspect **General Meeting** minutes, NEVER Board Minutes!).', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 119 = GM Minutes Open 2+ Hrs Free to Members (Copy in 7 Working Days; NO Board Minutes)!', 27, 'Section 119. Inspection of minute-books of general meeting.—(1) The books containing the minutes of the
-proceedings of any general meeting of a company or of a resolution passed by postal ballot, shall—
-(a) be kept at the registered office of the company; and
-(b) be open, during business hours, to the inspection by any member without charge, subject to
-such reasonable restrictions as the company may, by its articles or in general meeting, impose, so,
-however, that not less than two hours in each business day are allowed for inspection.
-(2) Any member shall be entitled to be furnished, within seven working days after he has made a
-request in that behalf to the company, and on payment of such fees as may be prescribed, with a copy of
-any minutes referred to in sub-section (1).
-(3) If any inspection under sub-section (1) is refused, or if any copy required under sub-section (2) is
-not furnished within the time specified therein, the company shall be liable to a penalty of twenty-five
-thousand rupees and every officer of the company who is in default shall be liable to a penalty of five
-thousand rupees for each such refusal or default, as the case may be.
-(4) In the case of any such refusal or default, the Tribunal may, without prejudice to any action being
-taken under sub-section (3), by order, direct an immediate inspection of the minute-books or direct that
-the copy required shall forthwith be sent to the person requiring it.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (359, 26, 'Sec 120', 'Maintenance and Inspection of Documents in Electronic Form', 'Companies Act, 2013', '2026-27', null, 'Any document, record, register, minutes, etc., required/authorised to be kept or allowed to be inspected or copies given under this Act may be kept/inspected/given in **electronic form** (Rule 27: Mandatory for **listed companies** and companies having >= **1,000** shareholders/debenture holders/security holders!).', null, 'Assuming small unlisted companies with 50 members are barred from electronic registers or legally forced into e-registers.', 'LOW', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 120 = E-Registers Allowed for All, Mandatory if Listed or >=1,000 Security Holders!', 28, 'Section 120. Maintenance and inspection of documents in electronic form.—Without prejudice to any
-other provisions of this Act, any document, record, register, minutes, etc.,—
-(a) required to be kept by a company; or
-(b) allowed to be inspected or copies to be given to any person by a company under this Act, may
-be kept or inspected or copies given, as the case may be, in electronic form in such form and manner
-as may be prescribed.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (360, 26, 'Sec 121', 'Report on Annual General Meeting (Listed Public Company — MGT-15)', 'Companies Act, 2013', '2026-27', null, 'Every **listed public company** MUST prepare a report on each AGM (confirming convening, holding & conducting per Act/Rules) and file it with ROC in **Form MGT-15** within **30 DAYS of the conclusion of the AGM**! Default penalty: Co Rs. 1,00,000 + Rs. 500/day (max Rs. 5L); Officer Rs. 25,000 + Rs. 500/day (max Rs. 1L).', null, 'Applying Form MGT-15 filing to unlisted public or private companies — ONLY **listed public companies** file MGT-15!', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 121 = Listed Public Co Only: File AGM Report MGT-15 in 30 Days!', 29, 'Section 121. Report on annual general meeting.—(1) Every listed public company shall prepare in the
-prescribed manner a report on each annual general meeting including the confirmation to the effect that
-the meeting was convened, held and conducted as per the provisions of this Act and the rules made
-thereunder.
-(2) The company shall file with the Registrar a copy of the report referred to in subsection (1) within
-thirty days of the conclusion of the annual general meeting with such fees as may be prescribed, or with
-such additional fees as may be prescribed, within the time as specified, under section 403.
-(3) If the company fails to file the report under sub-section (2) before the expiry of the period
-specified under section 403 with additional fees, the company shall be punishable with fine which shall
-not be less than one lakh rupees but which may extend to five lakh rupees and every officer of the
-company who is in default shall be punishable with fine which shall not be less than twenty-five thousand
-rupees but which may extend to one lakh rupees.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
-  (361, 26, 'Sec 122', 'Applicability of This Chapter to One Person Company (OPC)', 'Companies Act, 2013', '2026-27', null, 'Sections **98 and 100 to 111** (NCLT meeting, EGM, notice, quorum, chairman, proxy, voting restrictions, poll, e-voting, postal ballot) DO NOT APPLY to an OPC. An OPC passes GM resolutions simply by the sole member **communicating to the company, entering into the Minute-Book (u/s 118), and signing & dating it** — that date is deemed the date of meeting! (Same for 1-director OPC Board business!)', null, 'Checking whether a single-member OPC needs a 21-day notice or quorum of 2 — Sec 122 deems sole member''s signed & dated minute-book entry a valid GM!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 122 = OPC Exempt from 96 & 98,100-111: Sign & Date Minutes = Resolution Passed!', 30, 'Section 122. Applicability of this Chapter to One Person Company.—(1) The provisions of section 98 and
-sections 100 to 111 (both inclusive) shall not apply to a One Person Company.
-(2) The ordinary businesses as mentioned under clause (a) of sub-section (2) of section 102 which a
-company, other than a One Person Company, is required to transact at its annual general meeting, shall be
-transacted, in case of One Person Company, as provided in sub-section (3).
-(3) For the purposes of section 114, any business which is required to be transacted at an annual
-general meeting or other general meeting of a company by means of an ordinary or special resolution, it
-shall be sufficient if, in case of One Person Company, the resolution is communicated by the member to
-the company and entered in the minutes-book required to be maintained under section 118 and signed and
-dated by the member and such date shall be deemed to be the date of the meeting for all the purposes
-under this Act.
-(4) Notwithstanding anything in this Act, where there is only one director on the Board of Director of
-a One Person Company, any business which is required to be transacted at the meeting of the Board of
-Directors of a company, it shall be sufficient if, in case of such One Person Company, the resolution by
-such director is entered in the minutes-book required to be maintained under section 118 and signed and
-dated by such director and such date shall be deemed to be the date of the meeting of the Board of
-Directors for all the purposes under this Act.', false, null, null, null, null, '2026-11-25 06:55:56', '2026-11-25 06:55:56'),
   (362, 28, 'Sec 132', 'Constitution of National Financial Reporting Authority (NFRA)', 'Companies Act, 2013', '2026-27', null, 'Central Govt constitutes **NFRA** to oversee auditing/accounting quality. Rules (Rule 3): Jurisdiction covers Listed cos, Insurance/Banking/Electricity cos, and Unlisted Public cos with Paid-up Capital >= **Rs. 500 Cr**, OR Turnover >= **Rs. 1,000 Cr**, OR Loans/Debentures/Deposits >= **Rs. 500 Cr**! Powers: Investigate professional/other misconduct of CAs/firms (NO other body can investigate once NFRA initiates!). Penalties: Individual CA: **Rs. 1 Lakh to 5x fees received** + debarment **6 months to 10 years**; Firm: **Rs. 5 Lakhs to 10x fees received** + debarment **6 months to 10 years**! Appeal lies to **NCLAT**.', null, 'ICAI Traps: (1) Thinking ICAI Disciplinary Committee can concurrently investigate a Big-4 audit case after NFRA takes cognizance — Sec 132(4) EXPRESSLY BARS any other institute from initiating/continuing proceedings! (2) Confusing individual 5x multiplier vs firm 10x multiplier!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'SEC 132 = NFRA Watchdog (500/1000/500): Individual 1L-5x, Firm 5L-10x, 6m-10yr Ban, NCLAT Appeal!', 4, 'Section 132. Constitution of Natural Financial Reporting Authority.— (1) The Central Government may,
 by notification, constitute a National Financial Reporting Authority to provide for matters relating to
 accounting and auditing standards under this Act.
@@ -743,85 +392,29 @@ Example 2 - The company estimates its annual effective tax rate at 25% for the y
   (433, 48, 'AS 23 & AS 27', 'Associates (AS 23 Equity Method) & Joint Ventures (AS 27 Proportionate Consolidation)', 'Accounting Standards', 'May 2027', '', 'AS 23 (Associates): Significant influence (>= 20% voting power unless disproved). Consolidated via EQUITY METHOD: Investment initially at cost (identify goodwill/capital reserve inside carrying amount), adjusted post-acquisition for investor''s share of profit/loss and dividends received (dividends reduce carrying value!). Eliminate unrealized profits on upstream/downstream transactions to investor''s share %. AS 27 (Joint Ventures): Jointly Controlled Operations (no separate books), Jointly Controlled Assets, Jointly Controlled Entities (accounted in CFS using PROPORTIONATE CONSOLIDATION line-by-line).', null, 'Consolidating an Associate line-by-line (only Subsidiaries under AS 21 use full line-by-line consolidation; Associates use 1-line Equity Method and JCEs use Proportionate Consolidation).', 'HIGH', 'ICAI_MODULE_VERIFIED', 'AS', '21 Sub = Full Line; 23 Assoc = 1-Line Equity; 27 JV = Proportionate Line!', 3, 'AS 23 (Associates): Significant influence (>= 20% voting power unless disproved). Consolidated via EQUITY METHOD: Investment initially at cost (identify goodwill/capital reserve inside carrying amount), adjusted post-acquisition for investor''s share of profit/loss and dividends received (dividends reduce carrying value!). Eliminate unrealized profits on upstream/downstream transactions to investor''s share %. AS 27 (Joint Ventures): Jointly Controlled Operations (no separate books), Jointly Controlled Assets, Jointly Controlled Entities (accounted in CFS using PROPORTIONATE CONSOLIDATION line-by-line).', false, '', null, null, null, '2026-11-26 15:45:49', '2026-11-26 15:45:49'),
   (434, 49, 'SCHEDULE-III-RATIOS', 'Schedule III Division I — Operating Cycle, Current/Non-Current & Share Capital Disclosures', 'Companies Act, 2013', 'May 2027', '', 'Schedule III Division I Rules: (1) Asset/Liability is Current if settled within 12 months OR within normal Operating Cycle (default 12 months if unidentifiable). (2) Trade Payables ageing (<1 yr, 1-2 yrs, 2-3 yrs, >3 yrs; MSME vs Others) & Trade Receivables ageing (<6m, 6m-1y, 1-2y, 2-3y, >3y) mandatory. (3) Share Capital Notes: Authorised, Issued, Subscribed & Paid-up, Reconciliation of shares, >5% shareholders, Promoter shareholding & % change. (4) Long-term borrowing maturing within 12 months moves to ''Short-term Borrowings'' (Current Liability)!', null, 'Showing Current Maturities of Long-Term Debt under ''Other Current Liabilities'' (ICAI Schedule III amendment moved it under ''Short-Term Borrowings''!).', 'HIGH', 'ICAI_MODULE_VERIFIED', 'CONCEPT', '12m or Op Cycle; >5% Owners + Promoters; Current LT Debt -> ST Borrowings!', 2, 'Schedule III Division I Rules: (1) Asset/Liability is Current if settled within 12 months OR within normal Operating Cycle (default 12 months if unidentifiable). (2) Trade Payables ageing (<1 yr, 1-2 yrs, 2-3 yrs, >3 yrs; MSME vs Others) & Trade Receivables ageing (<6m, 6m-1y, 1-2y, 2-3y, >3y) mandatory. (3) Share Capital Notes: Authorised, Issued, Subscribed & Paid-up, Reconciliation of shares, >5% shareholders, Promoter shareholding & % change. (4) Long-term borrowing maturing within 12 months moves to ''Short-term Borrowings'' (Current Liability)!', false, '', null, null, null, '2026-11-26 15:45:49', '2026-11-26 15:45:49'),
   (435, 50, 'BUYBACK-TESTS', 'Buy-Back of Shares — Three Statutory Limits (25% Paid-up/Free Reserves & 2:1 Post Debt-Equity)', 'Companies Act, 2013', 'May 2027', '', 'Under Section 68 of Companies Act, 2013, Maximum Buy-back = LEAST of: (1) Shares Test: 25% of total paid-up EQUITY capital (number of equity shares); (2) Resource Test: 25% of aggregate of Paid-up Capital (Equity + Pref) + Free Reserves (including Securities Premium!); (3) Debt-Equity Ratio Test: Post buy-back Secured & Unsecured Debt / (Post buy-back Equity + Free Reserves incl. Sec Premium) <= 2 : 1 (remember CRR created out of Free Reserves/Sec Premium reduces available equity!).', null, 'Forgetting that transferring nominal value of bought-back shares to CRR reduces Free Reserves/Securities Premium in the Post-Buyback Debt-Equity Test! Let x = number of shares bought back and adjust denominator by BOTH (Buyback Outflow + CRR) if solving algebraically.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'FORMULA', 'Buyback = Least of (25% Shares, 25% Funds, 2:1 Debt-Equity); Always Transfer Nominal to CRR!', 2, 'Under Section 68 of Companies Act, 2013, Maximum Buy-back = LEAST of: (1) Shares Test: 25% of total paid-up EQUITY capital (number of equity shares); (2) Resource Test: 25% of aggregate of Paid-up Capital (Equity + Pref) + Free Reserves (including Securities Premium!); (3) Debt-Equity Ratio Test: Post buy-back Secured & Unsecured Debt / (Post buy-back Equity + Free Reserves incl. Sec Premium) <= 2 : 1 (remember CRR created out of Free Reserves/Sec Premium reduces available equity!).', false, '', null, null, null, '2026-11-26 15:45:49', '2026-11-26 15:45:49'),
-  (437, 3, 'Sec 35', 'Civil liability for mis-statements in prospectus', 'Companies Act, 2013', '2026-27', null, '1. Trigger: a person subscribes for securities of a company acting on a statement included in the prospectus, or on the inclusion or omission of any matter, which is misleading, and sustains loss or damage as a consequence.
-2. Head of liability: the company is liable.
-3. Directors liable: every person who is a director of the company at the time of the issue of the prospectus.
-4. Further persons liable: a person who has authorised himself to be named and is named in the prospectus as a director, or who has agreed to become such a director whether immediately or after an interval; a promoter of the company; a person who has authorised the issue of the prospectus; and an expert referred to in section 26(5).
-5. Relief: the persons liable must pay compensation to every person who sustained the loss or damage, without prejudice to any punishment under section 36.
-6. First defence: the person proves that, having consented to become a director, he withdrew his consent before the issue of the prospectus and that it was issued without his authority or consent.
-7. Second defence: the person proves that the prospectus was issued without his knowledge or consent and that, on becoming aware of its issue, he forthwith gave a reasonable public notice that it was so issued.
-8. Fraud: where the prospectus was issued with intent to defraud the applicants or any other person, or for any fraudulent purpose, every person referred to in sub-section (1) is personally responsible, without any limitation of liability, for all or any of the losses or damages incurred by persons who subscribed on the basis of that prospectus.', null, null, 'MEDIUM', 'UNVERIFIED', 'SECTION', null, 23, '35. Civil liability for mis-statements in prospectus.—(1) Where a person has subscribed for 
-securities of a company acting on any statement included, or the inclusion or omission of any matter, in 
-the prospectus which is misleading and has sustained any loss or damage as a consequence thereof, the 
-company and every person who— 
-(a) is a director of the company at the time of the issue of the prospectus; 
-(b) has authorised himself to be named and is named in the prospectus as a director of the 
-company, or has agreed to become such director, either immediately or after an interval of time; 
-(c) is a promoter of the company; 
-(d) has authorised the issue of the prospectus; and 
-(e) is an expert referred to in sub-section (5) of section 26, 
-shall, without prejudice to any punishment to which any person may be liable under section 36, be liable 
-to pay compensation to every person who has sustained such loss or damage. 
-(2) No person shall be liable under sub-section (1), if he proves— 
-(a) that, having consented to become a director of the company, he withdrew his consent before 
-the issue of the prospectus, and that it was issued without his authority or consent; or 
-(b) that the prospectus was issued without his knowledge or consent, and that on becoming aware 
-of its issue, he forthwith gave a reasonable public notice that it was issued without his knowledge or 
-consent. 
-(3) Notwithstanding anything contained in this section, where it is proved that a prospectus has been 
-issued with intent to defraud the applicants for the securities of a company or any other person or for any 
-fraudulent purpose, every person referred to in subsection (1) shall be personally responsible, without any 
-limitation of liability, for all or any of the losses or damages that may have been incurred by any person 
-who subscribed to the securities on the basis of such prospectus.', false, null, 'What it does: If a prospectus is misleading, through a misleading statement or the omission of a matter that ought to have been stated, and a subscriber suffers loss on it, the company and those behind the issue must compensate.
-Who it binds: The company, and every person who is a director at the time of issue, has authorised his naming as a director or agreed to become one, is a promoter, authorised the issue of the prospectus, or is an expert under section 26(5).
-When it bites: On a subscriber subscribing for securities acting on the prospectus and sustaining loss or damage.
-What happens: Compensation is payable to every person who sustained the loss, without prejudice to punishment under section 36.
-The exceptions: A person is saved if he proves that he withdrew his consent before the issue and it was issued without his authority or consent; or that it was issued without his knowledge or consent and that, on becoming aware, he gave reasonable public notice to that effect.
-Where the prospectus was issued with intent to defraud, every person in the list is personally responsible without limitation of liability for the losses of subscribers.', 'Example 1 - A prospectus states that the company has a firm order book worth Rs. 40 crore. The order book does not exist, a subscriber buys shares and loses the value of his investment. The company, its directors at the time of issue, the promoters, the person who authorised the issue and the expert who gave the opinion are all liable to compensate that subscriber, and punishment under section 36 runs alongside.
-Example 2 - A director consented to become a director, then withdrew his consent before the prospectus was issued, and the prospectus went out without his authority or consent. He has proved the facts stated in section 35(2)(a), so he is not liable under section 35(1); the other persons in the list are not relieved by his withdrawal.
-Example 3 - The promoter of a company agrees that the prospectus will describe the land the company holds as unencumbered, when in fact the land is mortgaged. Subscribers who bought on that basis suffer loss. Because the prospectus was issued with intent to defraud, every person in section 35(1) is personally responsible for the whole loss, without any limitation of liability.', 'Expect a question that sets out a misleading prospectus, a subscription and a loss, then asks who must compensate the subscriber. The trap is treating the section as a criminal section only: compensation runs alongside the punishment under section 36, and the two defences in section 35(2) are the only escapes for an individual defendant.', '2026-12-04 15:57:54', '2026-12-04 16:35:08'),
-  (438, 3, 'Sec 41', 'Global depository receipt', 'Companies Act, 2013', '2026-27', null, '1. Power: a company may issue depository receipts in any foreign country.
-2. Precondition: the issue may be made only after the company has passed a special resolution in its general meeting.
-3. Terms of the issue: the receipts are issued in such manner and subject to such conditions as may be prescribed.
-4. Nature of the power: the section is permissive, so the company is not obliged to issue depository receipts.
-5. Limits of the section: it governs the issue of the receipts only and itself fixes no form, no period and no penalty.', null, null, 'MEDIUM', 'UNVERIFIED', 'SECTION', null, 28, '41. Global depository receipt.— A company may, after passing a special resolution in its general 
-meeting, issue depository receipts in any foreign country in such manner, and subject to such conditions, 
-as may be prescribed. 
-PART II.—Private placement', false, null, 'What it does: It permits a company to issue depository receipts in any foreign country, in the prescribed manner and subject to the prescribed conditions.
-Who it binds: The company that issues the receipts, and the general meeting of that company, because a special resolution is a precondition.
-When it bites: Only after the company has passed a special resolution in its general meeting.
-What happens: The issue of depository receipts in the foreign country becomes permissible; the Act supplies the gateway and leaves the manner and the conditions to be prescribed.
-The exception: There is no carve-out in the section. Note that the power is expressed as a ''may'', so it is a permission and not a duty, and the special resolution is the gate to be opened first.', 'Example 1 - A company wishes its shares to be represented in the United States through a global depository receipt. It cannot issue the receipts straight away: it must first pass a special resolution in the general meeting, and the receipts may then be issued in the foreign country in the manner and on the conditions prescribed.
-Example 2 - At the same general meeting the company passes an ordinary resolution authorising the board to issue global depository receipts abroad. The resolution is not enough, because section 41 requires a special resolution; without one, the issue has no basis under this section.
-Example 3 - After the special resolution is passed, the company issues the receipts in a foreign country. Section 41 itself fixes no form, no period and no penalty for the issue - it governs the permission to issue and leaves the manner and conditions to the rules prescribed under it.', 'A short question on this section asks what the company must do before it can issue depository receipts in a foreign country. The trap is treating it as a board power: section 41 puts a special resolution of the general meeting first, and the manner and conditions are prescribed rather than stated in the section.', '2026-12-04 15:57:54', '2026-12-04 16:35:08'),
-  (439, 15, 'Sec 54', 'Issues of sweat equity shares', 'Companies Act, 2013', '2026-27', null, '1. Overrides section 53: notwithstanding section 53, a company may issue sweat equity shares of a class of shares already issued by it.
-2. Condition one: the issue must be authorised by a special resolution passed by the company.
-3. Condition two: the resolution must specify the number of shares, the current market price, the consideration if any, and the class or classes of directors or employees to whom the equity shares are to be issued.
-4. Condition three: not less than one year must have elapsed, at the date of the issue, since the date on which the company commenced business.
-5. Condition four: where the equity shares are listed on a recognised stock exchange, the sweat equity shares are issued in accordance with the regulations made by the Securities and Exchange Board in that behalf; where they are not so listed, they are issued in accordance with such rules as may be prescribed.
-6. Status of the shares: the rights, limitations, restrictions and provisions then applicable to equity shares apply to the sweat equity shares.
-7. Ranking: the holders of sweat equity shares rank pari passu with other equity shareholders.', null, null, 'MEDIUM', 'UNVERIFIED', 'SECTION', null, 34, '54. Issue of sweat equity shares.—(1) Notwithstanding anything contained in section 53, a company 
-may issue sweat equity shares of a class of shares already issued, if the following conditions are fulfilled, 
-namely:— 
-(a) the issue is authorised by a special resolution passed by the company; 
-(b) the resolution specifies the number of shares, the current market price, consideration, if any, 
-and the class or classes of directors or employees to whom such equity shares are to be issued; 
-(c) not less than one year has, at the date of such issue, elapsed since the date on which the 
-company had commenced business; and 
-(d) where the equity shares of the company are listed on a recognised stock exchange, the sweat 
-equity shares are issued in accordance with the regulations made by the Securities and Exchange 
-Board in this behalf and if they are not so listed, the sweat equity shares are issued in accordance with 
-such rules as may be prescribed. 
-(2) The rights, limitations, restrictions and provisions as are for the time being applicable to equity 
-shares shall be applicable to the sweat equity shares issued under this section and the holders of such 
-shares shall rank pari passu with other equity shareholders.', false, null, 'What it does: Even though section 53 stands in the way, a company may issue sweat equity shares of a class of shares it has already issued, provided four conditions are fulfilled.
-Who it binds: The company, its directors, and the directors or employees who receive the shares.
-When it bites: All four conditions must be met: a special resolution; the resolution must specify the number of shares, the current market price, the consideration if any, and the class or classes of directors or employees to whom the shares are to be issued; not less than one year must have elapsed since the company commenced business; and the issue must follow SEBI regulations where the equity shares are listed, or the prescribed rules where they are not.
-What happens: The issue becomes permissible, and the rights, limitations, restrictions and provisions applicable to equity shares apply to the sweat equity shares, whose holders rank pari passu with other equity shareholders.
-The exception: Section 53 is displaced for this purpose only, and only on satisfaction of all four conditions; there is no further carve-out.', 'Example 1 - A company that commenced business on 1 April 2026 approves a special resolution on 1 May 2026 to issue 10,000 sweat equity shares to its employees. The condition that not less than one year must have elapsed since the company commenced business is not satisfied on that date, so the issue cannot be made on 1 May 2026; it can be made once one year has run from 1 April 2026.
-Example 2 - On 1 July 2027, after one year has run from the date the company commenced business on 1 April 2026, the company passes a special resolution specifying 10,000 sweat equity shares, the current market price of Rs. 100 per share, no cash consideration, and the engineering department employees as the class of persons to receive them. The resolution carries the particulars section 54(1)(b) asks for, so the issue may now be made.
-Example 3 - The equity shares of the company are listed on a recognised stock exchange. The sweat equity shares must therefore be issued in accordance with the regulations made by SEBI in that behalf. Had the shares not been listed, the issue would have had to follow the rules as may be prescribed instead.
-Example 4 - The company issues the sweat equity shares as approved. The recipients hold equity shares with the rights, limitations, restrictions and provisions applicable to equity shares, and they rank pari passu with the other equity shareholders.', 'Questions on sweat equity test the four conditions and the standing of the holder. The traps are the one-year rule counted from the date the company commenced business, the particulars that the resolution itself must contain, and the different compliance route for listed and unlisted companies.', '2026-12-04 15:57:54', '2026-12-04 16:35:08'),
+  (437, 3, 'Sec 35', 'Civil Liability for Mis-statements in Prospectus', 'Companies Act, 2013', '2026-27', null, '["Who can sue: Any person who subscribed for securities acting on a misleading statement or omission in the prospectus and sustained loss/damage (only original allottee, not open-market buyer: Peek v. Gurney).", "Who is liable to compensate: (a) Company, (b) Directors at time of issue, (c) Persons named as directors/agreed to become directors, (d) Promoters, (e) Persons who authorised issue, and (f) Experts u/s 26(5).", "Defences u/s 35(2): (a) Withdrew consent before issue + issued without authority; (b) Issued without knowledge/consent + gave reasonable public notice forthwith; (c) Misleading statement by expert was fair copy/extract + reasonable belief in expert''s competence and unwithdrawn consent (2017 Amendment).", "Unlimited personal liability u/s 35(3): If prospectus issued with intent to defraud, every liable person is personally liable without limitation of liability."]', null, 'Allowing a secondary-market purchaser to claim compensation under Sec 35 — Peek v. Gurney restricts prospectus remedies to subscribers who took shares on the faith of the prospectus.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 35 Civil = 6 Liable (Co, Dir, Named-Dir, Promoter, Authoriser, Expert); Defences = Withdrew / Public Notice / Fair Expert Extract.', 13, '35. Civil liability for mis-statements in prospectus.—(1) Where a person has subscribed for securities of a company acting on any statement included, or the inclusion or omission of any matter, in the prospectus which is misleading and has sustained any loss or damage as a consequence thereof, the company and every person who—
+(a) is a director of the company at the time of the issue of the prospectus;
+(b) has authorised himself to be named and is named in the prospectus as a director of the company, or has agreed to become such director, either immediately or after an interval of time;
+(c) is a promoter of the company;
+(d) has authorised the issue of the prospectus; and
+(e) is an expert referred to in sub-section (5) of section 26,
+shall, without prejudice to any punishment to which any person may be liable under section 36, be liable to pay compensation to every person who has sustained such loss or damage.
+(2) No person shall be liable under sub-section (1), if he proves—
+(a) that, having consented to become a director of the company, he withdrew his consent before the issue of the prospectus, and that it was issued without his authority or consent; or
+(b) that the prospectus was issued without his knowledge or consent, and that on becoming aware of its issue, he forthwith gave a reasonable public notice that it was issued without his knowledge or consent;
+(c) that, as regards every misleading statement purported to be made by an expert or contained in what purports to be a copy of or an extract from a report or valuation of an expert, it was a correct and fair representation of the statement, or a correct and fair copy of, or extract from, the report or valuation; and he had reasonable ground to believe and did up to the time of the issue of the prospectus believe, that the person making the statement was competent to make it and that the said person had given the consent required by sub-section (5) of section 26 to the issue of the prospectus and had not withdrawn that consent before filing of a copy of the prospectus with the Registrar or, to the defendant''s knowledge, before allotment thereunder.
+(3) Notwithstanding anything contained in this section, where it is proved that a prospectus has been issued with intent to defraud the applicants for the securities of a company or any other person or for any fraudulent purpose, every person referred to in subsection (1) shall be personally responsible, without any limitation of liability, for all or any of the losses or damages that may have been incurred by any person who subscribed to the securities on the basis of such prospectus.', true, 'Companies (Amendment) Act, 2017 inserted Sec 35(2)(c) providing a specific expert-statement defence for directors/promoters.', 'Section 35 gives a civil remedy of compensation to investors who suffer loss or damage after subscribing for securities on the faith of a misleading prospectus. Compensation is payable jointly by the company, its directors, persons named as directors, promoters, persons authorising the issue, and experts under Section 26(5). Classic case law shapes the boundaries: the misstatement must be one of fact, not mere opinion or puffery (Smith v. Chadwick), and only a primary subscriber (not a subsequent market buyer, per Peek v. Gurney) can sue on the prospectus. A defendant escapes civil liability under Section 35(2) by proving withdrawal of consent before issue, immediate public notice upon learning of unauthorised issue, or — added by the 2017 Amendment in clause (c) — reasonable belief in a competent expert''s unwithdrawn statement. If fraud is proved under Section 35(3), liability becomes personal and unlimited.', 'Example 1 — Secondary market buyer (Peek v. Gurney): Ramesh buys shares on NSE from an existing shareholder after reading an IPO prospectus containing a misstatement. Ramesh cannot sue under Sec 35.
+Example 2 — Director absent during issue: A director discovers the prospectus was published while he was abroad without his consent and immediately publishes a newspaper notice disowning it. Protected under Sec 35(2)(b).', 'Frequently tested on Peek v. Gurney (primary subscriber only), 2017 Amendment defence u/s 35(2)(c), and unlimited liability u/s 35(3).', '2026-12-04 15:57:54', '2026-12-06 13:37:19'),
+  (438, 3, 'Sec 41', 'Global Depository Receipt (GDR)', 'Companies Act, 2013', '2026-27', null, '["A company may, after passing a Special Resolution in its general meeting, issue depository receipts in any foreign country in such manner and subject to such conditions as may be prescribed.", "Governed by Companies (Issue of Global Depository Receipts) Rules, 2014."]', null, 'Thinking an Ordinary Resolution suffices for issuing GDRs — Sec 41 expressly requires a Special Resolution.', 'LOW', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 41 GDR = Special Resolution + Foreign Depository Receipts.', 19, '41. Global depository receipt.— A company may, after passing a special resolution in its general
+meeting, issue depository receipts in any foreign country in such manner, and subject to such conditions,
+as may be prescribed.', false, '', 'Section 41 enables Indian companies to tap international capital markets by issuing Global Depository Receipts (GDRs) abroad. Before issuing depository receipts in any foreign country, the company must pass a Special Resolution in its general meeting and comply with the prescribed manner and conditions under the Companies (Issue of Global Depository Receipts) Rules, 2014.', 'Example 1 — Foreign capital raise: An Indian infrastructure company passes a Special Resolution at an EGM to issue USD-denominated GDRs on the Luxembourg Stock Exchange under Sec 41.', 'Quick MCQ testing the resolution required (Special Resolution) to issue GDRs under Sec 41.', '2026-12-04 15:57:54', '2026-12-06 13:37:19'),
+  (439, 15, 'Sec 54', 'Issue of Sweat Equity Shares (Rule 8)', 'Companies Act, 2013', '2026-27', null, '["Sweat equity (Sec 2(88)): Equity shares issued to directors or employees at a discount or for non-cash consideration for providing know-how, IPRs, or value additions.", "Conditions u/s 54(1): Class already issued; Special Resolution (valid for allotment within 12 months) specifying number, current market price, consideration, and eligible classes; listed cos follow SEBI, unlisted follow Rule 8.", "No age bar: 1-year commencement-of-business condition (clause c) OMITTED in 2017!", "Rule 8 limits: Annual ceiling = HIGHER of 15% of existing paid-up equity capital OR Rs 5 crore issue value; Cumulative ceiling = 25% of paid-up equity capital at any time (50% for Startups up to 10 years from incorporation).", "Mandatory 3-year lock-in from allotment date; Registered Valuer report required for share price & IPR/know-how; Register in Form SH-3; holders rank pari passu with equity shareholders."]', null, 'Claiming a new company must wait 1 year after commencing business before issuing sweat equity — clause (c) was omitted w.e.f. 7 May 2018!', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Sweat = No 1y Wait! SR (12m) | Yearly: Higher(15%, 5 Cr) | Total: 25% (Startup 50% for 10y) | 3y Lock-in | SH-3.', 12, '54. Issue of sweat equity shares.—(1) Notwithstanding anything contained in section 53, a company may issue sweat equity shares of a class of shares already issued, if the following conditions are fulfilled, namely:—
+(a) the issue is authorised by a special resolution passed by the company;
+(b) the resolution specifies the number of shares, the current market price, consideration, if any, and the class or classes of directors or employees to whom such equity shares are to be issued;
+(c) [Omitted by the Companies (Amendment) Act, 2017]
+(d) where the equity shares of the company are listed on a recognised stock exchange, the sweat equity shares are issued in accordance with the regulations made by the Securities and Exchange Board in this behalf and if they are not so listed, the sweat equity shares are issued in accordance with such rules as may be prescribed.
+(2) The rights, limitations, restrictions and provisions as are for the time being applicable to equity shares shall be applicable to the sweat equity shares issued under this section and the holders of such shares shall rank pari passu with other equity shareholders.', true, 'Companies (Amendment) Act, 2017 (w.e.f. 7-5-2018) omitted Sec 54(1)(c), removing the 1-year waiting period since commencement of business.', 'Section 54 carves out the primary exception to Section 53 by allowing a company to issue sweat equity shares (Section 2(88)) to its permanent employees or directors (including holding/subsidiary) at a discount or for non-cash consideration in exchange for know-how, IPRs, or value additions. Conditions: the share class must already be issued, authorised by a Special Resolution (valid for 12 months) stating quantity, market price, consideration, and eligible classes, and compliant with SEBI (if listed) or Rule 8 (if unlisted). Crucially, the 2017 Amendment omitted the 1-year waiting period from commencement of business, so even a newly incorporated company can issue sweat equity. Under Rule 8, annual issuance cannot exceed the HIGHER of 15% of existing paid-up equity or Rs 5 crore, and cumulative sweat equity cannot exceed 25% of paid-up equity (50% for Startups up to 10 years). Shares carry a mandatory 3-year lock-in, require Registered Valuer reports, are recorded in Form SH-3, and rank pari passu with ordinary equity.', 'Example 1 — Newly incorporated company: Trisha Ltd commenced business 1 year ago and wants to issue sweat equity. Valid — there is no minimum age requirement after the 2017 omission of Sec 54(1)(c).
+Example 2 — Annual vs cumulative cap: XYZ Ltd has Rs 20 Cr paid-up equity and proposes Rs 4 Cr sweat equity. Annual limit = higher of 15% (Rs 3 Cr) or Rs 5 Cr = Rs 5 Cr; cumulative limit = 25% of Rs 20 Cr = Rs 5 Cr. Rs 4 Cr is valid.', 'Very high-frequency question testing the omitted 1-year age bar, annual limit (higher of 15% or Rs 5 Cr), 25%/50% cumulative cap, and 3-year lock-in.', '2026-12-04 15:57:54', '2026-12-06 13:37:19'),
   (440, 26, 'Sec 90', 'Investigation of beneficial ownership of shares in certain cases', 'Companies Act, 2013', '2026-27', null, '1. Authority: the Central Government may appoint one or more competent persons to investigate and report as to beneficial ownership.
 2. Condition: the power arises where it appears to the Central Government that there are reasons so to do.
 3. Subject: the investigation and report are as to beneficial ownership with regard to any share or class of shares.
@@ -2123,7 +1716,1771 @@ The limbs: cessation or remission of a trading liability; an amount later obtain
 The conditions: the allowance must have been made in assessment; the asset must have been used for business with depreciation allowed under Section 33(2); the research asset must not have been used for other purposes.
 Safeguards: a loss of the year in which the business ceased to exist is set off against the deemed income, and a successor in business is taxed on the benefit.', 'Example 1 - A tangible asset with actual cost of Rs. 10,00,000 and written down value of Rs. 7,00,000 is sold for Rs. 8,00,000 and the scrap value is Rs. 50,000. The money payable plus scrap value, that is A, is Rs. 8,50,000, which is more than the written down value of Rs. 7,00,000. Since A is less than actual cost B of Rs. 10,00,000, the charge is A minus C, that is Rs. 8,50,000 less Rs. 7,00,000, which is Rs. 1,50,000, in the year the money becomes due.
 Example 2 - An asset on which capital expenditure of Rs. 5,00,000 was incurred for scientific research, with deductions of Rs. 3,00,000 allowed, is sold for Rs. 3,00,000 without having been used for other purposes. Sale proceeds plus deductions are Rs. 6,00,000, more than the capital expenditure of Rs. 5,00,000, so the charge is the excess of Rs. 1,00,000 or the deduction allowed of Rs. 3,00,000, whichever is lower, that is Rs. 1,00,000.
-Example 3 - A debt of Rs. 4,00,000 on which a deduction of Rs. 2,00,000 was allowed is later recovered to the tune of Rs. 3,00,000. The excess over the difference between the debt and the amount allowed, that is Rs. 3,00,000 less Rs. 2,00,000, is Rs. 1,00,000, taxable in the year of recovery.', 'Section 38 questions give a loss allowed earlier and a later recovery, or an asset sale with actual cost, written down value and scrap value. The trap is applying A minus C when A is more than actual cost B, where the section gives B minus C instead.', '2026-12-04 16:15:38', '2026-12-04 16:35:08');
+Example 3 - A debt of Rs. 4,00,000 on which a deduction of Rs. 2,00,000 was allowed is later recovered to the tune of Rs. 3,00,000. The excess over the difference between the debt and the amount allowed, that is Rs. 3,00,000 less Rs. 2,00,000, is Rs. 1,00,000, taxable in the year of recovery.', 'Section 38 questions give a loss allowed earlier and a later recovery, or an asset sale with actual cost, written down value and scrap value. The trap is applying A minus C when A is more than actual cost B, where the section gives B minus C instead.', '2026-12-04 16:15:38', '2026-12-04 16:35:08'),
+  (516, 6, 'Sec 39', 'Computation of actual cost.', 'Income-tax Act, 2025', '2026-27', null, '1. Actual cost of an asset used for the business or profession means the actual cost to the assessee, as reduced by the amounts listed in sub-section (1).
+2. Reduction includes part of the cost met by any other person or authority, directly or indirectly, and goods and services tax in respect of which credit of input tax has been claimed and allowed under the relevant law.
+3. Reduction includes duty of excise or additional duty on which a claim of credit has been made and allowed under the Central Excise Rules, 1944.
+4. Reduction includes any subsidy, grant or reimbursement relatable to the acquisition of the asset, received directly or indirectly from the Central Government, a State Government, any authority established under law or any other person.
+5. A payment or aggregate of payments exceeding Rs. 10,000 in a day for acquisition of an asset or part of it, made otherwise than by specified banking or online mode, is excluded from the actual cost of that asset.
+6. Where the subsidy, grant or reimbursement is not directly relatable to the asset, the reduction is A multiplied by B over C, that is the total amount of such receipt multiplied by the cost of the asset acquired and divided by the cost of all the assets in respect of which it was received.
+7. In the circumstances set out in the Table, the actual cost is as specified in column C of that Table.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 66, '39.(1) The actual cost of an asset used for the purposes of the business or
+profession shall be the actual cost to the assessee, as reduced by the following
+amounts:—
+(a)	part of cost of asset, if any, met by any other person or authority,
+directly or indirectly;
+(b)	goods and services tax paid in respect of which credit of input tax has
+been claimed and allowed under the relevant law;
+(c)	duty of excise or additional duty leviable under section 3 of the Customs
+Tariff Act, 1975 (51 of 1975) in respect of which a claim of credit has
+been made and allowed under the Central Excise Rules, 1944;
+(d)	subsidy, grant or reimbursement, by whatever name called, if any,
+relatable to the acquisition of the asset, received, directly or indirectly,
+by the assessee from—
+(i)	the Central Government;
+(ii)	a State Government;
+(iii)	any authority established under any law; or
+(iv)	any other person.
+(2) The payment or aggregate of payments exceeding ` 10,000 in a day for acquisition
+of an asset or part thereof, made to a person in a mode otherwise than by specified
+banking or online mode, shall be excluded from the actual cost of that asset.
+(3) In a case where the subsidy, grant or reimbursement referred to in sub-section
+(1)(d) is not directly relatable to the asset acquired, the amount of reduction under
+sub-section (1)(d) shall be determined as under:—
+A
+B
+C
+× 
+
+
+
+where,—
+A = total amount of subsidy, grant or reimbursement not directly relatable to
+the asset;
+B = cost of the asset acquired for which actual cost is to be determined;
+C = cost of all the assets in respect of or in reference to which the subsidy or
+grant or reimbursement is so received.
+(4) In circumstances specified under column B of the Table below, the actual cost
+of the asset shall be as specified in column C thereof.
+TABLE
+Sl.
+No.
+Specified circumstances
+Determination of actual cost
+A
+B
+C', false, null, 'Section 39 fixes the starting point of the depreciation regime: the actual cost of a business asset.
+Who it binds: the assessee holding a business asset and claiming depreciation on it.
+When it bites: when actual cost is computed; every downstream figure, including written down value, starts from it.
+What happens: the reductions in sub-section (1) pull the cost down, so the depreciation charge is smaller.
+The reductions: cost met by any other person or authority, directly or indirectly; goods and services tax on which input tax credit has been allowed; excise duty or additional duty on which credit has been allowed; and subsidy, grant or reimbursement relatable to the acquisition of the asset, received directly or indirectly from the Central Government, a State Government, any authority established under law, or any other person.
+Two more rules: a payment exceeding Rs. 10,000 in a day for acquisition of an asset, made other than by specified banking or online mode, is excluded from actual cost; and where the subsidy is not directly relatable to the asset, the reduction is spread by the formula in sub-section (3).', 'Example 1 - A company buys a machine for Rs. 12,00,000 and receives a subsidy of Rs. 2,00,000 from the Central Government directly relatable to the acquisition. It also paid excise duty of Rs. 30,000 on which credit was claimed and allowed. The actual cost is Rs. 12,00,000 less Rs. 2,00,000 less Rs. 30,000, that is Rs. 9,70,000.
+Example 2 - A subsidy of Rs. 3,00,000 is received that is not directly relatable to any one asset. The cost of the particular asset is Rs. 10,00,000 and the cost of all the assets in respect of which the subsidy was received is Rs. 25,00,000. The reduction is Rs. 3,00,000 multiplied by Rs. 10,00,000 divided by Rs. 25,00,000, that is Rs. 1,20,000, and the actual cost of that asset is Rs. 8,80,000.
+Example 3 - A payment of Rs. 12,000 in a day for the asset is made in cash. Since it exceeds Rs. 10,000 in a day and is made in a mode other than specified banking or online mode, that payment is excluded from the actual cost of the asset.', 'Section 39 questions test the starting figure: which receipts are knocked off from cost, and how a subsidy that is not asset-specific is spread. The trap is forgetting that input tax credit and excise duty credit also reduce actual cost, and misreading the A over B over C proportion.', '2026-12-04 16:15:38', '2026-12-04 16:35:08'),
+  (517, 6, 'Sec 40', 'Special provision for computation of cost of acquisition of certain assets.', 'Income-tax Act, 2025', '2026-27', null, '1. Applies to computation of income under the head Profits and gains of business or profession where the asset is sold as stock-in-trade.
+2. Covered assets are those that become the property of an amalgamated company under a scheme of amalgamation, or of an assessee under a gift, a will, an irrevocable trust, or on a total or partial partition of a Hindu undivided family.
+3. The cost of acquisition is the sum of the cost of acquisition of the asset in the hands of the amalgamating company or of the transferor or donor, any cost of improvement made, and any expenditure incurred by the amalgamating company or transferor or donor wholly and exclusively in connection with the transfer.
+4. This section does not apply to an asset referred to in section 67(6).', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 68, '40.	(1) For the purposes of computation of income under the head “Profits and
+gains of business or profession”, cost of acquisition of an asset which becomes
+property of—
+(a)	an amalgamated company under a scheme of amalgamation; or
+(b)	an assessee, under a gift, or will, or an irrevocable trust, or on total or
+partial partition of a Hindu undivided family,
+when sold as stock-in-trade shall be the sum of—
+(i)	cost of acquisition of the said asset in the hands of the amalgamating
+company in case of clause (a), or the transferor or donor in case of clause
+(b);
+(ii)	any cost of improvement made;
+(iii)	any expenditure incurred by the amalgamating company or transferor
+or donor, as the case may be, wholly and exclusively in connection with
+such transfer.
+(2) This section shall not apply to an asset referred to in section 67(6).
+Written down value of depreciable asset.', false, null, 'Section 40 is a special rule for one situation: an asset arrives in your hands without a fresh purchase price and you later sell it as stock-in-trade.
+Who it binds: an amalgamated company taking an asset under a scheme of amalgamation, or an assessee taking an asset under a gift, a will, an irrevocable trust, or on a total or partial partition of a Hindu undivided family.
+When it bites: when the cost of acquisition of that asset has to be worked out for a sale in the course of business.
+What happens: the cost of acquisition is taken as the sum of three things: the cost of acquisition of the asset in the hands of the amalgamating company, or of the transferor or donor; any cost of improvement made; and any expenditure incurred by the amalgamating company or the transferor or donor wholly and exclusively in connection with the transfer.
+So the donor''s own cost travels with the asset, and the improvement and the transfer expenses ride on top of it.
+The carve-out: this section does not apply to an asset referred to in Section 67(6).', 'Example 1 - Property is taken over by a member on a total partition of a Hindu undivided family, and he later sells it as stock-in-trade in the course of his business. The cost in the hands of the donor was Rs. 3,00,000. Improvements of Rs. 50,000 were made and the donor spent Rs. 20,000 wholly and exclusively in connection with the transfer. The cost of acquisition is Rs. 3,00,000 plus Rs. 50,000 plus Rs. 20,000, that is Rs. 3,70,000.
+Example 2 - An asset comes to an amalgamated company under a scheme of amalgamation, having cost the amalgamating company Rs. 8,00,000, and the amalgamating company spent Rs. 1,50,000 wholly and exclusively in connection with the transfer. When the amalgamated company later sells the asset as stock-in-trade, the cost of acquisition is Rs. 9,50,000, being Rs. 8,00,000 plus Rs. 1,50,000.', 'The question gives an asset received by gift, will, trust, partition or amalgamation and asks for the cost of acquisition on a later stock-in-trade sale. The trap is stopping at the donor''s original cost and leaving out the cost of improvement and the expenditure on the transfer.', '2026-12-04 16:15:38', '2026-12-04 16:35:08'),
+  (518, 6, 'Sec 41', 'Written down value of depreciable asset.', 'Income-tax Act, 2025', '2026-27', null, '1. For an asset acquired in the tax year, written down value is the actual cost to the assessee.
+2. For an asset acquired before the tax year, written down value is actual cost less depreciation actually allowed under this Act or under the Income-tax Act, 1961.
+3. For a block of assets, written down value is (A minus D) plus B minus C, minus E, where A is the written down value of the block in the immediately preceding tax year, B the actual cost of assets acquired in the block during the year, C the money payable together with scrap value on assets sold, transferred, demolished, destroyed or discarded during the year, D the depreciation actually allowed for the preceding year, and E the slump sale deduction.
+4. C cannot exceed (A minus D) plus B.
+5. E, in a slump sale, is the actual cost of the asset reduced by depreciation actually allowed for the tax year commencing on 1 April 1986 or any earlier tax year and depreciation allowable from 1 April 1987 onwards, as if that asset were the only asset in the block.
+6. On the listed transfers between a holding company, a subsidiary company and an amalgamated company, on a demerger, on conversion of a private or unlisted public company into a limited liability partnership, on corporatisation of a recognised stock exchange, and on succession in business, the transferee takes a cost fixed by this section irrespective of section 39.
+7. Any depreciation allowance carried forward under section 33(11) is deemed to be depreciation actually allowed, and where the assessee was not required to compute total income for earlier years, book depreciation is treated as depreciation actually allowed with a revaluation adjustment.
+8. Where income is derived partly from agriculture and partly from business, depreciation for assets acquired before the year is computed as if the entire income were business income; and sold has the meaning given in section 38(6)(a).', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 70, '41.	(1) For the purposes of computation of income under the head “Profits and
+gains of business or profession”, written down value means—
+(a)	in case the asset is acquired in the tax year, the actual cost to the assessee;
+(b)	in case the asset is acquired before the tax year, actual cost to the
+assessee less depreciation actually allowed under this Act or under the
+Income-tax Act, 1961 (43 of 1961);
+(c)	in case of block of assets, the written down value computed in the
+following manner:
+[(A – D) + B – C] – E, where
+A = the written down value of the block of assets in the immediately
+preceding tax year;
+B = actual cost of any asset falling within that block, acquired during
+the tax year;
+C = moneys payable together with scrap value, if any, in respect
+of any asset falling within the block, which is sold, transferred,
+demolished, destroyed or discarded during the tax year, where “C”
+shall not exceed (A – D) + B;
+D = depreciation actually allowed in respect of block of assets in
+relation to the said immediately preceding tax year;
+E = in the case of a slump sale, the actual cost of the asset falling
+within that block as reduced by—
+(i)	depreciation actually allowed in respect of tax year commenc­
+ing on 1st April, 1986 or any earlier tax year; and
+(ii)	depreciation allowable for tax year commencing on or after
+1st April, 1987 under this Act or under the Income-tax Act,
+1961 (43 of 1961), as if such asset was the only asset in the
+relevant block of asset.
+(2) Where any block of asset is transferred by—
+(a)	a holding company to its subsidiary company and the conditions of
+section 70(1)(c) are satisfied;
+(b)	a subsidiary company to its holding company and the conditions of
+section 70(1)(d) are satisfied; or
+(c)	amalgamating company to the amalgamated company being an Indian
+company,
+then the actual cost of the block of assets, irrespective of anything contained in
+section 39, in the hands of transferee company or amalgamated company, as the
+case may be, shall be the same as written down value of the block of assets as in the
+case of the transferor company or the amalgamating company in the immediately
+preceding tax year as reduced by depreciation actually allowed in respect of that
+block of asset in relation to that tax year.
+(3) Where any asset, forming part of a block of assets is transferred by a demerged
+company to a resulting company, the written down value of block of assets of
+demerged company for the immediately preceding tax year, shall be reduced by
+the written down value of the assets transferred to the resulting company pursuant
+to such demerger.
+(4) Where any asset, forming part of a block of assets is transferred by a demerged
+company to a resulting company then the actual cost of the block of assets, irrespec­
+tive of anything contained in section 39, for resulting company shall be the written
+down value of the assets transferred from the demerged company immediately
+before such demerger.
+(5) Where any block of assets is transferred by a private company or unlisted public
+company to a limited liability partnership and the conditions in section 70(1)(ze)
+are satisfied, then the actual cost of the block of assets, irrespective of anything
+contained in section 39, in the hands of limited liability partnership shall be writ­
+ten down value in the hands of said company as on the date of conversion of the
+company into limited liability partnership.
+(6) Where any asset forming part of the block of assets is transferred to a
+company under the scheme of corporatisation of a recognised stock exchange in
+India approved by the Securities and Exchange Board of India, the written down
+value of the block of assets in the hands of such company, shall be the written down
+value of the assets transferred immediately before such transfer.
+(7) In a case of succession in business or profession under section 313, where an
+assessment is made in the hands of successor under section 313(2), the written
+down value of any asset or block of assets shall be the amount which would have
+been taken as its written down value, if the assessment had been made directly on
+the person succeeded to.
+(8) For the purposes of this section, any allowance in respect of any depreciation
+carried forward under section 33(11) shall be deemed to be the depreciation
+actually allowed.
+(9) Where an assessee was not required to compute his total income for the purposes
+of this Act for any tax year or tax years preceding the tax year under consideration,—
+(a)	the actual cost of an asset shall be adjusted by the amount attributable
+to the revaluation of such asset, if any, in the books of account;
+(b)	the total amount of depreciation on such asset provided in the books of
+account of the assessee in respect of such tax year or tax years preceding
+the tax year under consideration shall be deemed to be the depreciation
+actually allowed under this Act for the purposes of this clause; and
+(c)	the depreciation actually allowed under clause (b) shall be adjusted by
+the amount of depreciation attributable to such revaluation of the asset.
+(10) For the purposes of this section, where the income of an assessee is derived, in
+part from agriculture and in part from business chargeable to income-tax under the
+head “Profits and gains of business or profession”, for computing the written down
+value of assets acquired before the tax year, the total amount of depreciation shall
+be computed as if the entire income is derived from the business of the assessee
+under the head “Profits and gains of business or profession” and the depreciation
+so computed shall be deemed to be the depreciation actually allowed under this Act
+or under the Income-tax Act, 1961 (43 of 1961).
+(11) For the purposes of this section, the term “sold” shall have the meaning assigned
+to it in section 38(6)(a).
+Capitalising impact of foreign exchange fluctuation.', false, null, 'Section 41 defines written down value, the figure that depreciation and the Section 38 computations run on.
+Who it binds: the assessee holding depreciable assets and claiming depreciation, or computing a gain on disposal.
+When it bites: whenever written down value has to be stated, for an asset or for a block of assets.
+What happens: for a single asset the rule is simple. Acquired in the tax year, written down value is the actual cost to the assessee. Acquired before the tax year, it is actual cost less depreciation actually allowed under this Act or the Income-tax Act, 1961.
+For a block of assets the section gives a formula: opening written down value, less depreciation actually allowed for the preceding year, plus actual cost of assets acquired during the year, less money payable with scrap value on assets sold or discarded during the year, and less E, which applies only in a slump sale. The sale proceeds figure cannot exceed opening value plus additions.
+There is an override: where a block moves between companies under the listed transfers, or on demerger, conversion to LLP, corporatisation or succession, the transferee takes a cost fixed here rather than by Section 39.', 'Example 1 - A block of assets had a written down value of Rs. 20,00,000 at the end of the preceding year, on which depreciation of Rs. 2,00,000 was allowed. The assessee acquired an asset in the block for Rs. 5,00,000 and sold another asset in the block for Rs. 3,00,000 with no scrap value. The written down value of the block is Rs. 20,00,000 minus Rs. 2,00,000 plus Rs. 5,00,000 minus Rs. 3,00,000, that is Rs. 20,00,000. There is no slump sale, so E is nil.
+Example 2 - A machine acquired in the current tax year cost Rs. 7,50,000. Since it is acquired in the tax year, the written down value is its actual cost to the assessee, that is Rs. 7,50,000.
+Example 3 - A machine acquired in an earlier year cost Rs. 10,00,000 and depreciation of Rs. 2,50,000 has been allowed on it. The written down value is Rs. 10,00,000 less Rs. 2,50,000, that is Rs. 7,50,000.', 'Written down value questions come either as a single asset or as a block. The traps are misplacing D in the block formula, forgetting that E is deducted only in a slump sale, and overlooking that the sale proceeds figure cannot exceed opening value plus additions.', '2026-12-04 16:15:38', '2026-12-04 16:35:08'),
+  (519, 6, 'Sec 42', 'Capitalising impact of foreign exchange fluctuation.', 'Income-tax Act, 2025', '2026-27', null, '1. The section applies, irrespective of anything contained in any other provision of the Act, where at the time of making payment during the tax year there is a variation in the liability of an assessee expressed in Indian currency, due to a change in the rate of exchange, in relation to an asset acquired for the purpose of business or profession from a country outside India.
+2. The variation in liability is computed as A = B - C, where B is the payment expressed in Indian currency at the time it is made, towards the whole or part of the cost of the asset or towards repayment of the whole or part of the moneys borrowed, directly or indirectly, along with interest, in foreign currency specifically for acquiring the asset, and C is the corresponding liability in Indian currency at the time of acquisition of the asset.
+3. The liability excludes any part met directly or indirectly by any other person or authority.
+4. The variation is added to or reduced from the actual cost referred to in section 39, the expenditure of capital nature referred to in section 32(i) or 45(1)(a)(i), or the cost of acquisition of a capital asset, not being one referred to in section 74, for the purpose of section 72, and the amount so arrived at is taken to be that cost.
+5. Where the assessee has entered into a contract with an authorised dealer as defined in section 2 of the Foreign Exchange Management Act, 1999 for a specified sum in a foreign currency on or after a stipulated future date at the rate of exchange specified in the contract, the addition or deduction is computed with reference to the rate of exchange specified in that contract.
+6. The section deals with the capital side of the transaction; gains and losses on foreign currency transactions are dealt with separately under section 43.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 72, '42.	(1) Irrespective of anything contained in any other provision of this Act,
+where at the time of making payment during the tax year, there is a variation
+in liability of an assessee as expressed in Indian currency, due to change in rate of
+exchange, in relation to an asset acquired for the purpose of business or profes­
+sion from a country outside India, it shall be dealt with in the manner specified in
+sub-sections (2) and (3).
+(2) For this section, the liability shall exclude any part met directly or indirectly
+by any other person or authority and the “variation in liability” shall be computed
+as—
+A = B – C
+where,—
+A = variation in liability;
+B = payment expressed in Indian currency at the time when it is made—
+(a)	towards the whole or part of the cost of asset; or
+(b)	towards repayment of the whole or part of the moneys borrowed,
+directly or indirectly, along with interest in foreign currency,
+specifically for acquiring such asset;
+C = liability, corresponding to the amount referred in B, in Indian cur­
+rency at the time of acquisition of such asset.
+(3) The variation in liability shall be added or reduced from the—
+(a)	actual cost of the asset as referred in section 39; or
+(b)	expenditure of capital nature referred to in section 32(i) or 45(1)(a)
+(i); or
+(c)	cost of acquisition of a capital asset (not being a capital asset referred
+to in section 74) for the purpose of section 72,
+and the amount arrived at after such addition or deduction shall be taken to be the
+actual cost of the asset or the amount of expenditure of a capital nature or, as the
+case may be, the cost of acquisition of the capital asset.
+(4) Where the assessee has entered into a contract with an authorised dealer as
+defined in section 2 of the Foreign Exchange Management Act, 1999 (42 of 1999),
+for providing him with a specified sum in a foreign currency on or after a stipu­
+lated future date at the rate of exchange specified in the contract to enable him
+to meet the whole or any part of the said liability, the amount, if any, to be added
+to, or deducted from, the actual cost of the asset or the amount of expenditure of
+a capital nature or, as the case may be, the cost of acquisition of the capital asset
+under this section shall, in respect of so much of the sum specified in the contract
+as is available for discharging the said liability, be computed with reference to the
+rate of exchange specified therein.
+Taxation of foreign exchange fluctuation.', false, null, 'What it does: it capitalises an exchange-rate movement on a foreign asset, so the rupee cost of the asset follows the rate at which payment was actually made.
+Who it binds: an assessee in business or profession that acquired an asset from outside India and settles part of its cost in foreign currency.
+When it bites: at the time of making payment during the tax year, when the liability in Indian currency has varied because the rate of exchange has changed.
+How it is computed: variation in liability A = B - C, where B is the payment in Indian currency when made, towards the cost of the asset or towards repayment of foreign currency borrowings taken for acquiring it, and C is the corresponding liability in Indian currency at acquisition.
+What happens: the variation is added to or reduced from the actual cost under section 39, the capital expenditure under section 32(i) or 45(1)(a)(i), or the cost of acquisition of a capital asset for section 72.
+The carve-out: the liability excludes any part met by another person or authority, and a capital asset under section 74 stays outside the third head.
+Forward contracts: where there is a contract with an authorised dealer under the Foreign Exchange Management Act, 1999, the amount is computed at the rate in that contract.', 'Example 1 - An assessee buys a machine from outside India for USD 10,000. At the date of acquisition the liability in Indian currency was Rs. 4,00,000, that is C. Payment is made later, after the rate moves, and the same USD 10,000 now costs Rs. 4,50,000, that is B. Variation in liability A = B - C = Rs. 4,50,000 - Rs. 4,00,000 = Rs. 50,000. This is added to the actual cost, so the machine is carried at Rs. 4,50,000 and depreciation runs on that figure.
+Example 2 - The rupee strengthens before the payment on the same machine, so the payment in Indian currency is Rs. 3,80,000, that is B, against a liability of Rs. 4,00,000 at acquisition, that is C. Variation A = Rs. 3,80,000 - Rs. 4,00,000 = negative Rs. 20,000, and the actual cost is reduced to Rs. 3,80,000.
+Example 3 - The assessee had entered into a forward contract with an authorised dealer for USD 10,000 at a fixed rate, so the rupee liability on payment does not move with the market. The section then computes the addition or deduction with reference to the rate of exchange specified in that contract.', 'ICAI usually tests this section as a computation: B minus C, then the result is capitalised. The trap is treating the exchange difference as a revenue gain or loss, and the second trap is forgetting that any part of the liability met directly or indirectly by another person or authority is excluded before the comparison.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (520, 6, 'Sec 43', 'Taxation of foreign exchange fluctuation.', 'Income-tax Act, 2025', '2026-27', null, '1. Subject to the provisions of section 42, any gain or loss arising on account of change in foreign exchange rates on foreign currency transactions is to be treated as income or loss, as the case may be.
+2. The gain or loss is computed as per the income computation and disclosure standards notified under section 276(2).
+3. Sub-section (2) applies the provision to all foreign currency transactions, including monetary items and non-monetary items.
+4. It applies to the translation of financial statements of foreign operations.
+5. It applies to forward exchange contracts.
+6. It applies to foreign currency translation reserves.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 74, '43.	(1) Subject to the provisions of section 42, any gain or loss arising on
+account of change in foreign exchange rates on foreign currency transactions
+shall be treated as income or loss, as the case may be, and shall be computed as per
+the income computation and disclosure standards notified under section 276(2).
+(2) The provisions of sub-section (1) shall be applicable to all foreign currency
+transactions, including those relating to—
+(a)	monetary items and non-monetary items;
+(b)	translation of financial statements of foreign operations;
+(c)	forward exchange contracts; and
+(d)	foreign currency translation reserves.
+Amortisation of certain preliminary expenses.', false, null, 'What it does: it brings every gain or loss caused by a change in foreign exchange rates on foreign currency transactions into the income computation, instead of leaving it outside the Act.
+Who it binds: every assessee who holds or enters into foreign currency transactions, whatever the business.
+When it bites: the moment a rate of exchange moves and a gain or loss arises on a foreign currency transaction.
+What happens: the gain is treated as income and the loss as a loss, computed as per the income computation and disclosure standards notified under section 276(2).
+Scope: sub-section (2) carries it to all foreign currency transactions, including monetary and non-monetary items, translation of financial statements of foreign operations, forward exchange contracts and foreign currency translation reserves.
+The exception: the capital side of a fluctuation on a foreign asset is dealt with under section 42, and this section applies only subject to that section.
+Beyond that reference to section 42, there is no further carve-out here.', 'Example 1 - A trading company holds a liability denominated in foreign currency. The rupee weakens between the date of the contract and the date of payment, so the rupee value of the liability rises and a loss arises on the transaction. That loss is treated as a loss under this section, computed as per the standards notified under section 276(2), and the corresponding gain in a year of rupee appreciation is treated as income.
+Example 2 - A parent company translates the financial statements of its foreign operation for the year and a translation difference arises on that translation. Sub-section (2)(b) brings translation of financial statements of foreign operations within the section, so the difference is treated as income or loss and is not left outside the computation.', 'ICAI frames this section as a scope question: which exchange differences are income or loss, and which stay in the capital account. The traps are treating every exchange movement as a business loss, ignoring that section 42 takes the capital side first, and ignoring that the section expressly covers translation of financial statements, forward contracts and translation reserves.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (521, 6, 'Sec 44', 'Amortisation of certain preliminary expenses.', 'Income-tax Act, 2025', '2026-27', null, '1. A deduction is allowed to an Indian company, or a person other than a company who is resident in India, for expenditure specified in sub-section (2), incurred before the commencement of its business or, after commencement, in connection with the extension of its undertaking or the setting up of a new unit.
+2. The deduction is an amount equal to one-fifth of such expenditure for each of the five successive tax years beginning with the tax year in which the business commences, or the tax year in which the extension of the undertaking is completed or the new unit commences production or operation.
+3. Qualifying expenditure includes preparation of a feasibility report or a project report, conducting a market survey or any other survey necessary for the business, engineering services, and legal charges for drafting an agreement for the setting up or conduct of the business; a company also gets legal charges for drafting and printing the Memorandum and Articles of Association, fees for registering the company under the Companies Act, 2013, expenditure on a public subscription of shares or debentures, and any other prescribed item not eligible for a deduction under any other provision.
+4. A statement containing the particulars of the expenditure specified in sub-section (2)(a) must be furnished in the prescribed form and manner.
+5. The allowable deduction on the aggregate of expenditure referred to in sub-section (2) is restricted to 5% of the cost of the project or, at the option of an Indian company, 5% of the capital employed in the business of the company.
+6. Cost of the project is the actual cost of the fixed assets, being land, buildings, leaseholds, plant, machinery, furniture, fittings and railway sidings including development of land and buildings, shown in the books on the last day of the relevant tax year so far as acquired or developed for the extension or the new unit; capital employed is the aggregate of issued share capital, debentures and long-term borrowings shown in the books on that date.
+7. A person other than a company or a co-operative society can claim only if the accounts for the years in which the expenditure is incurred carry an audit by an accountant before the specified date referred to in section 63 and the audit report is furnished for the first year in which the deduction is claimed.
+8. If the undertaking of an Indian company is transferred before the expiry of the five years in a scheme of amalgamation or demerger, no deduction is allowed to the amalgamating or demerged company for the year of the transfer, and the provisions of the section continue to apply to the amalgamated or resulting company as if the transfer had not taken place.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 76, '44.(1) If an assessee, being an Indian company or a person (other than a
+company), who is resident in India, incurs any expenditure specified in
+sub-section (2)—
+(a)	before the commencement of its business; or
+(b)	after the commencement of its business, in connection with the extension
+of its undertaking or in connection with its setting up a new unit,
+the assessee shall be allowed a deduction of an amount equal to one-fifth of such
+expenditure for each of the five successive tax years beginning with—
+(i)	the tax year in which the business commences, for clause (a); or
+(ii)	the tax year in which the extension of the undertaking is completed or
+the new unit commences production or operation, for clause (b).
+(2) The expenditure referred to in sub-section (1) shall be—
+(a)	the expenditure in connection with—
+(i)	preparation of feasibility report;
+(ii)	preparation of project report;
+(iii)	conducting market survey or any other survey necessary for the
+business;
+(iv)	engineering services relating to the business;
+(b)	legal charges for drafting any agreement between the assessee and any
+other person for any purpose relating to the setting up or conduct of the
+business;
+(c)	in addition to expenditure in clauses (a) and (b), if the assessee is a
+company,—
+(i)	legal charges for drafting and printing of the Memorandum and
+Articles of Association of the company;
+(ii)	fees for registering the company under the provisions of the Com­
+panies Act, 2013 (18 of 2013);
+(iii)	expenditure in connection with the issue, for public subscription,
+of shares in or debentures of the company, being underwriting
+commission, brokerage and charges for drafting, typing, printing
+and advertisement of the prospectus; and
+(d)	such other items of expenditure (not being expenditure eligible for any
+allowance or deduction under any other provision of this Act), as may
+be prescribed.
+(3) In relation to expenditure specified in sub-section (2)(a), the assessee shall
+furnish a statement containing the particulars of the expenditure in such form and
+manner, as may be prescribed.
+(4) The allowable deduction under sub-section (1) in respect of aggregate of expend­
+iture referred to in sub-section (2) shall be restricted to 5%—
+(a)	of the cost of the project; or
+(b)	of the capital employed in the business of the company, where the assessee
+is an Indian company, at its option.
+(5) For the purposes of this section,—
+(a)	“cost of the project” means the actual cost of the fixed assets, being land,
+buildings, leaseholds, plant, machinery, furniture, fittings and railway
+sidings (including expenditure on development of land and buildings)
+and—
+(i)	for cases under sub-section (1)(a), the actual cost as shown in the
+books of the assessee as on the last day of the tax year in which the
+business commences;
+(ii)	for cases under sub-section (1)(b), the actual cost as shown in the
+books of the assessee as on the last day of the tax year in which
+either the extension of the undertaking is completed, or the new
+unit commences production or operations, as the case may be,
+in so far as such fixed assets have been acquired or developed in
+connection with the extension of the undertaking or setting up of
+new unit;
+(b)	“capital employed in the business of the company” means—
+(i)	in cases under sub-section (1)(a), the aggregate of the issued share
+capital, debentures and long-term borrowings as on the last day of
+the tax year in which the business of the company commences;
+(ii)	in a case under sub-section (1)(b), the aggregate of the issued share
+capital, debentures and long-term borrowings as on the last day
+of the tax year in which the extension of the undertaking is com­
+pleted or, as the case may be, the new unit commences production
+or operation, in so far as such capital, debentures and long-term
+borrowings have been issued or obtained in connection with the
+extension of the undertaking or the setting up of the new unit of
+the company;
+(c)	“long-term borrowings” means—
+(i)	any moneys borrowed by the company from Government or Indus­
+trial Finance Corporation of India Limited or any other financial
+institution which is eligible for deduction under section 32(e) or
+any banking institution (not being a financial institution referred
+to above); or
+(ii)	any moneys borrowed or debt incurred by it in a foreign country
+in respect of the purchase outside India of capital plant and
+machinery, where the tenure of moneys borrowed or debt is not
+less than seven years.
+(6) If the assessee is a person, other than a company or a co-operative society, no
+deduction shall be admissible under sub-section (1) unless,—
+(a)	the accounts of the assessee for the year or years in which the expend­
+iture specified in sub-section (2) is incurred have been audited by an
+accountant before the specified date referred to in section 63; and
+(b)	the assessee furnishes for the first year in which the deduction under
+this section is claimed, the report of such audit by such date in such
+form duly signed and verified by such accountant and setting forth such
+particulars, as may be prescribed.
+(7) If an undertaking of Indian company entitled for deduction under sub-section
+(1) is transferred before expiry of five years specified in the said sub-section, in a
+scheme of amalgamation, to another Indian company, then—
+(a)	no deduction under sub-section (1) shall be allowed to the amalgamating
+company for the tax year in which amalgamation takes place; and
+(b)	all provisions of this section shall continue to apply to the amalgamated
+company as they would have applied to the amalgamating company, as
+if the amalgamation had not taken place.
+(8) If an undertaking of Indian company entitled for deduction under sub-section
+(1) is transferred before five years specified in the said sub-section, in a scheme of
+demerger to another company, then—
+(a)	no deduction under sub-section (1) shall be allowed to the demerged
+company for the tax year in which demerger takes place; and
+(b)	all provisions of this section shall continue to apply to the resulting
+company as they would have applied to the demerged company, as if the
+demerger had not taken place.
+(9) If a deduction under this section is claimed and allowed for any tax year in
+respect of any expenditure referred to in sub-section (2), deduction shall not be
+allowed for such expenditure under any other provision of this Act for the same or
+any other tax year.
+Expenditure on scientific research.', false, null, 'What it does: it spreads certain preliminary expenses over five tax years, allowing one-fifth of the qualifying expenditure as a deduction in each of five successive tax years.
+Who it binds: an Indian company, or a person other than a company who is resident in India.
+When it bites: on expenditure incurred before the commencement of the business, or after commencement in connection with the extension of the undertaking or the setting up of a new unit.
+Qualifying heads: feasibility report, project report, market or other necessary survey, engineering services, and legal charges for drafting an agreement for the setting up or conduct of the business; a company also gets Memorandum and Articles drafting and printing, registration fees under the Companies Act, 2013, and public subscription issue expenses, plus any prescribed item not covered elsewhere.
+The five years start with the year the business commences, or the year in which the extension is completed or the new unit commences production or operation.
+The ceiling: the aggregate deduction is restricted to 5% of the cost of the project or, at an Indian company''s option, 5% of the capital employed in the business, both taken from the books on the last day of the relevant tax year.
+Conditions: a person other than a company or a co-operative society must have an audit of the accounts for the years of expenditure and furnish the audit report with the first claim; on amalgamation or demerger before the five years are over, the amalgamating or demerged company gets no deduction for that year and the section continues for the amalgamated or resulting company.', 'Example 1 - Before commencing a business, an Indian company spends Rs. 20,00,000 on a feasibility report, a market survey and engineering services. One-fifth of Rs. 20,00,000 is Rs. 4,00,000, deductible in each of the five successive tax years beginning with the year the business commences, so the whole Rs. 20,00,000 is recovered over five years.
+Example 2 - The cost of the project of that business is Rs. 80,00,000 as shown in the books on the last day of the year in which the business commences. The ceiling under sub-section (4) is 5% of Rs. 80,00,000, that is Rs. 40,00,000. Since the aggregate expenditure of Rs. 20,00,000 is below Rs. 40,00,000, the full spread of Rs. 4,00,000 a year is available.
+Example 3 - An Indian company opts to measure the ceiling by capital employed in the business. If the aggregate of issued share capital, debentures and long-term borrowings shown in the books on the last day of the relevant tax year is Rs. 1,00,00,000, the ceiling is 5% of that, namely Rs. 5,00,000, so expenditure of Rs. 30,00,000 can be spread only to the extent of Rs. 5,00,000 over the five years.', 'Expect a computation: identify the qualifying expenditure, divide it by five, apply the 5% ceiling of cost of project or capital employed, then check the year from which the five years run. The traps are taking the ceiling as 5% of the expenditure, forgetting the audit-report condition for a person other than a company, and missing the amalgamation and demerger continuity rule.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (522, 6, 'Sec 45', 'Expenditure on scientific research.', 'Income-tax Act, 2025', '2026-27', null, '1. A deduction is allowed for capital expenditure, not on the acquisition of land acquired as such or as part of any property, and for revenue expenditure, incurred on scientific research related to the business of the assessee, subject to the provisions of the section.
+2. Salary to an employee engaged in scientific research and purchase of materials used in such research, incurred within three years immediately preceding the commencement of business and certified by the prescribed authority, are deductible and are deemed incurred in the tax year in which the business commences.
+3. Capital expenditure incurred within the three years immediately preceding the commencement of business is deemed incurred in the tax year in which the business commences.
+4. A company engaged in the business of bio-technology, or in the manufacture or production of any article or thing not specified in Schedule XIII, is allowed a deduction for expenditure on scientific research, other than the cost of any land or building, on an in-house research and development facility approved by the prescribed authority, subject to prescribed conditions and documents.
+5. For a company in drugs and pharmaceuticals, expenditure on scientific research includes expenditure on clinical drug trial, on obtaining approval from a regulatory authority under a Central, State or Provincial Act, and on filing an application for a patent under the Patents Act, 1970.
+6. A deduction is allowed for sums paid to a research association, a university, college or institution for scientific research or for social science or statistical research, to a company registered in India whose main object is scientific research and development and which is approved in the prescribed manner, or to a national laboratory, a university, an Indian Institute of Technology or a specified person, with a specific direction that the sum be used for scientific research under an approved programme.
+7. The deduction is not to be denied merely on the ground that the approval granted to the donee, or the approval of the programme, is withdrawn after the payment.
+8. Where a deduction is allowed in respect of expenditure represented wholly or partly by an asset, no deduction is allowed under section 33(3) for that asset for the same or any other tax year; expenditure under sub-section (2)(i) and sums under sub-section (3)(c) cannot be allowed under any other provision of the Act; and questions whether an activity constitutes scientific research are referred to the Central Government or the prescribed authority, whose decision is final.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 78, '45. (1)(a) A deduction shall be allowed for any expenditure, being in the
+nature of—
+(i)	capital expenditure, but not on acquisition of land which is acquired as
+such or as part of any property; or
+(ii)	revenue expenditure,
+incurred on scientific research related to the business of the assessee subject to
+provisions of this section.
+(b) A deduction shall also be allowed under this sub-section in respect of the
+aggregate of expenditure (not being in the nature of capital expenditure), related
+to business, incurred on—
+(i)	salary to an employee engaged in such scientific research; or
+(ii)	purchase of materials used in such scientific research,
+where such expenditure is incurred within three years immediately preceding the
+commencement of business, to the extent certified by the prescribed authority as
+incurred on such research and such expenditure shall be deemed to have been
+incurred in the tax year in which the business is commenced.
+(c) For the purposes of this sub-section, the aggregate of capital expenditure
+incurred within three years immediately preceding the commencement of busi­
+ness shall be deemed to have been incurred in the tax year in which the business
+is commenced.
+(2)(i) A deduction shall be allowed in respect of any expenditure on scientific
+research incurred (not being expenditure in the nature of cost of any land or build-
+ing) by a company engaged in the business of—
+(A)	bio-technology; or
+(B)	manufacture or production of any article or thing, which is not specified
+in Schedule XIII,
+on in-house research and development facility as approved by the prescribed
+authority, subject to the conditions and manner, as may be prescribed.
+(ii) No deduction shall be allowed under this sub-section to a company approved
+under sub-section (3)(b)(ii).
+(iii) No deduction shall be allowed in respect of the expenditure mentioned in
+clause (i) under any other provision of this Act.
+(iv) The expenditure under clause (i) shall be allowed subject to such conditions
+and on furnishing of documents in such form and manner, as may be prescribed.
+(v) For the purposes of this sub-section, “expenditure on scientific research”, in
+relation to drugs and pharmaceuticals, shall include expenditure incurred on clini­
+cal drug trial, obtaining approval from any regulatory authority under any Central
+Act or State Act or Provincial Act and filing an application for a patent under the
+Patents Act, 1970 (39 of 1970).
+(3) A deduction shall be allowed for any sum, paid to—
+(a)
+(i)	a research association having the object of undertaking scientific
+research or to a University, college or institution to be used for
+scientific research; or
+(ii)	a research association having the object of undertaking research
+in social science or statistical research or to a University, college
+or institution to be used for research in social science or statistical
+research;
+(b)	a company which is—
+(i)	registered in India having the main object of scientific research
+and development; and
+(ii)	approved by such authority, for the purposes of this clause in such
+manner and subject to such conditions, as may be prescribed;
+(c)
+(i)	a national laboratory; or
+(ii)	a University; or
+(iii)	an Indian Institute of Technology; or
+(iv)	a specified person,
+with a specific direction that the said sum shall be used for scientific research
+undertaken under a programme approved in this behalf by the prescribed
+authority.
+(4) For the purposes of sub-section (3),—
+(a)	the expenditure shall be allowed subject to such conditions and on fur­
+nishing of documents in such form and manner, as may be prescribed;
+and
+(b)	in respect of clause (a) of the said sub-section, only such association,
+University, college or other institution shall be eligible for deduction,
+which for the time being is approved in the manner and subject to such
+conditions, as may be prescribed, and is specified by the Central
+Government, by notification.
+(5) The deduction for any sum under sub-section (3) shall not be denied merely on
+the ground that subsequent to the payment of such sum by the assessee, the approval
+granted to such entities or the programme undertaken by entities as mentioned in
+sub-section (3)(c), has been withdrawn.
+(6) Where a deduction is allowed for any tax year under this section in respect of
+expenditure, represented wholly or partly by an asset, no deduction shall be allowed
+under section 33(3) for the same or any other tax year in respect of that asset.
+(7) The provisions of section 33(11) in respect of depreciation shall apply in relation
+to deductions allowable for capital expenditure under sub-section (1).
+(8) No deduction in respect of the sum mentioned in sub-section (3)(c) shall be
+allowed under any other provision of this Act.
+(9) If any question arises under this section as to whether, and if so, to what extent
+any activity constitutes or constituted scientific research, or any asset is or was being
+used, for scientific research, the Board shall refer the question to—
+(a)	the Central Government, when such question relates to any activity under
+sub-section (3)(a), and its decision shall be final;
+(b)	the prescribed authority, when such question relates to any other activity
+other than the activity specified in clause (a), whose decision shall be
+final.
+(10) When an amalgamating company, in a scheme of amalgamation, sells or
+otherwise transfers to the amalgamated company (being an Indian company) any
+asset representing capital expenditure on scientific research, the provisions of this
+section shall apply to the amalgamated company as they would have applied to
+the amalgamating company if the latter had not so sold or otherwise transferred
+the asset.
+(11) For the purposes of this section,—
+(a)	“National Laboratory” means a scientific laboratory functioning at
+the national level under the aegis of the Indian Council of Agricultural
+Research, the Indian Council of Medical Research, the Council of Scientific
+and Industrial Research, the Defence Research and Development Organi­
+sation, the Department of Electronics, the Department of Bio-Technology
+or the Department of Atomic Energy and which is approved as a National
+Laboratory by such authority and in such manner, as may be prescribed;
+(b)	“salary” has the meaning assigned to it in section 16 read with section
+18 subject to the following modifications:
+(i)	in section 16, clauses (e) and (j) shall be omitted;
+(ii)	in section 18, the references to “assessee” shall be construed as
+references to “empl
+[... provision continues in the bare Act ...]', false, null, 'What it does: it allows a deduction for expenditure on scientific research related to the business, whether of a capital or a revenue nature, subject to the conditions of the section.
+Who it binds: an assessee carrying on scientific research; a company in bio-technology, or in manufacture or production of an article or thing not specified in Schedule XIII, for expenditure on an approved in-house research and development facility; and any assessee paying sums to the institutions listed in sub-section (3).
+When it bites: when the expenditure is incurred, and for the pre-commencement period, when it is incurred within three years immediately preceding the commencement of the business and certified by the prescribed authority.
+What happens: revenue and capital expenditure incurred before commencement are both deductible, and are deemed incurred in the tax year in which the business commences.
+Land is outside: capital expenditure on acquisition of land acquired as such or as part of any property is not covered, and the in-house research deduction excludes the cost of any land or building.
+The bar: the same expenditure cannot be claimed under any other provision of the Act, and where the deduction is represented by an asset, no depreciation deduction is available for that asset.
+If the approval of the donee or of the programme is withdrawn later, the deduction is not denied on that ground alone, and disputes on whether an activity is scientific research go to the Central Government or the prescribed authority, whose decision is final.', 'Example 1 - A company starts a business and, in the three years immediately preceding commencement, spent Rs. 6,00,000 on salaries of research staff and Rs. 4,00,000 on materials used in research, certified by the prescribed authority. The aggregate of Rs. 10,00,000 is deemed incurred in the tax year in which the business commences and is deductible in that year.
+Example 2 - A bio-technology company incurs expenditure of Rs. 30,00,000 on an in-house research and development facility approved by the prescribed authority. The expenditure of Rs. 30,00,000 is deductible under sub-section (2)(i), but the same expenditure cannot be allowed under any other provision of the Act, and if the asset carries that deduction, no depreciation deduction is available for it.
+Example 3 - For a company in drugs and pharmaceuticals, expenditure of Rs. 12,00,000 on a clinical drug trial, Rs. 8,00,000 on obtaining approval from a regulatory authority and Rs. 10,00,000 on filing an application for a patent all fall within expenditure on scientific research, Rs. 30,00,000 in all.', 'ICAI tests this section through three limbs: own research expenditure, sums paid to research bodies, and the in-house research deduction for a bio-technology or specified manufacturing company. The traps are claiming the same expenditure twice, forgetting that pre-commencement expenditure must be certified and is deemed incurred in the year of commencement, and missing that an asset on which the deduction is taken cannot also carry depreciation.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (523, 6, 'Sec 46', 'Capital expenditure of specified business.', 'Income-tax Act, 2025', '2026-27', null, '1. An assessee, at his option, is allowed a deduction of the whole of the capital expenditure incurred wholly and exclusively for the purposes of any specified business carried on by him during the tax year in which the expenditure is incurred.
+2. Where the expenditure is incurred prior to the commencement of operations and is capitalised in the books of account as on the date of commencement of operations, it is allowed during the tax year in which the business commences.
+3. The section applies to the specified business only if it is not set up by splitting up or the reconstruction of an already existing business.
+4. The section applies to the specified business only if it is not set up by the transfer of machinery or plant previously used for any purpose to the specified business.
+5. The gas pipeline and infrastructure businesses carry additional conditions of ownership by a company formed and registered in India or a consortium of such companies or an authority, board or corporation, an agreement with the Central or State Government or a local authority, and, for the pipeline business, the specified proportion of total pipeline capacity made available for common carrier use to any person other than the assessee or an associated person.
+6. No deduction under the provisions of Chapter VIII-C is allowed in relation to such specified business for the same or any other tax year if a deduction under sub-section (1) is claimed and allowed.
+7. Where the deduction under sub-section (1) is claimed and allowed, no deduction in respect of that expenditure is allowed to the assessee under any other section in any tax year or under this section in any other tax year.
+8. The section applies to the specified businesses listed in column B of the Table if they commence operations as specified in column C of that Table.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 80, '46.	(1) An assessee, at his option, shall be allowed a deduction of the whole of
+the capital expenditure incurred, wholly and exclusively, for the purposes of any
+specified business carried on by him during the tax year in which such expenditure
+is incurred.
+(2) Where the expenditure referred to in sub-section (1) is incurred prior to the
+commencement of its operations and such expenditure is capitalised in the books
+of account as on the date of commencement of its operations, it shall be allowed
+during the tax year in which such business is commenced.
+(3) This section shall apply to the specified business fulfilling all of the following
+conditions:—
+(a)	it is not set up by splitting up, or the reconstruction, of an already existing
+business;
+(b)	it is not set up by the transfer of machinery or plant previously used for
+any purpose to the specified business;
+(c)	if the business is of the nature referred to in sub-section (11)(d)(iii)
+and such business—
+(i)	is owned by a company formed and registered in India under the
+Companies Act, 2013 (18 of 2013) or by a consortium of such com­
+panies or by an authority or a board or a corporation established
+or constituted under any Central Act or State Act;
+(ii)	has been approved by the Petroleum and Natural Gas Regulatory
+Board established under section 3(1) of the Petroleum and Natural
+Gas Regulatory Board Act, 2006 (19 of 2006) and notified by the
+Central Government in this behalf;
+(iii)	has made not less than such proportion of its total pipeline capacity
+as specified by regulations made by the Petroleum and Natural Gas
+Regulatory Board established under section 3(1) of the Petroleum
+and Natural Gas Regulatory Board Act, 2006 (19 of 2006) availa­
+ble for use on common carrier basis by any person other than the
+assessee or an associated person; and
+(iv)	fulfils any other condition as may be prescribed;
+(d)	if the business is of the nature referred to in sub-section (11)(d)(xiv),
+such business,—
+(i)	is owned by a company registered in India or by a consortium of
+such companies or by an authority or a board or corporation or
+any other body established or constituted under any Central Act
+or State Act;
+(ii)	entity referred to in sub-clause (i) has entered into an agreement
+with the Central Government or a State Government or a local
+authority or any other statutory body for developing or operating
+and maintaining or developing, operating and maintaining a new
+infrastructure facility.
+(4) No deduction shall be allowed under the provisions of Chapter VIII-C in relation
+to such specified business for the same or any other tax year, if a deduction under
+sub-section (1) is claimed and allowed.
+(5) No deduction in respect of the expenditure referred to in sub-section (1) shall
+be allowed to the assessee under any other section in any tax year or under this
+section in any other tax year, if the deduction has been claimed and allowed to him
+under this section.
+(6) The provisions of this section shall apply to the specified business referred to in
+column B of the Table below if it commences its operations as specified in column
+C thereof.
+TABLE
+Sl.
+No.
+Nature of specified business
+Date of commencement of
+operations being on or after
+A
+B
+C', false, null, 'What it does: it lets an assessee, at his option, deduct the whole of the capital expenditure on a specified business in the year in which it is incurred, instead of writing it off over time.
+Who it binds: any assessee carrying on a specified business.
+When it bites: when capital expenditure is incurred wholly and exclusively for the purposes of the specified business during the tax year; and where it is incurred before operations commence and is capitalised in the books as on the date of commencement, it is allowed in the year the business commences.
+Conditions: the business must not be set up by splitting up or reconstruction of an existing business, and must not be set up by the transfer of machinery or plant previously used for any purpose; the gas pipeline and infrastructure businesses carry their own ownership, approval and capacity conditions.
+What happens: the whole expenditure is allowed in one go, and the claim is then locked in, with no deduction under Chapter VIII-C for the same or any other year and no further claim for the same expenditure under any other section or again under this section.
+Timing: the section applies to the specified businesses listed in the Table if they commence operations on or after the date given in column C of that Table.', 'Example 1 - An assessee sets up a specified business and, before its operations commence, incurs capital expenditure of Rs. 40,00,000, which is capitalised in the books as on the date of commencement of operations. The whole Rs. 40,00,000 is allowed as a deduction in the tax year in which the business commences, even though the money went out before operations started.
+Example 2 - The same assessee also claims a deduction under Chapter VIII-C for the year. Once the deduction of Rs. 40,00,000 under sub-section (1) is claimed and allowed, no deduction under Chapter VIII-C is available for that business for the same or any other tax year, and the same expenditure cannot be allowed again under any other section or under this section in any other year.
+Example 3 - The assessee proposes to set up the business by transferring machinery and plant that it has already been using. Sub-section (3)(b) blocks this, so the whole-of-expenditure deduction is not available for that business.', 'The question is usually a single-year computation: take the capital expenditure on the specified business, allow it in full in the year of incurrence or in the year the business commences, then show that Chapter VIII-C and any parallel claim fall away. The traps are allowing a part and putting the rest through depreciation, and missing the conditions on how the business must have been set up.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (524, 6, 'Sec 47', 'Expenditure on agricultural extension project and skill development project.', 'Income-tax Act, 2025', '2026-27', null, '1. Any expenditure, excluding the cost of any land or building, incurred on an agricultural extension project by any assessee, or on any skill development project by a company, is allowed as a deduction.
+2. The deduction is allowed in the tax year in which the expenditure is incurred.
+3. The project must be notified by the Board in accordance with the guidelines issued by it.
+4. Where a deduction under this section is claimed and allowed for any tax year, no deduction is allowed for that expenditure under any other provision of the Act for the same or any other tax year.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 82, '47.	(1) Any expenditure (excluding cost of any land or building) incurred, on—
+(a)	agricultural extension project by any assessee; or
+(b)	any skill development project by a company,
+shall be allowed as a deduction, in the tax year in which such expenditure is incurred
+provided such project is notified by the Board as per the guidelines issued by it.
+(2) If a deduction under this section is claimed and allowed for any tax year in
+respect of any expenditure referred to in sub-section (1), deduction shall not be
+allowed for such expenditure under any other provision of this Act for the same or
+any other tax year.
+Tea development account, coffee development account and rubber
+development account.', false, null, 'What it does: it allows the full expenditure on an agricultural extension project, and on a skill development project run by a company, as a deduction in the year the expenditure is incurred.
+Who it binds: any assessee for an agricultural extension project, and a company for a skill development project.
+When it bites: in the tax year in which the expenditure is incurred, and only if the project has been notified by the Board in accordance with the guidelines issued by it.
+What is outside: the cost of any land or building is excluded from the expenditure.
+What happens: the deduction is allowed in full, in the year of expenditure, with no amortisation over years.
+The carve-out: once the deduction is claimed and allowed, the same expenditure cannot be deducted under any other provision of the Act for the same or any other tax year.
+Beyond the notification and the exclusion of land and building, there is no other condition stated in the section.', 'Example 1 - A company incurs expenditure of Rs. 25,00,000 on a skill development project that the Board has notified in accordance with its guidelines. The whole Rs. 25,00,000 is deductible in the tax year in which the expenditure is incurred.
+Example 2 - An assessee spends Rs. 8,00,000 on an agricultural extension project notified by the Board, but the amount includes Rs. 2,00,000 towards the cost of a building. The cost of the building is excluded, so the deduction is Rs. 6,00,000 in that year.
+Example 3 - The same assessee shows the project expenditure of Rs. 6,00,000 as a business expense in the books and tries to claim it again under the general provisions. Once the deduction under this section is claimed and allowed, no deduction for that expenditure is available under any other provision for the same or any other tax year.', 'This is a short-answer provision: state the conditions for the deduction and the year of the claim. The traps are claiming the cost of land or building, claiming the deduction without the notification by the Board, and then claiming the same expenditure again under the general provisions.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (525, 6, 'Sec 48', 'development account.', 'Income-tax Act, 2025', '2026-27', null, '1. An assessee carrying on the business of growing and manufacturing tea or coffee or rubber in India is allowed a deduction on the basis of deposits into the special account or the deposit account, computed as per the provisions of Schedule IX.
+2. Any amount withdrawn or utilised or released from those accounts at the time of closure or otherwise is charged to tax as per the provisions of Schedule IX.
+3. Where any asset acquired under the special scheme or the deposit scheme referred to in Schedule IX is sold or otherwise transferred in any tax year, it is charged to tax in accordance with the provisions of that Schedule.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 84, '48.	(1) Where an assessee is carrying on business of growing and manufac-
+turing tea or coffee or rubber in India, such assessee shall be allowed a
+deduction on the basis of deposits into the special account or deposit account
+and computed as per the provisions of the Schedule IX.
+(2) Any amount withdrawn or utilised or released from the aforesaid accounts at
+the time of closure or otherwise shall be charged to tax as per the provisions of the
+Schedule IX.
+(3) Where any asset acquired as per the special scheme or the deposit scheme, as
+referred to in the Schedule IX, is sold or otherwise transferred in any tax year, it
+shall be charged to tax in accordance with the provisions of the said Schedule.
+Site Restoration Fund.', false, null, 'What it does: it gives a deduction for deposits made by a tea, coffee or rubber business into the special account or the deposit account, on the basis laid down by Schedule IX.
+Who it binds: an assessee carrying on the business of growing and manufacturing tea or coffee or rubber in India.
+When it bites: on the deposit made into the account, the deduction being computed as per Schedule IX.
+What happens on closure: any amount withdrawn, utilised or released from those accounts at the time of closure or otherwise is charged to tax as per Schedule IX.
+What happens on disposal: where an asset acquired under the special scheme or the deposit scheme referred to in Schedule IX is sold or otherwise transferred in a tax year, it is charged to tax in accordance with that Schedule.
+The point to hold on to: the deposit deduction and the charge on withdrawal work as a pair, so money taken out of the account does not stay outside charge.
+Beyond the Schedule IX rules, the section adds nothing of its own.', 'Example 1 - An assessee growing and manufacturing tea in India deposits Rs. 12,00,000 into the tea development account during the year. The deduction is allowed on the basis of the deposit, computed as per Schedule IX, and the amount is shown as the deduction in the return for that year.
+Example 2 - The same assessee closes down the tea business and withdraws Rs. 3,00,000 from the account. The withdrawn amount is charged to tax as per the provisions of Schedule IX, so it does not stay outside charge.
+Example 3 - An asset of Rs. 7,00,000 bought under the deposit scheme is sold during the year. The asset is charged to tax in accordance with Schedule IX, and the assessee cannot treat the sale as an ordinary business receipt and leave it there.', 'ICAI asks you to set out the three steps: the deposit that gives the deduction, the charge on withdrawal or release, and the charge on the sale of an asset bought under the scheme. The trap is treating the deposit as a permanent deduction and forgetting that money withdrawn at closure and assets sold under the scheme both come back into charge as per Schedule IX.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (526, 6, 'Sec 49', 'Site Restoration Fund.', 'Income-tax Act, 2025', '2026-27', null, '1. An assessee carrying on a business of prospecting for, extracting or producing petroleum or natural gas, or both, in India, and having an agreement with the Central Government for this business, is allowed a deduction on the basis of deposit to a special account or site restoration account, computed as per the provisions of Schedule X.
+2. Any amount withdrawn or transferred from those accounts at the time of closure or otherwise is charged to tax in the year in which the amount is transferred or withdrawn, as per the provisions of Schedule X.
+3. Where any asset acquired under the special scheme or the deposit scheme referred to in Schedule X is sold or otherwise transferred in any tax year, it is charged to tax in accordance with the provisions of that Schedule.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 86, '49.	(1) An assessee carrying on a business of prospecting, extracting, or producing
+petroleum or natural gas, or both, in India, and who has an agreement with
+the Central Government for this business, shall be allowed a deduction on the basis
+of deposit to special account or site restoration account and computed as per the
+provisions of the Schedule X.
+(2) Any amount withdrawn or transferred from the aforesaid accounts at the time
+of closure or otherwise shall be charged to tax in the year in which the amount is
+transferred or withdrawn as per the provisions of the Schedule X.
+(3) Where any asset acquired as per the special scheme, or the deposit scheme, as
+referred to in Schedule X, is sold or otherwise transferred in any tax year, it shall
+be charged to tax in accordance with the provisions of the said Schedule.
+Special provision in case of trade, profession or similar association.', false, null, 'What it does: it allows a deduction for deposits into a special account or a site restoration account by a petroleum or natural gas business, computed as per Schedule X.
+Who it binds: an assessee carrying on the business of prospecting for, extracting or producing petroleum or natural gas, or both, in India, who has an agreement with the Central Government for that business.
+When it bites: on the deposit made into the account, the deduction following Schedule X.
+What happens on closure or release: any amount withdrawn or transferred from the accounts at the time of closure or otherwise is charged to tax in the year in which the amount is transferred or withdrawn, as per Schedule X.
+What happens on disposal: where an asset acquired under the special scheme or the deposit scheme referred to in Schedule X is sold or otherwise transferred in any tax year, it is charged to tax in accordance with that Schedule.
+The condition to watch: the agreement with the Central Government is what brings the assessee within the section.
+Beyond the three limbs and Schedule X, the section states no other exception.', 'Example 1 - An assessee prospecting for and producing petroleum in India under an agreement with the Central Government deposits Rs. 20,00,000 into the site restoration account. The deduction is allowed on the basis of the deposit, computed as per Schedule X.
+Example 2 - The business is closed and Rs. 5,00,000 is transferred out of the site restoration account in that year. The amount transferred is charged to tax in the year in which it is transferred, as per Schedule X.
+Example 3 - A drilling asset of Rs. 9,00,000 acquired under the special scheme is sold during the year and the sale proceeds of Rs. 11,00,000 are credited to the business. The asset is charged to tax in accordance with Schedule X, so the assessee cannot leave the sale as an ordinary business receipt.', 'Expect a three-step answer: the deposit that is deductible, the charge on withdrawal or transfer in the year of the transfer, and the charge on the sale of an asset bought under the scheme. The traps are missing that the agreement with the Central Government is a condition, and mixing up this section with the tea, coffee and rubber accounts in the preceding section.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (527, 6, 'Sec 50', 'Special provision in case of trade, profession or similar association.', 'Income-tax Act, 2025', '2026-27', null, '1. If, during the tax year, the amount received by a specified association from its members falls short of the expenditure incurred by the association solely for the protection or advancement of the common interest of its members, the amount so falling short is allowed as a deduction from the income of the association under the head Profits and gains of business or profession, and the remaining amount, if any, is allowed as a deduction from its income under any other head.
+2. A specified association means any trade, professional or similar association not covered in Schedule III, Table Sl. No. 24, whose income or its part is not distributed to its members, other than as grants to any associations or institutions affiliated to it.
+3. The amount received from members includes any amount by way of subscription or otherwise, and does not include remuneration received by the association for rendering any specific services to such members.
+4. The expenditure excludes any expenditure deductible under another provision of the Act and any capital expenditure.
+5. The effect of the provisions of the Act relating to carry forward and set off of brought forward losses or allowances is to be given before allowing the deduction under sub-section (1).
+6. The maximum allowable deduction under this section cannot exceed 50% of the total income computed before allowing the deduction.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 88, '50.	(1) Irrespective of anything to the contrary contained in this Act, if, during
+the tax year, the amount received by a specified association from its members
+falls short of the expenditure incurred by such association solely for the protection
+or advancement of common interest of its members, then the amount so falling
+short shall be allowed as deduction from the income of such association under the
+head “Profits and gains of business or profession” and the remaining amount, if
+any, shall be allowed deduction from its income under any other head.
+(2) For the purposes of sub-section (1),—
+(a)	“specified association” means any trade, professional or similar associ­
+ation, not covered in Schedule III (Table: Sl. No. 24), whose income or
+its part is not distributed to its members (other than as grants to any
+associations or institutions affiliated to it);
+(b)	the amount received by the specified association from its members shall
+include amount by way of subscription or otherwise, and shall not include
+any remuneration received by the association for rendering any specific
+services to such members;
+(c)	expenditure incurred by specified association shall not include—
+(i)	expenditure deductible under any other provision of this Act; and
+(ii)	any capital expenditure.
+(3) The effect of other provisions of this Act relating to carry forward and set off
+of brought forward losses or allowances shall be given before allowing deduction
+under sub-section (1).
+(4) The maximum allowable deduction under this section shall not exceed 50% of
+the total income as computed before allowing deduction under this section.
+Amortisation of expenditure for prospecting certain minerals.', false, null, 'What it does: it lets a trade, professional or similar association deduct the shortfall between what it receives from its members and what it spends for the common interest of those members.
+Who it binds: a specified association, meaning a trade, professional or similar association not covered in Schedule III, Table Sl. No. 24, whose income or its part is not distributed to its members, other than as grants to affiliated associations or institutions.
+When it bites: in a tax year in which the amount received from members falls short of the expenditure incurred solely for the protection or advancement of the common interest of the members.
+What is measured: the amount received from members includes subscriptions or other receipts but not remuneration for rendering specific services to members, and the expenditure excludes anything deductible under another provision of the Act and any capital expenditure.
+What happens: the shortfall is deductible under Profits and gains of business or profession, and any remaining amount is deductible from the income of the association under any other head.
+Order and ceiling: brought forward losses and allowances are given effect first, and the maximum deduction is 50% of the total income computed before allowing it.
+The exception: an association that distributes its income to its members, or one covered in Schedule III, is outside the section.', 'Example 1 - An association receives Rs. 40,00,000 from its members by way of subscriptions and spends Rs. 55,00,000 solely for the protection of the common interest of its members, with no capital expenditure and nothing deductible under another provision. The shortfall is Rs. 55,00,000 - Rs. 40,00,000 = Rs. 15,00,000, deductible under Profits and gains of business or profession.
+Example 2 - In the same case, if the total income of the association computed before this deduction is Rs. 20,00,000, the deduction is restricted to 50% of that, that is Rs. 10,00,000, and Rs. 5,00,000 of the shortfall of Rs. 15,00,000 is not allowed. Brought forward losses and allowances are given effect before this deduction.
+Example 3 - The association also receives Rs. 2,00,000 as remuneration for rendering specific services to members. That amount is excluded from the amount received from members, so the receipts for the shortfall computation are Rs. 38,00,000 and the shortfall becomes Rs. 55,00,000 - Rs. 38,00,000 = Rs. 17,00,000.', 'ICAI usually asks you to compute the shortfall and then apply the ceiling. The traps are counting remuneration for services as receipts from members, forgetting to exclude capital expenditure and amounts deductible elsewhere from the expenditure, and missing the limit of 50% of total income and the order in which brought forward losses are given effect.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (528, 6, 'Sec 51', 'Amortisation of expenditure for prospecting certain minerals.', 'Income-tax Act, 2025', '2026-27', null, '1. An Indian company, or a person other than a company who is resident in India, engaged in operations relating to prospecting for, or extraction or production of, any mineral, is allowed a deduction of an amount equal to one-tenth of the qualifying expenditure in each of the relevant tax years.
+2. The qualifying expenditure is that incurred at any time during the year of commercial production and any one or more of the four tax years immediately preceding that year, wholly and exclusively on operations relating to prospecting for minerals or groups of associated minerals specified in Part A or Part B of Schedule XII, or on the development of a mine or other natural deposit.
+3. The expenditure is reduced by any expenditure met directly or indirectly by any other person or authority, and by any sale, salvage, compensation or insurance moneys realised in respect of property or rights brought into existence by the expenditure.
+4. Excluded from the expenditure are expenditure on acquiring the site of the source of the mineral or rights in or over that site, expenditure on acquiring the deposits or rights in or over them, and expenditure of a capital nature on buildings, machinery, plant or furniture for which depreciation is admissible under section 33.
+5. The deduction for a relevant tax year is one-tenth of the expenditure as reduced, or the amount sufficient to reduce to nil the income of that year arising from the commercial exploitation of the mine or deposit, whichever is less.
+6. An instalment not fully allowed is carried forward to the subsequent tax year and may continue to carry forward, but not beyond the tenth tax year from the year in which commercial production began; the relevant tax years are the ten tax years beginning with that year.
+7. A person other than a company or a co-operative society can claim only if the accounts for the tax years in which the expenditure is incurred carry an audit by an accountant before the specified date referred to in section 63 and the audit report is furnished for the first tax year in which the deduction is claimed.
+8. If the undertaking is transferred before the ten years are over in a scheme of amalgamation or demerger to another Indian company, no deduction is allowed to the amalgamating or demerged company for the year of the transfer and the section continues to apply to the amalgamated or resulting company; and the same expenditure cannot be allowed under any other provision of the Act.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 90, '51.	(1) An assessee, being an Indian company or a person (other than a company)
+who is resident in India, who is engaged in any operations relating to pros­
+pecting for, or extraction or production of, any mineral, shall be allowed a deduc­
+tion of an amount equal to one-tenth of the amount of expenditure referred to in
+sub-section (2), in each of the relevant tax years.
+(2) The expenditure referred to in sub-section (1) is the expenditure incurred by
+the assessee at any time during the year of commercial production and any one or
+more of the four tax years immediately preceding that year, wholly and exclusively
+on any operations relating to prospecting for any mineral or group of associated
+minerals specified in Part A or Part B, respectively, of the Schedule XII or on the
+development of a mine or other natural deposit of any such mineral or group of
+associated minerals.
+(3) The expenditure under sub-section (2) shall be reduced by such expenditure
+which is met directly or indirectly by any other person or authority and any sale,
+salvage, compensation or insurance moneys realised by the assessee in respect of
+any property or rights brought into existence as a result of the expenditure.
+(4) The following expenditure shall be excluded from the expenditure referred to
+in sub-section (2):—
+(a)	any expenditure on the acquisition of the site of the source of any mineral
+or group of associated minerals referred to in the said sub-section or of
+any rights in or over such site; or
+(b)	any expenditure on the acquisition of the deposits of such mineral or
+group of associated minerals or of any rights in or over such deposits;
+or
+(c)	any expenditure of a capital nature in respect of any building, machinery,
+plant or furniture for which allowance by way of depreciation is admis­
+sible under section 33.
+(5) The deduction to be allowed under sub-section (1) for any relevant tax year
+shall be—
+(a)	an amount equal to one-tenth of the expenditure specified in sub-section
+(2) as reduced by the expenditure mentioned in sub-sections (3) and (4)
+(such one-tenth being herein referred to as the instalment); or
+(b)	such amount as is sufficient to reduce to nil the income (as computed
+before making the deduction under this section) of that tax year arising
+from the commercial exploitation [whether or not such commercial
+exploitation is as a result of the operations or development referred to
+in sub-sections (2) and (3)] of any mine or other natural deposit of the
+mineral or any one or more of the minerals in a group of associated
+minerals under this section in respect of which the expenditure was
+incurred,
+whichever is less.
+(6) If any part of the instalment for a relevant tax year is not fully allowed, it shall
+be carried forward to the subsequent tax year, becoming part of the instalment of
+that tax year and such carrying forward may continue for each following tax year,
+but no instalment shall be carried forward beyond the tenth tax year from the tax
+year in which commercial production began.
+(7) Where the assessee is a person other than a company or a co-operative society,
+no deduction shall be admissible under sub-section (1) unless,—
+(a)	the accounts of the assessee for the tax year or years in which the
+expenditure specified in sub-section (2) are incurred have been audited
+by an accountant, before the specified date referred to in section 63; and
+(b)	the assessee furnishes for the first tax year in which the deduction under
+this section is claimed, the report of such audit, by such date, in such form
+and duly signed and verified by such accountant, as may be prescribed.
+(8) If an undertaking of an Indian company, entitled for deduction under sub-
+section (1), is transferred before ten years specified in the said sub-section in a
+scheme of amalgamation or demerger, to another Indian company, then,—
+(a)	no deduction shall be allowed to the amalgamating or demerged company
+for the year in which such amalgamation or demerger takes place; and
+(b)	all the provisions of this section shall continue to apply to the amalgamated
+or resulting company as it would have applied to the amalgamating or
+demerged company, as if the amalgamation or demerger had not taken
+place.
+(9) If a deduction under this section is claimed and allowed for any tax year in
+respect of any expenditure referred to in sub-section (2), deduction shall not be
+allowed for such expenditure under any other provision of this Act for the same or
+any other tax year.
+(10) For the purposes of this section,—
+(a)	“operation relating to prospecting” means any operation undertaken for
+the purposes of exploring, locating or proving deposits of any mineral and
+includes any such operation which proves to be infructuous or abortive;
+(b)	“year of commercial production” means the tax year in which as a result
+of any operation relating to prospecting, commercial production of any
+mineral or any one or more of the minerals in a group of associated
+minerals specified in Part A or Part B, respectively, of Schedule XII,
+commences;
+(c)	“relevant tax years” means the ten tax years beginning with the year of
+commercial production.
+Amortisation of expenditure for telecommunications services, amalgamation,
+demerger, scheme of voluntary retirement, etc.', false, null, 'What it does: it amortises the cost of prospecting for minerals, allowing a deduction of one-tenth of the qualifying expenditure in each of the ten tax years beginning with the year of commercial production.
+Who it binds: an Indian company, or a person other than a company who is resident in India, engaged in operations relating to prospecting for, or extraction or production of, any mineral.
+When it bites: the expenditure must be incurred wholly and exclusively on prospecting operations or on development of a mine or other natural deposit, during the year of commercial production or any one or more of the four tax years immediately preceding it.
+What is adjusted: the expenditure is reduced by any part met by another person or authority and by sale, salvage, compensation or insurance moneys, and expenditure on acquiring the site or the deposits and capital expenditure on buildings, machinery, plant or furniture carrying depreciation under section 33 is excluded.
+How much each year: one-tenth of the admissible expenditure, or the amount sufficient to reduce to nil the income of that year from commercial exploitation of the deposit, whichever is less.
+Carry forward: an unallowed part of the instalment carries forward, but not beyond the tenth tax year from the year commercial production began.
+Conditions: a person other than a company or a co-operative society must have an audit of the accounts and furnish the audit report with the first claim, and on amalgamation or demerger before ten years the section continues for the amalgamated or resulting company.', 'Example 1 - An assessee incurred expenditure of Rs. 2,00,00,000 wholly and exclusively on prospecting operations during the year of commercial production and the four tax years immediately preceding it. Rs. 20,00,000 of this was realised as insurance money on property brought into existence by the expenditure, so the admissible expenditure is Rs. 2,00,00,000 - Rs. 20,00,000 = Rs. 1,80,00,000. The instalment is one-tenth of that, Rs. 18,00,000, allowed in each of the ten relevant tax years beginning with the year of commercial production.
+Example 2 - In the first relevant tax year the income from commercial exploitation of the deposit is Rs. 12,00,000. The amount sufficient to reduce that income to nil is Rs. 12,00,000, which is less than the instalment of Rs. 18,00,000, so the deduction for the year is Rs. 12,00,000 and the balance of Rs. 6,00,000 is carried forward to the next tax year.
+Example 3 - The assessee had also incurred expenditure of Rs. 50,00,000 on acquiring the site of the mineral deposit. That expenditure is excluded, so it does not enter the pool from which the one-tenth instalment is computed.', 'The section is examined as a pool and spread computation: build the admissible expenditure pool, deduct what is met by others and what is excluded, take one-tenth subject to the income limitation, then carry forward the unallowed part within ten years. The traps are forgetting the insurance or salvage reduction, allowing expenditure on acquiring the site or the deposits, and carrying the instalment beyond the tenth tax year.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (529, 6, 'Sec 52', 'demerger, scheme of voluntary retirement, etc.', 'Income-tax Act, 2025', '2026-27', null, '1. Where an expenditure of the nature specified in column B of the Table is incurred during the tax year, a deduction, or part of it, is allowed in equal instalments in each of the successive tax years mentioned in column D of the Table.
+2. The instalments begin from the initial tax year specified in column C of the Table.
+3. The Table sets out the nature of the expenditure in column B, the initial tax year in column C and the number of tax years over which the deduction of the expenditure is allowable in equal instalments in column D.
+4. The heading to the section records the expenditure covered as expenditure for telecommunications services, amalgamation, demerger, scheme of voluntary retirement and other items of that kind.
+5. Only part of the expenditure is allowable where the Table so provides, so the instalment is not always the whole expenditure divided by the number of years.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 92, '52.	(1) Where an expenditure of the nature specified in column B of the Table given
+below is incurred during the tax year, a deduction or part thereof shall be
+allowed in equal instalments in each of the successive tax years as mentioned in
+column D of the said Table, beginning from the initial tax year specified in column
+C thereof.
+TABLE
+Sl.
+No.
+Nature of expenditure
+Initial tax year
+Number of tax years
+over which deduction of
+expenditure is allowable
+in equal instalments
+A
+B
+C
+D', false, null, 'What it does: it allows the amortisation of expenditure of the kinds listed in its Table, spreading the expenditure over the number of tax years the Table prescribes, in equal instalments.
+Who it binds: an assessee who has incurred expenditure of the nature described in column B of the Table, covering expenditure on telecommunications services, on amalgamation, on demerger and on schemes of voluntary retirement.
+When it bites: when the expenditure is incurred during the tax year.
+How it works: the Table fixes, for each kind of expenditure, the initial tax year from which the deduction begins in column C, and the number of tax years over which the expenditure is allowable in equal instalments in column D.
+What happens: the deduction, or part of it, is allowed in equal instalments in each of those successive tax years, starting with the initial tax year in column C.
+The limit: only part of the expenditure may be allowable where the Table so provides, so the instalment is not always the whole expenditure spread evenly.
+Beyond the Table itself, the section states no other condition.', 'Example 1 - The Table lists an item of expenditure as allowable over five tax years from an initial tax year. If the assessee incurs expenditure of Rs. 30,00,000 of that nature in the tax year, the deduction allowed in equal instalments is Rs. 30,00,000 divided by five, that is Rs. 6,00,000, in each of the five successive tax years beginning with the initial tax year.
+Example 2 - The assessee incurred expenditure of Rs. 18,00,000 during the tax year but the initial tax year under column C falls in a later year. The five successive tax years are counted from that initial tax year and not from the year of expenditure, so the first instalment falls in the initial tax year.', 'A question on this section asks you to read the Table, find the initial tax year in column C and the number of years in column D, and then spread the expenditure in equal instalments from the initial tax year. The trap is starting the spread from the year of expenditure instead of the initial tax year, and ignoring that only part of the expenditure may be allowable.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (530, 6, 'Sec 54', 'Business of prospecting for mineral oils.', 'Income-tax Act, 2025', '2026-27', null, '1. Deductions under sub-sections (3) and (4) are allowed while computing the income of an assessee who undertakes a specified oil exploration business, under the head Profits and gains of business or profession.
+2. Specified oil exploration business means prospecting for or extraction or production of mineral oils where the Central Government has entered into an agreement with the assessee for the association or participation of the Central Government or any person authorised by it, and that agreement is laid before each House of Parliament.
+3. Deductible are, for the period before commercial production, expenditure towards infructuous or abortive exploration in respect of any surrendered area; for the period after commercial production, expenditure on drilling or exploration activities or services and on physical assets used in that connection; and, for the tax year of commencement of commercial production and the succeeding tax years specified in the agreement, expenditure towards depletion of mineral oil in the mining area.
+4. The deductions are either in lieu of or in addition to any allowance admissible under the Act, as specified in the agreement, and are computed and made in the manner specified in the agreement, with the other provisions of the Act deemed modified to that extent.
+5. On transfer of the business or any interest in it, where A, the proceeds of the transfer so far as they consist of capital sums, is less than C, the expenditure incurred remaining unallowed, the difference C - A is allowed as a deduction in the tax year of the transfer.
+6. Where A is greater than C but less than B, the total expenditure incurred in connection with the business or to obtain the interest therein, A - C is the profit chargeable under the head Profits and gains of business or profession for the year of transfer; in any other case only B - C is so chargeable, and no deduction is allowed for the expenditure remaining unallowed in the year of transfer or any subsequent year.
+7. If the business or the interest therein is no longer in existence in the year of transfer, the transfer rule applies as if the business were in existence during that year.
+8. Where the business or interest is sold or transferred in a scheme of amalgamation or demerger and the amalgamated or resulting entity is an Indian company, the transfer rule does not apply to the amalgamating or demerged company and continues to apply to the amalgamated or resulting company as if the transfer had not taken place.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 94, '54.	(1) Where the assessee undertakes specified oil exploration business, then
+deduction specified in sub-sections (3) and (4) shall be allowed while computing
+the income under the head “Profits and gains of business or profession”.
+(2) For the purposes of this section, “specified oil exploration business” means
+business consisting of prospecting for or extraction or production of mineral oils
+where the following conditions are fulfilled:—
+(a)	the Central Government has entered into an agreement with the assessee;
+(b)	such agreement is entered for association or participation of the Central
+Government or any person authorised by it; and
+(c)	such agreement is laid before each House of Parliament.
+(3) The deduction referred to in sub-section (1) shall be—
+(a)	for the period before the beginning of commercial production, expend­
+iture towards infructuous or abortive exploration incurred in respect of
+any surrendered area;
+(b)	for the period after the commencement of commercial production,
+expenditure (whether before or after such production) in respect of drill­
+ing or exploration activities or services or in respect of physical assets
+used in that connection;
+(c)	for the tax year of commencement of commercial production and such
+succeeding tax years as specified in the agreement, towards depletion of
+mineral oil in the mining area.
+(4) The deductions referred to in sub-section (1) shall be—
+(a)	either in lieu of, or in addition to, any allowance admissible under this
+Act as specified in the agreement; and
+(b)	computed and made in the manner specified in the agreement and the
+other provisions of this Act shall be deemed to have been modified to
+such extent.
+(5) Where the business or any interest therein as referred to in sub-section (1) is
+wholly or partly transferred as per the provisions of the agreement, the profit shall
+be charged to tax or deduction shall be allowed in the following manner:—
+(a)	where A is less than C, then (C–A) shall be allowed as deduction in the
+tax year in which such business or interest is transferred;
+(b)	where A is greater than C,—
+(i)	but less than B, then (A–C) shall be the profit chargeable under the
+head “Profits and gains of business or profession” for the tax year
+in which such transfer takes place;
+(ii)	in any other case, only (B–C) shall be the profit chargeable under
+the said head for the tax year in which such transfer takes place;
+and
+(iii)	no deduction shall be allowed for the expenditure incurred remain­
+ing unallowed in the tax year in which such transfer takes place or
+any subsequent tax year,
+where,—
+A = proceeds of the transfer (so far as they consist of capital sums);
+B = total amount of expenditure incurred in connection with the business
+or to obtain interest therein;
+C = amount of expenditure incurred remaining unallowed.
+(6) If the business or interest therein is no longer in existence in the year of trans­
+fer, the provisions of sub-section (5) shall apply as if such business is in existence
+during the said year.
+(7) Where the business or interest therein is sold or otherwise transferred in a scheme
+of amalgamation or demerger and the amalgamated entity or the resulting entity
+being an Indian company, then the provisions of sub-section (5) shall—
+(a)	not apply to the amalgamating or demerged company; and
+(b)	continue to apply to the amalgamated or resulting company as it would
+have applied to the amalgamating or demerged company as if the transfer
+had not taken place.
+Insurance business.', false, null, 'What it does: it allows specified deductions for an oil exploration business while computing income under Profits and gains of business or profession, on the terms of the agreement with the Central Government.
+Who it binds: an assessee carrying on a specified oil exploration business, that is prospecting for or extraction or production of mineral oils.
+When it bites: only where the Central Government has entered into an agreement with the assessee for the association or participation of the Central Government or a person authorised by it, and that agreement has been laid before each House of Parliament.
+What is deductible: before commercial production, expenditure on infructuous or abortive exploration in a surrendered area; after commercial production, expenditure on drilling or exploration activities or services and on the physical assets used in that connection; and depletion of mineral oil in the mining area for the year of commencement of commercial production and the succeeding years specified in the agreement.
+How it is computed: the deductions are either in lieu of or in addition to any allowance admissible under the Act, as specified in the agreement, which also governs the manner of computation.
+On transfer: if the capital proceeds A are below the unallowed expenditure C, the difference is deductible in the year of transfer; if A is above C but below the total expenditure B, A less C is chargeable as profit in that year, and in any other case only B less C is so chargeable.
+The exception: where the transfer is part of a scheme of amalgamation or demerger and the resulting entity is an Indian company, the rule does not apply to the amalgamating or demerged company and continues for the resulting company.', 'Example 1 - An assessee sells its oil exploration interest for capital proceeds A of Rs. 20,00,000. Total expenditure incurred in connection with the business is B = Rs. 1,00,00,000 and the expenditure remaining unallowed is C = Rs. 50,00,000. Since A is less than C, the difference of Rs. 30,00,000 is allowed as a deduction in the tax year in which the transfer takes place.
+Example 2 - On the same facts, if the capital proceeds A were Rs. 60,00,000, then A is more than C but less than B, so the profit chargeable under Profits and gains of business or profession for the year of transfer is A - C = Rs. 10,00,000, and no deduction is allowed for the expenditure remaining unallowed in that year or any subsequent year.
+Example 3 - If the capital proceeds A were Rs. 1,20,00,000, that is more than B, then in any other case only B - C = Rs. 50,00,000 is chargeable as profit in the year of transfer.', 'ICAI sets this as a three-part question: whether the assessee qualifies under the Central Government agreement laid before Parliament, which expenditure is deductible in which period, and then the transfer computation with A, B and C. The traps are missing the requirement that the agreement be laid before each House, and reading the transfer rule as if profit and deduction could both be taken in the same year.', '2026-12-04 16:15:38', '2026-12-04 16:43:39'),
+  (531, 6, 'Sec 55', 'Insurance business.', 'Income-tax Act, 2025', '2026-27', null, 55.Irrespective of anything to the contrary contained in the provisions of
+this Act for computing income under the head “Income from house property”,
+“Capital gains” or “Income from other sources”, or in section 390(5) and (6), or
+in sections 26 to 54, the profits and gains of any business of insurance, including
+any such business carried on by a mutual insurance company or by a co-operative
+society, shall be computed as per the provisions of Schedule XIV.
+Special provision in case of interest income of specified financial institutions., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 96, '55.Irrespective of anything to the contrary contained in the provisions of
+this Act for computing income under the head “Income from house property”,
+“Capital gains” or “Income from other sources”, or in section 390(5) and (6), or
+in sections 26 to 54, the profits and gains of any business of insurance, including
+any such business carried on by a mutual insurance company or by a co-operative
+society, shall be computed as per the provisions of Schedule XIV.
+Special provision in case of interest income of specified financial institutions.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (532, 6, 'Sec 56', 'Special provision in case of interest income of specified financial institutions.', 'Income-tax Act, 2025', '2026-27', null, 56.(1) Irrespective of anything to the contrary contained in this Act, the
+interest income in relation to bad or doubtful debts of a specified financial
+institution shall be chargeable to tax under the head “Profits and gains of business
+or profession” in the tax year in which such interest is—
+(a)	credited to the profit and loss account; or
+(b)	actually received,
+whichever is earlier.
+(2) For the purposes of this section,—
+(a)	“specified financial institution” means—
+(i)	a public financial institution; or
+(ii)	a scheduled bank; or
+(iii)	a co-operative bank, other than—
+(A)	a primary agricultural credit society; or
+(B)	a primary co-operative agricultural and rural development
+bank; or
+(iv)	a State Financial Corporation; or
+(v)	a State Industrial Investment Corporation; or
+(vi)	any such cla, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 98, '56.(1) Irrespective of anything to the contrary contained in this Act, the
+interest income in relation to bad or doubtful debts of a specified financial
+institution shall be chargeable to tax under the head “Profits and gains of business
+or profession” in the tax year in which such interest is—
+(a)	credited to the profit and loss account; or
+(b)	actually received,
+whichever is earlier.
+(2) For the purposes of this section,—
+(a)	“specified financial institution” means—
+(i)	a public financial institution; or
+(ii)	a scheduled bank; or
+(iii)	a co-operative bank, other than—
+(A)	a primary agricultural credit society; or
+(B)	a primary co-operative agricultural and rural development
+bank; or
+(iv)	a State Financial Corporation; or
+(v)	a State Industrial Investment Corporation; or
+(vi)	any such class of non-banking financial companies, as may be
+notified by the Central Government;
+(b)	“bad or doubtful debts” shall be such categories of debts, as may be pre­
+scribed, having regard to the guidelines issued in relation to such debts
+by the Reserve Bank of India.
+Revenue recognition for construction and service contracts.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (533, 6, 'Sec 57', 'Revenue recognition for construction and service contracts.', 'Income-tax Act, 2025', '2026-27', null, 57.	(1) The profits and gains arising from a construction contract or a
+contract for providing services, shall be determined on the basis of percentage
+of completion method, subject to provisions of sub-section (2), as per the income
+computation and disclosure standards notified under section 276(2).
+(2) For the purposes of sub-section (1), the profits and gains arising from a contract
+for providing services shall be determined—
+(a)	on the basis of project completion method, if the duration of such con­
+tract is not more than ninety days;
+(b)	on the basis of straight line method, if the contract involves indeterminate
+number of acts over a specified period of time.
+(3) For the purposes of percentage of completion method, project completion method
+or straight line method under this section,, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 100, '57.	(1) The profits and gains arising from a construction contract or a
+contract for providing services, shall be determined on the basis of percentage
+of completion method, subject to provisions of sub-section (2), as per the income
+computation and disclosure standards notified under section 276(2).
+(2) For the purposes of sub-section (1), the profits and gains arising from a contract
+for providing services shall be determined—
+(a)	on the basis of project completion method, if the duration of such con­
+tract is not more than ninety days;
+(b)	on the basis of straight line method, if the contract involves indeterminate
+number of acts over a specified period of time.
+(3) For the purposes of percentage of completion method, project completion method
+or straight line method under this section,—
+(a)	the contract revenue shall include retention money;
+(b)	the contract costs shall not be reduced by any incidental income in the
+nature of interest, dividends or capital gains.
+Special provision for computing profits and gains of business or profession
+on presumptive basis in case of certain residents.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (534, 6, 'Sec 59', 'residents.', 'Income-tax Act, 2025', '2026-27', null, 59.	(1) Income in the nature of royalty or fees for technical services received
+by a specified assessee during a tax year, shall be computed under the
+head “Profits and gains of business or profession” under this Act, if the following
+conditions are satisfied:—
+(a)	income is received from the Government or an Indian concern;
+(b)	income is in pursuance to an agreement made by the specified assessee
+with the Government or the Indian concern;
+(c)	the specified assessee carries on business in India through a permanent
+establishment, or performs professional services from a fixed place of
+profession, situated in India; and
+(d)	the right, property or contract in respect of which the royalties or fees for
+technical services are paid is effectively connected with such permanent
+establishment or fi, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 102, '59.	(1) Income in the nature of royalty or fees for technical services received
+by a specified assessee during a tax year, shall be computed under the
+head “Profits and gains of business or profession” under this Act, if the following
+conditions are satisfied:—
+(a)	income is received from the Government or an Indian concern;
+(b)	income is in pursuance to an agreement made by the specified assessee
+with the Government or the Indian concern;
+(c)	the specified assessee carries on business in India through a permanent
+establishment, or performs professional services from a fixed place of
+profession, situated in India; and
+(d)	the right, property or contract in respect of which the royalties or fees for
+technical services are paid is effectively connected with such permanent
+establishment or fixed place of profession.
+(2) No deduction shall be allowed against the income computed under sub-section
+(1) in respect of the following amounts:—', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (535, 6, 'Sec 60', 'Deduction of head office expenditure in case of non-residents.', 'Income-tax Act, 2025', '2026-27', null, 60. (1) Irrespective of anything to the contrary contained in sections 26 to 54, in
+the case of a non-resident assessee, deduction of head office expenditure
+incurred by such assessee as is attributable to his business or profession in India,
+shall be allowed in computing the income chargeable under the head “Profits and
+gains of business or profession” subject to provisions of sub-section (2).
+(2) The deduction allowable under sub-section (1) shall be restricted—
+(a)	if the adjusted total income of the assessee is a loss, to an upper monetary
+limit of 5% of the average adjusted total income of the assessee; or
+(b)	in any other case, to an upper monetary limit of 5% of the adjusted total
+income of the assessee.
+(3) For the purposes of this section,—
+(a)	“adjusted total income” means the to, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 104, '60. (1) Irrespective of anything to the contrary contained in sections 26 to 54, in
+the case of a non-resident assessee, deduction of head office expenditure
+incurred by such assessee as is attributable to his business or profession in India,
+shall be allowed in computing the income chargeable under the head “Profits and
+gains of business or profession” subject to provisions of sub-section (2).
+(2) The deduction allowable under sub-section (1) shall be restricted—
+(a)	if the adjusted total income of the assessee is a loss, to an upper monetary
+limit of 5% of the average adjusted total income of the assessee; or
+(b)	in any other case, to an upper monetary limit of 5% of the adjusted total
+income of the assessee.
+(3) For the purposes of this section,—
+(a)	“adjusted total income” means the total income computed under this
+Act, without giving effect to the allowance referred to in this section
+or in section 33(11) or the deduction referred to in section 32(i)(A) or
+any loss carried forward under section 111(1) or 112(1) or 113(2) or
+115(2) or the deductions under Chapter VIII;
+(b)	“average adjusted total income” means,—
+(i)	if the assessee is assessable for each of the three tax years imme­
+diately preceding the relevant tax year, the arithmetic mean of his
+adjusted total income over those three tax years;
+(ii)	if the assessee is assessable only for two of the said three tax years,
+the arithmetic mean of his adjusted total income over those two
+tax years;
+(iii)	if the assessee is assessable only for one of the said three tax years,
+his adjusted total income for that tax year;
+(c)	“head office expenditure” means executive and general administration
+expenditure incurred by the assessee outside India, including expendi-
+ture incurred in respect of—
+(i)	rent, rates, taxes, repairs or insurance of any premises outside India
+used for the business or profession;
+(ii)	salary, wages, annuity, pension, fees, bonus, commission, gratuity,
+perquisites or profits in lieu of, or in addition to, salary, whether
+paid or allowed to any employee or other person employed in, or
+managing the affairs of, any office outside India;
+(iii)	travelling by any employee or other person employed in, or man­
+aging the affairs of, any office outside India; and
+(iv)	such other matters connected with executive and general admin­
+istration, as may be prescribed.
+Special provision for computation of income on presumptive basis in respect
+of certain business activities of certain non-residents.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (536, 6, 'Sec 61', 'of certain business activities of certain non-residents.', 'Income-tax Act, 2025', '2026-27', null, 61.	(1) The provisions of sections 26 to 54, to the extent contrary to this section,
+shall not apply to the manner of computation of profits and gains of the
+specified business in sub-section (2).
+(2) The profits and gains of any specified business as mentioned in column B of
+the Table below, carried on by a specified assessee as mentioned in column C of the
+said Table during a tax year, shall be computed in the manner specified in column
+D thereof, and shall be deemed to be the profits and gains of such business of such
+assessee chargeable to tax for the said tax year under the head “Profits and gains
+of business or profession”.
+TABLE
+Sl
+No.
+Specified business
+Specified
+assessee
+Profits and gains of business or
+profession
+A
+B
+C
+D, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 106, '61.	(1) The provisions of sections 26 to 54, to the extent contrary to this section,
+shall not apply to the manner of computation of profits and gains of the
+specified business in sub-section (2).
+(2) The profits and gains of any specified business as mentioned in column B of
+the Table below, carried on by a specified assessee as mentioned in column C of the
+said Table during a tax year, shall be computed in the manner specified in column
+D thereof, and shall be deemed to be the profits and gains of such business of such
+assessee chargeable to tax for the said tax year under the head “Profits and gains
+of business or profession”.
+TABLE
+Sl
+No.
+Specified business
+Specified
+assessee
+Profits and gains of business or
+profession
+A
+B
+C
+D', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (537, 6, 'Sec 62', 'Maintenance of books of account.', 'Income-tax Act, 2025', '2026-27', null, 62. (1)(a) Any person carrying on specified profession; or
+(b)any person carrying on, business; or any profession [not being a profes­
+sion referred to in clause (a)] and satisfying the conditions referred to
+in sub-section (2),
+shall keep and maintain such books of account and other documents to enable the
+Assessing Officer to compute his total income under this Act.
+(2) The conditions in respect of persons referred to in sub-section (1)(b) shall be
+the following:—
+(a)	where the income from business or profession exceeds ` 120000 or its
+total sales, turnover or gross receipts from such business or profession
+exceeds ten lakh rupees in any one of the three years immediately preced­
+ing the tax year; or
+(b) where business or profession is newly set up in the tax year, the income
+from busine, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 108, '62. (1)(a) Any person carrying on specified profession; or
+(b)any person carrying on, business; or any profession [not being a profes­
+sion referred to in clause (a)] and satisfying the conditions referred to
+in sub-section (2),
+shall keep and maintain such books of account and other documents to enable the
+Assessing Officer to compute his total income under this Act.
+(2) The conditions in respect of persons referred to in sub-section (1)(b) shall be
+the following:—
+(a)	where the income from business or profession exceeds ` 120000 or its
+total sales, turnover or gross receipts from such business or profession
+exceeds ten lakh rupees in any one of the three years immediately preced­
+ing the tax year; or
+(b) where business or profession is newly set up in the tax year, the income
+from business or profession is likely to exceed ` 120000 or its total sales,
+turnover or gross receipts from such business or profession is likely to
+exceed ten lakh rupees during such tax year; or
+(c)	where during the tax year, the assessee referred to in section 58(2) or
+61(2) (Table: Sl. Nos. 4 and 5), has claimed income from business or
+profession to be lower than the deemed profits as referred to in section
+58(2) or section 61(2); or
+(d)	in case of an individual or Hindu undivided family, clauses (a) and (b)
+shall be modified to the extent of income from such business or profession
+exceeding ` 250000 and its total sales, turnover or gross receipts from
+such business or profession exceeding twenty-five lakh rupees.
+(3) For the purposes of this section, the Board may prescribe—
+(a)	the books of account and other documents (including inventories, wher­
+ever necessary) to be kept and maintained;
+(b)	particulars to be contained therein;
+(c)	the form, manner and place at which they shall be kept and maintained;
+and
+(d)	the period for which such books of account and other documents are to
+be retained.
+(4) For the purposes of this section, the expression “specified profession” means—
+(a)	legal, medical, engineering, architectural, accountancy, technical consul­
+tancy, interior decoration, information technology or company secretary;
+or
+(b)	any other profession, as may be notified by the Board in this behalf.
+Tax audit.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (538, 6, 'Sec 63', 'Tax audit.', 'Income-tax Act, 2025', '2026-27', null, 63.	(1) Every person, carrying on the business or profession fulfilling any of the
+conditions specified in column B of the Table below, shall get his accounts
+of the tax year audited by an accountant, before the specified date.
+TABLE
+Sl.
+No.
+Conditions for getting books of account audited
+A
+B, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 110, '63.	(1) Every person, carrying on the business or profession fulfilling any of the
+conditions specified in column B of the Table below, shall get his accounts
+of the tax year audited by an accountant, before the specified date.
+TABLE
+Sl.
+No.
+Conditions for getting books of account audited
+A
+B', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (539, 6, 'Sec 64', 'of co-operative banks.', 'Income-tax Act, 2025', '2026-27', null, 64.	(1) The deduction under section 33 or 44 or 52(1) (Table: Sl. No. 1 or 2) shall, in
+a case where business reorganisation of a co-operative bank has taken place
+during the tax year, be allowed as per provisions of this section.
+(2) The amount of deduction allowable to the predecessor co-operative bank or to
+the successor co-operative bank or to the converted banking company under section
+33 or 44 or 52(1) (Table: Sl. No. 1 or 2)shall be determined as per the formula—
+(i)	for predecessor co-operative bank:—
+A × B
+C
+(ii)	for successor co-operative bank or converted banking company:—
+A × D
+C
+where,—
+A = the amount of deduction allowable to the predecessor co-operative bank,
+if the business reorganisation had not taken place;
+B = the number of days comprised in the period beginning with the, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 112, '64.	(1) The deduction under section 33 or 44 or 52(1) (Table: Sl. No. 1 or 2) shall, in
+a case where business reorganisation of a co-operative bank has taken place
+during the tax year, be allowed as per provisions of this section.
+(2) The amount of deduction allowable to the predecessor co-operative bank or to
+the successor co-operative bank or to the converted banking company under section
+33 or 44 or 52(1) (Table: Sl. No. 1 or 2)shall be determined as per the formula—
+(i)	for predecessor co-operative bank:—
+A × B
+C
+(ii)	for successor co-operative bank or converted banking company:—
+A × D
+C
+where,—
+A = the amount of deduction allowable to the predecessor co-operative bank,
+if the business reorganisation had not taken place;
+B = the number of days comprised in the period beginning with the 1st day of
+the tax year and ending on the day immediately preceding the date of business
+reorganisation; and
+C = the total number of days in the tax year in which the business reorgani­
+sation has taken place.
+D = the number of days comprised in the period beginning with the date of
+business reorganisation and ending on the last day of the tax year.
+(3) The provisions of section 44 or 52(1) (Table: Sl. No. 1 or 2) shall, in a case
+where an undertaking of the predecessor co-operative bank entitled to the deduc­
+tion under the said section is transferred before the expiry of the period specified
+therein to a successor co-operative bank or to a converted banking company on
+account of business reorganisation, apply to the successor co-operative bank or to
+the converted banking company in the tax years subsequent to the year of business
+reorganisation as they would have applied to the predecessor co-operative bank, as
+if the business reorganisation had not taken place.
+Interpretation for purposes of section 64.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (540, 6, 'Sec 65', 'Interpretation for purposes of section 64.', 'Income-tax Act, 2025', '2026-27', null, 65.	For the purposes of section 64,—
+(a)	“amalgamation” means the merger of an amalgamating co-operative
+bank with an amalgamated co-operative bank, if—
+(i)	all the assets and liabilities of the amalgamating co-operative bank
+or banks immediately before the merger (other than the assets
+transferred, by sale or distribution on winding up, to the amalga­
+mated co-operative bank) become the assets and liabilities of the
+amalgamated co-operative bank;
+(ii)	the members holding 75% or more voting rights in the amalgam­
+ating co-operative bank become members of the amalgamated
+co-operative bank; and
+(iii)	the shareholders holding 75% or more in value of the shares in the
+amalgamating co-operative bank (other than the shares held by the
+amalgamated co-operative bank or its nominee or its subsidiar, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 114, '65.	For the purposes of section 64,—
+(a)	“amalgamation” means the merger of an amalgamating co-operative
+bank with an amalgamated co-operative bank, if—
+(i)	all the assets and liabilities of the amalgamating co-operative bank
+or banks immediately before the merger (other than the assets
+transferred, by sale or distribution on winding up, to the amalga­
+mated co-operative bank) become the assets and liabilities of the
+amalgamated co-operative bank;
+(ii)	the members holding 75% or more voting rights in the amalgam­
+ating co-operative bank become members of the amalgamated
+co-operative bank; and
+(iii)	the shareholders holding 75% or more in value of the shares in the
+amalgamating co-operative bank (other than the shares held by the
+amalgamated co-operative bank or its nominee or its subsidiary,
+immediately before the merger) become shareholders of the amal­
+gamated co-operative bank;
+(b)	“amalgamating co-operative bank” means—
+(i)	a co-operative bank which merges with another co-operative bank;
+or
+(ii)	every co-operative bank merging to form a new co-operative bank;
+(c)	“amalgamated co-operative bank” means—
+(i)	a co-operative bank with which one or more amalgamating co-op­
+erative banks merge; or
+(ii)	a co-operative bank formed as a result of merger of two or more
+amalgamating co-operative banks;
+(d)	“business reorganisation” means reorganisation of business involving
+the amalgamation or demerger of a co-operative bank or conversion of
+a primary co-operative bank;
+(e)	“conversion” means transition of a primary co-operative bank to a
+banking company under the scheme of the Reserve Bank of India as
+may be notified vide its circular number DCBR. CO. LS. PCB. Cir. No.
+5/07.01.000/2018-19, dated 27th September, 2018;
+(f)	“converted banking company” means a banking company formed as a
+result of conversion from primary co-operative bank;
+(g)	“demerger” means the transfer by a demerged co-operative bank of one
+or more of its undertakings to any resulting co-operative bank, in such
+manner that—
+(i)	all the assets and liabilities of the undertaking or undertakings
+immediately before the transfer become the assets and liabilities
+of the resulting co-operative bank;
+(ii)	the assets and the liabilities are transferred to the resulting co-op­
+erative bank at values (other than change in the value of assets
+consequent to their revaluation) appearing in its books of account
+immediately before the transfer;
+(iii)	the resulting co-operative bank issues, in consideration of the trans­
+fer, its membership to the members of the demerged co-operative
+bank on a proportionate basis;
+(iv)	the shareholders holding 75% or more in value of the shares in the
+demerged co-operative bank (other than shares already held by the
+resulting bank or its nominee or its subsidiary immediately before
+the transfer), become shareholders of the resulting co-operative
+bank, otherwise than as a result of the acquisition of the assets of
+the demerged co-operative bank or any undertaking thereof by the
+resulting co-operative bank;
+(v)	the transfer of the undertaking is on a going concern basis; and
+(vi)	the transfer is as per the conditions specified by the Central Gov­
+ernment, by notification, having regard to the necessity to ensure
+that the transfer is for genuine business purposes;
+(h)	“demerged co-operative bank” means the co-operative bank whose
+undertaking is transferred, pursuant to a demerger, to a resulting bank;
+(i)	“predecessor co-operative bank” means the amalgamating co-operative
+bank or the demerged co-operative bank, or the primary co-operative
+bank, which has been succeeded as a result of conversion;
+(j)	“primary co-operative bank” shall have the meaning assigned to it in
+clause (ccv) of section 56 of the Banking Regulation Act, 1949 (10 of
+1949);
+(k)	“resulting co-operative bank” means—
+(i)	one or more co-operative banks to which the undertaking of the
+demerged co-operative bank is transferred in a demerger; or
+(ii)	any co-operative bank formed as a result of demerger;
+(l)	“successor co-operative bank” means the amalgamated co-operative bank
+or the resulting bank.
+Interpretation.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (541, 6, 'Sec 66', 'Interpretation.', 'Income-tax Act, 2025', '2026-27', null, 66.For the purposes of Part D of this Chapter,—
+(1)	“agreement”, for the purposes of section 26(2)(h), includes any
+arrangement or understanding or action in concert,—
+(A)	whether or not such arrangement, understanding or action is formal
+or in writing; or
+(B)	whether or not such arrangement, understanding or action is
+intended to be enforceable by legal proceedings;
+(2)	“banking company” means a company to which the Banking Regulation
+Act, 1949 (10 of 1949) applies and includes any bank or banking institu­
+tion referred to in section 51 of that Act;
+(3)	“commission or brokerage” shall have the meaning assigned to it in
+section 402(7);
+9[(4)	“commodities transactions tax” and “commodity derivative” shall have
+the same meanings as respectively assigned to them in Chapter VII of the
+Finance , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 116, '66.For the purposes of Part D of this Chapter,—
+(1)	“agreement”, for the purposes of section 26(2)(h), includes any
+arrangement or understanding or action in concert,—
+(A)	whether or not such arrangement, understanding or action is formal
+or in writing; or
+(B)	whether or not such arrangement, understanding or action is
+intended to be enforceable by legal proceedings;
+(2)	“banking company” means a company to which the Banking Regulation
+Act, 1949 (10 of 1949) applies and includes any bank or banking institu­
+tion referred to in section 51 of that Act;
+(3)	“commission or brokerage” shall have the meaning assigned to it in
+section 402(7);
+9[(4)	“commodities transactions tax” and “commodity derivative” shall have
+the same meanings as respectively assigned to them in Chapter VII of the
+Finance Act, 2013 (17 of 2013);]
+(5)	“fees for technical services” shall have the meaning assigned to it in
+section 9(7)(b);
+(6)	“housing finance company” means a public company formed or registered
+in India with the main object of carrying on the business of providing
+long-term finance for construction or purchase of houses in India for
+residential purposes;
+(7)	“Indian Institute of Technology” shall have the same meaning as that
+of “Institute” defined in section 3(g) of the Institutes of Technology Act,
+1961 (59 of 1961);', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (542, 9, 'Sec 67', 'Capital gains.', 'Income-tax Act, 2025', '2026-27', null, 67. (1) Any profits or gains arising from the transfer of a capital asset effected
+in a tax year shall, save as otherwise provided in sections 82, 83, 84, 85, 86,
+87, 88 and 89, be chargeable to income-tax under the head “Capital gains” and shall
+be deemed to be the income of the tax year in which the transfer took place.
+(2) Irrespective of anything contained in sub-section (1), if a person receives during
+any tax year any money or other assets under an insurance from an insurer on
+account of damage to, or destruction of, any capital asset, as a result of circumstances
+mentioned in sub-section (3), then,—
+(a)	any profits or gains arising from receipt of such money or other assets
+shall be chargeable to income-tax under the head “Capital gains” and
+shall be deemed to be the income of such , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 80, '67. (1) Any profits or gains arising from the transfer of a capital asset effected
+in a tax year shall, save as otherwise provided in sections 82, 83, 84, 85, 86,
+87, 88 and 89, be chargeable to income-tax under the head “Capital gains” and shall
+be deemed to be the income of the tax year in which the transfer took place.
+(2) Irrespective of anything contained in sub-section (1), if a person receives during
+any tax year any money or other assets under an insurance from an insurer on
+account of damage to, or destruction of, any capital asset, as a result of circumstances
+mentioned in sub-section (3), then,—
+(a)	any profits or gains arising from receipt of such money or other assets
+shall be chargeable to income-tax under the head “Capital gains” and
+shall be deemed to be the income of such person of the tax year in which
+such money or other asset was received; and
+(b)	for the purposes of section 72, the value of any money or the fair market
+value of other assets on the date of such receipt shall be deemed to be
+the full value of the consideration received or accruing as a result of the
+transfer of such capital asset.
+(3) The following shall be the circumstances referred to in sub-section (2):—
+(a)	flood, typhoon, hurricane, cyclone, earthquake or any other convulsion
+of nature; or
+(b)	riot or civil disturbance; or
+(c)	accidental fire or explosion; or
+(d)	action by an enemy or action taken in combating an enemy (whether
+with or without a declaration of war).
+(4) In sub-section (2), “insurer” shall have the same meaning as assigned to it in
+section 2(9) of the Insurance Act, 1938 (4 of 1938).
+(5) Irrespective of anything contained in sub-section (1), if any profits or gains aris­
+es to a person from receipt of any amount, including a bonus, under a unit linked
+insurance policy to which the exemption specified at Schedule II (Table: Sl. No. 2)
+does not apply, then,—
+(a)	such profits and gains shall be chargeable to income-tax under the head
+“Capital gains” and shall be deemed to be the income of such person in
+the tax year in which such amount was received; and
+(b)	the income taxable shall be calculated in such manner, as may be pre­
+scribed.
+(6) Irrespective of anything contained in sub-section (1), if the profits or gains arising
+from the transfer by way of conversion of a capital asset into, or its treatment by
+the owner as, stock-in-trade of a business carried on by him, then,—
+(a)	such profits and gains shall be chargeable to income-tax as his income in
+the tax year in which such stock-in-trade is sold or otherwise transferred
+by him; and
+(b)	for the purposes of section 72, the fair market value of the asset on the
+date of such conversion or treatment shall be deemed to be the full value
+of the consideration received or accruing as a result of the transfer of
+such capital asset.
+(7) If any person, at any time during the tax year, had any beneficial interest in any
+securities and any profits or gains arise from transfer made by the depository or
+participant of such beneficial interest in respect of securities, then,—
+(a)	such profits and gains shall be chargeable to income-tax as the income
+of the beneficial owner of the tax year in which such transfer took place;
+(b)	such profits and gains shall not be regarded as income of the depository
+who is deemed to be the registered owner of securities by virtue of section
+10(1) of the Depositories Act, 1996 (22 of 1996); and
+(c)	for the purposes of section 72 and section 2(101)(b), the cost of
+acquisition and the period of holding of any securities shall be determined
+on the basis of the first-in-first-out method.
+(8) In sub-section (7), “beneficial owner”, “depository”and “security” shall have the
+same meanings as respectively assigned to them in section 2(1)(a), (e) and (l) of the
+Depositories Act, 1996 (22 of 1996).
+(9) If any profits or gains arise from the transfer of a capital asset by a person, to a
+firm or other association of persons or body of individuals (not being a company
+or co-operative society) in which he is or becomes a partner or member, by way of
+capital contribution or otherwise, then,—
+(a)	such profits and gains shall be chargeable to tax as his income of the tax
+year of such transfer; and
+(b)	for the purposes of section 72 the amount recorded in the books of account
+of the firm, association or body as the value of the capital asset shall be
+deemed to be the full value of the consideration received or accruing as
+a result of the transfer of such capital asset.
+(10) Irrespective of anything contained in sub-section (1), if a specified person
+receives during the tax year, any money or capital asset, or both, from a specified
+entity in connection with the reconstitution of such specified entity, then,—
+(a)	any profits or gains arising from such receipt shall be deemed as income
+of the specified entity of the tax year of such receipt by the specified
+person and chargeable to income-tax under the head “Capital gains”; and
+(b)	such profits or gains shall be determined irrespective of anything to the
+contrary contained in this Act as follows:—
+A = B + C – D,
+where,
+A = income chargeable to income-tax under this sub-section as
+income of the specified entity under the head “Capital gains”;
+B = value of any money received by the specified person from the
+specified entity on the date of such receipt;
+C = amount of fair market value of the capital asset received by
+the specified person from the specified entity on the date of such
+receipt; and
+D = amount of balance in the capital account (represented in any
+manner) of the specified person in the books of account of the
+specified entity at the time of its reconstitution;
+(c)	for the purposes of clause (b),—
+(i)	if the value of “A” as computed is negative, such value shall be
+deemed to be zero;
+(ii)	the balance in the capital account of the specified person in the
+books of account of the specified entity shall be calculated without
+considering any increase in the capital account of the specified
+person due to revaluation of any asset or due to self-generated
+goodwill or any other self-generated asset; and
+(d)	the provisions of this sub-section shall operate in addition to the pro­
+visions of section 8 and the taxation under the said section shall be
+worked out independently, when a capital asset is received by a specified
+person from a specified entity in connection with the reconstitution of
+such specified entity.
+(11) In sub-section (10),—
+(a)	“reconstitution of the specified
+[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (543, 9, 'Sec 68', 'Capital gains on distribution of assets by companies in liquidation.', 'Income-tax Act, 2025', '2026-27', null, 68.	(1) Irrespective of anything contained in section 67, where the assets of a
+company are distributed to its shareholders on its liquidation, such distribu­
+tion shall not be regarded as a transfer by the company for the purposes of the said
+section.
+(2) If a shareholder, on the liquidation of a company, receives any money or other
+assets from the company, then,—
+(a)	such shareholder shall be chargeable to income-tax under the head
+“Capital gains”, in respect of the money so received or the market value
+of the other assets on the date of distribution, as reduced by the amount
+assessed as dividend within the meaning of section 2(40)(c); and
+(b)	the sum so arrived at shall be deemed to be the full value of the consid­
+eration for the purposes of section 72.
+Capital gains on purchase by com, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 82, '68.	(1) Irrespective of anything contained in section 67, where the assets of a
+company are distributed to its shareholders on its liquidation, such distribu­
+tion shall not be regarded as a transfer by the company for the purposes of the said
+section.
+(2) If a shareholder, on the liquidation of a company, receives any money or other
+assets from the company, then,—
+(a)	such shareholder shall be chargeable to income-tax under the head
+“Capital gains”, in respect of the money so received or the market value
+of the other assets on the date of distribution, as reduced by the amount
+assessed as dividend within the meaning of section 2(40)(c); and
+(b)	the sum so arrived at shall be deemed to be the full value of the consid­
+eration for the purposes of section 72.
+Capital gains on purchase by company of its own shares or other specified
+securities.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (544, 9, 'Sec 69', 'securities.', 'Income-tax Act, 2025', '2026-27', null, 69.	(1) If a shareholder or a holder of other specified securities receives any
+consideration from any company for the purchase of its own shares or other
+specified securities held by such shareholder or holder of other specified securi­
+ties, then, subject to the provisions of section 72, the difference between the cost
+of acquisition and the value of consideration so received shall be deemed to be the
+“Capital gains” arising to such shareholder or the holder of other specified securities,
+as the case may be, in the year in which the company purchases the shares or other
+specified securities.
+10[(2) In respect of capital gains referred to in sub-section (1), where a company pur­
+chases its own shares or other specified securities in accordance with the provisions
+of section 68 of the Comp, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 84, '69.	(1) If a shareholder or a holder of other specified securities receives any
+consideration from any company for the purchase of its own shares or other
+specified securities held by such shareholder or holder of other specified securi­
+ties, then, subject to the provisions of section 72, the difference between the cost
+of acquisition and the value of consideration so received shall be deemed to be the
+“Capital gains” arising to such shareholder or the holder of other specified securities,
+as the case may be, in the year in which the company purchases the shares or other
+specified securities.
+10[(2) In respect of capital gains referred to in sub-section (1), where a company pur­
+chases its own shares or other specified securities in accordance with the provisions
+of section 68 of the Companies Act, 2013 (18 of 2013) and the shareholder or holder
+of other specified securities is a promoter, the aggregate income-tax payable on such
+capital gains shall be—
+(a)	the income-tax payable on such capital gains in accordance with the pro­
+visions of this Act; and
+(b)	an additional income-tax in respect of capital gains specified in column B
+of the Table below, computed at the rate specified in column C or column
+D of the said Table:
+TABLE
+Sl.
+No.
+Income
+Rate, where the
+promoter is a
+domestic company
+Rate, where the pro­
+moter is other than a
+domestic company
+A
+B
+C
+D', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (545, 9, 'Sec 70', 'Transactions not regarded as transfer.', 'Income-tax Act, 2025', '2026-27', null, 70. (1) The provisions of section 67 shall not apply to transfer—
+(a)	by way of distribution of capital assets on the total or partial partition
+of a Hindu undivided family;
+(b)	of a capital asset by an individual or a Hindu undivided family, under a
+will or a gift or an irrevocable trust;
+(c)	of a capital asset, not being stock-in-trade, by a company to its subsidiary
+company, if—
+(i)	the parent company or its nominees hold the whole of the share
+capital of the subsidiary company; and
+(ii)	the subsidiary company is an Indian company;
+(d)	of a capital asset, not being stock-in-trade, by a subsidiary company to
+the holding company, if—
+(i)	the whole of the share capital of the subsidiary company is held by
+the holding company; and
+(ii)	the holding company is an Indian company;
+(e)	in a sche, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 86, '70. (1) The provisions of section 67 shall not apply to transfer—
+(a)	by way of distribution of capital assets on the total or partial partition
+of a Hindu undivided family;
+(b)	of a capital asset by an individual or a Hindu undivided family, under a
+will or a gift or an irrevocable trust;
+(c)	of a capital asset, not being stock-in-trade, by a company to its subsidiary
+company, if—
+(i)	the parent company or its nominees hold the whole of the share
+capital of the subsidiary company; and
+(ii)	the subsidiary company is an Indian company;
+(d)	of a capital asset, not being stock-in-trade, by a subsidiary company to
+the holding company, if—
+(i)	the whole of the share capital of the subsidiary company is held by
+the holding company; and
+(ii)	the holding company is an Indian company;
+(e)	in a scheme of amalgamation, of a capital asset by the amalgamating
+company to the amalgamated company, if the amalgamated company
+is an Indian company;
+(f)	by a shareholder, in a scheme of amalgamation, of a capital asset being
+a share or shares held by him in the amalgamating company, if—
+(i)	the transfer is made in consideration of allotment to him of any
+share or shares in the amalgamated company except when the
+shareholder itself is the amalgamated company; and
+(ii)	the amalgamated company is an Indian company;
+(g)	in a scheme of amalgamation, to him of a capital asset being a share or
+shares held in an Indian company by the amalgamating foreign company
+to the amalgamated foreign company, if—
+(i)	at least 25% of the shareholders of the amalgamating foreign com­
+pany continue to remain shareholders of the amalgamated foreign
+company; and
+(ii)	such transfer does not attract tax on capital gains in the country,
+in which the amalgamating company is incorporated;
+(h)	in a scheme of amalgamation, of a capital asset, being a share of a for­
+eign company, referred to in section 9(10)(a), which derives directly or
+indirectly, its value substantially from the share or shares of an Indian
+company, held by the amalgamating foreign company to the amalgamated
+foreign company, if—
+(i)	at least 25% of the shareholders of the amalgamating foreign com­
+pany continue to remain shareholders of the amalgamated foreign
+company; and
+(ii)	such transfer does not attract tax on capital gains in the country
+in which the amalgamating company is incorporated;
+(i)	of a capital asset by a banking company to a banking institution under
+a scheme of amalgamation of a banking company with a banking insti­
+tution sanctioned and brought into force by the Central Government
+under section 45(7) of the Banking Regulation Act, 1949 (10 of 1949);
+(j)	in a demerger, of a capital asset by the demerged company to the resulting
+company, if the resulting company is an Indian company;
+(k)	of shares by the resulting company or issue of shares by such com­
+pany, in a scheme of demerger to the shareholders of the demerged
+company, if the transfer or issue is made in consideration of demerger of the
+undertaking;
+(l)	of a capital asset in a demerger, being a share or shares held in an Indi­
+an company, by the demerged foreign company to the resulting foreign
+company, if—
+(i)	the shareholders holding not less than 75% in value of the shares
+of the demerged foreign company continue to remain shareholders
+of the resulting foreign company; and
+(ii)	such transfer does not attract tax on capital gains in the country,
+in which the demerged foreign company is incorporated,
+and in such a case the provisions of sections 230 to 232 of the Companies
+Act, 2013 (18 of 2013) shall not apply;
+(m)	of a capital asset in a demerger, being a share of a foreign company,
+referred to in section 9(10)(a), which derives directly or indirectly, its
+value substantially from the share or shares of an Indian company, held
+by the demerged foreign company to the resulting foreign company, if—
+(i)	the shareholders, holding not less than 75% in value of the shares
+of the demerged foreign company, continue to remain shareholders
+of the resulting foreign company; and
+(ii)	such transfer does not attract tax on capital gains in the country
+in which the demerged foreign company is incorporated,
+and in such a case the provisions of sections 230 to 232 of the Companies
+Act, 2013 (18 of 2013) shall not apply;
+(n)	in a business reorganisation, of a capital asset by the predecessor co-oper­
+ative bank to the successor co-operative bank or to the converted banking
+company;
+(o)	by a shareholder, in a business reorganisation, of capital asset being
+share or shares held by him in the predecessor co-operative bank, if the
+transfer is made in consideration of the allotment to him of any share
+or shares in the successor co-operative bank or the converted banking
+company;
+(p)	of a capital asset, being bonds or Global Depository Receipts as referred
+to in section 209(1), made outside India by a non-resident to another
+non-resident;
+(q)	made outside India, of a capital asset, being rupee denominated bond of
+an Indian company issued outside India, by a non-resident to another
+non-resident;
+(r)	of a capital asset made by a non-resident on a recognised stock exchange
+located in any International Financial Services Centre, where the con­
+sideration for such transaction is paid or payable in foreign currency,
+and such capital asset is—
+(i)	bond or Global Depository Receipt referred to in section 209(1); or
+(ii)	rupee denominated bond of an Indian company; or
+(iii)	derivative; or
+(iv)	such other securities as may be notified by the Central Government;
+(s)	of a capital asset, being a Government security carrying a periodic pay­
+ment of interest, made outside India through an intermediary dealing
+in settlement of securities, by a non-resident to another non-resident;
+(t)	in a relocation, of a capital asset by the original fund to the resulting
+fund;
+(u)	by a shareholder or unit holder or interest holder, in a relocation, of a
+capital asset being share or unit or interest held by him in the original
+fund in consideration for the share or unit or interest in the resultant
+fund;
+(v)	of a capital asset by India Infrastructure Finance Company Limited to an
+institution established for financing the infrastructure and development,
+set up under an Act of Parliament and notified by the Central Government
+for the purposes of this clause;
+(w)	of a capital asset, under a plan approved by the Central Government, by
+a public sector company, to—
+(i)	another public sector company notified by the Central Government
+for the pu
+[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (546, 9, 'Sec 71', 'Withdrawal of exemption in certain cases.', 'Income-tax Act, 2025', '2026-27', null, 71.	(1) The profits or gains arising from the transfer of capital asset not charged
+under section 67 by virtue of section 70(1)(c) and (d) shall, irrespective of any­
+thing contained in the said clauses, be deemed to be income chargeable under the
+head “Capital gains” of the tax year in which such transfer took place, if at any time
+before the expiry of eight years from the date of such transfer,—
+(a)	the transferee company converts the capital asset into, or treats it as,
+stock-in-trade of its business; or
+(b)	the parent company or its nominees or the holding company, ceases or
+cease to hold the whole of the share capital of the subsidiary company.
+(2) If any of the conditions laid down in section 70(zd) or (zf) are not complied with,
+the profits or gains arising from the transfer of such, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 88, '71.	(1) The profits or gains arising from the transfer of capital asset not charged
+under section 67 by virtue of section 70(1)(c) and (d) shall, irrespective of any­
+thing contained in the said clauses, be deemed to be income chargeable under the
+head “Capital gains” of the tax year in which such transfer took place, if at any time
+before the expiry of eight years from the date of such transfer,—
+(a)	the transferee company converts the capital asset into, or treats it as,
+stock-in-trade of its business; or
+(b)	the parent company or its nominees or the holding company, ceases or
+cease to hold the whole of the share capital of the subsidiary company.
+(2) If any of the conditions laid down in section 70(zd) or (zf) are not complied with,
+the profits or gains arising from the transfer of such capital asset or intangible asset
+not charged under section 67 by virtue of such conditions shall be deemed to be the
+profits and gains chargeable to tax under the head “Capital gains” of the successor
+company for the tax year in which such conditions are not complied with.
+(3) If any of the conditions laid down in section 70(ze) are not complied with, the
+profits or gains arising from the transfer of such capital asset or intangible assets or
+share or shares not charged under section 67 by virtue of such conditions shall be
+deemed to be the profits and gains chargeable to tax under the head “Capital gains”
+of the successor limited liability partnership or the shareholder of the predecessor
+company, for the tax year in which such conditions are not complied with.
+Mode of computation of capital gains.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (547, 9, 'Sec 72', 'Mode of computation of capital gains.', 'Income-tax Act, 2025', '2026-27', null, 72.	(1) Income chargeable under the head “Capital gains” shall be computed, by
+deducting from the full value of the consideration received or accruing as a
+result of the transfer of the capital asset, the following amounts:—
+(a)	expenditure incurred wholly and exclusively in connection with such
+transfer; and
+(b)	the cost of acquisition of the asset and the cost of any improvement
+thereto.
+(2) For the purposes of item B of the formula in section 197(3), the provisions of
+sub-section (1) shall have effect as if for the words “cost of acquisition” and “cost
+of any improvement”, the words “indexed cost of acquisition” and “indexed cost of
+any improvement” had respectively been substituted.
+(3) In computing the income chargeable under the head “Capital gains”, the following
+amounts shall not b, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 90, '72.	(1) Income chargeable under the head “Capital gains” shall be computed, by
+deducting from the full value of the consideration received or accruing as a
+result of the transfer of the capital asset, the following amounts:—
+(a)	expenditure incurred wholly and exclusively in connection with such
+transfer; and
+(b)	the cost of acquisition of the asset and the cost of any improvement
+thereto.
+(2) For the purposes of item B of the formula in section 197(3), the provisions of
+sub-section (1) shall have effect as if for the words “cost of acquisition” and “cost
+of any improvement”, the words “indexed cost of acquisition” and “indexed cost of
+any improvement” had respectively been substituted.
+(3) In computing the income chargeable under the head “Capital gains”, the following
+amounts shall not be allowed as a deduction:—
+(a)	the interest claimed as deduction under section 22(1)(b) or under
+Chapter VIII;
+(b)	any sum paid as securities transaction tax under Chapter VII of the
+Finance (No. 2) Act, 2004 (23 of 2004).
+(4) If a unit holder receives any amount from a business trust with respect to a unit
+that is not in the nature of income under Schedule V (Table: Sl. No. 3 or 4) and is
+not chargeable to tax under section 92(2)(k) or 223(2), then,—
+(a)	such amount shall be reduced from the cost of acquisition of such unit;
+and
+(b)	if the transaction of transfer of a unit is not considered as transfer
+under section 70 and cost of acquisition of such unit is determined under
+section 73, the amount received with respect to such unit before as well
+as after such transaction, shall be reduced from the cost of acquisition.
+(5) In case of value of any money or capital asset received by a specified person from
+a specified entity, as referred to in section 67(10), the specified entity, in addition
+to deductions under sub-section (1), shall also be entitled to a deduction calculated
+in such manner, as may be prescribed for computing the amount chargeable to
+income-tax in its hands under that sub-section which is attributable to the transfer
+of such capital asset.
+(6) In the case of an assessee, who is a non-resident, capital gains arising from the
+transfer of a capital asset being shares in, or debentures of, an Indian company
+(other than equity shares referred to in section 198) shall be computed—
+(a)	by converting the cost of acquisition, expenditure incurred wholly and
+exclusively in connection with such transfer and the full value of the
+consideration received or accruing as a result of the transfer of the
+capital asset into the same foreign currency as was initially utilised in
+the purchase of the shares or debentures; and
+(b)	the capital gains so computed in such foreign currency shall be reconverted
+into Indian currency, so, however, that the said manner of computation
+of capital gains shall be applicable in respect of capital gains accruing
+or arising from every re-investment thereafter in, and sale of, shares in,
+or debentures of, an Indian company.
+(7) In the case of an assessee who is a non-resident, any gains arising on account of
+appreciation of rupee against a foreign currency at the time of redemption of rupee
+denominated bond of an Indian company held by the assessee, shall be ignored for
+computing the full value of consideration under this section.
+(8) For the purposes of this section,—
+(a)	“Cost Inflation Index”, in relation to a tax year, means such Index as the
+Central Government may, having regard to 75% of average rise in the
+Consumer Price Index (urban) for the immediately preceding tax year
+to such tax year, by notification, specify, in this behalf;
+(b)	“indexed cost of acquisition” means an amount which bears to the cost
+of acquisition, the same proportion as Cost Inflation Index for the year
+in which the asset is transferred bears to the Cost Inflation Index for
+the first year in which the asset was held by the assessee or for the year
+beginning on 1st April, 2001, whichever is later;
+(c)	“indexed cost of any improvement” means an amount which bears to
+the cost of improvement, the same proportion as Cost Inflation Index
+for the year in which the asset is transferred bears to the Cost Inflation
+Index for the year in which the improvement to the asset took place;
+and
+(d)	the conversion of Indian currency into foreign currency and the recon­
+version of foreign currency into Indian currency shall be at such rate of
+exchange as may be prescribed in this behalf.
+Cost with reference to certain modes of acquisition.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+  (548, 9, 'Sec 73', 'Cost with reference to certain modes of acquisition.', 'Income-tax Act, 2025', '2026-27', null, 73.	(1) In the case of a capital asset specified in column B of the Table below,
+the cost of acquisition of the asset shall be deemed to be the cost as mentioned
+in column C of the said Table.
+TABLE
+Sl. No.
+Description of the capital asset
+Cost of acquisition
+A
+B
+C, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 92, '73.	(1) In the case of a capital asset specified in column B of the Table below,
+the cost of acquisition of the asset shall be deemed to be the cost as mentioned
+in column C of the said Table.
+TABLE
+Sl. No.
+Description of the capital asset
+Cost of acquisition
+A
+B
+C', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38');
 select setval(pg_get_serial_sequence('sections','id'), (select max(id) from sections));
 
 commit;
