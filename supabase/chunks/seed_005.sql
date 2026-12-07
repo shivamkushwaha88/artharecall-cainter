@@ -1,224 +1,16 @@
 -- =============================================================================
--- ArthaRecall seed — 005  |  Sections 549-724
+-- ArthaRecall seed — 005  |  Sections 556-735
 -- Paste into the Supabase SQL Editor and Run.
 -- =============================================================================
 
 begin;
 
--- Sections 549..724
+-- Sections 556..735
 insert into sections (id, chapter_id, section_code, title, applicable_act, tax_year,
                        legacy_1961_ref, key_provisions, thresholds_json, common_mistakes,
                        exam_priority, source_verified, item_type, mnemonic, sort_order,
                        bare_act_text, is_amended, amendment_note, decoder_text,
                        examples_text, exam_angle, created_at, updated_at) values
-  (549, 9, 'Sec 74', 'assets.', 'Income-tax Act, 2025', '2026-27', null, 74.	(1) Irrespective of anything contained in section 2(101), for a capital asset
-forming part of a block of assets on which depreciation has been allowed under
-the Indian Income-tax Act, 1922 (11 of 1922) or under the Income-tax Act, 1961 (43
-of 1961) or under this Act, the provisions of sections 72 and 73 shall be subject to
-the provisions of sub-sections (2) and (3).
-(2) If, during the tax year, the full value of consideration received or accruing for the
-transfer of one or more assets in a block of assets exceeds the total of the following:—
-(a)	expenditure incurred wholly and exclusively in connection with such
-transfer;
-(b)	the written down value of the block of assets at the start of the tax year;
-and
-(c)	the actual cost of any asset falling within the block of assets acquired
-durin, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 94, '74.	(1) Irrespective of anything contained in section 2(101), for a capital asset
-forming part of a block of assets on which depreciation has been allowed under
-the Indian Income-tax Act, 1922 (11 of 1922) or under the Income-tax Act, 1961 (43
-of 1961) or under this Act, the provisions of sections 72 and 73 shall be subject to
-the provisions of sub-sections (2) and (3).
-(2) If, during the tax year, the full value of consideration received or accruing for the
-transfer of one or more assets in a block of assets exceeds the total of the following:—
-(a)	expenditure incurred wholly and exclusively in connection with such
-transfer;
-(b)	the written down value of the block of assets at the start of the tax year;
-and
-(c)	the actual cost of any asset falling within the block of assets acquired
-during the tax year,
-such excess shall be deemed to be capital gains arising from the transfer of short-
-term capital assets.
-(3) If any block of assets ceases to exist for the reason that all the assets in that block
-are transferred during the tax year, then,—
-(a)	the cost of acquisition of the block of assets shall be the written down
-value of the block of assets at the beginning of the tax year, as increased
-by the actual cost of any asset falling within that block of assets, acquired
-by the assessee during the tax year; and
-(b)	the income received or accruing as a result of such transfer or transfers
-shall be deemed to be capital gains arising from the transfer of short-
-term capital assets.
-Special provision for cost of acquisition in case of depreciable asset.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (550, 9, 'Sec 75', 'Special provision for cost of acquisition in case of depreciable asset.', 'Income-tax Act, 2025', '2026-27', null, 75.	If depreciation has been obtained under section 33(2)for a capital asset in any
-tax year, the provisions of sections 72 and 73 shall apply subject to the
-modification that the written down value, as defined in section 41, of the asset, as
-adjusted, shall be taken as the cost of acquisition of the asset.
-Special provision for computation of capital gains in case of Market Linked
-Debenture., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 96, '75.	If depreciation has been obtained under section 33(2)for a capital asset in any
-tax year, the provisions of sections 72 and 73 shall apply subject to the
-modification that the written down value, as defined in section 41, of the asset, as
-adjusted, shall be taken as the cost of acquisition of the asset.
-Special provision for computation of capital gains in case of Market Linked
-Debenture.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (551, 9, 'Sec 76', 'Debenture.', 'Income-tax Act, 2025', '2026-27', null, 76.	(1) Irrespective of anything contained in section 2(101) or section 72, the
-gains on the transfer or redemption or maturity, of a capital asset as mentioned
-in sub-section (2) shall be treated as short-term capital gains and shall be computed
-as per sub-section (3).
-(2) For the purposes of sub-section (1), the capital asset shall be—
-(a)	a unit of a Specified Mutual Fund acquired on or after the 1st April, 2023
-or a Market Linked Debenture; or
-(b)	an unlisted bond or an unlisted debenture which is transferred or
-redeemed or matures on or after the 23rd July, 2024.
-(3) For the purposes of sub-section (1), the short-term capital gains shall be computed
-as per the following formula:—
-X = A – B – C,
-where,—
-X = short-term capital gains;
-A = full value of consideration received or accruing , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 98, '76.	(1) Irrespective of anything contained in section 2(101) or section 72, the
-gains on the transfer or redemption or maturity, of a capital asset as mentioned
-in sub-section (2) shall be treated as short-term capital gains and shall be computed
-as per sub-section (3).
-(2) For the purposes of sub-section (1), the capital asset shall be—
-(a)	a unit of a Specified Mutual Fund acquired on or after the 1st April, 2023
-or a Market Linked Debenture; or
-(b)	an unlisted bond or an unlisted debenture which is transferred or
-redeemed or matures on or after the 23rd July, 2024.
-(3) For the purposes of sub-section (1), the short-term capital gains shall be computed
-as per the following formula:—
-X = A – B – C,
-where,—
-X = short-term capital gains;
-A = full value of consideration received or accruing as a result of
-the transfer or redemption or maturity of the debenture or unit or
-bond;
-B = the cost of acquisition of the debenture or unit or bond; and
-C = the expenditure incurred wholly and exclusively in connection
-with such transfer or redemption or maturity.
-(4) In computing capital gains under sub-section (3), no deduction shall be allowed
-for any sum paid as securities transaction tax as per Chapter VII of the Finance
-(No. 2) Act, 2004 (23 of 2004).
-(5) For the purposes of this section,—
-(a)	“Market Linked Debenture” means a security, by whatever name called,
-which has an underlying principal component in the form of a debt
-security and where the returns are linked to market returns on other
-underlying securities or indices, and include any security classified or
-regulated as a market linked debenture by the Securities and Exchange
-Board of India;
-(b)	“Specified Mutual Fund” means a Mutual Fund, by whatever name
-called, which invests more than 65% of its total proceeds in debt and
-money market instruments or a fund which invests 65% or more of its
-total proceeds in units of such Mutual Fund, subject to the following:—
-(i)	the percentage of investment in debt and money market instruments
-or in units of a fund shall be computed with reference to the annual
-average of the daily closing figures;
-(ii)	“debt and money market instruments” shall include any securities,
-by whatever name called, classified or regulated as debt and money
-market instruments by the Securities and Exchange Board of India.
-Special provision for computation of capital gains in case of slump sale.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (552, 9, 'Sec 77', 'Special provision for computation of capital gains in case of slump sale.', 'Income-tax Act, 2025', '2026-27', null, 77.	(1) Any profits or gains arising from the slump sale effected in the tax year
-shall be chargeable to income-tax as long-term capital gains and shall be
-deemed to be the income of the tax year in which the transfer took place, subject
-to the provisions of sub-section (2).
-(2) The profits and gains arising from a slump sale involving the transfer of a capital
-asset, being one or more undertakings or divisions owned and held by an assessee
-for thirty-six months or less, immediately before the date of its transfer, shall be
-treated as short-term capital gains.
-(3) In relation to capital assets, being an undertaking or division transferred by
-way of slump sale,—
-(a)	the “net worth” of the undertaking or division shall be deemed to be the
-cost of acquisition and the cost of improvement for s, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 100, '77.	(1) Any profits or gains arising from the slump sale effected in the tax year
-shall be chargeable to income-tax as long-term capital gains and shall be
-deemed to be the income of the tax year in which the transfer took place, subject
-to the provisions of sub-section (2).
-(2) The profits and gains arising from a slump sale involving the transfer of a capital
-asset, being one or more undertakings or divisions owned and held by an assessee
-for thirty-six months or less, immediately before the date of its transfer, shall be
-treated as short-term capital gains.
-(3) In relation to capital assets, being an undertaking or division transferred by
-way of slump sale,—
-(a)	the “net worth” of the undertaking or division shall be deemed to be the
-cost of acquisition and the cost of improvement for sections 72 and 73;
-and
-(b)	the fair market value of the capital assets on the date of transfer, calcu­
-lated in such manner, as may be prescribed, shall be deemed to be the
-full value of the consideration received or accruing as a result of such
-transfer.
-(4) Every assessee, in the case of a slump sale, shall furnish in the prescribed form
-a report of an accountant, before the specified date referred to in section 63, and
-the report shall—
-(a)	include the computation of the net worth of the undertaking or division;
-and
-(b)	certify that the net worth has been correctly arrived at as per the provi­
-sions of this section.
-(5) For the purposes of this section,—
-(a)	the “net worth” shall be the “aggregate value of total assets” of the under­
-taking or division, as reduced by the value of its liabilities as appearing
-in the books of account, and for computing net worth, any change in the
-value of assets due to revaluation shall be ignored;
-(b)	the “aggregate value of total assets” shall,—
-(i)	for depreciable assets, be the written down value of the block of
-assets determined under section 41(1)(c);
-(ii)	for capital asset being goodwill of a business or profession, which
-was not acquired by the assessee by purchase from a previous
-owner, be nil;
-(iii)	for capital assets for which the entire expenditure has been allowed
-or is allowable as a deduction under section 46, be nil; and
-(iv)	for other assets, be the book value.
-Special provision for full value of consideration in certain cases.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (553, 9, 'Sec 79', 'than quoted share.', 'Income-tax Act, 2025', '2026-27', null, 79.	(1) If the consideration received or accruing from the transfer of a capital
-asset, being share of a company other than a quoted share, is less than the fair
-market value of such share determined in the manner as may be prescribed, the
-value so determined shall be deemed to be the full value of consideration received
-or accruing as a result of such transfer for the purposes of section 72.
-(2) The provisions of sub-section (1) shall not apply to any consideration received
-or accruing as a result of transfer by such class of persons and subject to such con­
-ditions, as may be prescribed.
-(3) For the purposes of this section, the expression “quoted share” means the share
-quoted on any recognised stock exchange with regularity from time to time, where
-the quotation of such share is based o, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 102, '79.	(1) If the consideration received or accruing from the transfer of a capital
-asset, being share of a company other than a quoted share, is less than the fair
-market value of such share determined in the manner as may be prescribed, the
-value so determined shall be deemed to be the full value of consideration received
-or accruing as a result of such transfer for the purposes of section 72.
-(2) The provisions of sub-section (1) shall not apply to any consideration received
-or accruing as a result of transfer by such class of persons and subject to such con­
-ditions, as may be prescribed.
-(3) For the purposes of this section, the expression “quoted share” means the share
-quoted on any recognised stock exchange with regularity from time to time, where
-the quotation of such share is based on current transaction made in the ordinary
-course of business.
-Fair market value deemed to be full value of consideration in certain cases.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (554, 9, 'Sec 80', 'Fair market value deemed to be full value of consideration in certain cases.', 'Income-tax Act, 2025', '2026-27', null, 80.	If the consideration received or accruing from the transfer of a capital asset
-is not ascertainable or cannot be determined, its fair market value on the date
-of transfer shall be deemed to be the full value of consideration received or accruing
-as a result of such transfer for the purposes of computing income under the head
-“Capital gains”.
-Advance money received., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 104, '80.	If the consideration received or accruing from the transfer of a capital asset
-is not ascertainable or cannot be determined, its fair market value on the date
-of transfer shall be deemed to be the full value of consideration received or accruing
-as a result of such transfer for the purposes of computing income under the head
-“Capital gains”.
-Advance money received.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (555, 9, 'Sec 81', 'Advance money received.', 'Income-tax Act, 2025', '2026-27', null, 81.	Where any capital asset was, on any previous occasion, the subject of nego-
-tiations for its transfer, any advance or other money received and retained by
-the assessee in respect of such negotiations—
-(a)	shall be deducted from the cost for which the asset was acquired or
-the written down value or the fair market value, as the case may be, in
-computing the cost of acquisition;
-(b)	shall not be deducted from the said cost, where such advance or other
-money has been included in the total income of the assessee for any
-tax year as per the provisions of section 92(2)(h) of this Act or section
-56(2)(ix) of the Income-tax Act, 1961 (43 of 1961).
-Profit on sale of property used for residence., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 106, '81.	Where any capital asset was, on any previous occasion, the subject of nego-
-tiations for its transfer, any advance or other money received and retained by
-the assessee in respect of such negotiations—
-(a)	shall be deducted from the cost for which the asset was acquired or
-the written down value or the fair market value, as the case may be, in
-computing the cost of acquisition;
-(b)	shall not be deducted from the said cost, where such advance or other
-money has been included in the total income of the assessee for any
-tax year as per the provisions of section 92(2)(h) of this Act or section
-56(2)(ix) of the Income-tax Act, 1961 (43 of 1961).
-Profit on sale of property used for residence.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
   (556, 9, 'Sec 83', 'charged in certain cases.', 'Income-tax Act, 2025', '2026-27', null, 83.	(1) Where an assessee, being an individual or a Hindu undivided family,—
 (a)	has capital gains arising from the transfer of a capital asset, being land,
 which was used by the assessee or his parent, or the Hindu undivided
@@ -5705,7 +5497,159 @@ Explanation.—For the purposes of this section—
 (i) "fraud" in relation to affairs of a company or any body corporate, includes any act, omission, concealment of any fact or abuse of position committed by any person or any other person with the connivance in any manner, with intent to deceive, to gain undue advantage from, or to injure the interests of, the company or its shareholders or its creditors or any other person, whether or not there is any wrongful gain or wrongful loss;
 (ii) "wrongful gain" means the gain by unlawful means of property to which the person gaining is not legally entitled;
 (iii) "wrongful loss" means the loss by unlawful means of property to which the person losing is legally entitled.', true, '2017 & 2019 Amendments introduced the 2-tier threshold (Rs 10 lakh or 1% of turnover, whichever is lower) for non-public-interest fraud.', 'Section 447 is the overarching fraud-punishment clause cross-referenced throughout Chapters III and IV (including Sections 34, 36, 38, 46, 56, and 66). It operates on a strict two-tier punishment matrix. Where the fraud involves at least Rs 10 lakh or 1% of the company''s turnover (whichever is lower), the offender faces mandatory imprisonment of 6 months to 10 years (minimum 3 years if public interest is involved) PLUS a mandatory fine of 1x to 3x the fraud amount. Under the Second Proviso, where the fraud involves less than the lower of Rs 10 lakh or 1% of turnover AND does not involve public interest, punishment drops to imprisonment up to 5 years, OR fine up to Rs 50 lakh, OR both. Crucially, the Explanation defines ''fraud'' broadly to include any act, omission, concealment, or abuse of position with intent to deceive, gain undue advantage, or injure interests — even if no actual wrongful gain or wrongful loss results.', 'Example 1 — Turnover comparison: A company has Rs 6 crore turnover (1% = Rs 6 lakh). A fraud of Rs 7 lakh (no public interest) exceeds the lower of Rs 10 lakh and Rs 6 lakh, so Tier 1 mandatory 6m-10y jail + 1x-3x fine applies!
-Example 2 — Below threshold: Same company, fraud of Rs 4 lakh with no public interest -> falls under Tier 2 (up to 5 years jail or up to Rs 50 lakh fine or both).', 'High-frequency numerical/case question testing the ''Rs 10 lakh or 1% of turnover, whichever is lower'' threshold and public-interest 3-year minimum.', '2026-12-06 13:37:19', '2026-12-06 13:37:19');
+Example 2 — Below threshold: Same company, fraud of Rs 4 lakh with no public interest -> falls under Tier 2 (up to 5 years jail or up to Rs 50 lakh fine or both).', 'High-frequency numerical/case question testing the ''Rs 10 lakh or 1% of turnover, whichever is lower'' threshold and public-interest 3-year minimum.', '2026-12-06 13:37:19', '2026-12-06 13:37:19'),
+  (726, 27, 'Sec 125', 'Investor Education and Protection Fund (IEPF)', 'Companies Act, 2013', '2026-27', null, '["CG establishes IEPF; credits include: CG grants/donations, 7-year unpaid dividends (Sec 124(5)), matured deposits/debentures & application money due for refund remaining unclaimed for 7 YEARS, disgorgement amounts u/s 38(3), and Sec 90/124(6) shares.", "Fund utilisation (Sec 125(3)): Investor education/awareness/protection, distribution of disgorged amounts to identifiable victims, and REFUNDS of unclaimed dividends/matured deposits/debentures/shares to rightful claimants.", "Claimant right (Sec 125(4)): Any entitled person may apply to the IEPF Authority (Form IEPF-5) for refund of transferred money or shares.", "IEPF Authority accounts audited by CAG and laid annually before both Houses of Parliament."]', null, 'Thinking money or shares transferred to IEPF are permanently forfeited — Sec 125(4) lets rightful claimants reclaim both money and shares from the IEPF Authority!', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'section', 'IEPF = 7y Unclaimed (Div/Dep/Deb/App Money) + Sec 38/90/124(6) | Uses = Education + Refunds + Disgorgement | Audit by CAG.', 3, '125. Investor Education and Protection Fund.— (1) The Central Government shall establish a
+Fund to be called the Investor Education and Protection Fund (herein referred to as the Fund).
+(2) There shall be credited to the Fund—
+(a) the amount given by the Central Government by way of grants after due appropriation made
+by Parliament by law in this behalf for being utilised for the purposes of the Fund;
+(b) donations given to the Fund by the Central Government, State Governments, companies or
+any other institution for the purposes of the Fund;
+
+1. Subs. by Act 21 of 2015, s. 11,. for "unpaid or unclaimed dividend has been transferred under sub-section (5) shall also be"
+(w.e.f. 29-5-2015).
+2. Ins. by s. 11, ibid. (w.e.f. 29-5-2015).
+
+(c) the amount in the Unpaid Dividend Account of companies transferred to the Fund under sub-
+section (5) of section 124;
+(d) the amount in the general revenue account of the Central Government which had been
+transferred to that account under sub-section (5) of section 205A of the Companies Act, 1956 (1 of
+1956), as it stood immediately before the commencement of the Companies (Amendment) Act, 1999
+(21 of 1999), and remaining unpaid or unclaimed on the commencement of this Act;
+(e) the amount lying in the Investor Education and Protection Fund under section 205C of the
+Companies Act, 1956 (1 of 1956);
+(f) the interest or other income received out of investments made from the Fund;
+(g) the amount received under sub-section (4) of section 38;
+(h) the application money received by companies for allotment of any securities and due for
+refund;
+(i) matured deposits with companies other than banking companies;
+(j) matured debentures with companies;
+(k) interest accrued on the amounts referred to in clauses (h) to (j);
+
+(l) sale proceeds of fractional shares arising out of issuance of bonus shares, merger and
+amalgamation for seven or more years;
+(m) redemption amount of preference shares remaining unpaid or unclaimed for seven or more
+years; and
+(n) such other amount as may be prescribed:
+Provided that no such amount referred to in clauses (h) to (j) shall form part of the Fund unless such
+amount has remained unclaimed and unpaid for a period of seven years from the date it became due for
+payment.
+(3) The Fund shall be utilised for—
+(a) the refund in respect of unclaimed dividends, matured deposits, matured debentures, the
+application money due for refund and interest thereon;
+(b) promotion of investors'' education, awareness and protection;
+(c) distribution of any disgorged amount among eligible and identifiable applicants for shares or
+debentures, shareholders, debenture-holders or depositors who have suffered losses due to wrong
+actions by any person, in accordance with the orders made by the Court which had ordered
+disgorgement;
+(d) reimbursement of legal expenses incurred in pursuing class action suits under sections 37 and
+245 by members, debenture-holders or depositors as may be sanctioned by the Tribunal; and
+(e) any other purpose incidental thereto,
+in accordance with such rules as may be prescribed:
+Provided that the person whose amounts referred to in clauses (a) to (d) of sub-section (2) of section
+205C transferred to Investor Education and Protection Fund, after the expiry of the period of seven years
+as per provisions of the Companies Act, 1956 (1 of 1956), shall be entitled to get refund out of the Fund
+in respect of such claims in accordance with rules made under this section.
+Explanation.—The disgorged amount refers to the amount received through disgorgement or disposal
+of securities.
+(4) Any person claiming to be entitled to the amount referred in sub-section (2) may apply to the
+authority constituted under sub-section (5) for the payment of the money claimed.
+
+(5) The Central Government shall constitute, by notification, an authority for administration of the
+Fund consisting of a chairperson and such other members, not exceeding seven and a chief executive
+officer, as the Central Government may appoint.
+(6) The manner of administration of the Fund, appointment of chairperson, members and chief
+executive officer, holding of meetings of the authority shall be in accordance with such rules as may be
+prescribed.
+(7) The Central Government may provide to the authority such offices, officers, employees and other
+resources in accordance with such rules as may be prescribed.
+(8) The authority shall administer the Fund and maintain separate accounts and other relevant records
+in relation to the Fund in such form as may be prescribed after consultation with the Comptroller and
+Auditor-General of India.
+(9) It shall be competent for the authority constituted under sub-section (5) to spend money out of the
+Fund for carrying out the objects specified in sub-section (3).
+(10) The accounts of the Fund shall be audited by the Comptroller and Auditor-General of India at
+such intervals as may be specified by him and such audited accounts together with the audit report
+thereon shall be forwarded annually by the authority to the Central Government.
+(11) The authority shall prepare in such form and at such time for each financial year as may be
+prescribed its annual report giving a full account of its activities during the financial year and forward a
+copy thereof to the Central Government and the Central Government shall cause the annual report and the
+audit report given by the Comptroller and Auditor-General of India to be laid before each House of
+Parliament.', false, '', 'Section 125 establishes the Investor Education and Protection Fund (IEPF) administered by the IEPF Authority to safeguard unclaimed investor wealth. Alongside Central Government grants, IEPF collects 7-year unclaimed dividends, 7-year unclaimed matured deposits, debentures, and application monies (plus interest), disgorged gains under Section 38(3), and shares transferred under Sections 90 and 124(6). Crucially, IEPF is not a forfeiture pool: under Section 125(3)-(4), funds are used for investor education, victim compensation from disgorgements, and refunding rightful claimants who apply to the IEPF Authority. Accounts undergo CAG audit and are tabled before Parliament.', 'Example 1 — Reclaiming shares & dividend: Eight years after missing dividends, an heir locates old share certificates transferred to IEPF u/s 124(6); he applies to the IEPF Authority u/s 125(4) to reclaim both shares and dividends.', 'Tested on credits to IEPF (7-year unclaimed deposits/debentures/dividends), utilisation purposes, and claimant refund right u/s 125(4).', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
+  (727, 28, 'Sec 129A', 'Periodical Financial Results (Unlisted Companies)', 'Companies Act, 2013', '2026-27', null, '["Central Government may require prescribed classes of UNLISTED companies to:", "(a) Prepare financial results on a periodical basis in prescribed form;", "(b) Obtain Board approval and complete audit OR limited review of such periodical results; and", "(c) File a copy with the Registrar within 30 DAYS of completion of the relevant period with prescribed fees."]', null, 'Confusing Sec 129A (for prescribed UNLISTED companies) with SEBI LODR quarterly results (for LISTED companies).', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 129A (2020) = Large Unlisted Cos -> Periodical Results + Board Approval + Audit/Limited Review + File ROC in 30d.', 3, '129A. Periodical financial results.—The Central Government may, require such class or classes of unlisted companies, as may be prescribed,—
+(a) to prepare the financial results of the company on such periodical basis and in such form as may be prescribed;
+(b) to obtain approval of the Board of Directors and complete audit or limited review of such periodical financial results in such manner as may be prescribed; and
+(c) file a copy with the Registrar within a period of thirty days of completion of the relevant period with such fees as may be prescribed.', true, 'Inserted by Companies (Amendment) Act, 2020 (w.e.f. 22-01-2021) to empower CG to mandate periodical financial results for prescribed large unlisted companies.', 'Section 129A was newly inserted by the Companies (Amendment) Act, 2020 to bring listed-company-style financial discipline to large unlisted companies with wide public stakes. It empowers the Central Government to require prescribed classes of unlisted companies to prepare periodical financial results, obtain Board approval plus an audit or limited review, and file a copy with the Registrar within 30 days of period completion.', 'Example 1 — Unlisted governance: Once prescribed rules notify a class of large unlisted companies, they must get Board-approved periodical results limited-reviewed and filed with ROC within 30 days.', 'Direct MCQ/short note on the 2020-inserted Sec 129A: unlisted companies, audit/limited review, and 30-day ROC filing.', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
+  (728, 28, 'Sec 131', 'Voluntary Revision of Financial Statements or Board''s Report', 'Companies Act, 2013', '2026-27', null, '["If directors believe financial statements (Sec 129) or Board''s Report (Sec 134) do NOT comply with Sec 129 or Sec 134, company may revise them in respect of any of the 3 PRECEDING FINANCIAL YEARS — ONLY after obtaining prior approval of NCLT.", "NCLT gives notice to Central Government and Income-tax authorities and considers their representations.", "Copy of NCLT order filed with ROC; revised FS/Report may be prepared ONLY ONCE in respect of a particular financial year.", "Detailed reasons for revision must be disclosed in the Board''s Report for the relevant FY."]', null, 'Allowing voluntary revision for 8 years (3 preceding FYs only!) or more than once for the same FY (strictly once per FY!).', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 131 (Voluntary) = Non-compliance 129/134 -> NCLT Approval -> Notice CG & IT -> Max 3 Preceding FYs (Once per FY Only).', 5, '131. Voluntary revision of financial statements or Board''s report.—(1) If it appears to the
+directors of a company that—
+(a) the financial statement of the company; or
+(b) the report of the Board,
+do not comply with the provisions of section 129 or section 134 they may prepare revised financial
+statement or a revised report in respect of any of the three preceding financial years after obtaining
+approval of the Tribunal on an application made by the company in such form and manner as may be
+prescribed and a copy of the order passed by the Tribunal shall be filed with the Registrar:
+Provided that the Tribunal shall give notice to the Central Government and the Income-tax authorities
+and shall take into consideration the representations, if any, made by that Government or the authorities
+before passing any order under this section:
+Provided further that such revised financial statement or report shall not be prepared or filed more
+than once in a financial year:
+Provided also that the detailed reasons for revision of such financial statement or report shall also be
+disclosed in the Board''s report in the relevant financial year in which such revision is being made.
+(2) Where copies of the previous financial statement or report have been sent out to members or
+delivered to the Registrar or laid before the company in general meeting, the revisions must be confined
+to—
+(a) the correction in respect of which the previous financial statement or report do not comply
+with the provisions of section 129 or section 134; and
+(b) the making of any necessary consequential alternation.
+(3) The Central Government may make rules as to the application of the provisions of this Act in
+relation to revised financial statement or a revised director''s report and such rules may, in particular—
+(a) make different provisions according to which the previous financial statement or report are
+replaced or are supplemented by a document indicating the corrections to be made;
+(b) make provisions with respect to the functions of the company''s auditor in relation to the
+revised financial statement or report;
+(c) require the directors to take such steps as may be prescribed.', false, '', 'Section 131 lets directors voluntarily fix non-compliant financial statements (Section 129) or Board''s Reports (Section 134) for any of the 3 immediately preceding financial years — strictly with prior NCLT approval. Before deciding, NCLT notifies and hears the Central Government and Income-tax authorities, and the order is filed with ROC. Revision can be undertaken only once for a given financial year, limited strictly to correcting the Section 129/134 non-compliance, with detailed reasons disclosed in the Board''s Report.', 'Example 1 — 3-FY limit & one-time rule: In FY 2026-27, directors spot a Schedule III error in FY 2024-25 statements; they can apply to NCLT u/s 131 (within 3 preceding FYs), provided FY 2024-25 has not already been revised.', 'Tested on the 3-preceding-FY cap, once-per-FY restriction, and notice to CG & Income-tax authorities.', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
+  (729, 28, 'Sec 137', 'Copy of Financial Statement to be Filed with Registrar (Form AOC-4)', 'Companies Act, 2013', '2026-27', null, '["Adopted at AGM: File FS + CFS + attachments in Form AOC-4 (AOC-4 CFS / AOC-4 XBRL) within 30 DAYS of AGM date.", "Not adopted / Adjourned AGM: File un-adopted FS within 30 DAYS of AGM (taken as provisional), then file adopted FS within 30 DAYS of adjourned AGM.", "AGM NOT held: File FS + statement of facts & reasons within 30 DAYS of the latest date on which AGM should have been held.", "OPC: File within 180 DAYS from closure of financial year!", "Penalty u/s 137(3) (2020 Amendment): Co Rs 10,000 + Rs 100/day (max Rs 2,00,000); MD/CFO (or Board-charged director / all directors) Rs 10,000 + Rs 100/day (max Rs 50,000)."]', null, 'Giving an OPC 30 days instead of 180 days from FY closure (OPCs don''t hold AGMs!), or waiting for an adjourned AGM before filing (provisional un-adopted FS MUST be filed within 30 days of original AGM!).', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'AOC-4 in 30d of AGM (or Un-adopted Provisional 30d + Adjourned 30d, or Due Date 30d if no AGM) | OPC = 180d from FY Close | Penalty: 10k+100/d (Max 2L/50k).', 11, '137. Copy of financial statement to be filed with Registrar.— (1) A copy of the financial
+statements, including consolidated financial statement, if any, along with all the documents which are
+required to be or attached to such financial statements under this Act, duly adopted at the annual general
+meeting of the company, shall be filed with the Registrar within thirty days of the date of annual general
+meeting in such manner, with such fees or additional fees as may be prescribed within the time specified
+under section 403:
+Provided that where the financial statements under sub-section (1) are not adopted at annual general
+meeting or adjourned annual general meeting, such unadopted financial statements along with the
+required documents under sub-section (1) shall be filed with the Registrar within thirty days of the date of
+annual general meeting and the Registrar shall take them in his records as provisional till the financial
+statements are filed with him after their adoption in the adjourned annual general meeting for that
+purpose:
+Provided further that financial statements adopted in the adjourned annual general meeting shall be
+filed with the Registrar within thirty days of the date of such adjourned annual general meeting with such
+fees or such additional fees as may be prescribed within the time specified under section 403:
+Provided also that a One Person Company shall file a copy of the financial statements duly adopted
+by its member, along with all the documents which are required to be attached to such financial
+statements, within one hundred eighty days from the closure of the financial year:
+Provided also that a company shall, along with its financial statements to be filed with the Registrar,
+attach the accounts of its subsidiary or subsidiaries which have been incorporated outside India and which
+have not established their place of business in India.
+(2) Where the annual general meeting of a company for any year has not been held, the financial
+statements along with the documents required to be attached under sub-section (1), duly signed along with
+the statement of facts and reasons for not holding the annual general meeting shall be filed with the
+Registrar within thirty days of the last date before which the annual general meeting should have been
+held and in such manner, with such fees or additional fees as may be prescribed within the time specified,
+under section 403.
+(3) If a company fails to file the copy of the financial statements under sub-section (1) or sub-section (2), before the expiry of the period specified therein, the company shall be liable to a penalty of ten thousand rupees and in case of continuing failure, with a further penalty of one hundred rupees for each day during which such failure continues, subject to a maximum of two lakh rupees, and the managing director and the Chief Financial Officer of the company, if any, and, in the absence of the managing director and the Chief Financial Officer, any other director who is charged by the Board with the responsibility of complying with the provisions of this section, and, in the absence of any such director, all the directors of the company, shall be liable to a penalty of ten thousand rupees and in case of continuing failure, with a further penalty of one hundred rupees for each day after the first during which such failure continues, subject to a maximum of fifty thousand rupees.', true, '2020 Amendment fixed Sec 137(3) penalties at Rs 10,000 + Rs 100/day, max Rs 2,00,000 (Company) and Rs 50,000 (MD/CFO/designated director).', 'Section 137 mandates filing financial statements with the Registrar in Form AOC-4 (AOC-4 CFS / XBRL where applicable). Normally, adopted financial statements are filed within 30 days of the AGM. If the AGM fails to adopt them (or is adjourned), the un-adopted statements must still be filed within 30 days as provisional records, followed by adopted ones within 30 days of the adjourned AGM; if no AGM is held at all, file within 30 days of the AGM due date with reasons. One Person Companies enjoy 180 days from financial-year close. Under the 2020-amended Section 137(3), late filing attracts Rs 10,000 + Rs 100/day (max Rs 2 lakh company; Rs 50,000 MD/CFO).', 'Example 1 — Provisional filing on adjournment: AGM on 25 Sep adjourns without adopting accounts; company must file un-adopted FS by 25 Oct, then file adopted FS within 30 days of the adjourned AGM.
+Example 2 — OPC filing: An OPC''s FY closes 31 March 2026; Form AOC-4 is due within 180 days (by 27 Sep 2026).', 'High-yield question on the 30-day provisional filing for un-adopted/adjourned AGMs, OPC 180-day window, and 2020 penalties.', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
+  (730, 29, 'Sec 145', 'Auditor to Sign Audit Reports, etc.', 'Companies Act, 2013', '2026-27', null, '["Person appointed as auditor (or, for a firm/LLP, ONLY a partner practising in India who is a CA u/s 141(2)) shall sign the auditor''s report or sign/certify any other document of the company.", "Qualifications, observations, or comments on financial transactions/matters having any adverse effect on the functioning of the company mentioned in the auditor''s report MUST be READ BEFORE THE COMPANY IN GENERAL MEETING and be open to inspection by any member."]', null, 'Thinking ALL audit report paragraphs must be read aloud at AGM — Sec 145 requires reading ONLY qualifications, observations, or comments having an adverse effect on the company''s functioning!', 'LOW', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 145 = CA Auditor Signs + Adverse Remarks MUST Be Read in GM & Open to Member Inspection.', 7, '145. Auditor to sign audit reports, etc.— The person appointed as an auditor of the company shall
+sign the auditor''s report or sign or certify any other document of the company in accordance with the
+provisions of sub-section (2) of section 141, and the qualifications, observations or comments on financial
+transactions or matters, which have any adverse effect on the functioning of the company mentioned in
+the auditor''s report shall be read before the company in general meeting and shall be open to inspection
+by any member of the company.', false, '', 'Section 145 mandates that only the appointed auditor (or a Chartered Accountant partner in case of an audit firm) may sign the audit report or certify company documents. Crucially, any qualifications, observations, or comments in the audit report that adversely affect the functioning of the company must be read out before the company in general meeting and kept open for inspection by any member.', 'Example 1 — Reading adverse remarks: An audit report contains a qualified opinion on unrecorded contingent liabilities affecting going concern; it must be read aloud at the AGM u/s 145.', 'MCQ on who signs the audit report and when remarks must be read out in general meeting.', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
+  (731, 87, 'Sec 6', 'Minimum Number of Partners & 6-Month Personal Liability', 'Limited Liability Partnership Act, 2008', '2026-27', null, '["Every LLP must have at least 2 partners (no upper limit).", "Sec 6(2): If partners drop below 2 and LLP carries on business for > 6 MONTHS while sole partner knows it, that sole partner is PERSONALLY LIABLE for obligations incurred after those 6 months."]', null, 'Applying Sec 3A Companies Act wording without noting LLP''s 2-partner minimum with no maximum cap.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Min 2 Partners (No Max) | Solo > 6 Months with Knowledge = Unlimited Personal Liability!', 3, '(1) Every LLP shall have at least two partners. (2) If at any time the number of partners of an LLP is reduced below two and the LLP carries on business for more than six months while the number is so reduced, the person who is the only partner of the LLP during the time that it so carries on business after those six months and has the knowledge of the fact that it is carrying on business with him alone, shall be liable personally for the obligations of the LLP incurred during that period.', false, null, 'Section 6 mandates at least two partners for every LLP with no upper ceiling. If membership drops to one and the LLP continues business for more than 6 months while the sole partner knows this fact, that partner loses limited-liability protection and becomes personally liable for all obligations incurred after the 6-month window.', 'Example 1 — Sole partner liability: After one partner exits on 1 Jan, the remaining partner continues trading past 1 July knowing he is alone; he is personally liable for post-1 July debts u/s 6(2).', 'High-yield case question on the 6-month grace period and personal liability trigger u/s 6(2).', '2026-12-07 14:35:54', '2026-12-07 14:35:54'),
+  (732, 87, 'Sec 28', 'Extent of Liability of Partner', 'Limited Liability Partnership Act, 2008', '2026-27', null, '["Partner is NOT personally liable, directly or indirectly, for an obligation of the LLP solely by reason of being a partner.", "Personal liability arises ONLY for the partner''s OWN wrongful act or omission (Sec 28(2)), NOT for another partner''s wrongful act/omission!"]', null, 'Holding an innocent partner personally liable for a co-partner''s fraud — Sec 28(2) protects innocent partners.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 28 = Shielded from LLP Debts & Other Partners'' Wrongs; Liable ONLY for Own Wrongful Act.', 6, '(1) A partner is not personally liable, directly or indirectly, for an obligation referred to in sub-section (3) of section 27 solely by reason of being a partner of the limited liability partnership. (2) The provisions of sub-section (3) of section 27 and sub-section (1) of this section shall not affect the personal liability of a partner for his own wrongful act or omission, but a partner shall not be personally liable for the wrongful act or omission of any other partner of the limited liability partnership.', false, null, 'Section 28 codifies limited liability for partners: a partner is not personally liable for LLP obligations merely by being a partner. While Section 28(2) preserves personal liability for a partner''s own wrongful act or omission, a partner is never personally liable for another partner''s wrongful act or omission.', 'Example 1 — Co-partner negligence: Partner A negligently causes loss to a client; LLP and Partner A are liable, while innocent Partner B is shielded u/s 28(2).', 'Case question distinguishing liability of LLP (Sec 27) vs innocent partner vs negligent partner (Sec 28).', '2026-12-07 14:35:54', '2026-12-07 14:35:54'),
+  (733, 87, 'Sec 35', 'Annual Return of LLP (Form 11)', 'Limited Liability Partnership Act, 2008', '2026-27', null, '["Every LLP must file Annual Return in Form 11 with ROC within 60 DAYS of closure of its financial year (i.e., by 30 May for 31 March FY!).", "2021 Penalty: LLP & each DP liable to Rs 100/day, max Rs 1,00,000 (LLP) and Rs 50,000 (DP)."]', null, 'Counting 60 days from an AGM (LLPs have no AGM!) instead of 60 days from FY close.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 35 = Form 11 within 60 Days of FY Close (30 May) | Penalty Rs 100/day (Max 1L LLP / 50k DP).', 82, '(1) Every limited liability partnership shall file an annual return duly authenticated with the Registrar within sixty days of closure of its financial year in such form and manner and accompanied by such fee as may be prescribed (Form 11). (2) Default in filing attracts a penalty of Rs 100 per day subject to maximum Rs 1,00,000 for LLP and Rs 50,000 for every designated partner.', false, null, 'Section 35 requires every LLP to file an Annual Return in Form 11 with the Registrar within 60 days of the close of its financial year (by 30 May for a 31 March year-end). Under the 2021 Amendment, late filing attracts Rs 100 per day, capped at Rs 1 lakh for the LLP and Rs 50,000 for each Designated Partner.', 'Example 1 — May 30 deadline: For FY ending 31 March 2026, Form 11 is due on or before 30 May 2026 u/s 35.', 'Tested on Form 11 60-day deadline and comparing Form 11 (60d) with Form 8 (30 Oct).', '2026-12-07 14:35:54', '2026-12-07 14:35:54'),
+  (734, 32, 'Sec 8', 'Realisation and Repatriation of Foreign Exchange', 'Foreign Exchange Management Act, 1999', '2026-27', null, '["Applies whenever any foreign exchange is due or has accrued to a Person Resident in India (PRI)", "PRI must take all reasonable steps to realise and repatriate the foreign exchange to India", "Standard export realisation period: 9 months from the date of export", "Warehouse exports outside India: 15 months from the date of shipment", "Unit in SEZ / Status Holder / EOU / RBI-approved extensions follow RBI Master Directions"]', null, 'Writing 6 months or 12 months instead of the statutory 9 months (and 15 months for overseas warehouse exports) for realisation and repatriation of export proceeds.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '9 Months Normal, 15 Months Warehouse — Bring Every Dollar Home under Sec 8!', 7, 'Section 8 of FEMA, 1999: Save as otherwise provided in this Act, where any amount of foreign exchange is due or has accrued to any person resident in India, such person shall take all reasonable steps to realise and repatriate to India such foreign exchange within such period and in such manner as may be specified by the Reserve Bank. Under FEM (Export of Goods and Services) Regulations, export proceeds must generally be realised and repatriated within 9 months from the date of export (15 months for goods exported to a warehouse established outside India).', false, null, 'Section 8 imposes a positive statutory duty on every Person Resident in India to take all reasonable steps to bring back (''realise and repatriate'') any foreign exchange due or accrued to them within the RBI-prescribed timeframe. For exports of goods and software, the normal period is 9 months from the date of export, extended to 15 months when goods are exported to an overseas warehouse.', 'Example 1 — Delayed export collection: An Indian IT firm exports software on 1st January 2026 but leaves the USD 80,000 invoice uncollected abroad until December 2026 without RBI/AD Bank extension. Since 9 months expired on 30th September 2026, it breaches Section 8.
+Example 2 — Overseas warehouse shipment: An exporter ships machinery to its approved warehouse in Rotterdam. Under FEMA export regulations, it gets 15 months from shipment to realise and repatriate proceeds.', 'Frequently tested date-counting question: calculate the last date for repatriation using 9 months from date of export (or 15 months for overseas warehouse exports).', '2026-12-07 14:38:23', '2026-12-07 14:38:23'),
+  (735, 32, 'Sec 15', 'Power to Compound Contravention', 'Foreign Exchange Management Act, 1999', '2026-27', null, '["Any contravention under Section 13 may be compounded upon voluntary application by the contravener", "Compounding authority must dispose of the application within 180 days from receipt of application", "Power exercised by Director/authorised officers of Directorate of Enforcement or authorised RBI officers", "Once compounded, no proceeding or further proceeding under Section 13 can be initiated or continued", "Compounding cannot be claimed for the same/similar contravention committed within 3 years of an earlier compounding"]', null, 'Confusing the 90-day penalty payment window (Section 14) with the 180-day compounding disposal timeline (Section 15), or forgetting that compounding bars any further Section 13 proceedings.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '180 Days to Compound under Sec 15 — Pay the Fee, End All Proceedings!', 10, 'Section 15 of FEMA, 1999: (1) Any contravention under section 13 may, on an application made by the person committing such contravention, be compounded within one hundred and eighty days from the date of receipt of application by the Director of Enforcement or such other officers of the Directorate of Enforcement and officers of the Reserve Bank as may be authorised in this behalf by the Central Government in such manner as may be prescribed. (2) Where a contravention has been compounded under sub-section (1), no proceeding or further proceeding, as the case may be, shall be initiated or continued against the person committing such contravention under that section.', false, null, 'Section 15 offers a voluntary settlement route for FEMA contraventions punishable under Section 13. On application by the contravener, an authorised officer of the RBI or Directorate of Enforcement must compound the contravention within 180 days of receiving the application. Once compounded and the compounding sum is paid, no Section 13 adjudication proceeding can be initiated or continued.', 'Example 1 — Voluntary compounding of delayed reporting: An Indian startup misses filing FC-GPR within 30 days of receiving foreign FDI. It applies to RBI under Section 15. RBI disposes of the application within 180 days, and on payment of the compounding fee all Section 13 liability ends.
+Example 2 — Immunity after compounding: After RBI issues a compounding order and collects the fee, a separate officer attempts to start Section 13 adjudication for the same delay. Section 15(2) bars any further proceeding.', 'Frequently tested: state the 180-day disposal timeline under Section 15, the compounding authorities (RBI vs ED), and the legal effect of compounding (bar on further proceedings).', '2026-12-07 14:38:23', '2026-12-07 14:38:23');
 select setval(pg_get_serial_sequence('sections','id'), (select max(id) from sections));
 
 commit;

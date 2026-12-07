@@ -202,16 +202,28 @@ CURATED_OVERRIDES: Dict[Tuple[int, str], Dict[str, Any]] = {
             "why_fake": "Sec 123(4) gives ONLY 5 DAYS from declaration to deposit dividend in a separate scheduled bank account; 30 days (Sec 124/127) is for paying/distributing to shareholders.",
         },
     },
-    (8, "Sec 124 & 125"): {
+    (8, "Sec 124"): {
         "clauses": [
-            {"label": "30-Day Unpaid Trigger", "text": "Transfer unpaid dividend within 7 days after 30 days expire -> Unpaid Dividend A/c"},
+            {"label": "30+7 Day Unpaid Trigger", "text": "Transfer unpaid/unclaimed dividend within 7 days after 30 days expire -> UDA"},
             {"label": "Late Transfer Interest", "text": "12% p.a. interest for delayed transfer into Unpaid Dividend Account"},
-            {"label": "IEPF Transfer Timeline", "text": "Unclaimed money AND underlying shares transfer after 7 consecutive years"},
-            {"label": "Investor Reclaim Right", "text": "Claimant can apply to IEPF Authority for refund of both money and shares"},
+            {"label": "90-Day Website Statement", "text": "Publish statement of unclaimed holders on website & IEPF site within 90 days"},
+            {"label": "7-Year IEPF Transfer", "text": "Unclaimed money AND underlying shares transfer to IEPF after 7 consecutive years"},
         ],
         "trap": {
             "lie": "Once unclaimed dividend completes 7 years in the Unpaid Dividend Account, only the cash dividend moves to IEPF while the underlying shares remain permanently with the company.",
             "why_fake": "Under Sec 124(6), ALL shares in respect of which dividend has not been paid/claimed for 7 consecutive years MUST also be transferred to IEPF.",
+        },
+    },
+    (8, "Sec 125"): {
+        "clauses": [
+            {"label": "IEPF Credits", "text": "Unpaid dividend/matured deposits/debentures >7y + Sec 38/90/124(6) amounts"},
+            {"label": "Fund Utilisation", "text": "Investor education, refunds of unclaimed sums/shares, disgorgement distribution"},
+            {"label": "Claimant Refund Right", "text": "Entitled person can apply to IEPF Authority for refund of money and shares"},
+            {"label": "IEPF Authority Audit", "text": "Accounts audited by CAG; annual report laid before both Houses of Parliament"},
+        ],
+        "trap": {
+            "lie": "Once unclaimed dividend or shares are transferred to IEPF after 7 years, the rightful shareholder permanently loses all right to claim a refund.",
+            "why_fake": "Under Sec 125(3)(a) & 125(4), any person claiming entitlement may apply to the IEPF Authority for refund of unclaimed amounts and shares.",
         },
     },
     (8, "Sec 127"): {
