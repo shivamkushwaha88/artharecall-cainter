@@ -307,10 +307,10 @@ AUDIO_FLIGHT = AudioSingleflight()
 
 _CSP_POLICY = (
     "default-src 'self'; "
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms; "
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms; "
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "font-src 'self' https://fonts.gstatic.com data:; "
-    "img-src 'self' data: https://www.google-analytics.com; "
+    "img-src 'self' data: https://www.google-analytics.com https://*.clarity.ms; "
     "media-src 'self' blob:; "
     "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.clarity.ms; "
     "object-src 'none'; "

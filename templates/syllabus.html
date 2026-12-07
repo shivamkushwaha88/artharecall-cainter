@@ -23,7 +23,7 @@
   <div style="display:flex;flex-direction:column;gap:14px;">
     {% for p in papers_full if p.group == grp_name %}
     {% set open_first = (grp_name == "Group 1" and loop.first) %}
-    <article class="study-header" style="--paper-accent:{{ p.accent }};--paper-accent2:{{ p.accent2 }};--paper-glow:{{ p.glow }};--paper-badge:{{ p.badge_bg }};padding:18px;">
+    <article class="study-header" style="--paper-accent:{{ p.accent }};--paper-accent2:{{ p.accent2 }};--paper-glow:{{ p.glow }};--paper-badge:{{ p.badge_bg }};--paper-badge-fg:{{ p.badge_fg }};--paper-badge-fg-light:{{ p.badge_fg_light }};padding:18px;">
       <details class="mobile-accordion-group" {% if open_first %}open{% endif %}>
         <summary class="mobile-accordion-summary">
           <div style="min-width:0;">

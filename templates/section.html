@@ -343,7 +343,7 @@
     <a class="row-card" href="{{ lk.url }}" style="--paper-accent:{{ lk.paper_meta.accent or p.accent }};padding:12px 14px;">
       <div class="row-main">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
-          <span class="badge badge-paper" style="background:{{ lk.paper_meta.badge_bg or p.badge_bg }};color:{{ lk.paper_meta.accent or p.accent }};">{{ lk.paper_meta.short or p.short }}</span>
+          <span class="badge badge-paper" style="background:{{ lk.paper_meta.badge_bg or p.badge_bg }};--paper-badge-fg:{{ lk.paper_meta.badge_fg or p.badge_fg }};--paper-badge-fg-light:{{ lk.paper_meta.badge_fg_light or p.badge_fg_light }};">{{ lk.paper_meta.short or p.short }}</span>
           <span class="row-code">{{ lk.section_code }}</span>
           <span class="chip">{{ lk.relation_type | replace('_', ' ') }}</span>
         </div>

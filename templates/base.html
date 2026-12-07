@@ -28,11 +28,14 @@
   <meta name="twitter:description" content="{{ meta_description }}">
   <meta name="twitter:image" content="{{ og_image or 'https://cainter.heyartha.com/static/og-image.svg' }}">
 
-  <!-- Distinct ArthaRecall Typography (Space Grotesk + Plus Jakarta Sans + JetBrains Mono) -->
+  <!-- Distinct ArthaRecall Typography (Space Grotesk + Plus Jakarta Sans + JetBrains Mono).
+       The third-party stylesheet is preloaded and applied on load so it never blocks first paint. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles.css?v=202715">
+  {% set fonts_css = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" %}
+  <link rel="preload" as="style" href="{{ fonts_css }}" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{ fonts_css }}"></noscript>
+  <link rel="stylesheet" href="/static/styles.css?v=202716">
 
   {% if paper_meta %}
   <style>
@@ -41,6 +44,8 @@
       --paper-accent2: {{ paper_meta.accent2 }};
       --paper-glow: {{ paper_meta.glow }};
       --paper-badge: {{ paper_meta.badge_bg }};
+      --paper-badge-fg: {{ paper_meta.badge_fg }};
+      --paper-badge-fg-light: {{ paper_meta.badge_fg_light }};
     }
   </style>
   {% endif %}
@@ -416,7 +421,7 @@
   </div>
 
   {% if not hide_feedback_fab %}
-  <button id="global-feedback-fab" class="feedback-fab no-print" type="button" onclick="ArthaApp.openFeedbackModal({surface:'general', kind:'feedback'})" aria-label="Share Feedback or Report Error">
+  <button id="global-feedback-fab" class="feedback-fab no-print" type="button" onclick="ArthaApp.openFeedbackModal({surface:'general', kind:'feedback'})" aria-label="Feedback / Report — share feedback or report an error">
     {{ icon('message-square', 15) }} <span>Feedback / Report</span>
   </button>
   {% endif %}

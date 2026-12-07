@@ -82,7 +82,7 @@
 
   <div class="bento-grid">
     {% for p in overview.papers %}
-    <a class="paper-card" href="{{ p.url }}" style="--paper-accent:{{ p.accent }};--paper-accent2:{{ p.accent2 }};--paper-glow:{{ p.glow }};--paper-badge:{{ p.badge_bg }};">
+    <a class="paper-card" href="{{ p.url }}" style="--paper-accent:{{ p.accent }};--paper-accent2:{{ p.accent2 }};--paper-glow:{{ p.glow }};--paper-badge:{{ p.badge_bg }};--paper-badge-fg:{{ p.badge_fg }};--paper-badge-fg-light:{{ p.badge_fg_light }};">
       <div>
         <div class="paper-card-top">
           <span class="badge badge-paper">{{ p.group }} · {{ p.short }}</span>
@@ -114,7 +114,7 @@
     <a class="row-card" href="{{ item.url }}" data-imp-sec="{{ item.id }}" style="--paper-accent:{{ item.paper_meta.accent }};">
       <div class="row-main">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
-          <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};color:{{ item.paper_meta.accent }};">{{ item.paper_meta.short }}</span>
+          <span class="badge badge-paper" style="background:{{ item.paper_meta.badge_bg }};--paper-badge-fg:{{ item.paper_meta.badge_fg }};--paper-badge-fg-light:{{ item.paper_meta.badge_fg_light }};">{{ item.paper_meta.short }}</span>
           <span class="row-code">{{ item.section_code }}</span>
           {% if item.legacy_1961_ref %}<span class="badge badge-bridge">1961: {{ item.legacy_1961_ref }}</span>{% endif %}
         </div>

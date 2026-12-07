@@ -33,6 +33,8 @@
   --paper-accent2: #2563eb;
   --paper-glow: rgba(56, 189, 248, 0.20);
   --paper-badge: rgba(56, 189, 248, 0.13);
+  --paper-badge-fg: #38BDF8;
+  --paper-badge-fg-light: #0E7490;
 
   --radius-sm: 10px;
   --radius: 16px;
@@ -393,9 +395,11 @@ body.theme-light .btn-amber {
 
 .badge-paper {
   background: var(--paper-badge);
-  color: var(--paper-accent);
+  color: var(--paper-badge-fg);
   border-color: var(--paper-glow);
 }
+
+body.theme-light .badge-paper { color: var(--paper-badge-fg-light); }
 
 body.theme-light .badge-high { color: #be123c; }
 body.theme-light .badge-medium { color: #0369a1; }

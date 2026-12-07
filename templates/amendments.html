@@ -36,7 +36,7 @@
     <details class="mobile-accordion-group" {% if loop.first %}open{% endif %}>
       <summary class="mobile-accordion-summary">
         <div style="min-width:0;">
-          <span class="badge badge-paper" style="background:{{ g.paper.badge_bg }};color:{{ g.paper.accent }};border-color:{{ g.paper.glow }};">{{ icon(g.paper.icon, 13) }} {{ g.paper.group }} · {{ g.paper.short }} ({{ g["items"] | length }})</span>
+          <span class="badge badge-paper" style="background:{{ g.paper.badge_bg }};border-color:{{ g.paper.glow }};--paper-badge-fg:{{ g.paper.badge_fg }};--paper-badge-fg-light:{{ g.paper.badge_fg_light }};">{{ icon(g.paper.icon, 13) }} {{ g.paper.group }} · {{ g.paper.short }} ({{ g["items"] | length }})</span>
           <h2 style="margin:6px 0 0;font-size:1.15rem;">{{ g.paper.name }}</h2>
         </div>
         <span class="acc-caret" aria-hidden="true">{{ icon('chevron-down', 18) }}</span>
