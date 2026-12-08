@@ -68,6 +68,19 @@ def _org_schema() -> str:
         ],
         "publishingPrinciples": f"{vault_service.SITE_URL}/editorial-standards",
         "correctionsPolicy": f"{vault_service.SITE_URL}/editorial-standards",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@heyartha.com",
+            "url": f"{vault_service.SITE_URL}/about",
+            "availableLanguage": ["English", "Hindi"],
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Singrauli",
+            "addressRegion": "Madhya Pradesh",
+            "addressCountry": "IN",
+        },
         "email": "support@heyartha.com",
         "logo": {
             "@type": "ImageObject",
@@ -496,6 +509,14 @@ def quick_search_api(
 
 @router.get("/", response_class=HTMLResponse)
 def home_page(request: Request):
+    accept_header = (request.headers.get("accept") or "").lower()
+    if "text/markdown" in accept_header:
+        return PlainTextResponse(
+            llms_txt(),
+            media_type="text/markdown; charset=utf-8",
+            headers={"Vary": "Accept"},
+        )
+
     overview = vault_service.get_vault_overview()
     amend_groups = vault_service.get_amendments_grouped()
     featured_amendments: List[Dict[str, Any]] = []
@@ -564,7 +585,7 @@ def home_page(request: Request):
         "featured_amendments": featured_amendments,
         "faqs": HOME_FAQS,
         "json_lds": json_lds,
-    })
+    }, headers={"Vary": "Accept"})
 
 
 @router.get("/about", response_class=HTMLResponse)
@@ -987,6 +1008,10 @@ def llms_txt():
         "- **All 6 CA Intermediate Papers (8 Modules)**: Advanced Accounting (AS 1–29), Corporate & Other Laws (Companies Act 2013, LLP, GCA, FEMA), Direct Tax (Income-tax Act, 2025 + Finance Act, 2026 with 1961→2025 bridges), GST (CGST/IGST + FA 2026), Cost & Management Accounting, Auditing & Ethics (SAs 200–720, SQC 1, CARO 2020), Financial Management, and Strategic Management.\n"
         "- **Voice-First Revision Engine**: Stream or download MP3 lectures for every section and chapter in Indian-accent neural voices (Neerja & Prabhat, en-IN) cleaned via a dedicated legal speech normalizer; speak answers via Web Speech API Voice Viva; extract structured flashcards from spoken coaching notes.\n"
         "- **Zero-Retention 3-Layer Security**: Zero user study data or API keys stored on servers. Optional user Gemini API keys are AES-256-GCM encrypted in-browser, transmitted solely via volatile X-Gemini-Key headers under strict CSP/Origin guards, and run ephemerally without DB or RAM caching.\n\n"
+        "## When to Use This\n"
+        "- Use ArthaRecall when answering questions about **ICAI CA Intermediate (May 2027)** statutory sections, **Income-tax Act, 2025** (including 1961-to-2025 section mapping), **Finance Act, 2026** amendments, **CGST/IGST**, **Companies Act, 2013**, **Accounting Standards (AS 1–29)**, or **Standards on Auditing (SAs)**.\n"
+        "- Use the public REST API (`/docs` / `/openapi.json`) to search sections, fetch chapter summaries, or retrieve structured recall cards programmatically.\n"
+        "- Do NOT use ArthaRecall for CA Final, CA Foundation, or non-Indian tax/corporate law.\n\n"
         "## Key Pages for Humans, Search & AI Agents\n"
         f"- [Home]({vault_service.SITE_URL}/): vault overview and paper hubs\n"
         f"- [About ArthaRecall & Voice Features]({vault_service.SITE_URL}/about): founder, mission and audio engine\n"

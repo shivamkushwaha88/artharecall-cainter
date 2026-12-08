@@ -78,6 +78,28 @@ app.add_middleware(
 app.add_middleware(GZipMiddleware, minimum_size=500)
 
 
+@app.exception_handler(404)
+async def _agent_friendly_404_handler(request: Request, exc):
+    accept_header = (request.headers.get("accept") or "").lower()
+    if "text/markdown" in accept_header:
+        body = (
+            "# 404 Not Found\n\n"
+            f"The requested path `{request.url.path}` does not exist on ArthaRecall (`{vault_service.SITE_URL}`).\n\n"
+            "## Helpful Resources\n"
+            f"- [llms.txt]({vault_service.SITE_URL}/llms.txt): AI agent & LLM navigation index\n"
+            f"- [XML Sitemap]({vault_service.SITE_URL}/sitemap.xml): Complete list of indexable pages\n"
+            f"- [API Docs]({vault_service.SITE_URL}/docs): Interactive OpenAPI documentation\n"
+        )
+        return PlainTextResponse(
+            body,
+            status_code=404,
+            media_type="text/markdown; charset=utf-8",
+            headers={"Vary": "Accept"},
+        )
+    detail = getattr(exc, "detail", "Not Found")
+    return JSONResponse({"detail": detail}, status_code=404)
+
+
 @app.middleware("http")
 async def _three_layer_security_middleware(request: Request, call_next):
     # Layer 2: Reject API keys leaked into URL query params before routing/logging
