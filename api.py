@@ -517,7 +517,7 @@ def stcore_health_alias():
 
 @app.get("/api/vault/bundle")
 def api_vault_bundle(request: Request):
-    """Lightweight JSON bundle of all 416 sections & recall cards for instant mobile recall."""
+    """Lightweight JSON bundle of all CA Inter sections & recall cards for instant mobile recall."""
     ip = security.extract_client_ip(request)
     security.RATE_LIMITER.check("search", ip)
     return vault_service.get_recall_bundle()

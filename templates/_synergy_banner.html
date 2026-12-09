@@ -6,7 +6,7 @@
       <h2 class="synergy-banner-title">Next Step After Recall: Test Your Answer on Paper</h2>
       <p class="synergy-banner-copy">
         Active Recall on <strong>cainter.heyartha.com</strong> locks the law &amp; thresholds in memory;
-        <strong>ArthaChecker</strong> (<a href="https://checker.heyartha.com" target="_blank" rel="noopener" class="link-teal">checker.heyartha.com</a>) checks handwritten IRAC structure, Working Notes, and May 2027 amendments against the exact same <strong>416-section ICAI Vault</strong>.
+        <strong>ArthaChecker</strong> (<a href="https://checker.heyartha.com" target="_blank" rel="noopener" class="link-teal">checker.heyartha.com</a>) checks handwritten IRAC structure, Working Notes, and May 2027 amendments against the exact same <strong>{{ overview.total_sections if overview is defined and overview else 711 }}-section ICAI Vault</strong>.
       </p>
     </div>
   </div>
@@ -15,7 +15,7 @@
       {{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;
     </a>
     <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">
-      {{ icon('book-open', 14) }} 416-Section ICAI Vault
+      {{ icon('book-open', 14) }} {{ overview.total_sections if overview is defined and overview else 711 }}-Section ICAI Vault
     </a>
     <a class="btn btn-sm" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">
       {{ icon('sparkles', 14) }} May 2027 Amendments Diff Guide

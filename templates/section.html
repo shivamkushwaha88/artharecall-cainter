@@ -55,11 +55,11 @@
     <button class="btn btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'prabhat',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
       {{ icon('mic', 15) }} Listen (Prabhat)
     </button>
-    <a id="sec-audio-dl-link" class="btn btn-sm" data-sec-id="{{ sec.id }}" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&parts=bare_act,decoder,analysis,hooks&download=1" download>{{ icon('download', 14) }} MP3</a>
+    <a id="sec-audio-dl-link" class="btn btn-sm" data-sec-id="{{ sec.id }}" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&parts=bare_act,decoder,analysis,hooks&download=1" download rel="nofollow">{{ icon('download', 14) }} MP3</a>
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall Mode</span></button>
     <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
-    {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ sec.chapter_number }}">{{ icon('scale', 14) }} Play LexForge Ch {{ sec.chapter_number }}</a>{% endif %}
-    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ sec.chapter_number }}" rel="nofollow">{{ icon('scale', 14) }} Play LexForge Ch {{ sec.chapter_number }}</a>{% endif %}
+    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app?paper={{ p.code }}&section={{ sec.section_code | urlencode }}" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
   </div>
 
   <div id="sec-audio-scope" class="audio-scope-bar no-print" role="group" aria-label="Choose what Neerja or Prabhat reads">
@@ -162,6 +162,13 @@
   <section class="study-box box-trap" data-sec-panel="hooks">
     <div class="box-label"><span class="box-label-inner">{{ icon('alert-triangle', 15) }} Common ICAI Exam Trap</span></div>
     <div class="box-body blind-target">{{ sec.common_mistakes }}</div>
+  </section>
+  {% endif %}
+
+  {% if sec.exam_angle %}
+  <section class="study-box box-analysis" data-sec-panel="hooks">
+    <div class="box-label"><span class="box-label-inner">{{ icon('compass', 15) }} ICAI Exam Angle — How This Is Tested</span></div>
+    <div class="box-body">{{ sec.exam_angle }}</div>
   </section>
   {% endif %}
 </div>
@@ -313,11 +320,11 @@
   </form>
   <div id="section-recall-output"></div>
   <div class="checker-action-bar no-print">
-    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app?paper={{ p.code }}&section={{ sec.section_code | urlencode }}" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
     {% if sec.is_amended %}
     <a class="btn btn-sm" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">{{ icon('sparkles', 14) }} May 2027 Amendments Diff Guide</a>
     {% else %}
-    <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">{{ icon('book-open', 14) }} 416-Section ICAI Vault</a>
+    <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">{{ icon('book-open', 14) }} 711-Section ICAI Vault</a>
     {% endif %}
   </div>
 </section>

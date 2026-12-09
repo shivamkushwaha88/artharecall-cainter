@@ -216,10 +216,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const checkerBarHTML = `
       <div class="checker-action-bar no-print">
-        <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+        <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app?paper=${encodeURIComponent(item.paper_code || '')}&section=${encodeURIComponent(item.section_code || '')}" target="_blank" rel="noopener">Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
         ${item.is_amended
           ? '<a class="btn btn-sm" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">May 2027 Amendments Diff Guide</a>'
-          : '<a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">416-Section ICAI Vault</a>'}
+          : '<a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">711-Section ICAI Vault</a>'}
       </div>
     `;
 

@@ -31,6 +31,27 @@ def _safe_jsonld(payload: Dict[str, Any]) -> str:
     return json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
 
 
+def _clean_meta_snippet(raw: Optional[str], max_len: int = 152) -> str:
+    txt = " ".join(str(raw or "").split()).strip()
+    if not txt:
+        return ""
+    if len(txt) <= max_len:
+        return txt
+    cut = txt[:max_len].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return (cut or txt[:max_len]) + "..."
+
+
+def _build_section_title(sec: Dict[str, Any]) -> str:
+    code = (sec.get("section_code") or "").strip()
+    act = (sec.get("short_act") or sec.get("applicable_act") or "").strip()
+    title = (sec.get("title") or "").strip()
+    # Keep title concise & search-intent matched (~60-72 chars) so Act name isn't truncated
+    prefix = f"{code} ({act})" if act and act.lower() not in title.lower() else code
+    budget = max(24, 62 - len(prefix) - len(" | ArthaRecall") - 2)
+    short_title = title if len(title) <= budget else (title[:budget].rsplit(" ", 1)[0].rstrip(" ,;:-–—") or title[:budget])
+    return f"{prefix}: {short_title} | ArthaRecall"
+
+
 def _org_schema() -> str:
     return _safe_jsonld({
         "@context": "https://schema.org",
@@ -368,7 +389,7 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
                 "paragraphs": [
                     "ArthaRecall requires no accounts, emails, phone numbers, or logins. Your Leitner review buckets, scores, streaks, bookmarks, audio preferences, and custom voice cards are stored strictly in your own browser's localStorage and can be exported or erased anytime.",
                     "When you submit an answer to /api/recall/evaluate or notes to /api/voice/extract, our backend processes the request in memory and returns the result immediately without writing your text or results to our database.",
-                    "For the LexForge Paper 2 Law IQ Arcade (/law-arcade), your XP, daily streaks, weak traps, and 218-section mastery map sync across sessions under a randomly generated anonymous Player ID and copyable LF-XXXX-XXXX Recovery Code — stored in an isolated progress tracker with zero PII, zero passwords, and zero API keys.",
+                    "For the LexForge Paper 2 Law IQ Arcade (/law-arcade), your XP, daily streaks, weak traps, and Paper 2 mastery map sync across sessions under a randomly generated anonymous Player ID and copyable LF-XXXX-XXXX Recovery Code — stored in an isolated progress tracker with zero PII, zero passwords, and zero API keys.",
                 ],
                 "list_items": [],
             },
@@ -554,7 +575,7 @@ def home_page(request: Request):
             "operatingSystem": "Web, Android, iOS",
             "isAccessibleForFree": True,
             "featureList": [
-                "416 statutory sections across all 6 CA Intermediate papers",
+                f"{overview['total_sections']} statutory sections across all 6 CA Intermediate papers",
                 "Income-tax Act 2025 & Finance Act 2026 1961-to-2025 bridges",
                 "Neerja & Prabhat en-IN neural audio lectures with legal speech normalization",
                 "Hands-free Web Speech voice viva and lecture brain-dump card extractor",
@@ -600,7 +621,7 @@ def about_page(request: Request):
             "name": "About ArthaRecall — Voice-First Active Recall for CA Intermediate",
             "url": f"{vault_service.SITE_URL}/about",
             "mainEntity": {"@id": f"{vault_service.SITE_URL}/#organization"},
-            "description": "Complete platform profile of ArthaRecall (cainter.heyartha.com): 416 statutory sections, Neerja/Prabhat voice audio lectures, 1961-to-2025 IT Act bridges, and 3-layer zero-retention security.",
+            "description": f"Complete platform profile of ArthaRecall (cainter.heyartha.com): {overview['total_sections']} statutory sections, Neerja/Prabhat voice audio lectures, 1961-to-2025 IT Act bridges, and 3-layer zero-retention security.",
         }),
         _faq_schema(HOME_FAQS),
     ]
@@ -649,8 +670,11 @@ def paper_page(request: Request, slug: str):
         }),
     ]
     return TEMPLATES.TemplateResponse(request, "paper.html", {
-        "page_title": f"{paper['short']}: {paper['name']} (May 2027 Notes & Recall) | ArthaRecall",
-        "meta_description": f"Study {paper['total_sections']} curated sections across {len(paper['chapters'])} chapters for CA Inter {paper['name']} (May 2027). {paper['tagline']}",
+        "page_title": f"CA Inter {paper['short']}: {paper['name']} (May 2027) | ArthaRecall",
+        "meta_description": _clean_meta_snippet(
+            f"Study {paper['total_sections']} sections across {len(paper['chapters'])} chapters for CA Inter {paper['name']} (May 2027). {paper['tagline']}",
+            155,
+        ),
         "canonical_url": canonical,
         "og_image": f"{vault_service.SITE_URL}/og/paper/{paper['slug']}.svg",
         "active_nav": "syllabus",
@@ -670,26 +694,23 @@ def chapter_page(request: Request, slug: str, chapter_num: int):
         raise HTTPException(status_code=404, detail="Chapter not found")
     p = detail["paper"]
     ch = detail["chapter"]
+    ch_title = ch.get("display_title") or ch["title"]
     canonical = f"{vault_service.SITE_URL}{ch['url']}"
-    audio_url = f"{vault_service.SITE_URL}/api/audio/synthesize?paper_code={p['code']}&chapter_number={ch['chapter_number']}&voice=neerja"
     json_lds = [
         _breadcrumb_schema([
             ("Vault", "/"),
             (p["short"], f"/paper/{p['slug']}"),
             (f"Chapter {ch['chapter_number']}", ch["url"]),
         ]),
-        _safe_jsonld({
-            "@context": "https://schema.org",
-            "@type": "AudioObject",
-            "name": f"Audio Lecture: {p['short']} Chapter {ch['chapter_number']} — {ch['title']}",
-            "contentUrl": audio_url,
-            "encodingFormat": "audio/mpeg",
-            "inLanguage": "en-IN",
-        }),
     ]
+    sec_cnt = len(detail["sections"])
+    sec_word = "section" if sec_cnt == 1 else "sections"
     return TEMPLATES.TemplateResponse(request, "chapter.html", {
-        "page_title": f"Ch {ch['chapter_number']}: {ch['title']} — {p['short']} (May 2027) | ArthaRecall",
-        "meta_description": f"Revision notes, statutory limits, Blind Recall mode, and Neerja/Prabhat audio lecture for {p['name']} Chapter {ch['chapter_number']}: {ch['title']}.",
+        "page_title": f"Ch {ch['chapter_number']}: {ch_title} — {p['short']} (May 2027) | ArthaRecall",
+        "meta_description": _clean_meta_snippet(
+            f"Chapter {ch['chapter_number']} ({ch_title}) for CA Inter {p['name']} (May 2027): {sec_cnt} {sec_word}, limits, Blind Recall & Neerja/Prabhat audio.",
+            155,
+        ),
         "canonical_url": canonical,
         "og_image": f"{vault_service.SITE_URL}/og/paper/{p['slug']}.svg",
         "active_nav": "syllabus",
@@ -717,8 +738,10 @@ def section_page(request: Request, sec_id: int, slug: str):
 
     p = sec["paper_meta"]
     canonical = f"{vault_service.SITE_URL}{sec['url']}"
-    snippet = (sec["key_provisions"] or sec["bare_act_text"] or "")[:155].replace("\n", " ")
-    audio_url = f"{vault_service.SITE_URL}/api/audio/synthesize?section_id={sec['id']}&voice=neerja"
+    raw_summary = sec.get("decoder_text") or sec.get("key_provisions") or sec.get("bare_act_text") or ""
+    snippet = _clean_meta_snippet(raw_summary, 130)
+    legacy_note = f" (Old {sec['legacy_1961_ref']})" if sec.get("legacy_1961_ref") else ""
+    meta_desc = _clean_meta_snippet(f"{sec['section_code']}{legacy_note} — {sec.get('short_act') or sec['applicable_act']}: {snippet}", 155)
     json_lds = [
         _breadcrumb_schema([
             ("Vault", "/"),
@@ -730,7 +753,7 @@ def section_page(request: Request, sec_id: int, slug: str):
             "@context": "https://schema.org",
             "@type": "LearningResource",
             "name": f"{sec['section_code']} — {sec['title']}",
-            "description": snippet,
+            "description": meta_desc,
             "educationalLevel": "CA Intermediate (May 2027)",
             "learningResourceType": "Study Guide & Active Recall Flashcard",
             "isAccessibleForFree": True,
@@ -740,21 +763,28 @@ def section_page(request: Request, sec_id: int, slug: str):
                 "@type": "SpeakableSpecification",
                 "cssSelector": [".study-title", ".box-bare .box-body", ".box-hook .box-body"],
             },
-            "audio": {
-                "@type": "AudioObject",
-                "name": f"Neerja Audio Summary: {sec['section_code']}",
-                "contentUrl": audio_url,
-                "encodingFormat": "audio/mpeg",
-                "inLanguage": "en-IN",
-            },
         }),
     ]
+    faq_items: List[Dict[str, str]] = []
+    if sec.get("exam_angle"):
+        faq_items.append({
+            "q": f"How does ICAI test {sec['section_code']} ({sec['title']}) in CA Inter May 2027?",
+            "a": str(sec["exam_angle"]).strip(),
+        })
+    if sec.get("common_mistakes"):
+        faq_items.append({
+            "q": f"What is the common exam trap in {sec['section_code']}?",
+            "a": str(sec["common_mistakes"]).strip(),
+        })
+    if faq_items:
+        json_lds.append(_faq_schema(faq_items))
     return TEMPLATES.TemplateResponse(request, "section.html", {
-        "page_title": f"{sec['section_code']}: {sec['title']} ({p['short']} May 2027) | ArthaRecall",
-        "meta_description": f"{sec['section_code']} ({sec['applicable_act']}): {snippet}",
+        "page_title": _build_section_title(sec),
+        "meta_description": meta_desc,
         "canonical_url": canonical,
         "og_image": f"{vault_service.SITE_URL}/og/section/{sec_id}.svg",
         "active_nav": "syllabus",
+        "noindex": not sec.get("indexable", True),
         "sec": sec,
         "paper_meta": p,
         "json_lds": json_lds,
@@ -779,11 +809,14 @@ def amendments_page(request: Request):
 @router.get("/recall", response_class=HTMLResponse)
 def recall_page(request: Request):
     overview = vault_service.get_vault_overview()
+    has_params = bool(request.query_params.get("paper") or request.query_params.get("chapter"))
     return TEMPLATES.TemplateResponse(request, "recall.html", {
         "page_title": "Grill Master Active Recall Arena — CA Inter May 2027 | ArthaRecall",
-        "meta_description": "Practice rapid flashcards and 5-mark ICAI examiner grading across 424 CA Intermediate May 2027 active recall cards with Android voice viva and Leitner scheduling.",
+        "meta_description": f"Practice rapid flashcards and 5-mark ICAI examiner grading across {overview['total_cards']} CA Intermediate May 2027 active recall cards with Android voice viva and Leitner scheduling.",
         "canonical_url": f"{vault_service.SITE_URL}/recall",
         "active_nav": "recall",
+        "noindex": has_params,
+        "overview": overview,
         "papers": overview["papers"],
         "json_lds": [_breadcrumb_schema([("Vault", "/"), ("Grill Master Recall", "/recall")])],
     })
@@ -791,6 +824,9 @@ def recall_page(request: Request):
 
 @router.get("/law-arcade", response_class=HTMLResponse)
 def law_arcade_page(request: Request):
+    p2 = vault_service.get_paper_detail("PAPER_2")
+    p2_count = p2["total_sections"] if p2 else 330
+    has_params = bool(request.query_params.get("chapter"))
     game_schema = _safe_jsonld({
         "@context": "https://schema.org",
         "@type": "WebApplication",
@@ -798,13 +834,15 @@ def law_arcade_page(request: Request):
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "All",
         "url": f"{vault_service.SITE_URL}/law-arcade",
-        "description": "Interactive 4-mode IQ arcade for mastering all 218 CA Intermediate Paper 2 Corporate & Other Laws sections, sub-clauses, sequences, and May 2027 ICAI traps across 15 chapters.",
+        "description": f"Interactive 4-mode IQ arcade for mastering all {p2_count} CA Intermediate Paper 2 Corporate & Other Laws sections, sub-clauses, sequences, and May 2027 ICAI traps across 15 chapters.",
     })
     return TEMPLATES.TemplateResponse(request, "law_arcade.html", {
         "page_title": "LexForge — CA Inter Law Section & Clause IQ Arcade (May 2027) | ArthaRecall",
-        "meta_description": "Master all 218 CA Intermediate Paper 2 Law sections, sub-sections, sequences, and May 2027 statutory traps through Section Detective, Chain Link, Clause Surgery, and Trap Sniper.",
+        "meta_description": f"Master all {p2_count} CA Intermediate Paper 2 Law sections, sub-sections, sequences, and May 2027 statutory traps through Section Detective, Chain Link, Clause Surgery, and Trap Sniper.",
         "canonical_url": f"{vault_service.SITE_URL}/law-arcade",
         "active_nav": "law_arcade",
+        "noindex": has_params,
+        "p2_count": p2_count,
         "json_lds": [
             game_schema,
             _breadcrumb_schema([
@@ -829,9 +867,11 @@ def search_page(
         telemetry_store.record_search_query(query, len(results))
     return TEMPLATES.TemplateResponse(request, "search.html", {
         "page_title": f"Search{' ' + query if query else ''} — CA Inter May 2027 Vault | ArthaRecall",
-        "meta_description": "Instant FTS5 search across 416 CA Inter May 2027 sections, 1961→2025 Income-tax Act bridges, GST rules, AS, and SA.",
+        "meta_description": f"Instant FTS5 search across {overview['total_sections']} CA Inter May 2027 sections, 1961→2025 Income-tax Act bridges, GST rules, AS, and SA.",
         "canonical_url": f"{vault_service.SITE_URL}/search",
         "active_nav": "search",
+        "noindex": bool(query or paper),
+        "overview": overview,
         "query": query,
         "selected_paper": paper,
         "papers": overview["papers"],
@@ -848,6 +888,8 @@ def revision_sheets_page(request: Request, paper: str = Query("", max_length=24)
         "meta_description": "Printable and Markdown/CSV-exportable CA Inter May 2027 exam-eve cram sheets with rupee limits, rates, due dates, memory hooks, and ICAI traps.",
         "canonical_url": f"{vault_service.SITE_URL}/revision-sheets",
         "active_nav": "sheets",
+        "noindex": bool(paper),
+        "overview": overview,
         "papers": overview["papers"],
         "selected_paper": paper,
         "rows": rows,
@@ -1019,7 +1061,7 @@ def llms_txt():
         f"- [Complete May 2027 Syllabus Matrix]({vault_service.SITE_URL}/syllabus): all 6 papers and 8 modules\n"
         f"- [May 2027 Statutory Amendments Tracker]({vault_service.SITE_URL}/amendments-may-2027): Act 2025 and FA 2026 changes\n"
         f"- [Grill Master Active Recall Arena]({vault_service.SITE_URL}/recall): blind recall and voice viva\n"
-        f"- [LexForge CA Law Section & Clause IQ Arcade]({vault_service.SITE_URL}/law-arcade): 218 sections, 4 IQ modes\n"
+        f"- [LexForge CA Law Section & Clause IQ Arcade]({vault_service.SITE_URL}/law-arcade): Paper 2 Law 4-mode IQ game\n"
         f"- [Exam-Eve Cram Sheets]({vault_service.SITE_URL}/revision-sheets): last-minute revision\n"
         f"- [Lecture Voice Notes Extractor]({vault_service.SITE_URL}/voice-notes): spoken notes to flashcards\n"
         f"- [Recall & Voice Methodology]({vault_service.SITE_URL}/methodology): how the drills work\n"

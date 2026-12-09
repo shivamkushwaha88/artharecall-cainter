@@ -241,6 +241,58 @@ def section_url(sec_id: int, section_code: str, title: str) -> str:
     return f"/section/{sec_id}/{section_slug(section_code, title)}"
 
 
+def clean_chapter_title(title: str) -> str:
+    """Strip redundant leading 'Chapter N:' / 'Ch N:' prefix so headings don't double it."""
+    raw = (title or "").strip()
+    cleaned = re.sub(r"^(?:Chapter|Ch\.?)\s+\d+\s*[:\-–—]\s*", "", raw, flags=re.IGNORECASE).strip()
+    return cleaned or raw
+
+
+_SHORT_ACT_MAP = {
+    "Companies Act, 2013": "Companies Act 2013",
+    "Income-tax Act, 2025": "Income-tax Act 2025",
+    "CGST Act, 2017": "CGST Act 2017",
+    "IGST Act, 2017": "IGST Act 2017",
+    "CGST Act, 2017 / Rules": "CGST Act & Rules",
+    "The Limited Liability Partnership Act, 2008": "LLP Act 2008",
+    "LLP Act, 2008": "LLP Act 2008",
+    "The General Clauses Act, 1897": "General Clauses Act 1897",
+    "General Clauses Act, 1897": "General Clauses Act 1897",
+    "Interpretation of Statutes": "Interpretation of Statutes",
+    "Foreign Exchange Management Act, 1999": "FEMA 1999",
+    "FEMA, 1999": "FEMA 1999",
+    "Accounting Standards": "Accounting Standards",
+    "Accounting Standards (AS)": "Accounting Standards",
+    "Standards on Auditing (SAs)": "Auditing SAs",
+    "Auditing & Ethics (ICAI)": "Auditing & Ethics",
+    "Cost & Management Accounting": "Costing",
+    "Financial Management": "Financial Management",
+    "Strategic Management": "Strategic Management",
+}
+
+
+def short_act_label(applicable_act: Optional[str]) -> str:
+    act = (applicable_act or "").strip()
+    return _SHORT_ACT_MAP.get(act, act or "CA Inter")
+
+
+def is_section_indexable(sec: Dict[str, Any]) -> bool:
+    """Return True if a section has enough unique study content to be indexed by Google."""
+    if sec.get("is_omitted_stub"):
+        return False
+    if "content_len" in sec:
+        return int(sec["content_len"] or 0) >= 400
+    bare = (sec.get("bare_act_text") or "").strip()
+    kp = (sec.get("key_provisions") or "").strip()
+    if "Omitted (w.e.f." in bare and not kp:
+        return False
+    total = sum(
+        len((sec.get(k) or "").strip())
+        for k in ("bare_act_text", "decoder_text", "key_provisions", "examples_text", "mnemonic", "common_mistakes")
+    )
+    return total >= 400
+
+
 def parse_thresholds(th_json: Optional[str]) -> List[Dict[str, str]]:
     if not th_json or th_json == "{}":
         return []
@@ -346,7 +398,17 @@ def get_paper_detail(paper_code: str) -> Optional[Dict[str, Any]]:
                 """
                 SELECT s.id, s.chapter_id, s.section_code, s.title, s.applicable_act,
                        s.legacy_1961_ref, s.exam_priority, s.is_amended, s.item_type,
-                       s.mnemonic, s.thresholds_json, ch.chapter_number
+                       s.mnemonic, s.thresholds_json, ch.chapter_number,
+                       LENGTH(
+                           COALESCE(s.bare_act_text,'') || COALESCE(s.decoder_text,'') ||
+                           COALESCE(s.key_provisions,'') || COALESCE(s.examples_text,'') ||
+                           COALESCE(s.mnemonic,'') || COALESCE(s.common_mistakes,'')
+                       ) AS content_len,
+                       CASE
+                           WHEN COALESCE(s.bare_act_text,'') LIKE '%Omitted (w.e.f.%'
+                                AND LENGTH(TRIM(COALESCE(s.key_provisions,''))) = 0
+                           THEN 1 ELSE 0
+                       END AS is_omitted_stub
                 FROM sections s
                 JOIN chapters ch ON s.chapter_id = ch.id
                 JOIN subjects sub ON ch.subject_id = sub.id
@@ -363,6 +425,7 @@ def get_paper_detail(paper_code: str) -> Optional[Dict[str, Any]]:
             by_ch.setdefault(sec["chapter_id"], []).append(sec)
 
         for ch in chapters:
+            ch["display_title"] = clean_chapter_title(ch["title"])
             ch["url"] = f"/chapter/{meta['slug']}/{ch['chapter_number']}"
             ch["sections"] = by_ch.get(ch["id"], [])
 
@@ -449,6 +512,9 @@ def get_section_detail(sec_id: int) -> Optional[Dict[str, Any]]:
         sec = dict(row)
         paper_meta = PAPER_META.get(sec["paper_code"], {})
         sec["paper_meta"] = paper_meta
+        sec["display_chapter_title"] = clean_chapter_title(sec.get("chapter_title", ""))
+        sec["short_act"] = short_act_label(sec.get("applicable_act"))
+        sec["indexable"] = is_section_indexable(sec)
         sec["url"] = section_url(sec["id"], sec["section_code"], sec["title"])
         sec["canonical_slug"] = section_slug(sec["section_code"], sec["title"])
         sec["chapter_url"] = f"/chapter/{paper_meta.get('slug', '')}/{sec['chapter_number']}"
@@ -707,7 +773,8 @@ def get_all_sitemap_entries() -> List[Dict[str, str]]:
             for ch in detail["chapters"]:
                 entries.append({"loc": f"{SITE_URL}{ch['url']}", "changefreq": "weekly", "priority": "0.85"})
                 for sec in ch["sections"]:
-                    entries.append({"loc": f"{SITE_URL}{sec['url']}", "changefreq": "monthly", "priority": "0.80"})
+                    if is_section_indexable(sec):
+                        entries.append({"loc": f"{SITE_URL}{sec['url']}", "changefreq": "monthly", "priority": "0.80"})
     return entries
 
 

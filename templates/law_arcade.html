@@ -7,12 +7,12 @@
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
       <span class="badge badge-amended">{{ icon('scale', 14) }} LEXFORGE · PAPER 2 LAW IQ ARCADE (MAY 2027)</span>
-      <span class="chip">218 Sections · 15 Chapters</span>
+      <span class="chip">{{ p2_count or 330 }} Sections · 15 Chapters</span>
       <span class="chip">4 Brain Modes</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button id="lf-tab-lobby" class="btn btn-sm btn-paper" type="button">{{ icon('zap', 14) }} Play Lobby</button>
-      <button id="lf-tab-wall" class="btn btn-sm" type="button">{{ icon('layers', 14) }} 218-Tile Mastery Wall</button>
+      <button id="lf-tab-wall" class="btn btn-sm" type="button">{{ icon('layers', 14) }} {{ p2_count or 330 }}-Tile Mastery Wall</button>
       <button id="lf-lobby-feedback-btn" class="btn btn-sm" type="button" onclick="ArthaApp.openFeedbackModal({surface:'lexforge_lobby', kind:'feedback', paperCode:'PAPER_2', label:'LexForge Paper 2 Law Arcade'})">{{ icon('message-square', 14) }} Game Feedback</button>
       <button id="lf-lobby-report-btn" class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'lexforge_lobby', kind:'report', paperCode:'PAPER_2', label:'LexForge Paper 2 Law Arcade'})">{{ icon('flag', 14) }} Report Bug</button>
     </div>
@@ -29,12 +29,12 @@
     <div class="lf-stat-pills">
       <span class="lf-pill lf-pill-rank" id="lf-stat-rank">{{ icon('scale', 14) }} <span>Articled Clerk</span></span>
       <span class="lf-pill lf-pill-gold" id="lf-stat-xp">{{ icon('sparkles', 14) }} <span>0 XP</span></span>
-      <span class="lf-pill lf-pill-emerald" id="lf-stat-mastery">{{ icon('shield-check', 14) }} <span>0 / 218 Mastered</span></span>
+      <span class="lf-pill lf-pill-emerald" id="lf-stat-mastery">{{ icon('shield-check', 14) }} <span>0 / {{ p2_count or 330 }} Mastered</span></span>
       <span class="lf-pill" id="lf-stat-streak">{{ icon('flame', 14) }} <span>0 Day Streak</span></span>
       <span class="lf-pill lf-pill-rose" id="lf-stat-weak" style="display:none;">{{ icon('alert-triangle', 14) }} <span>0 Weak</span></span>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-      <span class="lf-pill" id="lf-tracker-status" title="Your XP, streak, and 218-tile mastery sync automatically to the server">{{ icon('shield', 13) }} Syncing...</span>
+      <span class="lf-pill" id="lf-tracker-status" title="Your XP, streak, and Paper 2 mastery sync automatically to the server">{{ icon('shield', 13) }} Syncing...</span>
       <span class="lf-code-badge" id="lf-recovery-code" title="Use this code on any browser or device to recover your server progress">LF-....-....</span>
       <button class="btn btn-sm" type="button" id="lf-copy-code-btn" title="Copy recovery code">Copy</button>
       <button class="btn btn-sm" type="button" id="lf-toggle-restore-btn" title="Load progress from another device">Restore</button>
@@ -96,7 +96,7 @@
           <p style="margin:0;font-size:0.84rem;color:var(--text-dim);">Companies Act (Sec 1–148 &amp; Foreign Co) + GCA, IoS, FEMA &amp; LLP rotating all 4 brain modes.</p>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="chip">218 Sections</span>
+          <span class="chip">{{ p2_count or 330 }} Sections</span>
           <button class="btn btn-sm btn-paper" type="button" id="lf-launch-all">{{ icon('zap', 15) }} Quick Play All →</button>
         </div>
       </div>
@@ -203,12 +203,12 @@
     </div>
   </div>
 
-  <!-- View 3: 218-Tile Bare Act Mastery Wall -->
+  <!-- View 3: Bare Act Mastery Wall -->
   <div id="lf-view-wall" style="display:none;flex-direction:column;gap:14px;">
     <section class="study-box" style="margin:0;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
         <div>
-          <h2 style="margin:0;font-size:1.08rem;">Paper 2 Bare Act Mastery Wall (218 Sections)</h2>
+          <h2 style="margin:0;font-size:1.08rem;">Paper 2 Bare Act Mastery Wall ({{ p2_count or 330 }} Sections)</h2>
           <p style="margin:2px 0 0;font-size:0.82rem;color:var(--text-dim);">Gold = Mastery Tier 3 · Emerald = Tier 2 · Blue = Seen · Rose = Needs Rescue. Tap any tile to drill or study.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">

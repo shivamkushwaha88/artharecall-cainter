@@ -37,7 +37,7 @@
         <div class="mobile-accordion-body">
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <a class="btn btn-sm btn-paper" href="{{ p.url }}">Open Paper Hub →</a>
-            <a class="btn btn-sm" href="/recall?paper={{ p.code }}">{{ icon('zap', 14) }} Quiz {{ p.short }}</a>
+            <a class="btn btn-sm" href="/recall?paper={{ p.code }}" rel="nofollow">{{ icon('zap', 14) }} Quiz {{ p.short }}</a>
             {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade">{{ icon('scale', 14) }} Play LexForge Law Arcade</a>{% endif %}
           </div>
 
@@ -54,7 +54,7 @@
             <a class="row-card" href="{{ ch.url }}">
               <div class="row-main">
                 <span class="row-code">Chapter {{ ch.chapter_number }}</span>
-                <div class="row-title">{{ ch.title }}</div>
+                <div class="row-title">{{ ch.display_title or ch.title }}</div>
               </div>
               <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                 <span class="chip">{{ ch.section_count }} Sec</span>

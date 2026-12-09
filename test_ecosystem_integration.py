@@ -35,7 +35,7 @@ def test_ecosystem_bar_and_synergy_banner_on_core_pages():
         for url in ECOSYSTEM_URLS:
             assert url in html, f"Missing ecosystem link {url} on {path}"
         assert "Next Step After Recall: Test Your Answer on Paper" in html, f"Missing synergy banner on {path}"
-        assert "416-section ICAI Vault" in html, f"Missing 416-section ICAI Vault copy on {path}"
+        assert "711-section ICAI Vault" in html, f"Missing 711-section ICAI Vault copy on {path}"
         assert "Write &amp; Grade Your Handwritten Answer on ArthaChecker" in html or "Write & Grade Your Handwritten Answer on ArthaChecker" in html
 
 

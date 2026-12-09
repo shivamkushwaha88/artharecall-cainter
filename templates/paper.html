@@ -19,12 +19,18 @@
   <p style="margin:0;color:var(--text-muted);">{{ paper.tagline }}</p>
   <div class="study-toolbar">
     {% if paper.code == 'PAPER_2' %}<a class="btn btn-paper" href="/law-arcade">{{ icon('scale', 16) }} Play LexForge Law IQ Arcade</a>{% endif %}
-    <a class="btn {% if paper.code != 'PAPER_2' %}btn-paper{% endif %}" href="/recall?paper={{ paper.code }}">{{ icon('zap', 16) }} Practice {{ paper.short }} Recall</a>
-    <a class="btn" href="/revision-sheets?paper={{ paper.code }}">{{ icon('file-text', 16) }} Exam-Eve Cram Sheet</a>
-    <a class="btn" href="/search?paper={{ paper.code }}">{{ icon('search', 16) }} Search inside {{ paper.short }}</a>
+    <a class="btn {% if paper.code != 'PAPER_2' %}btn-paper{% endif %}" href="/recall?paper={{ paper.code }}" rel="nofollow">{{ icon('zap', 16) }} Practice {{ paper.short }} Recall</a>
+    <a class="btn" href="/revision-sheets?paper={{ paper.code }}" rel="nofollow">{{ icon('file-text', 16) }} Exam-Eve Cram Sheet</a>
+    <a class="btn" href="/search?paper={{ paper.code }}" rel="nofollow">{{ icon('search', 16) }} Search inside {{ paper.short }}</a>
     <button class="btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'paper', kind:'feedback', paperCode:'{{ paper.code }}', label:'{{ paper.short }}: {{ paper.name | replace("'", "") }}'})">{{ icon('message-square', 15) }} Feedback</button>
     <button class="btn fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'paper', kind:'report', paperCode:'{{ paper.code }}', label:'{{ paper.short }} Syllabus / Missing Section'})">{{ icon('flag', 15) }} Report Issue</button>
-    <a class="btn btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 15) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    <a class="btn btn-checker" href="https://checker.heyartha.com/app?paper={{ paper.code }}" target="_blank" rel="noopener">{{ icon('external-link', 15) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    {% if paper.main_exam_url %}
+    <a class="btn btn-sm" href="{{ paper.main_exam_url }}" target="_blank" rel="noopener">{{ icon('external-link', 14) }} {{ paper.main_exam_label }}</a>
+    {% endif %}
+    {% if paper.main_tool_url %}
+    <a class="btn btn-sm" href="{{ paper.main_tool_url }}" target="_blank" rel="noopener">{{ icon('calculator', 14) }} {{ paper.main_tool_label }}</a>
+    {% endif %}
   </div>
 </section>
 
@@ -52,7 +58,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
         <div>
           <span class="row-code">Chapter {{ ch.chapter_number }}</span>
-          <h3 style="margin:2px 0 0;font-size:1.08rem;"><a href="{{ ch.url }}">{{ ch.title }}</a></h3>
+          <h3 style="margin:2px 0 0;font-size:1.08rem;"><a href="{{ ch.url }}">{{ ch.display_title or ch.title }}</a></h3>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           {% if ch.high_count %}<span class="badge badge-high">{{ ch.high_count }} High</span>{% endif %}
@@ -70,10 +76,6 @@
         {% endfor %}
       </div>
 
-      <div class="checker-action-bar no-print">
-        <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
-        <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">{{ icon('book-open', 14) }} 416-Section ICAI Vault</a>
-      </div>
     </article>
     {% endfor %}
   </div>

@@ -22,10 +22,10 @@
       <button id="ch-mode-all" class="btn btn-sm" type="button">Show All</button>
     </div>
   </div>
-  <h1 class="study-title">{{ ch.title }}</h1>
+  <h1 class="study-title">{{ ch.display_title or ch.title }}</h1>
 
   <div class="study-toolbar">
-    <button class="btn btn-paper btn-sm" type="button" onclick="ArthaApp.playAudio({paperCode:'{{ p.code }}',chapterNum:{{ ch.chapter_number }},title:'Ch {{ ch.chapter_number }}: {{ ch.title | replace("'", "") }}'})">
+    <button class="btn btn-paper btn-sm" type="button" onclick="ArthaApp.playAudio({paperCode:'{{ p.code }}',chapterNum:{{ ch.chapter_number }},title:'Ch {{ ch.chapter_number }}: {{ (ch.display_title or ch.title) | replace("'", "") }}'})">
       {{ icon('headphones', 15) }} Chapter Audio
     </button>
     <select id="ch-audio-scope" class="btn btn-sm" aria-label="Choose what narrator reads" onchange="ArthaApp.setAudioParts(this.value.split(','))">
@@ -36,9 +36,9 @@
       <option value="bare_act,decoder,analysis,examples,limits,hooks">Read: Everything</option>
     </select>
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall</span></button>
-    <a class="btn btn-sm" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}">{{ icon('zap', 15) }} Quiz Ch {{ ch.chapter_number }}</a>
-    {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ ch.chapter_number }}">{{ icon('scale', 15) }} Play LexForge Ch {{ ch.chapter_number }}</a>{% endif %}
-    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    <a class="btn btn-sm" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}" rel="nofollow">{{ icon('zap', 15) }} Quiz Ch {{ ch.chapter_number }}</a>
+    {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ ch.chapter_number }}" rel="nofollow">{{ icon('scale', 15) }} Play LexForge Ch {{ ch.chapter_number }}</a>{% endif %}
+    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app?paper={{ p.code }}" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
   </div>
 </section>
 
@@ -113,6 +113,12 @@
     </div>
     {% endif %}
 
+    {% if sec.exam_angle %}
+    <div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(56,189,248,0.09);border:1px solid rgba(56,189,248,0.26);font-size:0.86rem;">
+      <strong style="color:#38bdf8;">ICAI Exam Angle:</strong> {{ sec.exam_angle }}
+    </div>
+    {% endif %}
+
     <!-- Inline Voice & Type Legal AI Tutor for this Section -->
     <div>
       <form data-ch-tutor-form="{{ sec.id }}" class="tutor-inline-row">
@@ -128,15 +134,6 @@
       <button class="btn btn-primary btn-sm" type="button" data-ch-revise-next="{{ sec.id }}">{{ icon('check', 14) }} Mark Revised &amp; Next →</button>
       <button class="btn btn-sm" type="button" data-ch-next {% if loop.last %}disabled{% endif %}>Next Section →</button>
     </div>
-
-    <div class="checker-action-bar no-print">
-      <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
-      {% if sec.is_amended %}
-      <a class="btn btn-sm" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">{{ icon('sparkles', 14) }} May 2027 Amendments Diff Guide</a>
-      {% else %}
-      <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">{{ icon('book-open', 14) }} 416-Section ICAI Vault</a>
-      {% endif %}
-    </div>
   </article>
   {% endfor %}
   </div>
@@ -144,10 +141,10 @@
 
 <div class="pagination-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;">
   {% if detail.prev_chapter %}
-  <a class="btn" href="{{ detail.prev_chapter.url }}">← Ch {{ detail.prev_chapter.chapter_number }}: {{ detail.prev_chapter.title | truncate(30) }}</a>
+  <a class="btn" href="{{ detail.prev_chapter.url }}">← Ch {{ detail.prev_chapter.chapter_number }}: {{ (detail.prev_chapter.display_title or detail.prev_chapter.title) | truncate(30) }}</a>
   {% else %}<span></span>{% endif %}
   {% if detail.next_chapter %}
-  <a class="btn btn-paper" href="{{ detail.next_chapter.url }}">Ch {{ detail.next_chapter.chapter_number }}: {{ detail.next_chapter.title | truncate(30) }} →</a>
+  <a class="btn btn-paper" href="{{ detail.next_chapter.url }}">Ch {{ detail.next_chapter.chapter_number }}: {{ (detail.next_chapter.display_title or detail.next_chapter.title) | truncate(30) }} →</a>
   {% endif %}
 </div>
 

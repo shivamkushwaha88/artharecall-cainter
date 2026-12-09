@@ -25,9 +25,9 @@ import vault_service
 
 
 ACT_PACKS: List[Dict[str, str]] = [
-    {"id": "all", "label": "All 15 Chapters", "desc": "Full 218-Section Corporate & Other Laws Matrix"},
-    {"id": "companies_all", "label": "Companies Act, 2013", "desc": "Ch 1–10 & Ch 15 Foreign Companies (182 Sections)"},
-    {"id": "other_laws", "label": "Other Laws Pack", "desc": "GCA 1897, IoS, FEMA 1999 & LLP 2008 (36 Sections)"},
+    {"id": "all", "label": "All 15 Chapters", "desc": "Full Paper 2 Corporate & Other Laws Matrix"},
+    {"id": "companies_all", "label": "Companies Act, 2013", "desc": "Ch 1–10 & Ch 15 Foreign Companies"},
+    {"id": "other_laws", "label": "Other Laws Pack", "desc": "GCA 1897, IoS, FEMA 1999 & LLP 2008"},
     {"id": "amended_2027", "label": "May '27 Amendments", "desc": "Small Co 10Cr/100Cr, CSR ZCZP, e-ADT-4, Sec 134/136"},
     {"id": "high_yield", "label": "High-Yield Core", "desc": "ICAI Highest-Weightage Sections Across Paper 2"},
 ]
@@ -61,13 +61,8 @@ COUNSEL_QUOTES: List[Dict[str, str]] = [
 ]
 
 
-def _section_slug(title: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", (title or "").lower()).strip("-")
-    return s[:72] or "section"
-
-
-def _section_url(sec_id: int, title: str) -> str:
-    return f"/section/{sec_id}/{_section_slug(title)}"
+def _section_url(sec_id: int, section_code: str, title: str) -> str:
+    return vault_service.section_url(sec_id, section_code, title)
 
 
 def _clean_text(text: Optional[str]) -> str:
@@ -116,7 +111,7 @@ def _load_paper2_catalog() -> Dict[str, Any]:
             "amended": bool(r["is_amended"]),
             "mistake": _clean_text(r["common_mistakes"] or ""),
             "mnemonic": _clean_text(r["mnemonic"] or ""),
-            "url": _section_url(int(r["id"]), str(r["title"])),
+            "url": _section_url(int(r["id"]), str(r["section_code"]), str(r["title"])),
             "clauses": json.loads(r["clauses_json"]),
             "clues": json.loads(r["clues_json"]),
             "trap": json.loads(r["trap_json"]),
