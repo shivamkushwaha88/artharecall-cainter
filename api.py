@@ -1302,4 +1302,17 @@ def api_admin_export(
     )
 
 
+# Starlette's Route adds HEAD automatically for GET, whereas FastAPI's @get/@router.get
+# only registers GET. Enable HEAD on all GET routes so crawlers, uptime monitors, and
+# proxies do not receive 405 Method Not Allowed.
+from fastapi.routing import APIRoute as _APIRoute
+
+for _route in seo_web.router.routes:
+    if isinstance(_route, _APIRoute) and "GET" in _route.methods:
+        _route.methods.add("HEAD")
+
 app.include_router(seo_web.router)
+
+for _route in app.routes:
+    if isinstance(_route, _APIRoute) and "GET" in _route.methods:
+        _route.methods.add("HEAD")

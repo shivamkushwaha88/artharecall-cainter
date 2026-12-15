@@ -30,9 +30,13 @@ def main() -> int:
     # 1. Core static & health endpoints (including UptimeRobot legacy path)
     for method, path in [
         ("GET", "/api/health"),
+        ("HEAD", "/api/health"),
         ("GET", "/api/security/status"),
         ("HEAD", "/_stcore/health"),
         ("GET", "/_stcore/health"),
+        ("HEAD", "/"),
+        ("HEAD", "/sitemap.xml"),
+        ("HEAD", "/robots.txt"),
         ("GET", "/robots.txt"),
         ("GET", "/llms.txt"),
         ("GET", "/llms-full.txt"),

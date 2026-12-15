@@ -43,3 +43,8 @@ _scratch/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Local unrelated/scratch assets (not used by ArthaRecall)
+passport-work/
+passport-photo-request*.json
+upload/
