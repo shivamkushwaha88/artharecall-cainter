@@ -48,6 +48,8 @@ def test_section_chapter_and_paper_contextual_links():
         resp = client.get(path, follow_redirects=True)
         assert resp.status_code == 200, f"{path} returned {resp.status_code}"
         html = resp.text
+        assert "https://www.heyartha.com/exams/ca/intermediate" in html
+        assert "https://checker.heyartha.com" in html
         assert "https://checker.heyartha.com/app" in html
         assert "Write &amp; Grade Your Handwritten Answer on ArthaChecker" in html
         assert "Next Step After Recall: Test Your Answer on Paper" in html

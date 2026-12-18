@@ -46,7 +46,11 @@
     <span class="chip">{{ sec.applicable_act }}</span>
   </div>
 
-  <h1 class="study-title">{{ sec.title }}</h1>
+  <h1 class="study-title">{{ sec.section_code }}: {{ sec.title }} — Bare Act &amp; Recall Notes</h1>
+  <p class="study-lead-summary">
+    <strong>Active Recall &amp; Bare Act Study Guide ({{ sec.applicable_act }}):</strong>
+    {% if sec.legacy_1961_ref %}Maps legacy <strong>{{ sec.legacy_1961_ref }}</strong> to <strong>{{ sec.section_code }}</strong> under the Income-tax Act, 2025, with {% else %}Includes {% endif %}1-3-7-21 spaced repetition voice recall flashcards, Blind Recall mode, and Indian-voice audio summaries by Neerja &amp; Prabhat{% if sec.cross_links %} plus {{ sec.cross_links | length }} cross-subject links{% endif %}.
+  </p>
 
   <div class="study-toolbar">
     <button class="btn btn-paper btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'neerja',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
@@ -59,6 +63,7 @@
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall Mode</span></button>
     <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
     {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ sec.chapter_number }}" rel="nofollow">{{ icon('scale', 14) }} Play LexForge Ch {{ sec.chapter_number }}</a>{% endif %}
+    <a class="btn btn-sm" href="https://www.heyartha.com/exams/ca/intermediate" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Attempt Case Scenario MCQs (HeyArtha)</a>
     <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app?paper={{ p.code }}&section={{ sec.section_code | urlencode }}" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
   </div>
 
@@ -111,14 +116,14 @@
 
   {% if sec.decoder_text %}
   <section class="study-box box-decoder" data-sec-panel="study">
-    <div class="box-label"><span class="box-label-inner">{{ icon('sparkles', 15) }} Plain-English Decoder — What This Provision Actually Says</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('sparkles', 15) }} Plain-English Study Decoder — How This Provision Works</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
     <div class="box-body blind-target decoder-body">{{ sec.decoder_text }}</div>
   </section>
   {% endif %}
 
   {% if sec.bare_act_text %}
   <section class="study-box box-bare" data-sec-panel="study">
-    <div class="box-label"><span class="box-label-inner">{{ icon('book-open', 15) }} Statutory Bare Act / Standard Anchor</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('book-open', 15) }} Bare Act &amp; Statutory Explanation</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
     <div class="box-body blind-target">{{ sec.bare_act_text }}</div>
   </section>
   {% endif %}
@@ -139,7 +144,7 @@
 
   {% if sec.thresholds %}
   <section class="study-box box-limits" data-sec-panel="study">
-    <div class="box-label"><span class="box-label-inner">{{ icon('hash', 15) }} Statutory Limits, Rates &amp; Time Thresholds</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('hash', 15) }} Key Statutory Figures &amp; Recall Anchors</span></div>
     <div class="limit-chips blind-target">
       {% for th in sec.thresholds %}
       <div class="limit-chip">
@@ -160,14 +165,14 @@
 
   {% if sec.common_mistakes %}
   <section class="study-box box-trap" data-sec-panel="hooks">
-    <div class="box-label"><span class="box-label-inner">{{ icon('alert-triangle', 15) }} Common ICAI Exam Trap</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('alert-triangle', 15) }} Common Recall Pitfalls &amp; Exceptions</span></div>
     <div class="box-body blind-target">{{ sec.common_mistakes }}</div>
   </section>
   {% endif %}
 
   {% if sec.exam_angle %}
   <section class="study-box box-analysis" data-sec-panel="hooks">
-    <div class="box-label"><span class="box-label-inner">{{ icon('compass', 15) }} ICAI Exam Angle — How This Is Tested</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('compass', 15) }} Practical Application &amp; Study Focus</span></div>
     <div class="box-body">{{ sec.exam_angle }}</div>
   </section>
   {% endif %}
@@ -301,7 +306,7 @@
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
     <span class="badge badge-paper">{{ icon('zap', 13) }} 30-SECOND ACTIVE RECALL TEST</span>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-      <span class="chip">5 Marks · 2 Statutory Limits + 3 Legal Logic</span>
+      <span class="chip">5-Point Recall Check · 2 Statutory Anchors + 3 Legal Logic</span>
       <button class="btn btn-sm fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'recall_exam', kind:'report', sectionId:{{ sec.id }}, sectionCode:'{{ sec.section_code | replace("'", "") }}', cardId:{{ sec.card.id }}, paperCode:'{{ p.code }}', chapterNumber:{{ sec.chapter_number }}, label:'Recall Test: {{ sec.section_code | replace("'", "") }}'})">{{ icon('flag', 13) }} Report Card</button>
     </div>
   </div>
@@ -320,7 +325,12 @@
   </form>
   <div id="section-recall-output"></div>
   <div class="checker-action-bar no-print">
-    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app?paper={{ p.code }}&section={{ sec.section_code | urlencode }}" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    <a class="btn btn-sm" href="https://www.heyartha.com/exams/ca/intermediate" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Attempt Case Scenario MCQs on HeyArtha -&gt;</a>
+    {% if p.main_exam_url %}
+    <a class="btn btn-sm" href="{{ p.main_exam_url }}" target="_blank" rel="noopener">{{ icon('zap', 14) }} {{ p.main_exam_label }}</a>
+    {% endif %}
+    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com" target="_blank" rel="noopener">{{ icon('check-circle', 14) }} Practice Handwritten Answer Checking on ArthaChecker -&gt;</a>
+    <a class="btn btn-sm" href="https://checker.heyartha.com/app?paper={{ p.code }}&section={{ sec.section_code | urlencode }}" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
     {% if sec.is_amended %}
     <a class="btn btn-sm" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">{{ icon('sparkles', 14) }} May 2027 Amendments Diff Guide</a>
     {% else %}

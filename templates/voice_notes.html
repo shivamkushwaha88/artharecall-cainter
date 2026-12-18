@@ -35,6 +35,34 @@
   </div>
   <div id="custom-cards-list" class="card-list"></div>
 </section>
+
+<section class="section-block">
+  <div class="section-head">
+    <h2>How the Voice-to-Flashcard Pipeline Works</h2>
+  </div>
+  <div class="bento-grid tools-grid-3">
+    <article class="study-box box-bare">
+      <div class="box-label"><span class="box-label-inner">{{ icon('mic', 14) }} 1. Dictate or Paste Takeaways</span></div>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+        Use Indian English (<code>en-IN</code>) browser speech recognition or paste rough classroom bullets across Direct Tax (Income-tax Act, 2025), GST, Corporate Law, Accounting Standards, Costing, Audit, or FM-SM.
+      </p>
+    </article>
+    <article class="study-box box-analysis">
+      <div class="box-label"><span class="box-label-inner">{{ icon('sparkles', 14) }} 2. Automatic Statutory Structuring</span></div>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+        The extractor identifies section citations (such as <code>Sec 202</code>, <code>Sec 194C</code>, <code>Sec 135</code>, <code>SA 700</code>, or <code>AS 10</code>), rupee limits, percentages, and time windows—using our offline parser or your encrypted ephemeral Gemini key.
+      </p>
+    </article>
+    <article class="study-box box-hook">
+      <div class="box-label"><span class="box-label-inner">{{ icon('zap', 14) }} 3. Local 1-3-7-21 Leitner Drill</span></div>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+        Your generated cards stay exclusively inside your browser's localStorage with zero server writes, ready for Blind Recall, 5-point self-testing in the <a href="/recall" class="link-teal">Grill Master Recall Arena</a>, and Neerja/Prabhat audio review.
+      </p>
+    </article>
+  </div>
+</section>
+
+{% include "_synergy_banner.html" %}
 {% endblock %}
 
 {% block scripts %}

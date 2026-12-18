@@ -125,7 +125,7 @@ def render_section_og_svg(sec: Dict[str, Any]) -> str:
         f'  {t_svg}\n'
         f'  {"".join(chips_svg)}\n'
         '  <rect x="72" y="514" width="1056" height="58" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(56,189,248,0.28)"/>\n'
-        '  <text x="98" y="550" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">Bare Act · Exam Trap · Audio · Active Recall</text>\n'
+        '  <text x="98" y="550" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">Bare Act · 1961→2025 Bridge · Audio · Recall</text>\n'
         '  <text x="1100" y="550" text-anchor="end" fill="#94A3B8" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="19" font-weight="700">cainter.heyartha.com</text>\n'
         '</svg>\n'
     )

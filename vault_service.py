@@ -276,6 +276,24 @@ def short_act_label(applicable_act: Optional[str]) -> str:
     return _SHORT_ACT_MAP.get(act, act or "CA Inter")
 
 
+@lru_cache(maxsize=1)
+def get_duplicate_section_codes() -> frozenset[str]:
+    """Return section_code values shared across more than one statutory item."""
+    conn = get_db()
+    try:
+        rows = conn.execute(
+            """
+            SELECT section_code
+            FROM sections
+            GROUP BY TRIM(section_code)
+            HAVING COUNT(*) > 1
+            """
+        ).fetchall()
+        return frozenset((r["section_code"] or "").strip() for r in rows if (r["section_code"] or "").strip())
+    finally:
+        conn.close()
+
+
 _OMITTED_STUB_RE = re.compile(r"^\s*\*?\s*Section\s+\d+[A-Z]*\.\s*\d*\s*\[\*\*\*\]", re.IGNORECASE)
 
 

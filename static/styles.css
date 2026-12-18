@@ -795,6 +795,14 @@ body.theme-light .filter-pill:hover {
   line-height: 1.2;
 }
 
+.study-lead-summary {
+  margin: 4px 0 10px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  max-width: 78ch;
+}
+
 .study-toolbar {
   display: flex;
   flex-wrap: wrap;
