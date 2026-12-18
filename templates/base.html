@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% if noindex %}<meta name="robots" content="{% if is_admin_page %}noindex, nofollow{% else %}noindex, follow{% endif %}">{% endif %}
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ meta_description }}">
   <meta name="theme-color" content="#0b1120">

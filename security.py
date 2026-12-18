@@ -310,9 +310,9 @@ _CSP_POLICY = (
     "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms; "
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "font-src 'self' https://fonts.gstatic.com data:; "
-    "img-src 'self' data: https://www.google-analytics.com https://*.clarity.ms; "
+    "img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.clarity.ms https://*.bing.com; "
     "media-src 'self' blob:; "
-    "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.clarity.ms; "
+    "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms; "
     "object-src 'none'; "
     "base-uri 'self'; "
     "form-action 'self'; "
@@ -330,7 +330,10 @@ def apply_security_headers(request: Request, response: Response) -> None:
         "camera=(), geolocation=(), payment=(), usb=(), interest-cohort=(), microphone=(self)",
     )
     response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")
-    response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
+    if path.startswith("/og/") or path.startswith("/static/"):
+        response.headers.setdefault("Cross-Origin-Resource-Policy", "cross-origin")
+    else:
+        response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
 
     if path.startswith("/api/"):
         response.headers.setdefault("Referrer-Policy", "no-referrer")

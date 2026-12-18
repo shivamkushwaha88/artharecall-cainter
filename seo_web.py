@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -993,6 +994,15 @@ def trust_contact(request: Request): return _render_trust(request, "contact")
 # SEO Sitemap, Robots, llms.txt, llms-full.txt, PWA Manifest & Service Worker
 # ---------------------------------------------------------------------------
 
+def _sitemap_lastmod() -> str:
+    db_path = os.path.join(BASE_DIR, "artharecall.db")
+    try:
+        ts = os.path.getmtime(db_path)
+        return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
+    except OSError:
+        return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
 @router.get("/sitemap.xml")
 def sitemap_xml():
     entries = vault_service.get_all_sitemap_entries()
@@ -1013,8 +1023,9 @@ def sitemap_xml():
         if loc not in seen:
             entries.append({"loc": loc, "changefreq": cf, "priority": prio})
 
+    lastmod = _sitemap_lastmod()
     url_blocks = "\n".join(
-        f"  <url><loc>{e['loc']}</loc><changefreq>{e['changefreq']}</changefreq><priority>{e['priority']}</priority></url>"
+        f"  <url><loc>{e['loc']}</loc><lastmod>{lastmod}</lastmod><changefreq>{e['changefreq']}</changefreq><priority>{e['priority']}</priority></url>"
         for e in entries
     )
     xml = (

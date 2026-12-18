@@ -14,7 +14,7 @@ Security & Zero-Retention Architecture (3 Protection Layers):
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from typing import Any, Dict, List, Optional
@@ -96,6 +96,24 @@ async def _agent_friendly_404_handler(request: Request, exc):
             media_type="text/markdown; charset=utf-8",
             headers={"Vary": "Accept"},
         )
+    if "text/html" in accept_header and not request.url.path.startswith("/api/"):
+        html_body = (
+            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta name="robots" content="noindex, follow">'
+            "<title>404 Page Not Found | ArthaRecall CA Inter</title>"
+            '<link rel="stylesheet" href="/static/styles.css?v=202716"></head>'
+            '<body><main class="container" style="padding:48px 16px;max-width:720px;">'
+            "<h1>404 — Page Not Found</h1>"
+            "<p>This CA Inter May 2027 page could not be found. Browse all sections below:</p>"
+            '<ul><li><a href="/">ArthaRecall Home</a></li>'
+            '<li><a href="/syllabus">Full CA Inter May 2027 Syllabus</a></li>'
+            '<li><a href="/amendments-may-2027">May 2027 Statutory Amendments</a></li>'
+            '<li><a href="/search">Search Sections</a></li>'
+            '<li><a href="/sitemap.xml">XML Sitemap</a></li></ul>'
+            "</main></body></html>"
+        )
+        return HTMLResponse(content=html_body, status_code=404, headers={"Vary": "Accept"})
     detail = getattr(exc, "detail", "Not Found")
     return JSONResponse({"detail": detail}, status_code=404)
 

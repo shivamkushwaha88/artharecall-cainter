@@ -276,6 +276,9 @@ def short_act_label(applicable_act: Optional[str]) -> str:
     return _SHORT_ACT_MAP.get(act, act or "CA Inter")
 
 
+_OMITTED_STUB_RE = re.compile(r"^\s*\*?\s*Section\s+\d+[A-Z]*\.\s*\d*\s*\[\*\*\*\]", re.IGNORECASE)
+
+
 def is_section_indexable(sec: Dict[str, Any]) -> bool:
     """Return True if a section has enough unique study content to be indexed by Google."""
     if sec.get("is_omitted_stub"):
@@ -284,12 +287,14 @@ def is_section_indexable(sec: Dict[str, Any]) -> bool:
         return int(sec["content_len"] or 0) >= 400
     bare = (sec.get("bare_act_text") or "").strip()
     kp = (sec.get("key_provisions") or "").strip()
-    if "Omitted (w.e.f." in bare and not kp:
+    if _OMITTED_STUB_RE.match(bare) and not kp:
         return False
     total = sum(
         len((sec.get(k) or "").strip())
         for k in ("bare_act_text", "decoder_text", "key_provisions", "examples_text", "mnemonic", "common_mistakes")
     )
+    if "Omitted (w.e.f." in bare and not kp and total < 400:
+        return False
     return total >= 400
 
 
@@ -405,8 +410,17 @@ def get_paper_detail(paper_code: str) -> Optional[Dict[str, Any]]:
                            COALESCE(s.mnemonic,'') || COALESCE(s.common_mistakes,'')
                        ) AS content_len,
                        CASE
-                           WHEN COALESCE(s.bare_act_text,'') LIKE '%Omitted (w.e.f.%'
+                           WHEN (
+                               COALESCE(s.bare_act_text,'') LIKE '%[***]%'
+                               OR COALESCE(s.bare_act_text,'') LIKE '%Omitted (w.e.f.%'
+                           )
                                 AND LENGTH(TRIM(COALESCE(s.key_provisions,''))) = 0
+                                AND LENGTH(TRIM(COALESCE(s.decoder_text,''))) = 0
+                                AND LENGTH(
+                                    COALESCE(s.bare_act_text,'') || COALESCE(s.decoder_text,'') ||
+                                    COALESCE(s.key_provisions,'') || COALESCE(s.examples_text,'') ||
+                                    COALESCE(s.mnemonic,'') || COALESCE(s.common_mistakes,'')
+                                ) < 400
                            THEN 1 ELSE 0
                        END AS is_omitted_stub
                 FROM sections s
