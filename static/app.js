@@ -876,6 +876,16 @@
       localStorage.setItem(STORAGE_KEYS.speed, String(s));
       const audio = document.getElementById('global-audio-el');
       if (audio) audio.playbackRate = s;
+      const dockSel = document.getElementById('audio-dock-speed');
+      if (dockSel) {
+        const match = Array.from(dockSel.options).find((o) => parseFloat(o.value) === s);
+        if (match) dockSel.value = match.value;
+      }
+      const settingsSel = document.getElementById('settings-speed');
+      if (settingsSel) {
+        const match = Array.from(settingsSel.options).find((o) => parseFloat(o.value) === s);
+        if (match) settingsSel.value = match.value;
+      }
     },
 
     async getApiKey() {
@@ -1369,7 +1379,13 @@
       }
 
       audio.src = srcUrl;
-      audio.playbackRate = this.getSpeed();
+      const speed = this.getSpeed();
+      audio.playbackRate = speed;
+      const dockSpeedSel = document.getElementById('audio-dock-speed');
+      if (dockSpeedSel) {
+        const match = Array.from(dockSpeedSel.options).find((o) => parseFloat(o.value) === speed);
+        if (match) dockSpeedSel.value = match.value;
+      }
       audio.play().catch(() => {});
     },
 

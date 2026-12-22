@@ -999,8 +999,8 @@ st.session_state["selected_voice_model"] = voice_options[selected_voice_label]
 
 col_spd1, col_spd2 = st.sidebar.columns([1.5, 1.5])
 with col_spd1:
-    speed_choice = st.selectbox("Reading Pace", ["Normal (1.0x)", "Deliberate (0.9x)", "Fast (1.15x)", "Rapid (1.25x)"], index=0, key="voice_pace_select")
-    rate_map = {"Normal (1.0x)": "-2%", "Deliberate (0.9x)": "-10%", "Fast (1.15x)": "+15%", "Rapid (1.25x)": "+25%"}
+    speed_choice = st.selectbox("Reading Pace", ["Normal (1.0x)", "Deliberate (0.9x)", "Fast (1.15x)", "Rapid (1.25x)", "Super Fast (1.5x)", "Turbo (1.7x)", "Max (2.0x)"], index=0, key="voice_pace_select")
+    rate_map = {"Normal (1.0x)": "-2%", "Deliberate (0.9x)": "-10%", "Fast (1.15x)": "+15%", "Rapid (1.25x)": "+25%", "Super Fast (1.5x)": "+50%", "Turbo (1.7x)": "+70%", "Max (2.0x)": "+100%"}
     st.session_state["selected_voice_rate"] = rate_map.get(speed_choice, "-2%")
 with col_spd2:
     st.write("")
