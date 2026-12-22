@@ -246,3 +246,263 @@ def test_phase1b_frozen_slugs_www_dedup_and_trailing_slash_301():
         assert "(" in h1 and ")" in h1, f"Missing Act disambiguator in h1: {h1}"
         assert h1 not in seen_h1
         seen_h1.add(h1)
+
+
+# ---------------------------------------------------------------------------
+# Phase 3B Permanent Freeze-Readiness Regression Gates
+# ---------------------------------------------------------------------------
+
+def _get_sitemap_locs() -> list[str]:
+    resp = client.get("/sitemap.xml")
+    assert resp.status_code == 200
+    root = ET.fromstring(resp.text)
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    return [el.text for el in root.findall("s:url/s:loc", ns) if el.text]
+
+
+def _assert_single_seo_signal(html_text: str, label: str, expected_canonical_prefix: str | None = None, expect_noindex: bool | None = None):
+    import re
+
+    canons = re.findall(r'<link\s+rel="canonical"\s+href="([^"]*)"', html_text, re.I)
+    robots = re.findall(r'<meta\s+name="robots"\s+content="([^"]*)"', html_text, re.I)
+    assert len(canons) == 1, f"{label}: expected exactly 1 canonical tag, got {len(canons)}: {canons}"
+    assert len(robots) <= 1, f"{label}: duplicate robots meta tags: {robots}"
+
+    canon_url = canons[0]
+    is_cross_domain = not canon_url.startswith(vault_service.SITE_URL)
+    has_noindex = any("noindex" in r.lower() for r in robots)
+    assert not (is_cross_domain and has_noindex), (
+        f"{label}: emits BOTH cross-domain canonical ({canon_url}) AND noindex ({robots})"
+    )
+    if expected_canonical_prefix is not None:
+        assert canon_url.startswith(expected_canonical_prefix), (
+            f"{label}: canonical {canon_url} does not start with {expected_canonical_prefix}"
+        )
+    if expect_noindex is True:
+        assert has_noindex, f"{label}: expected noindex meta tag, got {robots}"
+    elif expect_noindex is False:
+        assert not has_noindex, f"{label}: unexpected noindex meta tag: {robots}"
+
+
+def test_phase3b_immutable_slug_lock():
+    import json
+    import os
+
+    frozen_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "frozen_slugs.json")
+    assert os.path.exists(frozen_path), "data/frozen_slugs.json is missing"
+    with open(frozen_path, encoding="utf-8") as f:
+        frozen = json.load(f)
+
+    assert len(frozen) >= 711, f"Expected >= 711 frozen slugs, found {len(frozen)}"
+    mismatches = []
+    for sec_id_str, expected_slug in frozen.items():
+        sec_id = int(sec_id_str)
+        sec = vault_service.get_section_detail(sec_id)
+        if sec is None:
+            mismatches.append(f"section_id={sec_id}: missing in vault_service")
+            continue
+        actual_slug = sec.get("canonical_slug")
+        actual_url = sec.get("url")
+        expected_url = f"/section/{sec_id}/{expected_slug}"
+        if actual_slug != expected_slug or actual_url != expected_url:
+            mismatches.append(
+                f"section_id={sec_id}: expected '{expected_url}', got '{actual_url}'"
+            )
+    assert not mismatches, f"Immutable slug lock violated ({len(mismatches)}):\n" + "\n".join(mismatches[:20])
+
+
+def test_phase3b_zero_www_overlap_and_single_signal_in_vault():
+    import json
+    import os
+    from init_db import get_db
+
+    snap_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "www_recall_sections_snapshot.json")
+    assert os.path.exists(snap_path), "data/www_recall_sections_snapshot.json is missing"
+    with open(snap_path, encoding="utf-8") as f:
+        snap = json.load(f)
+    assert snap.get("sections"), "www_recall_sections_snapshot.json contains no sections"
+
+    sitemap_locs = set(_get_sitemap_locs())
+    conn = get_db()
+    all_ids = [int(r["id"]) for r in conn.execute("SELECT id FROM sections ORDER BY id ASC").fetchall()]
+    conn.close()
+
+    checked_exact = 0
+    checked_code = 0
+    for sid in all_ids:
+        sec = vault_service.get_section_detail(sid)
+        assert sec is not None
+        overlap = sec.get("www_overlap")
+        abs_url = f"{vault_service.SITE_URL}{sec['url']}"
+
+        if overlap == "exact_www_match":
+            checked_exact += 1
+            assert abs_url not in sitemap_locs, f"exact_www_match leaked into sitemap: {abs_url}"
+            r = client.get(sec["url"], follow_redirects=False)
+            assert r.status_code == 200, f"{sec['url']} -> {r.status_code}"
+            _assert_single_seo_signal(
+                r.text,
+                f"exact_www_match:{sid}",
+                expected_canonical_prefix="https://www.heyartha.com/recall/section/",
+                expect_noindex=False,
+            )
+        elif overlap == "code_overlap_www":
+            checked_code += 1
+            assert abs_url not in sitemap_locs, f"code_overlap_www leaked into sitemap: {abs_url}"
+            r = client.get(sec["url"], follow_redirects=False)
+            assert r.status_code == 200, f"{sec['url']} -> {r.status_code}"
+            _assert_single_seo_signal(
+                r.text,
+                f"code_overlap_www:{sid}",
+                expected_canonical_prefix=abs_url,
+                expect_noindex=True,
+            )
+        elif not vault_service.is_section_indexable(sec):
+            assert abs_url not in sitemap_locs, f"thin/omitted section leaked into sitemap: {abs_url}"
+            r = client.get(sec["url"], follow_redirects=False)
+            assert r.status_code == 200, f"{sec['url']} -> {r.status_code}"
+            _assert_single_seo_signal(
+                r.text,
+                f"thin_stub:{sid}",
+                expected_canonical_prefix=abs_url,
+                expect_noindex=True,
+            )
+
+    assert checked_exact > 0 and checked_code > 0
+
+
+def test_phase3b_sitemap_unique_title_desc_single_signal_and_thin_gate():
+    import html
+    import re
+
+    locs = _get_sitemap_locs()
+    assert len(locs) == len(set(locs)), "Duplicate URLs found in /sitemap.xml"
+
+    seen_titles: dict[str, str] = {}
+    seen_descs: dict[str, str] = {}
+
+    for loc in locs:
+        path = loc.replace(vault_service.SITE_URL, "")
+        r = client.get(path, follow_redirects=False)
+        assert r.status_code == 200, f"Sitemap URL {path} returned {r.status_code}"
+
+        # Single-signal check: every sitemap URL must be self-canonical and indexable (no noindex)
+        _assert_single_seo_signal(
+            r.text,
+            f"sitemap:{path}",
+            expected_canonical_prefix=loc,
+            expect_noindex=False,
+        )
+
+        # Unique title gate
+        titles = re.findall(r"<title>(.*?)</title>", r.text, re.S)
+        assert len(titles) == 1, f"{path} has {len(titles)} <title> tags"
+        t = html.unescape(titles[0].strip())
+        assert t, f"{path} has empty <title>"
+        assert t not in seen_titles, f"Duplicate <title> between {seen_titles[t]} and {path}: {t}"
+        seen_titles[t] = path
+
+        # Unique meta description gate
+        descs = re.findall(r'<meta\s+name="description"\s+content="([^"]*)"', r.text, re.S | re.I)
+        assert len(descs) == 1, f"{path} has {len(descs)} meta description tags"
+        d = html.unescape(descs[0].strip())
+        assert d, f"{path} has empty meta description"
+        assert d not in seen_descs, f"Duplicate meta description between {seen_descs[d]} and {path}: {d}"
+        seen_descs[d] = path
+
+        # Thin content gate for /section/* URLs in sitemap
+        if "/section/" in path:
+            sec_id = int(path.split("/section/")[1].split("/", 1)[0])
+            sec = vault_service.get_section_detail(sec_id)
+            assert sec is not None, f"Missing section for sitemap URL {path}"
+            assert not sec.get("is_omitted_stub"), f"Omitted stub in sitemap: {path}"
+            combined_chars = sum(
+                len((sec.get(k) or "").strip())
+                for k in ("bare_act_text", "decoder_text", "key_provisions", "examples_text", "mnemonic", "common_mistakes")
+            )
+            assert combined_chars >= vault_service.MIN_INDEXABLE_CONTENT_CHARS, (
+                f"Thin section in sitemap ({combined_chars} chars < {vault_service.MIN_INDEXABLE_CONTENT_CHARS}): {path}"
+            )
+
+
+def test_phase3b_5xx_and_trailing_slash_gate():
+    # Invalid IDs / paths must return clean 404 (never 500)
+    for bad_path in (
+        "/section/999999",
+        "/section/999999/nonexistent-slug",
+        "/section/abc/xyz",
+        "/chapter/bad/99",
+        "/paper/nonexistent",
+    ):
+        r = client.get(bad_path, follow_redirects=False)
+        assert r.status_code == 404, f"Expected 404 for {bad_path}, got {r.status_code}"
+
+    # Non-root trailing slashes must return 301 (never 307)
+    sample_sec = vault_service.get_section_detail(1)
+    assert sample_sec is not None
+    for slash_path in (
+        "/amendments-may-2027/",
+        "/syllabus/",
+        f"{sample_sec['url']}/",
+    ):
+        r = client.get(slash_path, follow_redirects=False)
+        assert r.status_code == 301, f"Expected 301 for {slash_path}, got {r.status_code}"
+        assert r.headers.get("location") == slash_path.rstrip("/")
+
+
+def test_phase3b_internal_link_hygiene_gate():
+    import re
+
+    sample_pages = [
+        "/",
+        "/syllabus",
+        "/amendments-may-2027",
+        "/recall",
+        "/law-arcade",
+        "/revision-sheets",
+        "/voice-notes",
+        "/search",
+        "/about",
+        "/paper/corporate-and-other-laws",
+        "/chapter/corporate-and-other-laws/1",
+        "/section/1/sec-85-capital-gains-exemption-on-long-term-specified-bonds-nhai-rec-pfc-irfc",
+        "/section/2/sec-17-5-blocked-credits-under-gst",
+    ]
+    anchor_re = re.compile(r"<a\b([^>]*)>", re.I | re.S)
+    href_re = re.compile(r'\bhref\s*=\s*"([^"]+)"', re.I)
+    rel_re = re.compile(r'\brel\s*=\s*"([^"]*)"', re.I)
+
+    for path in sample_pages:
+        r = client.get(path, follow_redirects=False)
+        assert r.status_code == 200, f"{path} -> {r.status_code}"
+        body = r.text
+
+        # Check all <a> tags for nofollow on /api/, /admin, and checker.heyartha.com/app*
+        for m in anchor_re.finditer(body):
+            attrs = m.group(1)
+            hm = href_re.search(attrs)
+            if not hm:
+                continue
+            href = hm.group(1).strip()
+            needs_nofollow = (
+                href.startswith("/api/")
+                or href == "/admin"
+                or href.startswith("/admin/")
+                or href.startswith("/admin?")
+                or href.startswith("https://checker.heyartha.com/app")
+            )
+            if needs_nofollow:
+                rm = rel_re.search(attrs)
+                rel_tokens = set(rm.group(1).lower().split()) if rm else set()
+                assert "nofollow" in rel_tokens, f"{path}: link missing rel='nofollow': href={href} attrs={attrs!r}"
+
+        # Check internal nav links do not carry non-root trailing slashes
+        for nav_html in re.findall(r"<nav\b[^>]*>(.*?)</nav>", body, re.I | re.S):
+            for m in anchor_re.finditer(nav_html):
+                hm = href_re.search(m.group(1))
+                if not hm:
+                    continue
+                href = hm.group(1).strip()
+                href_no_q = href.split("#", 1)[0].split("?", 1)[0]
+                if href_no_q.startswith("/") and href_no_q != "/" and href_no_q.endswith("/"):
+                    assert False, f"{path}: internal nav link carries trailing slash: {href}"

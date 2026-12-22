@@ -846,11 +846,13 @@ def paper_page(request: Request, slug: str):
 
 
 @router.get("/chapter/{slug}/{chapter_num}", response_class=HTMLResponse)
-def chapter_page(request: Request, slug: str, chapter_num: int):
+def chapter_page(request: Request, slug: str, chapter_num: str):
     paper_code = vault_service.SLUG_TO_PAPER.get(slug)
     if not paper_code:
         raise HTTPException(status_code=404, detail="Paper not found")
-    detail = vault_service.get_chapter_detail(paper_code, chapter_num)
+    if not chapter_num.isdigit():
+        raise HTTPException(status_code=404, detail="Chapter not found")
+    detail = vault_service.get_chapter_detail(paper_code, int(chapter_num))
     if not detail:
         raise HTTPException(status_code=404, detail="Chapter not found")
     p = detail["paper"]
@@ -896,20 +898,21 @@ def chapter_page(request: Request, slug: str, chapter_num: int):
 
 
 @router.get("/section/{sec_id}")
-def section_id_redirect(sec_id: int):
-    if sec_id < 1:
+def section_id_redirect(sec_id: str):
+    if not sec_id.isdigit() or int(sec_id) < 1:
         raise HTTPException(status_code=404, detail="Section not found")
-    sec = vault_service.get_section_detail(sec_id)
+    sec = vault_service.get_section_detail(int(sec_id))
     if not sec:
         raise HTTPException(status_code=404, detail="Section not found")
     return RedirectResponse(url=sec["url"], status_code=301)
 
 
 @router.get("/section/{sec_id}/{slug}", response_class=HTMLResponse)
-def section_page(request: Request, sec_id: int, slug: str):
-    if sec_id < 1:
+def section_page(request: Request, sec_id: str, slug: str):
+    if not sec_id.isdigit() or int(sec_id) < 1:
         raise HTTPException(status_code=404, detail="Section not found")
-    sec = vault_service.get_section_detail(sec_id)
+    sec_id_int = int(sec_id)
+    sec = vault_service.get_section_detail(sec_id_int)
     if not sec:
         # Check if old_slug is recorded in alias table and single-hop 301 redirect
         alias_id = vault_service.get_alias_target_section_id(slug)
@@ -982,7 +985,7 @@ def section_page(request: Request, sec_id: int, slug: str):
         "section_h1": _build_section_h1(sec),
         "meta_description": meta_desc,
         "canonical_url": canonical,
-        "og_image": f"{vault_service.SITE_URL}/og/section/{sec_id}.svg",
+        "og_image": f"{vault_service.SITE_URL}/og/section/{sec_id_int}.svg",
         "active_nav": "syllabus",
         "noindex": noindex,
         "sec": sec,
