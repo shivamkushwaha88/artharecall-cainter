@@ -38,7 +38,7 @@
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall</span></button>
     <a class="btn btn-sm" href="/recall?paper={{ p.code }}&chapter={{ ch.chapter_number }}" rel="nofollow">{{ icon('zap', 15) }} Quiz Ch {{ ch.chapter_number }}</a>
     {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ ch.chapter_number }}" rel="nofollow">{{ icon('scale', 15) }} Play LexForge Ch {{ ch.chapter_number }}</a>{% endif %}
-    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app?paper={{ p.code }}" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app?paper={{ p.code }}" target="_blank" rel="noopener nofollow">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
   </div>
 </section>
 

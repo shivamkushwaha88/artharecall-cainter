@@ -120,6 +120,25 @@ async def _agent_friendly_404_handler(request: Request, exc):
 
 @app.middleware("http")
 async def _three_layer_security_middleware(request: Request, call_next):
+    # SEO hygiene: 301 strip trailing slashes on non-root HTML GET/HEAD routes
+    # (prevents FastAPI's default 307 Temporary Redirect on /amendments-may-2027/, /section/.../).
+    path = request.url.path
+    if (
+        request.method in ("GET", "HEAD")
+        and len(path) > 1
+        and path.endswith("/")
+        and not path.startswith("/api/")
+        and not path.startswith("/static/")
+        and not path.startswith("/_stcore/")
+    ):
+        from fastapi.responses import RedirectResponse
+        target = path.rstrip("/") or "/"
+        if request.url.query:
+            target = f"{target}?{request.url.query}"
+        resp = RedirectResponse(url=target, status_code=301)
+        security.apply_security_headers(request, resp)
+        return resp
+
     # Layer 2: Reject API keys leaked into URL query params before routing/logging
     try:
         security.check_query_key_leak(request)

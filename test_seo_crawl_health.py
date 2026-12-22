@@ -20,20 +20,21 @@ def test_gst_full_sections_are_indexable_and_in_sitemap():
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = {el.text for el in root.findall("s:url/s:loc", ns)}
     lastmods = root.findall("s:url/s:lastmod", ns)
-    assert len(lastmods) == len(locs) and len(locs) >= 806
+    assert len(lastmods) == len(locs) and len(locs) == 571
 
     for sec_id in (648, 659, 661, 670, 671):
         sec = vault_service.get_section_detail(sec_id)
-        assert sec is not None and sec["indexable"] is True
-        assert f"{vault_service.SITE_URL}{sec['url']}" in locs
-        r = client.get(sec["url"])
-        assert r.status_code == 200
-        assert 'name="robots"' not in r.text
+        assert sec is not None and vault_service.is_section_indexable(sec) is True
+        if sec.get("www_overlap") == "unique_cainter":
+            assert f"{vault_service.SITE_URL}{sec['url']}" in locs
+            r = client.get(sec["url"])
+            assert r.status_code == 200
+            assert 'name="robots"' not in r.text
 
-    # Genuinely omitted stubs (Sec 42, Sec 43) stay noindex, follow and out of sitemap
-    for sec_id in (666, 667):
+    # Genuinely omitted stubs (Sec 42, Sec 43) and < 500-char stubs (628, 655) stay noindex, follow and out of sitemap
+    for sec_id in (666, 667, 628, 655):
         sec = vault_service.get_section_detail(sec_id)
-        assert sec is not None and sec["indexable"] is False
+        assert sec is not None and vault_service.is_section_indexable(sec) is False
         assert f"{vault_service.SITE_URL}{sec['url']}" not in locs
         r = client.get(sec["url"])
         assert r.status_code == 200
@@ -100,9 +101,9 @@ def test_section_seo_differentiation_and_sitemap_integrity():
     root = ET.fromstring(sitemap_resp.text)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text for el in root.findall("s:url/s:loc", ns)]
-    assert len(locs) >= 806
+    assert len(locs) == 571
 
-    # Check Sec 2(87) exact differentiation
+    # Check Sec 2(87) exact differentiation (exact_www_match -> cross-domain canonical, NO noindex)
     sec_287 = vault_service.get_section_detail(148)
     assert sec_287 is not None
     r_287 = client.get(sec_287["url"], follow_redirects=False)
@@ -121,11 +122,12 @@ def test_section_seo_differentiation_and_sitemap_integrity():
     sec_titles = set()
     sec_descs = set()
     sec_locs = [loc for loc in locs if "/section/" in loc]
-    assert len(sec_locs) >= 680
+    assert len(sec_locs) == 455
     for loc in sec_locs:
         sec_id = int(loc.split("/section/")[1].split("/", 1)[0])
         sec = vault_service.get_section_detail(sec_id)
         assert sec is not None and sec["indexable"] is True
+        assert sec.get("www_overlap") == "unique_cainter"
         t = seo_web._build_section_title(sec)
         d = seo_web._build_section_meta_description(sec)
         assert len(t) <= 62, f"Title > 62 ({len(t)}): {t}"
@@ -179,3 +181,68 @@ def test_section_seo_differentiation_and_sitemap_integrity():
         main_html = m.group(1) if m else r.text
         words = len(re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", main_html, flags=re.S).split())
         assert words >= 150, f"Thin SSR page {path}: {words} words"
+
+
+def test_phase1b_frozen_slugs_www_dedup_and_trailing_slash_301():
+    import re
+    from init_db import get_db
+
+    # 1. Trailing slashes return 301 (never 307)
+    for path in ("/amendments-may-2027/", "/section/136/", "/paper/corporate-and-other-laws/"):
+        r = client.get(path, follow_redirects=False)
+        assert r.status_code == 301, f"Expected 301 for {path}, got {r.status_code}"
+        assert r.headers["location"] == path.rstrip("/")
+        rh = client.head(path, follow_redirects=False)
+        assert rh.status_code == 301
+
+    # 2. All 711 sections have frozen slug column + 5 known GSC aliases redirect single-hop 301
+    conn = get_db()
+    frozen_cnt = conn.execute("SELECT COUNT(*) FROM sections WHERE slug IS NOT NULL AND TRIM(slug) != ''").fetchone()[0]
+    alias_cnt = conn.execute("SELECT COUNT(*) FROM section_slug_aliases").fetchone()[0]
+    conn.close()
+    assert frozen_cnt == 711
+    assert alias_cnt >= 5
+
+    for old_slug, sec_id in [
+        ("sec-109-demand-for-poll", 351),
+        ("sec-101-notice-of-general-meeting", 58),
+        ("sec-2-68-definition-of-private-company-the-200-members-limit", 145),
+        ("sec-34-35-criminal-and-civil-liabilities-for-misstatements-in-prospectus", 188),
+        ("sec-2-6-definition-of-associate-company", 137),
+    ]:
+        sec = vault_service.get_section_detail(sec_id)
+        assert sec is not None
+        r = client.get(f"/section/{sec_id}/{old_slug}", follow_redirects=False)
+        assert r.status_code == 301
+        assert r.headers["location"] == sec["url"]
+
+    # 3. Cross-domain canonical (NO noindex) on exact_www_match; noindex+self-canonical on code_overlap_www
+    sec_exact = vault_service.get_section_detail(148)  # Sec 2(87)
+    if sec_exact and sec_exact["www_overlap"] == "exact_www_match":
+        r_ex = client.get(sec_exact["url"])
+        assert r_ex.status_code == 200
+        assert 'name="robots"' not in r_ex.text
+        canons = re.findall(r'<link rel="canonical" href="(.*?)">', r_ex.text, re.S)
+        assert len(canons) == 1 and canons[0].startswith("https://www.heyartha.com/recall/section/")
+
+    sec_code_ov = vault_service.get_section_detail(58)  # Sec 101 Companies Act
+    if sec_code_ov and sec_code_ov["www_overlap"] == "code_overlap_www":
+        r_co = client.get(sec_code_ov["url"])
+        assert r_co.status_code == 200
+        assert '<meta name="robots" content="noindex, follow">' in r_co.text
+        canons = re.findall(r'<link rel="canonical" href="(.*?)">', r_co.text, re.S)
+        assert canons == [f"{vault_service.SITE_URL}{sec_code_ov['url']}"]
+
+    # 4. Duplicate section_code titles & h1 include short Act disambiguator
+    import seo_web
+    conn = get_db()
+    sec6_ids = [r["id"] for r in conn.execute("SELECT id FROM sections WHERE TRIM(section_code) = 'Sec 6'").fetchall()]
+    conn.close()
+    assert len(sec6_ids) >= 2
+    seen_h1 = set()
+    for sid in sec6_ids:
+        s = vault_service.get_section_detail(sid)
+        h1 = seo_web._build_section_h1(s)
+        assert "(" in h1 and ")" in h1, f"Missing Act disambiguator in h1: {h1}"
+        assert h1 not in seen_h1
+        seen_h1.add(h1)

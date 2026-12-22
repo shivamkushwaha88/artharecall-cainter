@@ -24,7 +24,7 @@
     <a class="btn" href="/search?paper={{ paper.code }}" rel="nofollow">{{ icon('search', 16) }} Search inside {{ paper.short }}</a>
     <button class="btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'paper', kind:'feedback', paperCode:'{{ paper.code }}', label:'{{ paper.short }}: {{ paper.name | replace("'", "") }}'})">{{ icon('message-square', 15) }} Feedback</button>
     <button class="btn fb-report-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'paper', kind:'report', paperCode:'{{ paper.code }}', label:'{{ paper.short }} Syllabus / Missing Section'})">{{ icon('flag', 15) }} Report Issue</button>
-    <a class="btn btn-checker" href="https://checker.heyartha.com/app?paper={{ paper.code }}" target="_blank" rel="noopener">{{ icon('external-link', 15) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    <a class="btn btn-checker" href="https://checker.heyartha.com/app?paper={{ paper.code }}" target="_blank" rel="noopener nofollow">{{ icon('external-link', 15) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
     {% if paper.main_exam_url %}
     <a class="btn btn-sm" href="{{ paper.main_exam_url }}" target="_blank" rel="noopener">{{ icon('external-link', 14) }} {{ paper.main_exam_label }}</a>
     {% endif %}

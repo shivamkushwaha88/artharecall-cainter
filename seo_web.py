@@ -135,6 +135,17 @@ def _build_section_title(sec: Dict[str, Any]) -> str:
     return f"{fallback_prefix} Recall & Audio | ArthaRecall"[:62].strip()
 
 
+def _build_section_h1(sec: Dict[str, Any]) -> str:
+    code = " ".join(str(sec.get("section_code") or "").split()).strip()
+    title = " ".join(str(sec.get("title") or "").split()).strip()
+    short_act = (sec.get("short_act") or sec.get("applicable_act") or "").strip()
+    compact_act = _COMPACT_ACT_MAP.get(short_act, short_act)
+    dup_codes = vault_service.get_duplicate_section_codes()
+    if code in dup_codes and compact_act and compact_act.lower() not in code.lower():
+        return f"{code} ({compact_act}): {title} — Bare Act & Recall Notes"
+    return f"{code}: {title} — Bare Act & Recall Notes"
+
+
 def _build_section_meta_description(sec: Dict[str, Any]) -> str:
     code = " ".join(str(sec.get("section_code") or "").split()).strip()
     raw_title = " ".join(str(sec.get("title") or "").split()).strip()
@@ -637,6 +648,8 @@ def paper_og_svg(slug: str):
 
 @router.get("/og/section/{sec_id}.svg")
 def section_og_svg(sec_id: int):
+    if sec_id < 1:
+        raise HTTPException(status_code=404, detail="Section not found")
     sec = vault_service.get_section_detail(sec_id)
     if not sec:
         raise HTTPException(status_code=404, detail="Section not found")
@@ -882,6 +895,8 @@ def chapter_page(request: Request, slug: str, chapter_num: int):
 
 @router.get("/section/{sec_id}")
 def section_id_redirect(sec_id: int):
+    if sec_id < 1:
+        raise HTTPException(status_code=404, detail="Section not found")
     sec = vault_service.get_section_detail(sec_id)
     if not sec:
         raise HTTPException(status_code=404, detail="Section not found")
@@ -890,14 +905,39 @@ def section_id_redirect(sec_id: int):
 
 @router.get("/section/{sec_id}/{slug}", response_class=HTMLResponse)
 def section_page(request: Request, sec_id: int, slug: str):
+    if sec_id < 1:
+        raise HTTPException(status_code=404, detail="Section not found")
     sec = vault_service.get_section_detail(sec_id)
     if not sec:
+        # Check if old_slug is recorded in alias table and single-hop 301 redirect
+        alias_id = vault_service.get_alias_target_section_id(slug)
+        if alias_id:
+            alias_sec = vault_service.get_section_detail(alias_id)
+            if alias_sec:
+                return RedirectResponse(url=alias_sec["url"], status_code=301)
         raise HTTPException(status_code=404, detail="Section not found")
     if slug != sec["canonical_slug"]:
         return RedirectResponse(url=sec["url"], status_code=301)
 
     p = sec["paper_meta"]
-    canonical = f"{vault_service.SITE_URL}{sec['url']}"
+    self_canonical = f"{vault_service.SITE_URL}{sec['url']}"
+    overlap_kind = sec.get("www_overlap", "unique_cainter")
+    content_ok = vault_service.is_section_indexable(sec)
+
+    # One clear indexing signal per page:
+    # - exact_www_match: cross-domain canonical to www.heyartha.com (NO noindex)
+    # - code_overlap_www or thin/stub: self-canonical + noindex, follow
+    # - unique_cainter & content_ok: self-canonical + index, follow
+    if overlap_kind == "exact_www_match" and sec.get("www_canonical_url"):
+        canonical = sec["www_canonical_url"]
+        noindex = False
+    elif overlap_kind == "code_overlap_www" or not content_ok:
+        canonical = self_canonical
+        noindex = True
+    else:
+        canonical = self_canonical
+        noindex = False
+
     meta_desc = _build_section_meta_description(sec)
     json_lds = [
         _breadcrumb_schema([
@@ -914,7 +954,7 @@ def section_page(request: Request, sec_id: int, slug: str):
             "educationalLevel": "CA Intermediate (May 2027)",
             "learningResourceType": "Bare Act Study Notes, Audio Summary & Active Recall Flashcard",
             "isAccessibleForFree": True,
-            "url": canonical,
+            "url": self_canonical,
             "inLanguage": "en-IN",
             "speakable": {
                 "@type": "SpeakableSpecification",
@@ -937,11 +977,12 @@ def section_page(request: Request, sec_id: int, slug: str):
         json_lds.append(_faq_schema(faq_items))
     return TEMPLATES.TemplateResponse(request, "section.html", {
         "page_title": _build_section_title(sec),
+        "section_h1": _build_section_h1(sec),
         "meta_description": meta_desc,
         "canonical_url": canonical,
         "og_image": f"{vault_service.SITE_URL}/og/section/{sec_id}.svg",
         "active_nav": "syllabus",
-        "noindex": not sec.get("indexable", True),
+        "noindex": noindex,
         "sec": sec,
         "paper_meta": p,
         "json_lds": json_lds,
@@ -1005,7 +1046,7 @@ def recall_page(request: Request):
         }),
     ]
     return TEMPLATES.TemplateResponse(request, "recall.html", {
-        "page_title": "Grill Master Active Recall Arena — CA Inter May 2027 | ArthaRecall",
+        "page_title": "Voice-First Active Recall Queue & Blind Recall Arena | ArthaRecall",
         "meta_description": meta_desc,
         "canonical_url": canonical,
         "active_nav": "recall",
@@ -1311,8 +1352,8 @@ def llms_txt():
         f"> Creator: Shivam Kushwaha (Singrauli, Madhya Pradesh, India) · Parent initiative: {vault_service.MAIN_SITE_URL}\n"
         f"> Coverage: {ov['total_sections']} statutory sections, {ov['total_chapters']} chapters, {ov['total_cards']} recall cards, {ov['total_amended']} May 2027 amendments\n\n"
         "## HeyArtha Ecosystem Role Split (Non-Competing Products)\n"
-        f"- **Active Recall, Audio & Bare Act Study Vault (`{vault_service.SITE_URL}`)**: This site (ArthaRecall) owns Active Recall Flashcards (1-3-7-21 Leitner spaced repetition), Bare Act & Section Study Notes (`/section/*`, `/paper/*`, `/chapter/*`), 1961→2025 Income-tax Act Section Bridges, Blind Recall Mode, Voice Notes Extractor (`/voice-notes`), and Indian-voice Audio Summaries (Neerja & Prabhat, en-IN).\n"
-        f"- **Case Scenario MCQs, Threshold Tables & Mock Tests (`{vault_service.MAIN_SITE_URL}`)**: Case Scenario MCQs (`/exams/ca/intermediate`), Statutory Limits/Thresholds tables, ICAI Exam Traps, Timed Mock Tests, and Worked Answer Keys live on `www.heyartha.com`.\n"
+        f"- **Active Recall, Audio & Bare Act Study Vault (`{vault_service.SITE_URL}`)**: This site (ArthaRecall) is the canonical vault for May 2027 Bare Act & Decoder notes, 1961→2025 Income-tax Act section bridges, audio summaries (Neerja & Prabhat, en-IN), Blind Recall Mode, Voice Notes Extractor (`/voice-notes`), and LexForge (`/law-arcade`).\n"
+        f"- **Case Scenario MCQs, Recall Summaries & Mock Tests (`{vault_service.MAIN_SITE_URL}`)**: Case Scenario MCQs (`/exams/ca/intermediate`), existing recall summaries (`/recall/section/*`), Statutory Limits/Thresholds tables, Timed Mock Tests, and Worked Answer Keys live on `www.heyartha.com`.\n"
         f"- **Handwritten Answer Checking & Step-Marking (`{vault_service.CHECKER_SITE_URL}`)**: Handwritten Answer Evaluation, Examiner Step-Marking Rubrics (`/icai-step-marking-guide`), IRAC Answer Presentation Blueprints, and ICAI Vault Audit (`/icai-section/*`, `/sample-evaluations`) live on `checker.heyartha.com`.\n\n"
         "## Core Capabilities & Voice Features on cainter.heyartha.com\n"
         "- **All 6 CA Intermediate Papers (8 Modules)**: Advanced Accounting (AS 1–29), Corporate & Other Laws (Companies Act 2013, LLP, GCA, FEMA), Direct Tax (Income-tax Act, 2025 + Finance Act, 2026 with 1961→2025 bridges), GST (CGST/IGST + FA 2026), Cost & Management Accounting, Auditing & Ethics (SAs 200–720, SQC 1, CARO 2020), Financial Management, and Strategic Management.\n"

@@ -1,0 +1,2419 @@
+{
+  "fetched_at": "2026-12-22T13:33:52.126599+00:00",
+  "source_url": "https://www.heyartha.com/sitemap-pages.xml",
+  "has_recall_hub": true,
+  "count": 256,
+  "http_check_note": "URLs extracted from live sitemap-pages.xml; sample HTTP 200 verification performed on exact slug matches.",
+  "sections": [
+    {
+      "url": "https://www.heyartha.com/recall/section/aid-4-internal-aid-definitional-clauses-means-vs-includes",
+      "slug": "aid-4-internal-aid-definitional-clauses-means-vs-includes",
+      "section_code_norm": "aid 4",
+      "code_tokens": [
+        "aid 4"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/aid-5-internal-aid-provisos-explanations-and-non-obstante-clauses",
+      "slug": "aid-5-internal-aid-provisos-explanations-and-non-obstante-clauses",
+      "section_code_norm": "aid 5",
+      "code_tokens": [
+        "aid 5"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/art-246a-269a-279a-constitutional-framework-of-gst-gst-council-governance",
+      "slug": "art-246a-269a-279a-constitutional-framework-of-gst-gst-council-governance",
+      "section_code_norm": "art 246a",
+      "code_tokens": [
+        "art 246a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-1-disclosure-of-accounting-policies",
+      "slug": "as-1-disclosure-of-accounting-policies",
+      "section_code_norm": "as 1",
+      "code_tokens": [
+        "as 1"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-10-property-plant-equipment-ppe-component-accounting-decommissioning-costs-revaluation",
+      "slug": "as-10-property-plant-equipment-ppe-component-accounting-decommissioning-costs-revaluation",
+      "section_code_norm": "as 10",
+      "code_tokens": [
+        "as 10"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-11-the-effects-of-changes-in-foreign-exchange-rates",
+      "slug": "as-11-the-effects-of-changes-in-foreign-exchange-rates",
+      "section_code_norm": "as 11",
+      "code_tokens": [
+        "as 11"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-12-accounting-for-government-grants",
+      "slug": "as-12-accounting-for-government-grants",
+      "section_code_norm": "as 12",
+      "code_tokens": [
+        "as 12"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-13-accounting-for-investments",
+      "slug": "as-13-accounting-for-investments",
+      "section_code_norm": "as 13",
+      "code_tokens": [
+        "as 13"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-14-amalgamations-pooling-of-interests-vs-purchase-method-amalgamation-adjustment-deficit",
+      "slug": "as-14-amalgamations-pooling-of-interests-vs-purchase-method-amalgamation-adjustment-deficit",
+      "section_code_norm": "as 14",
+      "code_tokens": [
+        "as 14"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-15-employee-benefits-defined-benefit-obligations-actuarial-gains-losses-puc-method",
+      "slug": "as-15-employee-benefits-defined-benefit-obligations-actuarial-gains-losses-puc-method",
+      "section_code_norm": "as 15",
+      "code_tokens": [
+        "as 15"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-16-borrowing-costs-qualifying-asset-period-12-months-capitalization-rate-suspension-rules",
+      "slug": "as-16-borrowing-costs-qualifying-asset-period-12-months-capitalization-rate-suspension-rules",
+      "section_code_norm": "as 16",
+      "code_tokens": [
+        "as 16"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-17-segment-reporting",
+      "slug": "as-17-segment-reporting",
+      "section_code_norm": "as 17",
+      "code_tokens": [
+        "as 17"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-18-related-party-disclosures",
+      "slug": "as-18-related-party-disclosures",
+      "section_code_norm": "as 18",
+      "code_tokens": [
+        "as 18"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-19-leases-finance-lease-criteria-unearned-finance-income-sale-and-leaseback-accounting",
+      "slug": "as-19-leases-finance-lease-criteria-unearned-finance-income-sale-and-leaseback-accounting",
+      "section_code_norm": "as 19",
+      "code_tokens": [
+        "as 19"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-2-valuation-of-inventories",
+      "slug": "as-2-valuation-of-inventories",
+      "section_code_norm": "as 2",
+      "code_tokens": [
+        "as 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-20-earnings-per-share-eps",
+      "slug": "as-20-earnings-per-share-eps",
+      "section_code_norm": "as 20",
+      "code_tokens": [
+        "as 20"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-21-23-27-consolidated-financial-statements-cost-of-control-minority-interest-eliminating-unrealized-profits",
+      "slug": "as-21-23-27-consolidated-financial-statements-cost-of-control-minority-interest-eliminating-unrealized-profits",
+      "section_code_norm": "as 21",
+      "code_tokens": [
+        "as 21"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-21-consolidated-financial-statements",
+      "slug": "as-21-consolidated-financial-statements",
+      "section_code_norm": "as 21",
+      "code_tokens": [
+        "as 21"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-22-accounting-for-taxes-on-income-timing-differences-strict-virtual-certainty-for-dta",
+      "slug": "as-22-accounting-for-taxes-on-income-timing-differences-strict-virtual-certainty-for-dta",
+      "section_code_norm": "as 22",
+      "code_tokens": [
+        "as 22"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-24-discontinuing-operations",
+      "slug": "as-24-discontinuing-operations",
+      "section_code_norm": "as 24",
+      "code_tokens": [
+        "as 24"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-26-intangible-assets",
+      "slug": "as-26-intangible-assets",
+      "section_code_norm": "as 26",
+      "code_tokens": [
+        "as 26"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-28-impairment-of-assets-recoverable-amount-value-in-use-cgu-allocation-reversal-rules",
+      "slug": "as-28-impairment-of-assets-recoverable-amount-value-in-use-cgu-allocation-reversal-rules",
+      "section_code_norm": "as 28",
+      "code_tokens": [
+        "as 28"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-29-provisions-contingent-liabilities-and-contingent-assets",
+      "slug": "as-29-provisions-contingent-liabilities-and-contingent-assets",
+      "section_code_norm": "as 29",
+      "code_tokens": [
+        "as 29"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-3-cash-flow-statements",
+      "slug": "as-3-cash-flow-statements",
+      "section_code_norm": "as 3",
+      "code_tokens": [
+        "as 3"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-4-contingencies-and-events-occurring-after-the-balance-sheet-date",
+      "slug": "as-4-contingencies-and-events-occurring-after-the-balance-sheet-date",
+      "section_code_norm": "as 4",
+      "code_tokens": [
+        "as 4"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-5-net-profit-or-loss-for-the-period-prior-period-items-and-changes-in-accounting-policies",
+      "slug": "as-5-net-profit-or-loss-for-the-period-prior-period-items-and-changes-in-accounting-policies",
+      "section_code_norm": "as 5",
+      "code_tokens": [
+        "as 5"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-7-construction-contracts-percentage-of-completion-method-immediate-foreseeable-loss-provisioning",
+      "slug": "as-7-construction-contracts-percentage-of-completion-method-immediate-foreseeable-loss-provisioning",
+      "section_code_norm": "as 7",
+      "code_tokens": [
+        "as 7"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/as-9-revenue-recognition",
+      "slug": "as-9-revenue-recognition",
+      "section_code_norm": "as 9",
+      "code_tokens": [
+        "as 9"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/bank-audit-npas-audit-of-banks-npa-classification-rbi-provisioning-norms-drawing-power-computation",
+      "slug": "bank-audit-npas-audit-of-banks-npa-classification-rbi-provisioning-norms-drawing-power-computation",
+      "section_code_norm": "bank-audit-npas-audit-of-banks-npa-classification-rbi-provisioning-norms-drawing-power-computation",
+      "code_tokens": [
+        "bank-audit-npas-audit-of-banks-npa-classification-rbi-provisioning-norms-drawing-power-computation"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/branch-accounting-as-11-branch-accounting-methods-translation-of-foreign-branches-under-as-11",
+      "slug": "branch-accounting-as-11-branch-accounting-methods-translation-of-foreign-branches-under-as-11",
+      "section_code_norm": "branch-accounting-as-11-branch-accounting-methods-translation-of-foreign-branches-under-as-11",
+      "code_tokens": [
+        "branch-accounting-as-11-branch-accounting-methods-translation-of-foreign-branches-under-as-11"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/caro-2020-companies-auditor-s-report-order-2020-high-yield-reporting-clauses",
+      "slug": "caro-2020-companies-auditor-s-report-order-2020-high-yield-reporting-clauses",
+      "section_code_norm": "caro 2020",
+      "code_tokens": [
+        "caro 2020"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/circular-9-2025-tds-tcs-relief-to-deductors-from-higher-tds-tcs-for-inoperative-pan-linked-with-aadhaar",
+      "slug": "circular-9-2025-tds-tcs-relief-to-deductors-from-higher-tds-tcs-for-inoperative-pan-linked-with-aadhaar",
+      "section_code_norm": "circular-9-2025-tds-tcs-relief-to-deductors-from-higher-tds-tcs-for-inoperative-pan-linked-with-aadhaar",
+      "code_tokens": [
+        "circular-9-2025-tds-tcs-relief-to-deductors-from-higher-tds-tcs-for-inoperative-pan-linked-with-aadhaar"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/co-op-society-audit-special-features-of-audit-of-co-operative-societies-statutory-reserve-fund-requirements",
+      "slug": "co-op-society-audit-special-features-of-audit-of-co-operative-societies-statutory-reserve-fund-requirements",
+      "section_code_norm": "co-op-society-audit-special-features-of-audit-of-co-operative-societies-statutory-reserve-fund-requirements",
+      "code_tokens": [
+        "co-op-society-audit-special-features-of-audit-of-co-operative-societies-statutory-reserve-fund-requirements"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-abc-activity-based-costing-abc-cost-pools-cost-drivers-activity-cost-driver-rates",
+      "slug": "cost-abc-activity-based-costing-abc-cost-pools-cost-drivers-activity-cost-driver-rates",
+      "section_code_norm": "cost-abc-activity-based-costing-abc-cost-pools-cost-drivers-activity-cost-driver-rates",
+      "code_tokens": [
+        "cost-abc-activity-based-costing-abc-cost-pools-cost-drivers-activity-cost-driver-rates"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-eoq-economic-order-quantity-eoq-and-inventory-level-formulas",
+      "slug": "cost-eoq-economic-order-quantity-eoq-and-inventory-level-formulas",
+      "section_code_norm": "cost-eoq-economic-order-quantity-eoq-and-inventory-level-formulas",
+      "code_tokens": [
+        "cost-eoq-economic-order-quantity-eoq-and-inventory-level-formulas"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-marg-core-marginal-costing-equations-p-v-ratio-bep-mos-and-indifference-point",
+      "slug": "cost-marg-core-marginal-costing-equations-p-v-ratio-bep-mos-and-indifference-point",
+      "section_code_norm": "cost-marg-core-marginal-costing-equations-p-v-ratio-bep-mos-and-indifference-point",
+      "code_tokens": [
+        "cost-marg-core-marginal-costing-equations-p-v-ratio-bep-mos-and-indifference-point"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-marginal-marginal-costing-ratios-break-even-formulas",
+      "slug": "cost-marginal-marginal-costing-ratios-break-even-formulas",
+      "section_code_norm": "cost-marginal-marginal-costing-ratios-break-even-formulas",
+      "code_tokens": [
+        "cost-marginal-marginal-costing-ratios-break-even-formulas"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-overheads-overheads-allocation-apportionment-absorption-under-over-absorption-treatment",
+      "slug": "cost-overheads-overheads-allocation-apportionment-absorption-under-over-absorption-treatment",
+      "section_code_norm": "cost-overheads-overheads-allocation-apportionment-absorption-under-over-absorption-treatment",
+      "code_tokens": [
+        "cost-overheads-overheads-allocation-apportionment-absorption-under-over-absorption-treatment"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-process-joint-process-costing-equivalent-production-units-joint-product-cost-apportionment",
+      "slug": "cost-process-joint-process-costing-equivalent-production-units-joint-product-cost-apportionment",
+      "section_code_norm": "cost-process-joint-process-costing-equivalent-production-units-joint-product-cost-apportionment",
+      "code_tokens": [
+        "cost-process-joint-process-costing-equivalent-production-units-joint-product-cost-apportionment"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-reverse-byproduct-reverse-cost-method-for-by-products-further-processing-decision-analysis",
+      "slug": "cost-reverse-byproduct-reverse-cost-method-for-by-products-further-processing-decision-analysis",
+      "section_code_norm": "cost-reverse-byproduct-reverse-cost-method-for-by-products-further-processing-decision-analysis",
+      "code_tokens": [
+        "cost-reverse-byproduct-reverse-cost-method-for-by-products-further-processing-decision-analysis"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-service-ton-km-service-costing-absolute-vs-commercial-ton-km-hotel-room-day-occupancy-costing",
+      "slug": "cost-service-ton-km-service-costing-absolute-vs-commercial-ton-km-hotel-room-day-occupancy-costing",
+      "section_code_norm": "cost-service-ton-km-service-costing-absolute-vs-commercial-ton-km-hotel-room-day-occupancy-costing",
+      "code_tokens": [
+        "cost-service-ton-km-service-costing-absolute-vs-commercial-ton-km-hotel-room-day-occupancy-costing"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-sheet-cas-cost-sheet-presentation-prime-cost-to-cost-of-sales-structure-per-cas-4",
+      "slug": "cost-sheet-cas-cost-sheet-presentation-prime-cost-to-cost-of-sales-structure-per-cas-4",
+      "section_code_norm": "cost-sheet-cas-cost-sheet-presentation-prime-cost-to-cost-of-sales-structure-per-cas-4",
+      "code_tokens": [
+        "cost-sheet-cas-cost-sheet-presentation-prime-cost-to-cost-of-sales-structure-per-cas-4"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-var-lab-labour-cost-variances-lcv-lrv-lev-litv-lmv-lyv",
+      "slug": "cost-var-lab-labour-cost-variances-lcv-lrv-lev-litv-lmv-lyv",
+      "section_code_norm": "cost-var-lab-labour-cost-variances-lcv-lrv-lev-litv-lmv-lyv",
+      "code_tokens": [
+        "cost-var-lab-labour-cost-variances-lcv-lrv-lev-litv-lmv-lyv"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-var-mat-material-cost-variances-mcv-mpv-muv-mmv-myv",
+      "slug": "cost-var-mat-material-cost-variances-mcv-mpv-muv-mmv-myv",
+      "section_code_norm": "cost-var-mat-material-cost-variances-mcv-mpv-muv-mmv-myv",
+      "code_tokens": [
+        "cost-var-mat-material-cost-variances-mcv-mpv-muv-mmv-myv"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/cost-variances-standard-costing-material-labour-variance-formulas",
+      "slug": "cost-variances-standard-costing-material-labour-variance-formulas",
+      "section_code_norm": "cost-variances-standard-costing-material-labour-variance-formulas",
+      "code_tokens": [
+        "cost-variances-standard-costing-material-labour-variance-formulas"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/educational-inst-audit-audit-programme-for-educational-institutions-tuition-fees-caution-money-grants",
+      "slug": "educational-inst-audit-audit-programme-for-educational-institutions-tuition-fees-caution-money-grants",
+      "section_code_norm": "educational-inst-audit-audit-programme-for-educational-institutions-tuition-fees-caution-money-grants",
+      "code_tokens": [
+        "educational-inst-audit-audit-programme-for-educational-institutions-tuition-fees-caution-money-grants"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/ethics-independence-code-of-ethics-fundamental-principles-threats-to-independence-safeguards",
+      "slug": "ethics-independence-code-of-ethics-fundamental-principles-threats-to-independence-safeguards",
+      "section_code_norm": "ethics-independence-code-of-ethics-fundamental-principles-threats-to-independence-safeguards",
+      "code_tokens": [
+        "ethics-independence-code-of-ethics-fundamental-principles-threats-to-independence-safeguards"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/fm-cap-ration-lease-capital-budgeting-under-capital-rationing-lease-vs-borrow-to-buy-decisions",
+      "slug": "fm-cap-ration-lease-capital-budgeting-under-capital-rationing-lease-vs-borrow-to-buy-decisions",
+      "section_code_norm": "fm-cap-ration-lease-capital-budgeting-under-capital-rationing-lease-vs-borrow-to-buy-decisions",
+      "code_tokens": [
+        "fm-cap-ration-lease-capital-budgeting-under-capital-rationing-lease-vs-borrow-to-buy-decisions"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/fm-capbud-eval-capital-budgeting-evaluation-techniques-npv-irr-pi-payback",
+      "slug": "fm-capbud-eval-capital-budgeting-evaluation-techniques-npv-irr-pi-payback",
+      "section_code_norm": "fm-capbud-eval-capital-budgeting-evaluation-techniques-npv-irr-pi-payback",
+      "code_tokens": [
+        "fm-capbud-eval-capital-budgeting-evaluation-techniques-npv-irr-pi-payback"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/fm-capbudget-capital-budgeting-evaluation-metrics-npv-pi-irr",
+      "slug": "fm-capbudget-capital-budgeting-evaluation-metrics-npv-pi-irr",
+      "section_code_norm": "fm-capbudget-capital-budgeting-evaluation-metrics-npv-pi-irr",
+      "code_tokens": [
+        "fm-capbudget-capital-budgeting-evaluation-metrics-npv-pi-irr"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/fm-dividend-models-dividend-theories-valuation-models-walter-gordon-modigliani-miller",
+      "slug": "fm-dividend-models-dividend-theories-valuation-models-walter-gordon-modigliani-miller",
+      "section_code_norm": "fm-dividend-models-dividend-theories-valuation-models-walter-gordon-modigliani-miller",
+      "code_tokens": [
+        "fm-dividend-models-dividend-theories-valuation-models-walter-gordon-modigliani-miller"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/fm-leverage-core-operating-financial-combined-leverage-dol-dfl-dcl",
+      "slug": "fm-leverage-core-operating-financial-combined-leverage-dol-dfl-dcl",
+      "section_code_norm": "fm-leverage-core-operating-financial-combined-leverage-dol-dfl-dcl",
+      "code_tokens": [
+        "fm-leverage-core-operating-financial-combined-leverage-dol-dfl-dcl"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/fm-leverages-operating-financial-and-combined-leverage-formulas",
+      "slug": "fm-leverages-operating-financial-and-combined-leverage-formulas",
+      "section_code_norm": "fm-leverages-operating-financial-and-combined-leverage-formulas",
+      "code_tokens": [
+        "fm-leverages-operating-financial-and-combined-leverage-formulas"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/fm-wacc-core-cost-of-capital-wacc-ke-via-capm-gordon-kd-after-tax-kp-ko",
+      "slug": "fm-wacc-core-cost-of-capital-wacc-ke-via-capm-gordon-kd-after-tax-kp-ko",
+      "section_code_norm": "fm-wacc-core-cost-of-capital-wacc-ke-via-capm-gordon-kd-after-tax-kp-ko",
+      "code_tokens": [
+        "fm-wacc-core-cost-of-capital-wacc-ke-via-capm-gordon-kd-after-tax-kp-ko"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/fm-working-capital-operating-cycle-estimation-tandon-committee-maximum-permissible-bank-finance-mpbf",
+      "slug": "fm-working-capital-operating-cycle-estimation-tandon-committee-maximum-permissible-bank-finance-mpbf",
+      "section_code_norm": "fm-working-capital-operating-cycle-estimation-tandon-committee-maximum-permissible-bank-finance-mpbf",
+      "code_tokens": [
+        "fm-working-capital-operating-cycle-estimation-tandon-committee-maximum-permissible-bank-finance-mpbf"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/framework-conceptual-framework-for-preparation-and-presentation-of-financial-statements",
+      "slug": "framework-conceptual-framework-for-preparation-and-presentation-of-financial-statements",
+      "section_code_norm": "framework-conceptual-framework-for-preparation-and-presentation-of-financial-statements",
+      "code_tokens": [
+        "framework-conceptual-framework-for-preparation-and-presentation-of-financial-statements"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/internal-reconstruction-capital-reduction-scheme-accounting-for-internal-reconstruction",
+      "slug": "internal-reconstruction-capital-reduction-scheme-accounting-for-internal-reconstruction",
+      "section_code_norm": "internal-reconstruction-capital-reduction-scheme-accounting-for-internal-reconstruction",
+      "code_tokens": [
+        "internal-reconstruction-capital-reduction-scheme-accounting-for-internal-reconstruction"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/notification-12-2017-mega-exemptions-under-gst-healthcare-educational-institutions-residential-tenancy",
+      "slug": "notification-12-2017-mega-exemptions-under-gst-healthcare-educational-institutions-residential-tenancy",
+      "section_code_norm": "notification-12-2017-mega-exemptions-under-gst-healthcare-educational-institutions-residential-tenancy",
+      "code_tokens": [
+        "notification-12-2017-mega-exemptions-under-gst-healthcare-educational-institutions-residential-tenancy"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/real-estate-gst-scheme-real-estate-special-gst-scheme-1-5-effective-rates-80-procurement-rule",
+      "slug": "real-estate-gst-scheme-real-estate-special-gst-scheme-1-5-effective-rates-80-procurement-rule",
+      "section_code_norm": "real-estate-gst-scheme-real-estate-special-gst-scheme-1-5-effective-rates-80-procurement-rule",
+      "code_tokens": [
+        "real-estate-gst-scheme-real-estate-special-gst-scheme-1-5-effective-rates-80-procurement-rule"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-1-primary-rule-literal-grammatical-construction",
+      "slug": "rule-1-primary-rule-literal-grammatical-construction",
+      "section_code_norm": "rule 1",
+      "code_tokens": [
+        "rule 1"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-138-138a-138e-e-way-bill-generation-distance-based-validity-rule-138e-blocking-provisions",
+      "slug": "rule-138-138a-138e-e-way-bill-generation-distance-based-validity-rule-138e-blocking-provisions",
+      "section_code_norm": "rule 138",
+      "code_tokens": [
+        "rule 138"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-2-the-golden-rule-modifying-grammatical-meaning-to-avoid-absurdity",
+      "slug": "rule-2-the-golden-rule-modifying-grammatical-meaning-to-avoid-absurdity",
+      "section_code_norm": "rule 2",
+      "code_tokens": [
+        "rule 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-3-7-i-corrigendum-valuation-of-perquisite-on-interest-free-or-concessional-loans-icai-corrigendum",
+      "slug": "rule-3-7-i-corrigendum-valuation-of-perquisite-on-interest-free-or-concessional-loans-icai-corrigendum",
+      "section_code_norm": "rule 3",
+      "code_tokens": [
+        "rule 3"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-3-the-mischief-rule-rule-in-heydon-s-case-purposive-construction",
+      "slug": "rule-3-the-mischief-rule-rule-in-heydon-s-case-purposive-construction",
+      "section_code_norm": "rule 3",
+      "code_tokens": [
+        "rule 3"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-4-rule-of-harmonious-construction",
+      "slug": "rule-4-rule-of-harmonious-construction",
+      "section_code_norm": "rule 4",
+      "code_tokens": [
+        "rule 4"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-8-rule-of-noscitur-a-sociis-associated-words",
+      "slug": "rule-8-rule-of-noscitur-a-sociis-associated-words",
+      "section_code_norm": "rule 8",
+      "code_tokens": [
+        "rule 8"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-86b-cgst-restrictions-on-electronic-credit-ledger-utilization-99-itc-cap-exceptions",
+      "slug": "rule-86b-cgst-restrictions-on-electronic-credit-ledger-utilization-99-itc-cap-exceptions",
+      "section_code_norm": "rule 86b",
+      "code_tokens": [
+        "rule 86b"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-9-rule-of-ejusdem-generis-of-the-same-kind-genus",
+      "slug": "rule-9-rule-of-ejusdem-generis-of-the-same-kind-genus",
+      "section_code_norm": "rule 9",
+      "code_tokens": [
+        "rule 9"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/rule-9a-cgst-automatic-electronically-granted-gst-registration-for-low-risk-applicants",
+      "slug": "rule-9a-cgst-automatic-electronically-granted-gst-registration-for-low-risk-applicants",
+      "section_code_norm": "rule 9a",
+      "code_tokens": [
+        "rule 9a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-200-overall-objectives-of-the-independent-auditor-and-conduct-of-an-audit-in-accordance-with-sas",
+      "slug": "sa-200-overall-objectives-of-the-independent-auditor-and-conduct-of-an-audit-in-accordance-with-sas",
+      "section_code_norm": "sa 200",
+      "code_tokens": [
+        "sa 200"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-210-agreeing-the-terms-of-audit-engagements",
+      "slug": "sa-210-agreeing-the-terms-of-audit-engagements",
+      "section_code_norm": "sa 210",
+      "code_tokens": [
+        "sa 210"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-220-quality-management-for-an-audit-of-financial-statements",
+      "slug": "sa-220-quality-management-for-an-audit-of-financial-statements",
+      "section_code_norm": "sa 220",
+      "code_tokens": [
+        "sa 220"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-230-audit-documentation-working-papers",
+      "slug": "sa-230-audit-documentation-working-papers",
+      "section_code_norm": "sa 230",
+      "code_tokens": [
+        "sa 230"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-240-the-auditor-s-responsibilities-relating-to-fraud-in-an-audit-of-financial-statements",
+      "slug": "sa-240-the-auditor-s-responsibilities-relating-to-fraud-in-an-audit-of-financial-statements",
+      "section_code_norm": "sa 240",
+      "code_tokens": [
+        "sa 240"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-250-consideration-of-laws-and-regulations-in-an-audit-of-financial-statements",
+      "slug": "sa-250-consideration-of-laws-and-regulations-in-an-audit-of-financial-statements",
+      "section_code_norm": "sa 250",
+      "code_tokens": [
+        "sa 250"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-260-communication-with-those-charged-with-governance-tcwg",
+      "slug": "sa-260-communication-with-those-charged-with-governance-tcwg",
+      "section_code_norm": "sa 260",
+      "code_tokens": [
+        "sa 260"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-265-communicating-deficiencies-in-internal-control-to-those-charged-with-governance-and-management",
+      "slug": "sa-265-communicating-deficiencies-in-internal-control-to-those-charged-with-governance-and-management",
+      "section_code_norm": "sa 265",
+      "code_tokens": [
+        "sa 265"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-299-joint-audit-of-financial-statements",
+      "slug": "sa-299-joint-audit-of-financial-statements",
+      "section_code_norm": "sa 299",
+      "code_tokens": [
+        "sa 299"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-300-planning-an-audit-of-financial-statements",
+      "slug": "sa-300-planning-an-audit-of-financial-statements",
+      "section_code_norm": "sa 300",
+      "code_tokens": [
+        "sa 300"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-315-identifying-and-assessing-the-risks-of-material-misstatement-through-understanding-the-entity-and-its-environment",
+      "slug": "sa-315-identifying-and-assessing-the-risks-of-material-misstatement-through-understanding-the-entity-and-its-environment",
+      "section_code_norm": "sa 315",
+      "code_tokens": [
+        "sa 315"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-320-materiality-in-planning-and-performing-an-audit",
+      "slug": "sa-320-materiality-in-planning-and-performing-an-audit",
+      "section_code_norm": "sa 320",
+      "code_tokens": [
+        "sa 320"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-330-the-auditor-s-responses-to-assessed-risks",
+      "slug": "sa-330-the-auditor-s-responses-to-assessed-risks",
+      "section_code_norm": "sa 330",
+      "code_tokens": [
+        "sa 330"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-450-evaluation-of-misstatements-identified-during-the-audit",
+      "slug": "sa-450-evaluation-of-misstatements-identified-during-the-audit",
+      "section_code_norm": "sa 450",
+      "code_tokens": [
+        "sa 450"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-500-audit-evidence",
+      "slug": "sa-500-audit-evidence",
+      "section_code_norm": "sa 500",
+      "code_tokens": [
+        "sa 500"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-501-audit-evidence-specific-considerations-for-selected-items",
+      "slug": "sa-501-audit-evidence-specific-considerations-for-selected-items",
+      "section_code_norm": "sa 501",
+      "code_tokens": [
+        "sa 501"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-505-external-confirmations-positive-vs-negative-confirmations-non-response-procedures",
+      "slug": "sa-505-external-confirmations-positive-vs-negative-confirmations-non-response-procedures",
+      "section_code_norm": "sa 505",
+      "code_tokens": [
+        "sa 505"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-510-initial-audit-engagements-opening-balances",
+      "slug": "sa-510-initial-audit-engagements-opening-balances",
+      "section_code_norm": "sa 510",
+      "code_tokens": [
+        "sa 510"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-520-analytical-procedures",
+      "slug": "sa-520-analytical-procedures",
+      "section_code_norm": "sa 520",
+      "code_tokens": [
+        "sa 520"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-530-audit-sampling",
+      "slug": "sa-530-audit-sampling",
+      "section_code_norm": "sa 530",
+      "code_tokens": [
+        "sa 530"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-550-related-parties",
+      "slug": "sa-550-related-parties",
+      "section_code_norm": "sa 550",
+      "code_tokens": [
+        "sa 550"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-560-subsequent-events",
+      "slug": "sa-560-subsequent-events",
+      "section_code_norm": "sa 560",
+      "code_tokens": [
+        "sa 560"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-570-going-concern-evaluation-material-uncertainty-paragraph-vs-qualified-adverse-opinion",
+      "slug": "sa-570-going-concern-evaluation-material-uncertainty-paragraph-vs-qualified-adverse-opinion",
+      "section_code_norm": "sa 570",
+      "code_tokens": [
+        "sa 570"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-580-written-representations-management-representation-letter",
+      "slug": "sa-580-written-representations-management-representation-letter",
+      "section_code_norm": "sa 580",
+      "code_tokens": [
+        "sa 580"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-610-using-the-work-of-internal-auditors-prohibition-on-direct-assistance",
+      "slug": "sa-610-using-the-work-of-internal-auditors-prohibition-on-direct-assistance",
+      "section_code_norm": "sa 610",
+      "code_tokens": [
+        "sa 610"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-700-forming-an-opinion-and-reporting-on-financial-statements",
+      "slug": "sa-700-forming-an-opinion-and-reporting-on-financial-statements",
+      "section_code_norm": "sa 700",
+      "code_tokens": [
+        "sa 700"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-701-communicating-key-audit-matters-in-the-independent-auditor-s-report",
+      "slug": "sa-701-communicating-key-audit-matters-in-the-independent-auditor-s-report",
+      "section_code_norm": "sa 701",
+      "code_tokens": [
+        "sa 701"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-705-modifications-to-the-opinion-in-the-independent-auditor-s-report",
+      "slug": "sa-705-modifications-to-the-opinion-in-the-independent-auditor-s-report",
+      "section_code_norm": "sa 705",
+      "code_tokens": [
+        "sa 705"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sa-706-emphasis-of-matter-paragraphs-and-other-matter-paragraphs-in-the-independent-auditor-s-report",
+      "slug": "sa-706-emphasis-of-matter-paragraphs-and-other-matter-paragraphs-in-the-independent-auditor-s-report",
+      "section_code_norm": "sa 706",
+      "code_tokens": [
+        "sa 706"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/schedule-iii-div-i-schedule-iii-division-i-general-instructions-operating-cycle-current-non-current-classification",
+      "slug": "schedule-iii-div-i-schedule-iii-division-i-general-instructions-operating-cycle-current-non-current-classification",
+      "section_code_norm": "schedule-iii-div-i-schedule-iii-division-i-general-instructions-operating-cycle-current-non-current-classification",
+      "code_tokens": [
+        "schedule-iii-div-i-schedule-iii-division-i-general-instructions-operating-cycle-current-non-current-classification"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-1-short-title-extent-commencement-and-application-of-companies-act-2013",
+      "slug": "sec-1-short-title-extent-commencement-and-application-of-companies-act-2013",
+      "section_code_norm": "sec 1",
+      "code_tokens": [
+        "sec 1"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-10-10-death-cum-retirement-gratuity-exemption",
+      "slug": "sec-10-10-death-cum-retirement-gratuity-exemption",
+      "section_code_norm": "sec 10(10)",
+      "code_tokens": [
+        "sec 10(10)",
+        "sec 10",
+        "sec 10"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-10-12-igst-place-of-supply-for-goods-services-within-india-general-vs-immovable-property-rules",
+      "slug": "sec-10-12-igst-place-of-supply-for-goods-services-within-india-general-vs-immovable-property-rules",
+      "section_code_norm": "sec 10(12)",
+      "code_tokens": [
+        "sec 10(12)",
+        "sec 10",
+        "sec 12"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-10-13a-house-rent-allowance-hra-exemption",
+      "slug": "sec-10-13a-house-rent-allowance-hra-exemption",
+      "section_code_norm": "sec 10(13a)",
+      "code_tokens": [
+        "sec 10(13a)",
+        "sec 10",
+        "sec 13a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-10-composition-levy-scheme-for-goods-and-services",
+      "slug": "sec-10-composition-levy-scheme-for-goods-and-services",
+      "section_code_norm": "sec 10",
+      "code_tokens": [
+        "sec 10"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-10-computation-of-time-office-closed-on-last-day",
+      "slug": "sec-10-computation-of-time-office-closed-on-last-day",
+      "section_code_norm": "sec 10",
+      "code_tokens": [
+        "sec 10"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-100-calling-of-extraordinary-general-meeting-egm-by-requisitionists",
+      "slug": "sec-100-calling-of-extraordinary-general-meeting-egm-by-requisitionists",
+      "section_code_norm": "sec 100",
+      "code_tokens": [
+        "sec 100"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-101-notice-of-general-meeting",
+      "slug": "sec-101-notice-of-general-meeting",
+      "section_code_norm": "sec 101",
+      "code_tokens": [
+        "sec 101"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-103-quorum-for-general-meetings",
+      "slug": "sec-103-quorum-for-general-meetings",
+      "section_code_norm": "sec 103",
+      "code_tokens": [
+        "sec 103"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-105-proxies-appointment-limits-and-48-hours-deposit-rule",
+      "slug": "sec-105-proxies-appointment-limits-and-48-hours-deposit-rule",
+      "section_code_norm": "sec 105",
+      "code_tokens": [
+        "sec 105"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-108-110-e-voting-postal-ballot-mandatory-classes-thresholds",
+      "slug": "sec-108-110-e-voting-postal-ballot-mandatory-classes-thresholds",
+      "section_code_norm": "sec 108(110)",
+      "code_tokens": [
+        "sec 108(110)",
+        "sec 108",
+        "sec 110"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-10a-commencement-of-business-declaration-within-180-days-in-inc-20a",
+      "slug": "sec-10a-commencement-of-business-declaration-within-180-days-in-inc-20a",
+      "section_code_norm": "sec 10a",
+      "code_tokens": [
+        "sec 10a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-114-118-ordinary-vs-special-resolutions-minutes-of-meetings-30-days-rule",
+      "slug": "sec-114-118-ordinary-vs-special-resolutions-minutes-of-meetings-30-days-rule",
+      "section_code_norm": "sec 114(118)",
+      "code_tokens": [
+        "sec 114(118)",
+        "sec 114",
+        "sec 118"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-115bac-2025-equivalent-default-concessional-tax-regime-slabs-rates-for-individuals-hufs",
+      "slug": "sec-115bac-2025-equivalent-default-concessional-tax-regime-slabs-rates-for-individuals-hufs",
+      "section_code_norm": "sec-115bac-2025-equivalent-default-concessional-tax-regime-slabs-rates-for-individuals-hufs",
+      "code_tokens": [
+        "sec-115bac-2025-equivalent-default-concessional-tax-regime-slabs-rates-for-individuals-hufs"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-115bbh-194s-taxation-tds-on-transfer-of-virtual-digital-assets-cryptocurrency-nfts",
+      "slug": "sec-115bbh-194s-taxation-tds-on-transfer-of-virtual-digital-assets-cryptocurrency-nfts",
+      "section_code_norm": "sec-115bbh-194s-taxation-tds-on-transfer-of-virtual-digital-assets-cryptocurrency-nfts",
+      "code_tokens": [
+        "sec-115bbh-194s-taxation-tds-on-transfer-of-virtual-digital-assets-cryptocurrency-nfts"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-115bbj-194ba-taxation-tds-on-net-winnings-from-online-games-flat-30-without-threshold",
+      "slug": "sec-115bbj-194ba-taxation-tds-on-net-winnings-from-online-games-flat-30-without-threshold",
+      "section_code_norm": "sec-115bbj-194ba-taxation-tds-on-net-winnings-from-online-games-flat-30-without-threshold",
+      "code_tokens": [
+        "sec-115bbj-194ba-taxation-tds-on-net-winnings-from-online-games-flat-30-without-threshold"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-12-13-cgst-time-of-supply-of-goods-and-services-invoice-vs-payment-criteria",
+      "slug": "sec-12-13-cgst-time-of-supply-of-goods-and-services-invoice-vs-payment-criteria",
+      "section_code_norm": "sec 12(13)",
+      "code_tokens": [
+        "sec 12(13)",
+        "sec 12",
+        "sec 13"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-12-registered-office-of-company",
+      "slug": "sec-12-registered-office-of-company",
+      "section_code_norm": "sec 12",
+      "code_tokens": [
+        "sec 12"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-123-declaration-of-dividend-and-withdrawal-from-reserves",
+      "slug": "sec-123-declaration-of-dividend-and-withdrawal-from-reserves",
+      "section_code_norm": "sec 123",
+      "code_tokens": [
+        "sec 123"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-124-125-unpaid-dividend-account-uda-transfer-to-iepf-7-years-rule",
+      "slug": "sec-124-125-unpaid-dividend-account-uda-transfer-to-iepf-7-years-rule",
+      "section_code_norm": "sec 124(125)",
+      "code_tokens": [
+        "sec 124(125)",
+        "sec 124",
+        "sec 125"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-125-deduction-in-respect-of-health-insurance-premia-preventive-health-check-up",
+      "slug": "sec-125-deduction-in-respect-of-health-insurance-premia-preventive-health-check-up",
+      "section_code_norm": "sec 125",
+      "code_tokens": [
+        "sec 125"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-127-punishment-for-failure-to-distribute-dividends-18-interest-imprisonment",
+      "slug": "sec-127-punishment-for-failure-to-distribute-dividends-18-interest-imprisonment",
+      "section_code_norm": "sec 127",
+      "code_tokens": [
+        "sec 127"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-128-books-of-account-to-be-kept-by-company",
+      "slug": "sec-128-books-of-account-to-be-kept-by-company",
+      "section_code_norm": "sec 128",
+      "code_tokens": [
+        "sec 128"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-129-financial-statements-consolidated-financial-statements-form-aoc-1",
+      "slug": "sec-129-financial-statements-consolidated-financial-statements-form-aoc-1",
+      "section_code_norm": "sec 129",
+      "code_tokens": [
+        "sec 129"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-129-sec-130-detention-seizure-200-penalty-confiscation-of-goods-in-transit",
+      "slug": "sec-129-sec-130-detention-seizure-200-penalty-confiscation-of-goods-in-transit",
+      "section_code_norm": "sec 129",
+      "code_tokens": [
+        "sec 129"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-13-alteration-of-memorandum-of-association-special-resolution-approvals",
+      "slug": "sec-13-alteration-of-memorandum-of-association-special-resolution-approvals",
+      "section_code_norm": "sec 13",
+      "code_tokens": [
+        "sec 13"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-13-gender-and-number-interpretation",
+      "slug": "sec-13-gender-and-number-interpretation",
+      "section_code_norm": "sec 13",
+      "code_tokens": [
+        "sec 13"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-13-penalties-for-contravention-of-fema-provisions",
+      "slug": "sec-13-penalties-for-contravention-of-fema-provisions",
+      "section_code_norm": "sec 13",
+      "code_tokens": [
+        "sec 13"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-134-financial-statement-approval-board-s-report-directors-responsibility-statement",
+      "slug": "sec-134-financial-statement-approval-board-s-report-directors-responsibility-statement",
+      "section_code_norm": "sec 134",
+      "code_tokens": [
+        "sec 134"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-135-corporate-social-responsibility-csr-zczp-instruments-amended",
+      "slug": "sec-135-corporate-social-responsibility-csr-zczp-instruments-amended",
+      "section_code_norm": "sec 135",
+      "code_tokens": [
+        "sec 135"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-136-137-circulation-of-financial-statements-filing-with-roc-form-aoc-4",
+      "slug": "sec-136-137-circulation-of-financial-statements-filing-with-roc-form-aoc-4",
+      "section_code_norm": "sec 136(137)",
+      "code_tokens": [
+        "sec 136(137)",
+        "sec 136",
+        "sec 137"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-138-internal-audit-mandatory-applicability-thresholds-rule-13",
+      "slug": "sec-138-internal-audit-mandatory-applicability-thresholds-rule-13",
+      "section_code_norm": "sec 138",
+      "code_tokens": [
+        "sec 138"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-139-1-139-4-139-5-139-8a-return-filing-due-dates-belated-revised-returns-updated-return-itr-u",
+      "slug": "sec-139-1-139-4-139-5-139-8a-return-filing-due-dates-belated-revised-returns-updated-return-itr-u",
+      "section_code_norm": "sec 139(1)",
+      "code_tokens": [
+        "sec 139(1)",
+        "sec 139",
+        "sec 1"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-139-appointment-of-auditors-rotational-cooling-period",
+      "slug": "sec-139-appointment-of-auditors-rotational-cooling-period",
+      "section_code_norm": "sec 139",
+      "code_tokens": [
+        "sec 139"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-14-15-enforcement-of-orders-civil-imprisonment-compounding",
+      "slug": "sec-14-15-enforcement-of-orders-civil-imprisonment-compounding",
+      "section_code_norm": "sec 14(15)",
+      "code_tokens": [
+        "sec 14(15)",
+        "sec 14",
+        "sec 15"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-14-alteration-of-articles-conversion-of-companies",
+      "slug": "sec-14-alteration-of-articles-conversion-of-companies",
+      "section_code_norm": "sec 14",
+      "code_tokens": [
+        "sec 14"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-140-removal-resignation-of-auditor-and-giving-of-special-notice",
+      "slug": "sec-140-removal-resignation-of-auditor-and-giving-of-special-notice",
+      "section_code_norm": "sec 140",
+      "code_tokens": [
+        "sec 140"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-141-eligibility-qualifications-and-disqualifications-of-auditors",
+      "slug": "sec-141-eligibility-qualifications-and-disqualifications-of-auditors",
+      "section_code_norm": "sec 141",
+      "code_tokens": [
+        "sec 141"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-143-powers-duties-of-auditors-and-fraud-reporting-amended-electronic-adt-4",
+      "slug": "sec-143-powers-duties-of-auditors-and-fraud-reporting-amended-electronic-adt-4",
+      "section_code_norm": "sec 143",
+      "code_tokens": [
+        "sec 143"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-144-auditor-not-to-render-certain-services-the-eight-prohibited-services",
+      "slug": "sec-144-auditor-not-to-render-certain-services-the-eight-prohibited-services",
+      "section_code_norm": "sec 144",
+      "code_tokens": [
+        "sec 144"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-148-central-government-to-specify-audit-of-items-of-cost-cost-audit-thresholds",
+      "slug": "sec-148-central-government-to-specify-audit-of-items-of-cost-cost-audit-thresholds",
+      "section_code_norm": "sec 148",
+      "code_tokens": [
+        "sec 148"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-15-circular-251-08-2025-treatment-of-secondary-post-sale-discounts-commercial-credit-notes-on-itc",
+      "slug": "sec-15-circular-251-08-2025-treatment-of-secondary-post-sale-discounts-commercial-credit-notes-on-itc",
+      "section_code_norm": "sec 15",
+      "code_tokens": [
+        "sec 15"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-16-deductions-from-salaries-standard-deduction-rs-75-000-professional-tax",
+      "slug": "sec-16-deductions-from-salaries-standard-deduction-rs-75-000-professional-tax",
+      "section_code_norm": "sec 16",
+      "code_tokens": [
+        "sec 16"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-16-eligibility-and-conditions-for-taking-input-tax-credit-itc",
+      "slug": "sec-16-eligibility-and-conditions-for-taking-input-tax-credit-itc",
+      "section_code_norm": "sec 16",
+      "code_tokens": [
+        "sec 16"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-17-2-iii-rule-3c-specified-class-of-employees-revised-salary-threshold-under-rule-3c",
+      "slug": "sec-17-2-iii-rule-3c-specified-class-of-employees-revised-salary-threshold-under-rule-3c",
+      "section_code_norm": "sec 17(2)",
+      "code_tokens": [
+        "sec 17(2)",
+        "sec 17",
+        "sec 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-17-2-proviso-iv-rule-3d-medical-treatment-abroad-travel-expenditure-exemption-ceiling-under-rule-3d",
+      "slug": "sec-17-2-proviso-iv-rule-3d-medical-treatment-abroad-travel-expenditure-exemption-ceiling-under-rule-3d",
+      "section_code_norm": "sec 17(2)",
+      "code_tokens": [
+        "sec 17(2)",
+        "sec 17",
+        "sec 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-17-5-blocked-credits-under-gst",
+      "slug": "sec-17-5-blocked-credits-under-gst",
+      "section_code_norm": "sec 17(5)",
+      "code_tokens": [
+        "sec 17(5)",
+        "sec 17",
+        "sec 5"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-19-subsidiary-company-not-to-hold-shares-in-its-holding-company",
+      "slug": "sec-19-subsidiary-company-not-to-hold-shares-in-its-holding-company",
+      "section_code_norm": "sec 19",
+      "code_tokens": [
+        "sec 19"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-192-tds-on-salaries-average-rate-of-tax",
+      "slug": "sec-192-tds-on-salaries-average-rate-of-tax",
+      "section_code_norm": "sec 192",
+      "code_tokens": [
+        "sec 192"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-194a-194h-194n-206c-master-tds-tcs-thresholds-rates-interest-brokerage-cash-withdrawal-scrap-goods-tcs",
+      "slug": "sec-194a-194h-194n-206c-master-tds-tcs-thresholds-rates-interest-brokerage-cash-withdrawal-scrap-goods-tcs",
+      "section_code_norm": "sec 194a(194h)",
+      "code_tokens": [
+        "sec 194a(194h)",
+        "sec 194a",
+        "sec 194h"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-194c-tds-on-payments-to-contractors-and-sub-contractors",
+      "slug": "sec-194c-tds-on-payments-to-contractors-and-sub-contractors",
+      "section_code_norm": "sec 194c",
+      "code_tokens": [
+        "sec 194c"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-194i-tds-on-rent-of-land-building-plant-machinery-furniture",
+      "slug": "sec-194i-tds-on-rent-of-land-building-plant-machinery-furniture",
+      "section_code_norm": "sec 194i",
+      "code_tokens": [
+        "sec 194i"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-194ia-tds-on-transfer-of-immovable-property-other-than-agricultural-land",
+      "slug": "sec-194ia-tds-on-transfer-of-immovable-property-other-than-agricultural-land",
+      "section_code_norm": "sec-194ia-tds-on-transfer-of-immovable-property-other-than-agricultural-land",
+      "code_tokens": [
+        "sec-194ia-tds-on-transfer-of-immovable-property-other-than-agricultural-land"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-194j-tds-on-fees-for-professional-or-technical-services",
+      "slug": "sec-194j-tds-on-fees-for-professional-or-technical-services",
+      "section_code_norm": "sec 194j",
+      "code_tokens": [
+        "sec 194j"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-194q-tds-on-purchase-of-goods-exceeding-rs-50-lakhs",
+      "slug": "sec-194q-tds-on-purchase-of-goods-exceeding-rs-50-lakhs",
+      "section_code_norm": "sec 194q",
+      "code_tokens": [
+        "sec 194q"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-20-definition-of-company",
+      "slug": "sec-2-20-definition-of-company",
+      "section_code_norm": "sec 2(20)",
+      "code_tokens": [
+        "sec 2(20)",
+        "sec 2",
+        "sec 20"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-41-definition-of-financial-year-uniform-31st-march-alignment-exception",
+      "slug": "sec-2-41-definition-of-financial-year-uniform-31st-march-alignment-exception",
+      "section_code_norm": "sec 2(41)",
+      "code_tokens": [
+        "sec 2(41)",
+        "sec 2",
+        "sec 41"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-42-definition-of-foreign-company-electronic-mode-activity",
+      "slug": "sec-2-42-definition-of-foreign-company-electronic-mode-activity",
+      "section_code_norm": "sec 2(42)",
+      "code_tokens": [
+        "sec 2(42)",
+        "sec 2",
+        "sec 42"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-45-definition-of-government-company-downstream-subsidiaries",
+      "slug": "sec-2-45-definition-of-government-company-downstream-subsidiaries",
+      "section_code_norm": "sec 2(45)",
+      "code_tokens": [
+        "sec 2(45)",
+        "sec 2",
+        "sec 45"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-46-definition-of-holding-company",
+      "slug": "sec-2-46-definition-of-holding-company",
+      "section_code_norm": "sec 2(46)",
+      "code_tokens": [
+        "sec 2(46)",
+        "sec 2",
+        "sec 46"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-52-definition-of-listed-company-exclusion-of-debt-listed-private-companies",
+      "slug": "sec-2-52-definition-of-listed-company-exclusion-of-debt-listed-private-companies",
+      "section_code_norm": "sec 2(52)",
+      "code_tokens": [
+        "sec 2(52)",
+        "sec 2",
+        "sec 52"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-6-definition-of-associate-company-significant-influence",
+      "slug": "sec-2-6-definition-of-associate-company-significant-influence",
+      "section_code_norm": "sec 2(6)",
+      "code_tokens": [
+        "sec 2(6)",
+        "sec 2",
+        "sec 6"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-62-definition-of-one-person-company-opc-eligibility-norms",
+      "slug": "sec-2-62-definition-of-one-person-company-opc-eligibility-norms",
+      "section_code_norm": "sec 2(62)",
+      "code_tokens": [
+        "sec 2(62)",
+        "sec 2",
+        "sec 62"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-68-definition-of-private-company-the-200-members-limit",
+      "slug": "sec-2-68-definition-of-private-company-the-200-members-limit",
+      "section_code_norm": "sec 2(68)",
+      "code_tokens": [
+        "sec 2(68)",
+        "sec 2",
+        "sec 68"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-71-definition-of-public-company-deemed-public-company-rule",
+      "slug": "sec-2-71-definition-of-public-company-deemed-public-company-rule",
+      "section_code_norm": "sec 2(71)",
+      "code_tokens": [
+        "sec 2(71)",
+        "sec 2",
+        "sec 71"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-76-definition-of-related-party-ingredients-nine-categories",
+      "slug": "sec-2-76-definition-of-related-party-ingredients-nine-categories",
+      "section_code_norm": "sec 2(76)",
+      "code_tokens": [
+        "sec 2(76)",
+        "sec 2",
+        "sec 76"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-85-definition-and-criteria-of-small-company",
+      "slug": "sec-2-85-definition-and-criteria-of-small-company",
+      "section_code_norm": "sec 2(85)",
+      "code_tokens": [
+        "sec 2(85)",
+        "sec 2",
+        "sec 85"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-87-definition-of-subsidiary-company-two-layer-restriction",
+      "slug": "sec-2-87-definition-of-subsidiary-company-two-layer-restriction",
+      "section_code_norm": "sec 2(87)",
+      "code_tokens": [
+        "sec 2(87)",
+        "sec 2",
+        "sec 87"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-91-definition-of-turnover",
+      "slug": "sec-2-91-definition-of-turnover",
+      "section_code_norm": "sec 2(91)",
+      "code_tokens": [
+        "sec 2(91)",
+        "sec 2",
+        "sec 91"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-e-definition-of-capital-account-transaction",
+      "slug": "sec-2-e-definition-of-capital-account-transaction",
+      "section_code_norm": "sec 2",
+      "code_tokens": [
+        "sec 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-j-definition-of-current-account-transaction",
+      "slug": "sec-2-j-definition-of-current-account-transaction",
+      "section_code_norm": "sec 2",
+      "code_tokens": [
+        "sec 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-2-v-definition-of-person-resident-in-india-prii-the-182-days-rule",
+      "slug": "sec-2-v-definition-of-person-resident-in-india-prii-the-182-days-rule",
+      "section_code_norm": "sec 2",
+      "code_tokens": [
+        "sec 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-206ab-206cca-special-higher-rates-of-tds-tcs-for-non-filers-of-income-tax-returns",
+      "slug": "sec-206ab-206cca-special-higher-rates-of-tds-tcs-for-non-filers-of-income-tax-returns",
+      "section_code_norm": "sec-206ab-206cca-special-higher-rates-of-tds-tcs-for-non-filers-of-income-tax-returns",
+      "code_tokens": [
+        "sec-206ab-206cca-special-higher-rates-of-tds-tcs-for-non-filers-of-income-tax-returns"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-22-23-chargeability-determination-of-annual-value-of-house-property",
+      "slug": "sec-22-23-chargeability-determination-of-annual-value-of-house-property",
+      "section_code_norm": "sec 22(23)",
+      "code_tokens": [
+        "sec 22(23)",
+        "sec 22",
+        "sec 23"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-23-public-offer-and-private-placement-methods-of-issuing-securities",
+      "slug": "sec-23-public-offer-and-private-placement-methods-of-issuing-securities",
+      "section_code_norm": "sec 23",
+      "code_tokens": [
+        "sec 23"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-24-deductions-from-income-from-house-property-standard-deduction-interest",
+      "slug": "sec-24-deductions-from-income-from-house-property-standard-deduction-interest",
+      "section_code_norm": "sec 24",
+      "code_tokens": [
+        "sec 24"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-25-document-containing-offer-of-securities-for-sale-deemed-prospectus",
+      "slug": "sec-25-document-containing-offer-of-securities-for-sale-deemed-prospectus",
+      "section_code_norm": "sec 25",
+      "code_tokens": [
+        "sec 25"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-26-offences-punishable-under-two-or-more-enactments-double-jeopardy",
+      "slug": "sec-26-offences-punishable-under-two-or-more-enactments-double-jeopardy",
+      "section_code_norm": "sec 26",
+      "code_tokens": [
+        "sec 26"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-27-meaning-of-service-by-post-rebuttable-presumption",
+      "slug": "sec-27-meaning-of-service-by-post-rebuttable-presumption",
+      "section_code_norm": "sec 27",
+      "code_tokens": [
+        "sec 27"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-27-variation-in-terms-of-contract-or-objects-in-prospectus",
+      "slug": "sec-27-variation-in-terms-of-contract-or-objects-in-prospectus",
+      "section_code_norm": "sec 27",
+      "code_tokens": [
+        "sec 27"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-3-18-definition-of-document",
+      "slug": "sec-3-18-definition-of-document",
+      "section_code_norm": "sec 3(18)",
+      "code_tokens": [
+        "sec 3(18)",
+        "sec 3",
+        "sec 18"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-3-2-definition-of-affidavit",
+      "slug": "sec-3-2-definition-of-affidavit",
+      "section_code_norm": "sec 3(2)",
+      "code_tokens": [
+        "sec 3(2)",
+        "sec 3",
+        "sec 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-3-23-definition-of-financial-year",
+      "slug": "sec-3-23-definition-of-financial-year",
+      "section_code_norm": "sec 3(23)",
+      "code_tokens": [
+        "sec 3(23)",
+        "sec 3",
+        "sec 23"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-3-26-definition-of-good-faith-the-negligence-distinction",
+      "slug": "sec-3-26-definition-of-good-faith-the-negligence-distinction",
+      "section_code_norm": "sec 3(26)",
+      "code_tokens": [
+        "sec 3(26)",
+        "sec 3",
+        "sec 26"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-3-36-definition-of-immovable-property",
+      "slug": "sec-3-36-definition-of-immovable-property",
+      "section_code_norm": "sec 3(36)",
+      "code_tokens": [
+        "sec 3(36)",
+        "sec 3",
+        "sec 36"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-3-42-definition-of-person",
+      "slug": "sec-3-42-definition-of-person",
+      "section_code_norm": "sec 3(42)",
+      "code_tokens": [
+        "sec 3(42)",
+        "sec 3",
+        "sec 42"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-3-formation-of-company-minimum-subscribers-for-lawful-purpose",
+      "slug": "sec-3-formation-of-company-minimum-subscribers-for-lawful-purpose",
+      "section_code_norm": "sec 3",
+      "code_tokens": [
+        "sec 3"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-31-shelf-prospectus-information-memorandum-pas-2",
+      "slug": "sec-31-shelf-prospectus-information-memorandum-pas-2",
+      "section_code_norm": "sec 31",
+      "code_tokens": [
+        "sec 31"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-32-40a-3-depreciation-rules-cash-payment-disallowances-in-business",
+      "slug": "sec-32-40a-3-depreciation-rules-cash-payment-disallowances-in-business",
+      "section_code_norm": "sec 32(40a)",
+      "code_tokens": [
+        "sec 32(40a)",
+        "sec 32",
+        "sec 40a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-34-35-criminal-and-civil-liabilities-for-misstatements-in-prospectus",
+      "slug": "sec-34-35-criminal-and-civil-liabilities-for-misstatements-in-prospectus",
+      "section_code_norm": "sec 34(35)",
+      "code_tokens": [
+        "sec 34(35)",
+        "sec 34",
+        "sec 35"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-39-allotment-of-securities-by-company-minimum-subscription",
+      "slug": "sec-39-allotment-of-securities-by-company-minimum-subscription",
+      "section_code_norm": "sec 39",
+      "code_tokens": [
+        "sec 39"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-3a-members-severally-liable-in-certain-cases-reduction-below-statutory-minimum",
+      "slug": "sec-3a-members-severally-liable-in-certain-cases-reduction-below-statutory-minimum",
+      "section_code_norm": "sec 3a",
+      "code_tokens": [
+        "sec 3a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-4-memorandum-of-association-moa-clauses-name-reservation",
+      "slug": "sec-4-memorandum-of-association-moa-clauses-name-reservation",
+      "section_code_norm": "sec 4",
+      "code_tokens": [
+        "sec 4"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-40-securities-to-be-dealt-with-in-stock-exchanges-separate-bank-account",
+      "slug": "sec-40-securities-to-be-dealt-with-in-stock-exchanges-separate-bank-account",
+      "section_code_norm": "sec 40",
+      "code_tokens": [
+        "sec 40"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-42-offer-or-invitation-for-subscription-of-securities-on-private-placement",
+      "slug": "sec-42-offer-or-invitation-for-subscription-of-securities-on-private-placement",
+      "section_code_norm": "sec 42",
+      "code_tokens": [
+        "sec 42"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-43-kinds-of-share-capital-equity-with-dvr-vs-preference-shares",
+      "slug": "sec-43-kinds-of-share-capital-equity-with-dvr-vs-preference-shares",
+      "section_code_norm": "sec 43",
+      "code_tokens": [
+        "sec 43"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-44-1-gstr-9-exemption-annual-return-form-gstr-9-exemption-for-turnover-up-to-rs-2-crores",
+      "slug": "sec-44-1-gstr-9-exemption-annual-return-form-gstr-9-exemption-for-turnover-up-to-rs-2-crores",
+      "section_code_norm": "sec 44(1)",
+      "code_tokens": [
+        "sec 44(1)",
+        "sec 44",
+        "sec 1"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-48-variation-of-shareholders-rights-the-3-4th-consent-rule",
+      "slug": "sec-48-variation-of-shareholders-rights-the-3-4th-consent-rule",
+      "section_code_norm": "sec 48",
+      "code_tokens": [
+        "sec 48"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-49-49a-49b-sec-50-electronic-ledgers-mandatory-itc-utilization-order-interest-on-delayed-tax",
+      "slug": "sec-49-49a-49b-sec-50-electronic-ledgers-mandatory-itc-utilization-order-interest-on-delayed-tax",
+      "section_code_norm": "sec 49(49a)",
+      "code_tokens": [
+        "sec 49(49a)",
+        "sec 49",
+        "sec 49a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-49-certain-deductions-to-be-allowed-only-on-actual-payment-to-micro-and-small-enterprises",
+      "slug": "sec-49-certain-deductions-to-be-allowed-only-on-actual-payment-to-micro-and-small-enterprises",
+      "section_code_norm": "sec 49",
+      "code_tokens": [
+        "sec 49"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-5-articles-of-association-aoa-entrenchment-provisions",
+      "slug": "sec-5-articles-of-association-aoa-entrenchment-provisions",
+      "section_code_norm": "sec 5",
+      "code_tokens": [
+        "sec 5"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-5-coming-into-operation-of-enactments-midnight-rule",
+      "slug": "sec-5-coming-into-operation-of-enactments-midnight-rule",
+      "section_code_norm": "sec 5",
+      "code_tokens": [
+        "sec 5"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-5-current-account-transactions-the-3-schedules",
+      "slug": "sec-5-current-account-transactions-the-3-schedules",
+      "section_code_norm": "sec 5",
+      "code_tokens": [
+        "sec 5"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-5-scope-of-total-income-taxability-matrix-by-residential-status",
+      "slug": "sec-5-scope-of-total-income-taxability-matrix-by-residential-status",
+      "section_code_norm": "sec 5",
+      "code_tokens": [
+        "sec 5"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-50-stamp-duty-value-safe-harbor-for-land-and-building-transfers",
+      "slug": "sec-50-stamp-duty-value-safe-harbor-for-land-and-building-transfers",
+      "section_code_norm": "sec 50",
+      "code_tokens": [
+        "sec 50"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-50c-111a-112a-stamp-duty-value-safe-harbor-110-revised-equity-ltcg-stcg-rates",
+      "slug": "sec-50c-111a-112a-stamp-duty-value-safe-harbor-110-revised-equity-ltcg-stcg-rates",
+      "section_code_norm": "sec 50c(111a)",
+      "code_tokens": [
+        "sec 50c(111a)",
+        "sec 50c",
+        "sec 111a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-51-special-provision-for-computing-profits-and-gains-of-business-on-presumptive-basis",
+      "slug": "sec-51-special-provision-for-computing-profits-and-gains-of-business-on-presumptive-basis",
+      "section_code_norm": "sec 51",
+      "code_tokens": [
+        "sec 51"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-52-application-of-premiums-received-on-issue-of-shares",
+      "slug": "sec-52-application-of-premiums-received-on-issue-of-shares",
+      "section_code_norm": "sec 52",
+      "code_tokens": [
+        "sec 52"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-53-54-prohibition-on-issue-of-shares-at-discount-sweat-equity-exception",
+      "slug": "sec-53-54-prohibition-on-issue-of-shares-at-discount-sweat-equity-exception",
+      "section_code_norm": "sec 53(54)",
+      "code_tokens": [
+        "sec 53(54)",
+        "sec 53",
+        "sec 54"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-54-54f-cap-capital-gains-exemption-ceiling-on-residential-property-rs-10-crore-statutory-cap",
+      "slug": "sec-54-54f-cap-capital-gains-exemption-ceiling-on-residential-property-rs-10-crore-statutory-cap",
+      "section_code_norm": "sec 54(54f)",
+      "code_tokens": [
+        "sec 54(54f)",
+        "sec 54",
+        "sec 54f"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-55-issue-and-redemption-of-preference-shares",
+      "slug": "sec-55-issue-and-redemption-of-preference-shares",
+      "section_code_norm": "sec 55",
+      "code_tokens": [
+        "sec 55"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-56-2-x-taxation-of-gifts-receipts-without-consideration-cash-immovable-movable-property",
+      "slug": "sec-56-2-x-taxation-of-gifts-receipts-without-consideration-cash-immovable-movable-property",
+      "section_code_norm": "sec 56(2)",
+      "code_tokens": [
+        "sec 56(2)",
+        "sec 56",
+        "sec 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-56-transfer-and-transmission-of-securities-timelines",
+      "slug": "sec-56-transfer-and-transmission-of-securities-timelines",
+      "section_code_norm": "sec 56",
+      "code_tokens": [
+        "sec 56"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-6-1-2025-equivalent-residential-status-determination-for-individuals",
+      "slug": "sec-6-1-2025-equivalent-residential-status-determination-for-individuals",
+      "section_code_norm": "sec 6(1)",
+      "code_tokens": [
+        "sec 6(1)",
+        "sec 6",
+        "sec 1"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-6-capital-account-transactions-permissible-regulations",
+      "slug": "sec-6-capital-account-transactions-permissible-regulations",
+      "section_code_norm": "sec 6",
+      "code_tokens": [
+        "sec 6"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-6-effect-of-repeal-five-statutory-protections",
+      "slug": "sec-6-effect-of-repeal-five-statutory-protections",
+      "section_code_norm": "sec 6",
+      "code_tokens": [
+        "sec 6"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-62-1-a-further-issue-of-share-capital-rights-issue",
+      "slug": "sec-62-1-a-further-issue-of-share-capital-rights-issue",
+      "section_code_norm": "sec 62(1)",
+      "code_tokens": [
+        "sec 62(1)",
+        "sec 62",
+        "sec 1"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-63-issue-of-fully-paid-bonus-shares",
+      "slug": "sec-63-issue-of-fully-paid-bonus-shares",
+      "section_code_norm": "sec 63",
+      "code_tokens": [
+        "sec 63"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-64-1a-70-71-minor-child-income-clubbing-inter-source-inter-head-loss-set-off-rules",
+      "slug": "sec-64-1a-70-71-minor-child-income-clubbing-inter-source-inter-head-loss-set-off-rules",
+      "section_code_norm": "sec 64(1a)",
+      "code_tokens": [
+        "sec 64(1a)",
+        "sec 64",
+        "sec 1a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-68-buy-back-buy-back-of-shares-securities-section-68-statutory-tests-crr-accounting",
+      "slug": "sec-68-buy-back-buy-back-of-shares-securities-section-68-statutory-tests-crr-accounting",
+      "section_code_norm": "sec 68",
+      "code_tokens": [
+        "sec 68"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-68-power-of-company-to-purchase-its-own-securities-buy-back",
+      "slug": "sec-68-power-of-company-to-purchase-its-own-securities-buy-back",
+      "section_code_norm": "sec 68",
+      "code_tokens": [
+        "sec 68"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-6a-repeal-of-act-making-textual-amendment-in-enactment",
+      "slug": "sec-6a-repeal-of-act-making-textual-amendment-in-enactment",
+      "section_code_norm": "sec 6a",
+      "code_tokens": [
+        "sec 6a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-7-1-schedule-i-scope-of-supply-activities-treated-as-supply-without-consideration",
+      "slug": "sec-7-1-schedule-i-scope-of-supply-activities-treated-as-supply-without-consideration",
+      "section_code_norm": "sec 7(1)",
+      "code_tokens": [
+        "sec 7(1)",
+        "sec 7",
+        "sec 1"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-7-2-sch-iii-sec-8-negative-list-non-supplies-composite-vs-mixed-supplies",
+      "slug": "sec-7-2-sch-iii-sec-8-negative-list-non-supplies-composite-vs-mixed-supplies",
+      "section_code_norm": "sec 7(2)",
+      "code_tokens": [
+        "sec 7(2)",
+        "sec 7",
+        "sec 2"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-7-8-export-of-goods-mandatory-realisation-and-repatriation-9-months-rule",
+      "slug": "sec-7-8-export-of-goods-mandatory-realisation-and-repatriation-9-months-rule",
+      "section_code_norm": "sec 7(8)",
+      "code_tokens": [
+        "sec 7(8)",
+        "sec 7",
+        "sec 8"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-71-debentures-voting-rights-ban-debenture-redemption-reserve-drr",
+      "slug": "sec-71-debentures-voting-rights-ban-debenture-redemption-reserve-drr",
+      "section_code_norm": "sec 71",
+      "code_tokens": [
+        "sec 71"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-73-prohibition-on-acceptance-of-deposits-from-public-members-deposits",
+      "slug": "sec-73-prohibition-on-acceptance-of-deposits-from-public-members-deposits",
+      "section_code_norm": "sec 73",
+      "code_tokens": [
+        "sec 73"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-76-acceptance-of-deposits-from-public-by-eligible-companies",
+      "slug": "sec-76-acceptance-of-deposits-from-public-by-eligible-companies",
+      "section_code_norm": "sec 76",
+      "code_tokens": [
+        "sec 76"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-76-profit-on-sale-of-residential-house-property-used-for-residence",
+      "slug": "sec-76-profit-on-sale-of-residential-house-property-used-for-residence",
+      "section_code_norm": "sec 76",
+      "code_tokens": [
+        "sec 76"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-76a-punishment-for-contravention-of-section-73-or-76-deposits-default",
+      "slug": "sec-76a-punishment-for-contravention-of-section-73-or-76-deposits-default",
+      "section_code_norm": "sec 76a",
+      "code_tokens": [
+        "sec 76a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-77-duty-of-company-to-register-charges-with-roc",
+      "slug": "sec-77-duty-of-company-to-register-charges-with-roc",
+      "section_code_norm": "sec 77",
+      "code_tokens": [
+        "sec 77"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-78-application-for-registration-of-charge-by-charge-holder",
+      "slug": "sec-78-application-for-registration-of-charge-by-charge-holder",
+      "section_code_norm": "sec 78",
+      "code_tokens": [
+        "sec 78"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-78-capital-gains-exemption-on-long-term-specified-bonds-nhai-rec-pfc-irfc",
+      "slug": "sec-78-capital-gains-exemption-on-long-term-specified-bonds-nhai-rec-pfc-irfc",
+      "section_code_norm": "sec 78",
+      "code_tokens": [
+        "sec 78"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-8-formation-of-companies-with-charitable-objects",
+      "slug": "sec-8-formation-of-companies-with-charitable-objects",
+      "section_code_norm": "sec 8",
+      "code_tokens": [
+        "sec 8"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-80c-deduction-for-life-insurance-pf-ppf-elss-tuition-fees",
+      "slug": "sec-80c-deduction-for-life-insurance-pf-ppf-elss-tuition-fees",
+      "section_code_norm": "sec 80c",
+      "code_tokens": [
+        "sec 80c"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-80ccd-1b-additional-deduction-for-national-pension-scheme-nps",
+      "slug": "sec-80ccd-1b-additional-deduction-for-national-pension-scheme-nps",
+      "section_code_norm": "sec-80ccd-1b-additional-deduction-for-national-pension-scheme-nps",
+      "code_tokens": [
+        "sec-80ccd-1b-additional-deduction-for-national-pension-scheme-nps"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-80ccd-3a-sec-10-12aa-12ab-unified-pension-scheme-ups-tax-alignment-exemptions",
+      "slug": "sec-80ccd-3a-sec-10-12aa-12ab-unified-pension-scheme-ups-tax-alignment-exemptions",
+      "section_code_norm": "sec-80ccd-3a-sec-10-12aa-12ab-unified-pension-scheme-ups-tax-alignment-exemptions",
+      "code_tokens": [
+        "sec-80ccd-3a-sec-10-12aa-12ab-unified-pension-scheme-ups-tax-alignment-exemptions"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-80g-deduction-for-donations-to-charitable-funds-institutions",
+      "slug": "sec-80g-deduction-for-donations-to-charitable-funds-institutions",
+      "section_code_norm": "sec 80g",
+      "code_tokens": [
+        "sec 80g"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-80jjaa-deduction-in-respect-of-employment-of-new-employees",
+      "slug": "sec-80jjaa-deduction-in-respect-of-employment-of-new-employees",
+      "section_code_norm": "sec-80jjaa-deduction-in-respect-of-employment-of-new-employees",
+      "code_tokens": [
+        "sec-80jjaa-deduction-in-respect-of-employment-of-new-employees"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-82-company-to-report-satisfaction-of-charge-form-chg-4-timelines",
+      "slug": "sec-82-company-to-report-satisfaction-of-charge-form-chg-4-timelines",
+      "section_code_norm": "sec 82",
+      "code_tokens": [
+        "sec 82"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-87a-rebate-of-income-tax-in-case-of-certain-individuals-default-vs-old-regime",
+      "slug": "sec-87a-rebate-of-income-tax-in-case-of-certain-individuals-default-vs-old-regime",
+      "section_code_norm": "sec 87a",
+      "code_tokens": [
+        "sec 87a"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-88-92-register-of-members-annual-return-form-mgt-7-deadlines",
+      "slug": "sec-88-92-register-of-members-annual-return-form-mgt-7-deadlines",
+      "section_code_norm": "sec 88(92)",
+      "code_tokens": [
+        "sec 88(92)",
+        "sec 88",
+        "sec 92"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-9-3-rcm-reverse-charge-mechanism-on-specified-goods-services-gta-legal-director-sponsorship",
+      "slug": "sec-9-3-rcm-reverse-charge-mechanism-on-specified-goods-services-gta-legal-director-sponsorship",
+      "section_code_norm": "sec 9(3)",
+      "code_tokens": [
+        "sec 9(3)",
+        "sec 9",
+        "sec 3"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-9-5-cgst-electronic-commerce-operator-eco-reverse-charge-supplies-specified-premises",
+      "slug": "sec-9-5-cgst-electronic-commerce-operator-eco-reverse-charge-supplies-specified-premises",
+      "section_code_norm": "sec 9(5)",
+      "code_tokens": [
+        "sec 9(5)",
+        "sec 9",
+        "sec 5"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-9-commencement-and-termination-of-time-from-and-to",
+      "slug": "sec-9-commencement-and-termination-of-time-from-and-to",
+      "section_code_norm": "sec 9",
+      "code_tokens": [
+        "sec 9"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-94-7-94-8-anti-avoidance-dividend-stripping-bonus-stripping-in-shares-and-securities",
+      "slug": "sec-94-7-94-8-anti-avoidance-dividend-stripping-bonus-stripping-in-shares-and-securities",
+      "section_code_norm": "sec 94(7)",
+      "code_tokens": [
+        "sec 94(7)",
+        "sec 94",
+        "sec 7"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sec-96-annual-general-meeting-agm",
+      "slug": "sec-96-annual-general-meeting-agm",
+      "section_code_norm": "sec 96",
+      "code_tokens": [
+        "sec 96"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sm-blue-ocean-blue-ocean-strategy-the-four-actions-framework-errc-grid",
+      "slug": "sm-blue-ocean-blue-ocean-strategy-the-four-actions-framework-errc-grid",
+      "section_code_norm": "sm-blue-ocean-blue-ocean-strategy-the-four-actions-framework-errc-grid",
+      "code_tokens": [
+        "sm-blue-ocean-blue-ocean-strategy-the-four-actions-framework-errc-grid"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sm-competitive-michael-porter-s-5-competitive-forces-generic-strategies",
+      "slug": "sm-competitive-michael-porter-s-5-competitive-forces-generic-strategies",
+      "section_code_norm": "sm-competitive-michael-porter-s-5-competitive-forces-generic-strategies",
+      "code_tokens": [
+        "sm-competitive-michael-porter-s-5-competitive-forces-generic-strategies"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sm-core-competence-core-competence-prahalad-hamel-three-tests-porter-s-value-chain-analysis",
+      "slug": "sm-core-competence-core-competence-prahalad-hamel-three-tests-porter-s-value-chain-analysis",
+      "section_code_norm": "sm-core-competence-core-competence-prahalad-hamel-three-tests-porter-s-value-chain-analysis",
+      "code_tokens": [
+        "sm-core-competence-core-competence-prahalad-hamel-three-tests-porter-s-value-chain-analysis"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sm-implement-control-strategy-implementation-strategic-control-mckinsey-7s-sbu-four-strategic-controls",
+      "slug": "sm-implement-control-strategy-implementation-strategic-control-mckinsey-7s-sbu-four-strategic-controls",
+      "section_code_norm": "sm-implement-control-strategy-implementation-strategic-control-mckinsey-7s-sbu-four-strategic-controls",
+      "code_tokens": [
+        "sm-implement-control-strategy-implementation-strategic-control-mckinsey-7s-sbu-four-strategic-controls"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sm-lewin-change-kurt-lewin-s-three-stage-model-of-strategic-change-unfreezing-changing-refreezing",
+      "slug": "sm-lewin-change-kurt-lewin-s-three-stage-model-of-strategic-change-unfreezing-changing-refreezing",
+      "section_code_norm": "sm-lewin-change-kurt-lewin-s-three-stage-model-of-strategic-change-unfreezing-changing-refreezing",
+      "code_tokens": [
+        "sm-lewin-change-kurt-lewin-s-three-stage-model-of-strategic-change-unfreezing-changing-refreezing"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sm-porter-5f-michael-porter-s-five-forces-model-of-industry-attractiveness",
+      "slug": "sm-porter-5f-michael-porter-s-five-forces-model-of-industry-attractiveness",
+      "section_code_norm": "sm-porter-5f-michael-porter-s-five-forces-model-of-industry-attractiveness",
+      "code_tokens": [
+        "sm-porter-5f-michael-porter-s-five-forces-model-of-industry-attractiveness"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sm-portfolio-bcg-growth-share-matrix-ansoff-growth-grid",
+      "slug": "sm-portfolio-bcg-growth-share-matrix-ansoff-growth-grid",
+      "section_code_norm": "sm-portfolio-bcg-growth-share-matrix-ansoff-growth-grid",
+      "code_tokens": [
+        "sm-portfolio-bcg-growth-share-matrix-ansoff-growth-grid"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sm-portfolio-matrices-portfolio-analysis-bcg-matrix-ansoff-matrix-adl-matrix-and-ge-9-cell",
+      "slug": "sm-portfolio-matrices-portfolio-analysis-bcg-matrix-ansoff-matrix-adl-matrix-and-ge-9-cell",
+      "section_code_norm": "sm-portfolio-matrices-portfolio-analysis-bcg-matrix-ansoff-matrix-adl-matrix-and-ge-9-cell",
+      "code_tokens": [
+        "sm-portfolio-matrices-portfolio-analysis-bcg-matrix-ansoff-matrix-adl-matrix-and-ge-9-cell"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/smc-vs-non-smc-classification-of-non-corporate-corporate-entities-for-applicability-of-as",
+      "slug": "smc-vs-non-smc-classification-of-non-corporate-corporate-entities-for-applicability-of-as",
+      "section_code_norm": "smc-vs-non-smc-classification-of-non-corporate-corporate-entities-for-applicability-of-as",
+      "code_tokens": [
+        "smc-vs-non-smc-classification-of-non-corporate-corporate-entities-for-applicability-of-as"
+      ],
+      "source": "sitemap-pages.xml"
+    },
+    {
+      "url": "https://www.heyartha.com/recall/section/sqc-1-quality-control-for-firms-that-perform-audits-and-reviews-of-historical-financial-information",
+      "slug": "sqc-1-quality-control-for-firms-that-perform-audits-and-reviews-of-historical-financial-information",
+      "section_code_norm": "sqc 1",
+      "code_tokens": [
+        "sqc 1"
+      ],
+      "source": "sitemap-pages.xml"
+    }
+  ]
+}

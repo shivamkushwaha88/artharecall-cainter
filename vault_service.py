@@ -7,10 +7,11 @@ canonical URL slugs, May 2027 ICAI metadata, and heuristic flashcard extraction.
 from __future__ import annotations
 
 import json
+import os
 import re
 from datetime import date
 from functools import lru_cache
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from app_helpers import build_fts_query
 from init_db import get_db
@@ -233,12 +234,162 @@ def slugify(text: str, max_len: int = 72) -> str:
     return s or "section"
 
 
-def section_slug(section_code: str, title: str) -> str:
+def section_slug(section_code: str, title: str, frozen_slug: Optional[str] = None) -> str:
+    """Return the immutable DB-frozen slug when available; only compute for new rows."""
+    if frozen_slug and str(frozen_slug).strip():
+        return str(frozen_slug).strip()
     return slugify(f"{section_code}-{title}", max_len=78)
 
 
-def section_url(sec_id: int, section_code: str, title: str) -> str:
-    return f"/section/{sec_id}/{section_slug(section_code, title)}"
+def section_url(sec_id: int, section_code: str, title: str, frozen_slug: Optional[str] = None) -> str:
+    return f"/section/{sec_id}/{section_slug(section_code, title, frozen_slug)}"
+
+
+# ---------------------------------------------------------------------------
+# www.heyartha.com Overlap Snapshot & Deterministic Classifier (Read-Only)
+# ---------------------------------------------------------------------------
+
+_WWW_SNAPSHOT_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "data", "www_recall_sections_snapshot.json"
+)
+
+
+def _norm_code_token(code: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", (code or "").lower()).strip("-")
+
+
+def _classify_act_from_www_slug(slug: str) -> str:
+    s = (slug or "").lower()
+    if any(k in s for k in ("cgst", "igst", "gst", "supply", "itc", "gstr", "rcm", "e-way", "composition-levy", "input-tax")):
+        return "GST"
+    if any(k in s for k in ("llp", "designated-partner", "limited-liability-partnership")):
+        return "LLP"
+    if any(k in s for k in ("fema", "foreign-exchange", "lrs", "capital-account", "current-account")):
+        return "FEMA"
+    if any(k in s for k in ("gca", "general-clauses")):
+        return "GCA"
+    if s.startswith("as-") or "accounting-standard" in s:
+        return "AS"
+    if s.startswith("sa-") or s.startswith("sqc-") or s.startswith("caro-"):
+        return "SA"
+    if s.startswith("cost-"):
+        return "COST"
+    if s.startswith("fm-"):
+        return "FM"
+    if s.startswith("sm-"):
+        return "SM"
+    if any(k in s for k in ("income-tax", "tds", "tcs", "pgbp", "capital-gain", "deduction", "rebate", "tax-regime", "salary", "house-property", "ifos", "clubbing", "set-off", "return-of-income", "advance-tax")):
+        return "IT"
+    if s.startswith("sec-"):
+        return "CO"
+    return "OTHER"
+
+
+def _classify_act_from_db(applicable_act: Optional[str]) -> str:
+    a = (applicable_act or "").lower()
+    if "cgst" in a or "igst" in a:
+        return "GST"
+    if "llp" in a:
+        return "LLP"
+    if "fema" in a:
+        return "FEMA"
+    if "general clauses" in a:
+        return "GCA"
+    if "accounting standard" in a:
+        return "AS"
+    if "auditing" in a or "sa" in a:
+        return "SA"
+    if "cost" in a:
+        return "COST"
+    if "financial management" in a:
+        return "FM"
+    if "strategic management" in a:
+        return "SM"
+    if "income-tax" in a:
+        return "IT"
+    if "companies act" in a:
+        return "CO"
+    return "OTHER"
+
+
+@lru_cache(maxsize=1)
+def _load_www_overlap_index() -> Tuple[frozenset[str], Dict[str, str], Tuple[Tuple[str, str, str], ...]]:
+    """Load verified snapshot of www.heyartha.com /recall/section/* URLs."""
+    if not os.path.exists(_WWW_SNAPSHOT_PATH):
+        return frozenset(), {}, ()
+    try:
+        with open(_WWW_SNAPSHOT_PATH, encoding="utf-8") as f:
+            snap = json.load(f)
+    except Exception:
+        return frozenset(), {}, ()
+    exact: set[str] = set()
+    by_78: Dict[str, str] = {}
+    entries: List[Tuple[str, str, str]] = []
+    for item in snap.get("sections") or []:
+        wslug = str(item.get("slug") or "").strip().lower()
+        if not wslug:
+            continue
+        exact.add(wslug)
+        by_78.setdefault(wslug[:78].rstrip("-"), wslug)
+        entries.append((wslug, _classify_act_from_www_slug(wslug), str(item.get("url") or f"{MAIN_SITE_URL}/recall/section/{wslug}")))
+    return frozenset(exact), by_78, tuple(entries)
+
+
+def classify_www_overlap(sec: Dict[str, Any]) -> Tuple[str, Optional[str]]:
+    """Classify a cainter section against www.heyartha.com's 256 /recall/section/* pages.
+
+    Returns (classification, www_canonical_url):
+      - ('exact_www_match', 'https://www.heyartha.com/recall/section/<slug>'):
+          Exact slug match (or exact 78-char prefix of the same www slug).
+          Keep live on cainter with cross-domain canonical and NO noindex; exclude from sitemap.
+      - ('code_overlap_www', None):
+          Same normalized section code & Act family as a www page, different/grouped slug.
+          Keep live on cainter with self-canonical + noindex, follow; exclude from sitemap.
+      - ('unique_cainter', None):
+          Unique to cainter.heyartha.com. Self-canonical, index, follow (if quality gate passes).
+    """
+    exact_set, by_78, entries = _load_www_overlap_index()
+    if not exact_set:
+        return "unique_cainter", None
+
+    f_slug = section_slug(
+        str(sec.get("section_code") or ""),
+        str(sec.get("title") or ""),
+        sec.get("slug"),
+    ).lower()
+
+    if f_slug in exact_set:
+        return "exact_www_match", f"{MAIN_SITE_URL}/recall/section/{f_slug}"
+    if f_slug in by_78:
+        return "exact_www_match", f"{MAIN_SITE_URL}/recall/section/{by_78[f_slug]}"
+
+    nc = _norm_code_token(str(sec.get("section_code") or ""))
+    if nc and len(nc) >= 2:
+        db_act = _classify_act_from_db(sec.get("applicable_act"))
+        pat_prefix = nc + "-"
+        for wslug, wact, _wurl in entries:
+            if wslug == nc or wslug.startswith(pat_prefix):
+                if db_act == wact:
+                    return "code_overlap_www", None
+
+    return "unique_cainter", None
+
+
+def get_alias_target_section_id(old_slug: str) -> Optional[int]:
+    """Return canonical section_id for a previously renamed slug, if recorded."""
+    if not old_slug or not str(old_slug).strip():
+        return None
+    conn = get_db()
+    try:
+        row = conn.execute(
+            "SELECT section_id FROM section_slug_aliases WHERE old_slug = ? LIMIT 1",
+            (str(old_slug).strip().lower(),),
+        ).fetchone()
+        return int(row["section_id"]) if row else None
+    except Exception:
+        return None
+    finally:
+        conn.close()
 
 
 def clean_chapter_title(title: str) -> str:
@@ -297,12 +448,15 @@ def get_duplicate_section_codes() -> frozenset[str]:
 _OMITTED_STUB_RE = re.compile(r"^\s*\*?\s*Section\s+\d+[A-Z]*\.\s*\d*\s*\[\*\*\*\]", re.IGNORECASE)
 
 
+MIN_INDEXABLE_CONTENT_CHARS = 500
+
+
 def is_section_indexable(sec: Dict[str, Any]) -> bool:
-    """Return True if a section has enough unique study content to be indexed by Google."""
+    """Return True if a section has enough unique study content (>= 500 chars) to be indexed."""
     if sec.get("is_omitted_stub"):
         return False
     if "content_len" in sec:
-        return int(sec["content_len"] or 0) >= 400
+        return int(sec["content_len"] or 0) >= MIN_INDEXABLE_CONTENT_CHARS
     bare = (sec.get("bare_act_text") or "").strip()
     kp = (sec.get("key_provisions") or "").strip()
     if _OMITTED_STUB_RE.match(bare) and not kp:
@@ -311,9 +465,9 @@ def is_section_indexable(sec: Dict[str, Any]) -> bool:
         len((sec.get(k) or "").strip())
         for k in ("bare_act_text", "decoder_text", "key_provisions", "examples_text", "mnemonic", "common_mistakes")
     )
-    if "Omitted (w.e.f." in bare and not kp and total < 400:
+    if "Omitted (w.e.f." in bare and not kp and total < MIN_INDEXABLE_CONTENT_CHARS:
         return False
-    return total >= 400
+    return total >= MIN_INDEXABLE_CONTENT_CHARS
 
 
 def parse_thresholds(th_json: Optional[str]) -> List[Dict[str, str]]:
@@ -419,7 +573,7 @@ def get_paper_detail(paper_code: str) -> Optional[Dict[str, Any]]:
             dict(r)
             for r in conn.execute(
                 """
-                SELECT s.id, s.chapter_id, s.section_code, s.title, s.applicable_act,
+                SELECT s.id, s.chapter_id, s.section_code, s.title, s.slug, s.applicable_act,
                        s.legacy_1961_ref, s.exam_priority, s.is_amended, s.item_type,
                        s.mnemonic, s.thresholds_json, ch.chapter_number,
                        LENGTH(
@@ -438,7 +592,7 @@ def get_paper_detail(paper_code: str) -> Optional[Dict[str, Any]]:
                                     COALESCE(s.bare_act_text,'') || COALESCE(s.decoder_text,'') ||
                                     COALESCE(s.key_provisions,'') || COALESCE(s.examples_text,'') ||
                                     COALESCE(s.mnemonic,'') || COALESCE(s.common_mistakes,'')
-                                ) < 400
+                                ) < 500
                            THEN 1 ELSE 0
                        END AS is_omitted_stub
                 FROM sections s
@@ -452,7 +606,7 @@ def get_paper_detail(paper_code: str) -> Optional[Dict[str, Any]]:
         ]
         by_ch: Dict[int, List[Dict[str, Any]]] = {}
         for sec in sections:
-            sec["url"] = section_url(sec["id"], sec["section_code"], sec["title"])
+            sec["url"] = section_url(sec["id"], sec["section_code"], sec["title"], sec.get("slug"))
             sec["thresholds"] = parse_thresholds(sec.get("thresholds_json"))
             by_ch.setdefault(sec["chapter_id"], []).append(sec)
 
@@ -507,7 +661,7 @@ def get_chapter_detail(paper_code: str, chapter_num: int) -> Optional[Dict[str, 
             if r["id"] in seen_ids:
                 continue
             seen_ids.add(r["id"])
-            r["url"] = section_url(r["id"], r["section_code"], r["title"])
+            r["url"] = section_url(r["id"], r["section_code"], r["title"], r.get("slug"))
             r["thresholds"] = parse_thresholds(r.get("thresholds_json"))
             sections.append(r)
 
@@ -546,9 +700,12 @@ def get_section_detail(sec_id: int) -> Optional[Dict[str, Any]]:
         sec["paper_meta"] = paper_meta
         sec["display_chapter_title"] = clean_chapter_title(sec.get("chapter_title", ""))
         sec["short_act"] = short_act_label(sec.get("applicable_act"))
-        sec["indexable"] = is_section_indexable(sec)
-        sec["url"] = section_url(sec["id"], sec["section_code"], sec["title"])
-        sec["canonical_slug"] = section_slug(sec["section_code"], sec["title"])
+        sec["canonical_slug"] = section_slug(sec["section_code"], sec["title"], sec.get("slug"))
+        sec["url"] = f"/section/{sec['id']}/{sec['canonical_slug']}"
+        overlap_kind, www_canon = classify_www_overlap(sec)
+        sec["www_overlap"] = overlap_kind
+        sec["www_canonical_url"] = www_canon
+        sec["indexable"] = is_section_indexable(sec) and overlap_kind == "unique_cainter"
         sec["chapter_url"] = f"/chapter/{paper_meta.get('slug', '')}/{sec['chapter_number']}"
         sec["paper_url"] = f"/paper/{paper_meta.get('slug', '')}"
         sec["thresholds"] = parse_thresholds(sec.get("thresholds_json"))
@@ -563,7 +720,7 @@ def get_section_detail(sec_id: int) -> Optional[Dict[str, Any]]:
             dict(r)
             for r in conn.execute(
                 """
-                SELECT id, section_code, title, exam_priority, is_amended
+                SELECT id, section_code, title, slug, exam_priority, is_amended
                 FROM sections
                 WHERE chapter_id = ?
                 ORDER BY sort_order ASC, id ASC
@@ -575,14 +732,14 @@ def get_section_detail(sec_id: int) -> Optional[Dict[str, Any]]:
         next_sec = None
         related = []
         for idx, sib in enumerate(siblings):
-            sib["url"] = section_url(sib["id"], sib["section_code"], sib["title"])
+            sib["url"] = section_url(sib["id"], sib["section_code"], sib["title"], sib.get("slug"))
             if sib["id"] == sec_id:
                 if idx > 0:
                     prev_sec = siblings[idx - 1]
-                    prev_sec["url"] = section_url(prev_sec["id"], prev_sec["section_code"], prev_sec["title"])
+                    prev_sec["url"] = section_url(prev_sec["id"], prev_sec["section_code"], prev_sec["title"], prev_sec.get("slug"))
                 if idx < len(siblings) - 1:
                     next_sec = siblings[idx + 1]
-                    next_sec["url"] = section_url(next_sec["id"], next_sec["section_code"], next_sec["title"])
+                    next_sec["url"] = section_url(next_sec["id"], next_sec["section_code"], next_sec["title"], next_sec.get("slug"))
             elif len(related) < 6:
                 related.append(sib)
 
@@ -591,7 +748,7 @@ def get_section_detail(sec_id: int) -> Optional[Dict[str, Any]]:
             dict(r)
             for r in conn.execute(
                 """
-                SELECT s.id, s.section_code, s.title, sl.relation_type, sl.note, sub.paper_code
+                SELECT s.id, s.section_code, s.title, s.slug, sl.relation_type, sl.note, sub.paper_code
                 FROM section_links sl
                 JOIN sections s ON sl.target_section_id = s.id
                 JOIN chapters ch ON s.chapter_id = ch.id
@@ -609,7 +766,7 @@ def get_section_detail(sec_id: int) -> Optional[Dict[str, Any]]:
             if lk["id"] in seen_links:
                 continue
             seen_links.add(lk["id"])
-            lk["url"] = section_url(lk["id"], lk["section_code"], lk["title"])
+            lk["url"] = section_url(lk["id"], lk["section_code"], lk["title"], lk.get("slug"))
             lk["paper_meta"] = PAPER_META.get(lk["paper_code"], {})
             links.append(lk)
 
@@ -642,7 +799,7 @@ def get_amendments_grouped() -> List[Dict[str, Any]]:
         ]
         groups: Dict[str, List[Dict[str, Any]]] = {}
         for r in rows:
-            r["url"] = section_url(r["id"], r["section_code"], r["title"])
+            r["url"] = section_url(r["id"], r["section_code"], r["title"], r.get("slug"))
             r["thresholds"] = parse_thresholds(r.get("thresholds_json"))
             r["paper_meta"] = PAPER_META.get(r["paper_code"], {})
             groups.setdefault(r["paper_code"], []).append(r)
@@ -662,7 +819,7 @@ def get_revision_sheet_rows() -> List[Dict[str, Any]]:
     try:
         rows = conn.execute(
             """
-            SELECT s.id, s.section_code, s.title, s.applicable_act, s.legacy_1961_ref,
+            SELECT s.id, s.section_code, s.title, s.slug, s.applicable_act, s.legacy_1961_ref,
                    s.thresholds_json, s.mnemonic, s.common_mistakes, s.exam_priority,
                    s.is_amended, ch.chapter_number, ch.title AS chapter_title, sub.paper_code
             FROM sections s
@@ -674,7 +831,7 @@ def get_revision_sheet_rows() -> List[Dict[str, Any]]:
         out = []
         for r in rows:
             d = dict(r)
-            d["url"] = section_url(d["id"], d["section_code"], d["title"])
+            d["url"] = section_url(d["id"], d["section_code"], d["title"], d.get("slug"))
             d["thresholds"] = parse_thresholds(d.get("thresholds_json"))
             out.append(d)
         return out
@@ -690,7 +847,7 @@ def get_recall_bundle() -> List[Dict[str, Any]]:
         rows = conn.execute(
             """
             SELECT c.id AS card_id, c.section_id, c.scenario_question, c.model_answer,
-                   c.required_keywords, s.section_code, s.title, s.applicable_act,
+                   c.required_keywords, s.section_code, s.title, s.slug, s.applicable_act,
                    s.legacy_1961_ref, s.thresholds_json, s.key_provisions, s.mnemonic,
                    s.common_mistakes, s.exam_priority, s.is_amended,
                    ch.chapter_number, ch.title AS chapter_title, sub.paper_code
@@ -708,7 +865,7 @@ def get_recall_bundle() -> List[Dict[str, Any]]:
                 continue
             seen_secs.add(r["section_id"])
             d = dict(r)
-            d["url"] = section_url(d["section_id"], d["section_code"], d["title"])
+            d["url"] = section_url(d["section_id"], d["section_code"], d["title"], d.get("slug"))
             d["thresholds"] = parse_thresholds(d.get("thresholds_json"))
             cards.append(d)
         return cards
@@ -727,7 +884,7 @@ def search_vault(query: str, paper_code: str = "", limit: int = 50) -> List[Dict
         if q:
             match = build_fts_query(q)
             sql = """
-            SELECT s.id, s.section_code, s.title, s.applicable_act, s.legacy_1961_ref,
+            SELECT s.id, s.section_code, s.title, s.slug, s.applicable_act, s.legacy_1961_ref,
                    s.key_provisions, s.thresholds_json, s.mnemonic, s.common_mistakes,
                    s.decoder_text, s.exam_angle,
                    s.exam_priority, s.is_amended, ch.chapter_number, ch.title AS chapter_title,
@@ -747,7 +904,7 @@ def search_vault(query: str, paper_code: str = "", limit: int = 50) -> List[Dict
             rows = conn.execute(sql, params).fetchall()
         else:
             sql = """
-            SELECT s.id, s.section_code, s.title, s.applicable_act, s.legacy_1961_ref,
+            SELECT s.id, s.section_code, s.title, s.slug, s.applicable_act, s.legacy_1961_ref,
                    s.key_provisions, s.thresholds_json, s.mnemonic, s.common_mistakes,
                    s.decoder_text, s.exam_angle,
                    s.exam_priority, s.is_amended, ch.chapter_number, ch.title AS chapter_title,
@@ -768,7 +925,7 @@ def search_vault(query: str, paper_code: str = "", limit: int = 50) -> List[Dict
         results = []
         for r in rows:
             d = dict(r)
-            d["url"] = section_url(d["id"], d["section_code"], d["title"])
+            d["url"] = section_url(d["id"], d["section_code"], d["title"], d.get("slug"))
             d["thresholds"] = parse_thresholds(d.get("thresholds_json"))
             d["paper_meta"] = PAPER_META.get(d["paper_code"], {})
             results.append(d)
@@ -806,7 +963,9 @@ def get_all_sitemap_entries() -> List[Dict[str, str]]:
                 entries.append({"loc": f"{SITE_URL}{ch['url']}", "changefreq": "weekly", "priority": "0.85"})
                 for sec in ch["sections"]:
                     if is_section_indexable(sec):
-                        entries.append({"loc": f"{SITE_URL}{sec['url']}", "changefreq": "monthly", "priority": "0.80"})
+                        overlap_kind, _ = classify_www_overlap(sec)
+                        if overlap_kind == "unique_cainter":
+                            entries.append({"loc": f"{SITE_URL}{sec['url']}", "changefreq": "monthly", "priority": "0.80"})
     return entries
 
 
