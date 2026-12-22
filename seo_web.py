@@ -735,13 +735,15 @@ def home_page(request: Request):
             "isAccessibleForFree": True,
             "featureList": [
                 f"{overview['total_sections']} statutory sections across all 6 CA Intermediate papers",
-                "Income-tax Act 2025 & Finance Act 2026 1961-to-2025 bridges",
+                "Plain-English Decoder explaining each provision in 20 seconds",
                 "Neerja & Prabhat en-IN neural audio lectures with legal speech normalization",
+                "Income-tax Act 2025 & Finance Act 2026 1961-to-2025 side-by-side bridges",
+                "Blind Recall mode & 1-3-7-21 Leitner spaced repetition in browser localStorage",
+                "Cross-subject links connecting Company Law, Audit, Accounting Standards & Tax",
                 "Hands-free Web Speech voice viva and lecture brain-dump card extractor",
-                "Leitner 1-3-7-21 spaced repetition stored strictly in browser localStorage",
                 "3-layer zero-retention API key protection (AES-256-GCM + X-Gemini-Key + ephemeral runtime)",
             ],
-            "description": "Voice-first active recall flashcards, Income-tax Act 2025 & FA 2026 GST updates, and Neerja/Prabhat Indian-accent audio lectures for CA Inter May 2027.",
+            "description": "Plain-English Bare Act Decoder, Neerja/Prabhat Indian-voice audio summaries, 1961→2025 IT Act bridges & 1-3-7-21 Blind Recall for CA Inter May 2027.",
         }),
         _safe_jsonld({
             "@context": "https://schema.org",
@@ -757,8 +759,8 @@ def home_page(request: Request):
     ]
 
     return TEMPLATES.TemplateResponse(request, "home.html", {
-        "page_title": "ArthaRecall — Voice-First CA Inter (May 2027) Active Recall Vault",
-        "meta_description": "Master all 6 CA Inter May 2027 papers with Bare Act notes, 1961→2025 IT Act bridges, 1-3-7-21 voice recall & Neerja/Prabhat audio.",
+        "page_title": "ArthaRecall — Plain-English Bare Act Decoder & Voice Recall",
+        "meta_description": "CA Inter May 2027 Bare Act Decoder, Neerja/Prabhat Indian-voice audio, 1961→2025 IT Act bridges, Blind Recall & 1-3-7-21 active recall.",
         "canonical_url": f"{vault_service.SITE_URL}/",
         "active_nav": "home",
         "overview": overview,
@@ -1007,8 +1009,15 @@ def amendments_page(request: Request):
             "description": meta_desc,
             "url": canonical,
             "inLanguage": "en-IN",
+            "dateModified": _sitemap_lastmod(),
             "author": {"@type": "Person", "name": "Shivam Kushwaha"},
             "publisher": {"@id": f"{vault_service.SITE_URL}/#organization"},
+            "about": [
+                "Income-tax Act, 2025 (No. 30 of 2025)",
+                "Finance Act, 2026",
+                "CGST and IGST Acts",
+                "ICAI CA Intermediate May 2027",
+            ],
         }),
     ]
     return TEMPLATES.TemplateResponse(request, "amendments.html", {
@@ -1315,9 +1324,9 @@ def sitemap_xml():
         if loc not in seen:
             entries.append({"loc": loc, "changefreq": cf, "priority": prio})
 
-    lastmod = _sitemap_lastmod()
+    fallback_lastmod = _sitemap_lastmod()
     url_blocks = "\n".join(
-        f"  <url><loc>{e['loc']}</loc><lastmod>{lastmod}</lastmod><changefreq>{e['changefreq']}</changefreq><priority>{e['priority']}</priority></url>"
+        f"  <url><loc>{e['loc']}</loc><lastmod>{e.get('lastmod') or fallback_lastmod}</lastmod><changefreq>{e['changefreq']}</changefreq><priority>{e['priority']}</priority></url>"
         for e in entries
     )
     xml = (

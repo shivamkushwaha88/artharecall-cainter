@@ -575,7 +575,7 @@ def get_paper_detail(paper_code: str) -> Optional[Dict[str, Any]]:
                 """
                 SELECT s.id, s.chapter_id, s.section_code, s.title, s.slug, s.applicable_act,
                        s.legacy_1961_ref, s.exam_priority, s.is_amended, s.item_type,
-                       s.mnemonic, s.thresholds_json, ch.chapter_number,
+                       s.mnemonic, s.thresholds_json, s.updated_at, ch.chapter_number,
                        LENGTH(
                            COALESCE(s.bare_act_text,'') || COALESCE(s.decoder_text,'') ||
                            COALESCE(s.key_provisions,'') || COALESCE(s.examples_text,'') ||
@@ -956,16 +956,29 @@ def get_all_sitemap_entries() -> List[Dict[str, str]]:
         {"loc": f"{SITE_URL}/contact", "changefreq": "yearly", "priority": "0.60"},
     ]
     for pcode, meta in PAPER_META.items():
-        entries.append({"loc": f"{SITE_URL}/paper/{meta['slug']}", "changefreq": "weekly", "priority": "0.90"})
         detail = get_paper_detail(pcode)
+        paper_lastmod = ""
+        if detail:
+            all_dates = [
+                str(s.get("updated_at") or "")[:10]
+                for ch in detail["chapters"]
+                for s in ch["sections"]
+                if s.get("updated_at")
+            ]
+            if all_dates:
+                paper_lastmod = max(all_dates)
+        entries.append({"loc": f"{SITE_URL}/paper/{meta['slug']}", "changefreq": "weekly", "priority": "0.90", "lastmod": paper_lastmod})
         if detail:
             for ch in detail["chapters"]:
-                entries.append({"loc": f"{SITE_URL}{ch['url']}", "changefreq": "weekly", "priority": "0.85"})
+                ch_dates = [str(s.get("updated_at") or "")[:10] for s in ch["sections"] if s.get("updated_at")]
+                ch_lastmod = max(ch_dates) if ch_dates else paper_lastmod
+                entries.append({"loc": f"{SITE_URL}{ch['url']}", "changefreq": "weekly", "priority": "0.85", "lastmod": ch_lastmod})
                 for sec in ch["sections"]:
                     if is_section_indexable(sec):
                         overlap_kind, _ = classify_www_overlap(sec)
                         if overlap_kind == "unique_cainter":
-                            entries.append({"loc": f"{SITE_URL}{sec['url']}", "changefreq": "monthly", "priority": "0.80"})
+                            sec_lastmod = str(sec.get("updated_at") or "")[:10] or ch_lastmod
+                            entries.append({"loc": f"{SITE_URL}{sec['url']}", "changefreq": "monthly", "priority": "0.80", "lastmod": sec_lastmod})
     return entries
 
 

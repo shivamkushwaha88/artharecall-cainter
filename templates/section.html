@@ -48,11 +48,11 @@
 
   <h1 class="study-title">{{ section_h1 or (sec.section_code ~ ': ' ~ sec.title ~ ' — Bare Act & Recall Notes') }}</h1>
   <p class="study-lead-summary">
-    <strong>Active Recall &amp; Bare Act Study Guide ({{ sec.applicable_act }}):</strong>
-    {% if sec.legacy_1961_ref %}Maps legacy <strong>{{ sec.legacy_1961_ref }}</strong> to <strong>{{ sec.section_code }}</strong> under the Income-tax Act, 2025, with {% else %}Includes {% endif %}1-3-7-21 spaced repetition voice recall flashcards, Blind Recall mode, and Indian-voice audio summaries by Neerja &amp; Prabhat{% if sec.cross_links %} plus {{ sec.cross_links | length }} cross-subject links{% endif %}.
+    <strong>Plain-English Decoder &amp; Voice Recall ({{ sec.applicable_act }}):</strong>
+    {% if sec.legacy_1961_ref %}Side-by-side bridge from legacy <strong>{{ sec.legacy_1961_ref }}</strong> to <strong>{{ sec.section_code }}</strong> (Income-tax Act, 2025) — {% endif %}what this provision actually says in 20 seconds, one-tap Indian-voice audio (Neerja &amp; Prabhat), Blind Recall with 1-3-7-21 active recall{% if sec.cross_links %}, and {{ sec.cross_links | length }} cross-subject link{% if sec.cross_links | length != 1 %}s{% endif %}{% endif %}.
   </p>
 
-  <div class="study-toolbar">
+  <div class="study-toolbar" aria-label="Voice-First Audio and Recall Controls">
     <button class="btn btn-paper btn-sm" type="button" onclick="ArthaApp.playAudio({sectionId:{{ sec.id }},voice:'neerja',title:'{{ sec.section_code | replace("'", "") }} — {{ sec.title | replace("'", "") | truncate(32) }}'})">
       {{ icon('headphones', 15) }} Listen (Neerja)
     </button>
@@ -63,8 +63,7 @@
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall Mode</span></button>
     <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
     {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ sec.chapter_number }}" rel="nofollow">{{ icon('scale', 14) }} Play LexForge Ch {{ sec.chapter_number }}</a>{% endif %}
-    <a class="btn btn-sm" href="https://www.heyartha.com/exams/ca/intermediate" target="_blank" rel="noopener">{{ icon('external-link', 14) }} Attempt Case Scenario MCQs (HeyArtha)</a>
-    <a class="btn btn-sm btn-checker" href="https://checker.heyartha.com/app?paper={{ p.code }}&section={{ sec.section_code | urlencode }}" target="_blank" rel="noopener nofollow">{{ icon('external-link', 14) }} Write &amp; Grade Your Handwritten Answer on ArthaChecker -&gt;</a>
+    {% if sec.cross_links %}<a class="btn btn-sm" href="#connected-provisions">{{ icon('link-2', 14) }} {{ sec.cross_links | length }} Linked</a>{% endif %}
   </div>
 
   <div id="sec-audio-scope" class="audio-scope-bar no-print" role="group" aria-label="Choose what Neerja or Prabhat reads">
@@ -116,8 +115,22 @@
 
   {% if sec.decoder_text %}
   <section class="study-box box-decoder" data-sec-panel="study">
-    <div class="box-label"><span class="box-label-inner">{{ icon('sparkles', 15) }} Plain-English Study Decoder — How This Provision Works</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
+    <div class="box-label"><span class="box-label-inner">{{ icon('sparkles', 15) }} Plain-English Decoder — What This Provision Actually Says in 20 Seconds</span><span style="font-size:0.7rem;">Tap in Blind Mode to reveal</span></div>
     <div class="box-body blind-target decoder-body">{{ sec.decoder_text }}</div>
+  </section>
+  {% endif %}
+
+  {% if sec.thresholds %}
+  <section class="study-box box-limits" data-sec-panel="study">
+    <div class="box-label"><span class="box-label-inner">{{ icon('hash', 15) }} Key Statutory Figures &amp; Recall Anchors</span></div>
+    <div class="limit-chips blind-target">
+      {% for th in sec.thresholds %}
+      <div class="limit-chip">
+        <span class="limit-k">{{ th.label }}</span>
+        <span class="limit-v">{{ th.value }}</span>
+      </div>
+      {% endfor %}
+    </div>
   </section>
   {% endif %}
 
@@ -139,20 +152,6 @@
   <section class="study-box box-analysis" data-sec-panel="study">
     <div class="box-label"><span class="box-label-inner">{{ icon('layers', 15) }} Key Legal Provisions &amp; Exam Analysis</span></div>
     <div class="box-body blind-target">{{ sec.key_provisions }}</div>
-  </section>
-  {% endif %}
-
-  {% if sec.thresholds %}
-  <section class="study-box box-limits" data-sec-panel="study">
-    <div class="box-label"><span class="box-label-inner">{{ icon('hash', 15) }} Key Statutory Figures &amp; Recall Anchors</span></div>
-    <div class="limit-chips blind-target">
-      {% for th in sec.thresholds %}
-      <div class="limit-chip">
-        <span class="limit-k">{{ th.label }}</span>
-        <span class="limit-v">{{ th.value }}</span>
-      </div>
-      {% endfor %}
-    </div>
   </section>
   {% endif %}
 
@@ -352,7 +351,7 @@
 </div>
 
 {% if sec.cross_links or sec.related_sections %}
-<section class="section-block" data-sec-panel="links">
+<section id="connected-provisions" class="section-block" data-sec-panel="links">
   <div class="section-head"><h2 style="font-size:1.1rem;">Connected Provisions &amp; Same Chapter</h2></div>
   {% if sec.cross_links %}
   <div class="card-list" style="margin-bottom:12px;">
