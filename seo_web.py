@@ -392,8 +392,8 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
                     "ArthaRecall is engineered for auditory and spoken reinforcement alongside reading:",
                 ],
                 "list_items": [
-                    "Legal Speech Cleaning: Converts statutory abbreviations ('u/s', 'w.e.f.', 'Cr', '₹12,00,000', 'Sec 194C', 'SA 700', 'AS 10') into crisp spoken Indian English prior to TTS synthesis.",
-                    "Dual Indian Neural Voices: Listen online or download MP3 summaries per section or chapter in Neerja (en-IN-NeerjaNeural) or Prabhat (en-IN-PrabhatNeural) at 0.9x–1.3x speeds.",
+                    "Legal Speech Cleaning: Converts statutory abbreviations ('u/s', 'w.e.f.', 'Cr', '₹12,00,000', 'Sec 393(1)', 'SA 700', 'AS 10') into crisp spoken Indian English prior to TTS synthesis.",
+                    "Dual Indian Neural Voices: Listen online or download MP3 summaries per section or chapter in Neerja (en-IN-NeerjaNeural) or Prabhat (en-IN-PrabhatNeural) at 0.9x–2.0x speeds.",
                     "Hands-Free Voice Viva & Brain-Dump Extraction: Dictate recall answers directly in Chrome/Edge (en-IN) or turn post-class voice notes into local Leitner cards on /voice-notes.",
                 ],
             },

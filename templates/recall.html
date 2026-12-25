@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <span class="badge badge-paper">${escapeH(item.paper_code)}</span>
           <span class="row-code">${escapeH(item.section_code)}</span>
           ${item.is_amended ? '<span class="badge badge-amended">May \'27 Amended</span>' : ''}
-          ${item.legacy_1961_ref ? `<span class="badge badge-bridge">1961: ${escapeH(item.legacy_1961_ref)}</span>` : ''}
+          ${studyMode !== 'flip' && item.legacy_1961_ref ? `<span class="badge badge-bridge" title="Repealed 1961 Act cross-reference — cite the 2025 Act section in exams">Old 1961: ${escapeH(item.legacy_1961_ref)}</span>` : ''}
           <span class="chip">Bucket ${prog.bucket || 1}</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -283,6 +283,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div style="white-space:pre-line;font-size:0.93rem;">${escapeH(item.model_answer || item.key_provisions)}</div>
           ${limitsHTML}
           ${item.mnemonic ? `<p style="margin:8px 0 0;font-size:0.86rem;color:#c084fc;"><strong>Memory Hook:</strong> ${escapeH(item.mnemonic)}</p>` : ''}
+          ${item.legacy_1961_ref ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--text-dim);"><span class="badge badge-bridge" title="Repealed 1961 Act cross-reference — cite the 2025 Act section in exams">Old 1961 Act: ${escapeH(item.legacy_1961_ref)}</span> <span>(reference only — cite <strong>${escapeH(item.section_code)}</strong> in exams)</span></div>` : ''}
           <div class="fb-micro-row" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
             <span style="font-size:0.76rem;color:var(--text-dim);">Card accuracy?</span>
             <button id="flip-up-btn" class="btn btn-sm" type="button">Helpful</button>

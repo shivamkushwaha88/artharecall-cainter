@@ -636,7 +636,7 @@
         : 'What did you like or what should we improve?';
       if (msgEl) {
         msgEl.placeholder = _fbCtx.kind === 'report'
-          ? 'e.g. Threshold should be ₹10 Cr, or Neerja pronounced Sec 194C incorrectly...'
+          ? 'e.g. Threshold should be ₹10 Cr, or Neerja pronounced Sec 393(1) incorrectly...'
           : 'Tell us what helped most or what feature/chapter you want next...';
       }
       if (subBtn) subBtn.textContent = _fbCtx.kind === 'report' ? 'Submit Error Report' : 'Submit Feedback';
@@ -1993,7 +1993,7 @@
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                     <span class="badge badge-paper">${escapeHTML(r.short)}</span>
                     <span class="row-code">${escapeHTML(r.section_code)}</span>
-                    ${r.legacy ? `<span class="badge badge-bridge">1961: ${escapeHTML(r.legacy)}</span>` : ''}
+                    ${r.legacy ? `<span class="badge badge-bridge" title="Repealed 1961 Act cross-reference — cite the 2025 Act section in exams">Old 1961: ${escapeHTML(r.legacy)}</span>` : ''}
                   </div>
                   <div class="row-title" style="font-size:0.9rem;">${escapeHTML(r.title)}</div>
                 </div>

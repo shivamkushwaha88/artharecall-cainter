@@ -42,7 +42,7 @@
     <span class="row-code" style="font-size:0.95rem;">{{ sec.section_code }}</span>
     {% if sec.exam_priority == 'HIGH' %}<span class="badge badge-high">HIGH PRIORITY</span>{% elif sec.exam_priority == 'MEDIUM' %}<span class="badge badge-medium">MEDIUM</span>{% else %}<span class="badge badge-low">LOW</span>{% endif %}
     {% if sec.is_amended %}<span class="badge badge-amended">May '27 Amended</span>{% endif %}
-    {% if sec.legacy_1961_ref %}<span class="badge badge-bridge">1961 Act: {{ sec.legacy_1961_ref }}</span>{% endif %}
+    {% if sec.legacy_1961_ref %}<span class="badge badge-bridge" title="Repealed 1961 Act cross-reference — cite the 2025 Act section in exams">Old 1961 Act: {{ sec.legacy_1961_ref }}</span>{% endif %}
     <span class="chip">{{ sec.applicable_act }}</span>
   </div>
 

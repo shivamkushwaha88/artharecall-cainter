@@ -11,7 +11,7 @@ insert into sections (id, chapter_id, section_code, title, applicable_act, tax_y
                        exam_priority, source_verified, item_type, mnemonic, sort_order,
                        bare_act_text, is_amended, amendment_note, decoder_text,
                        examples_text, exam_angle, created_at, updated_at) values
-  (556, 9, 'Sec 83', 'charged in certain cases.', 'Income-tax Act, 2025', '2026-27', null, 83.	(1) Where an assessee, being an individual or a Hindu undivided family,—
+  (556, 9, 'Sec 83', 'Capital gains on transfer of land used for agricultural purposes not to be charged in certain cases.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 83.	(1) Where an assessee, being an individual or a Hindu undivided family,—
 (a)	has capital gains arising from the transfer of a capital asset, being land,
 which was used by the assessee or his parent, or the Hindu undivided
 family for agricultural purposes (original asset), in two years immediately
@@ -22,7 +22,7 @@ then, instead of the capital gains being charged to income-tax as income of the 
 year in which the transfer took place, it shall be dealt with as follows:—
 (i)	if the capital gains exceed the cost of the new asset, such excess shall be
 charged under section 67, and for computing any capital gains arising
-from the transfer of the new as, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 108, '83.	(1) Where an assessee, being an individual or a Hindu undivided family,—
+from the transfer of the new as, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 83: Agri land (Ind/HUF): 2-yr prior use, buy in 2 yrs, CGAS by 263(1), 3-yr cost hit.', 108, '83.	(1) Where an assessee, being an individual or a Hindu undivided family,—
 (a)	has capital gains arising from the transfer of a capital asset, being land,
 which was used by the assessee or his parent, or the Hindu undivided
 family for agricultural purposes (original asset), in two years immediately
@@ -59,8 +59,12 @@ original asset expires; and
 (b)	the assessee shall be entitled to withdraw such unutilised amount in
 accordance with the scheme referred to in sub-section (2).
 Capital gains on compulsory acquisition of lands and buildings not to be
-charged in certain cases.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (557, 9, 'Sec 84', 'charged in certain cases.', 'Income-tax Act, 2025', '2026-27', null, 84.	(1) Where an assessee has—
+charged in certain cases.', false, null, 'What it does — Grants Capital gains rollover relief when an individual or HUF reinvests agricultural land gains into new agricultural land.
+Who it binds — Individuals and Hindu undivided families.
+When it bites — When land used for agriculture by the assessee, parent, or HUF in the two preceding years is transferred, and new agricultural land is bought within two years after transfer.
+What happens — If gains exceed new asset cost, the excess is taxed under section 67 and resale within three years takes nil cost. If gains are equal to or less than new asset cost, no gain is taxed and resale within three years reduces cost by those gains. Unutilised gains before filing under section 263 must be deposited in a specified bank or institution by the section 263(1) due date, with proof attached.
+The exception / carve-out — Relief applies only to individuals and HUFs; companies and firms are excluded.', 'Example 1 — An individual sells land used by his parent for agriculture during the prior two years in Tax Year 2026-27 and purchases replacement agricultural land within two years. Under section 83, if the new land costs at least the capital gain, no gain is charged now, but selling the new land within three years reduces its cost by that capital gain.', 'ICAI tests the eligible assessee (individual or HUF only), prior agricultural use by the assessee, parent, or HUF for two years, the two-year purchase window, the three-year lock-in cost adjustment, and the section 263(1) deposit deadline.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (557, 9, 'Sec 84', 'Capital gains on compulsory acquisition of lands and buildings not to be charged in certain cases.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 84.	(1) Where an assessee has—
 (a)	capital gains arising from the transfer by way of compulsory acquisition
 under any law, of a capital asset being land or building or any right in
 land or building, forming part of an industrial undertaking belonging to
@@ -72,7 +76,7 @@ any right in any other land or building or constructed any other building
 for shifting or re-establishing the said undertaking or setting up another
 industrial undertaking (new asset),
 then, instead of the capital gain being charged to income-tax as income of the tax
-year in which the transfer took p, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 110, '84.	(1) Where an assessee has—
+year in which the transfer took p, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 84: Compulsory acq of industrial land/bldg: 2-yr use, 3-yr buy/build, 3-yr lock-in, CGAS by 263(1).', 110, '84.	(1) Where an assessee has—
 (a)	capital gains arising from the transfer by way of compulsory acquisition
 under any law, of a capital asset being land or building or any right in
 land or building, forming part of an industrial undertaking belonging to
@@ -111,8 +115,12 @@ of the tax year in which three years from the date of the transfer of the
 original asset expires; and
 (b)	the assessee shall be entitled to withdraw such unutilised amount in
 accordance with the scheme referred to in sub-section (2).
-Capital gains not to be charged on investment in certain bonds.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (558, 9, 'Sec 87', 'undertaking from urban area.', 'Income-tax Act, 2025', '2026-27', null, 87.	(1) If the assessee has—
+Capital gains not to be charged on investment in certain bonds.', false, null, 'What it does — Provides Capital gains rollover exemption on compulsory acquisition of industrial undertaking land or building.
+Who it binds — Any assessee owning an industrial undertaking whose land, building, or right therein is compulsorily acquired under law.
+When it bites — When the asset was used for the undertaking''s business in the two preceding years, and replacement land, building, or construction occurs within three years after transfer to shift, re-establish, or set up another industrial undertaking.
+What happens — Only gains exceeding new asset cost are taxed under section 67. Transferring the new asset within three years sets cost to nil if gains exceeded cost, or reduces cost by exempted gains otherwise. Unutilised gains must be deposited in a specified bank or institution by the section 263(1) due date with proof attached.
+The exception / carve-out — Voluntary sales do not qualify; acquisition must be compulsory under law.', 'Example 1 — A factory building used by an industrial undertaking for the past two years is compulsorily acquired in Tax Year 2026-27. If the assessee constructs a replacement building within three years, section 84 defers tax up to the new asset cost, with deposit of any unutilised gain required by the section 263(1) due date.', 'ICAI tests the mandatory compulsory-acquisition condition, two-year business use, three-year reinvestment period, and the three-year lock-in cost reduction on the new asset. Allowing section 84 for a private negotiated sale is a frequent trap.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (558, 9, 'Sec 87', 'Exemption of capital gains on transfer of assets in cases of shifting of industrial undertaking from urban area.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 87.	(1) If the assessee has—
 (a)	capital gains arising from the transfer of capital asset, being machinery
 or plant or building or land or any rights in building or land used for the
 business of an industrial undertaking situated in an urban area, effected
@@ -126,7 +134,7 @@ undertaking in the new area;
 in the said area;
 (iii)	shifted the original asset and transferred the establishment of such
 undertaking to such area; and
-(iv)	incurred expenses o, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 112, '87.	(1) If the assessee has—
+(iv)	incurred expenses o, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 87: Urban to non-urban shift: 1 yr before / 3 yrs after; 4 spends incl. shifting; 3-yr lock-in.', 112, '87.	(1) If the assessee has—
 (a)	capital gains arising from the transfer of capital asset, being machinery
 or plant or building or land or any rights in building or land used for the
 business of an industrial undertaking situated in an urban area, effected
@@ -180,8 +188,12 @@ area by the Central Government for the purposes of this section, having regard t
 (b)	concentration of industries; and
 (c)	need for proper planning of the area and other relevant factors.
 Exemption of capital gains on transfer of assets in cases of shifting of industrial
-undertaking from urban area to any Special Economic Zone.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (559, 9, 'Sec 88', 'undertaking from urban area to any Special Economic Zone.', 'Income-tax Act, 2025', '2026-27', null, 88.	(1) Irrespective of anything contained in section 87, if the assessee has—
+undertaking from urban area to any Special Economic Zone.', false, null, 'What it does — Exempts Capital gains from transferring industrial undertaking assets when shifting from an urban area to a non-urban area.
+Who it binds — Any assessee shifting an urban industrial undertaking to any non-urban area.
+When it bites — When machinery, plant, building, land, or rights therein are transferred during shifting, with reinvestment within one year before or three years after transfer.
+What happens — Qualifying spend covers new machinery or plant, acquiring building or land or constructing building, shifting the original asset and establishment, and notified scheme expenses. If spend equals or exceeds gains, no gain is taxed under section 67; if less, only the difference is taxed. Transferring the new asset within three years makes cost nil (if fully absorbed) or reduces cost by the gain.
+The exception / carve-out — Unutilised gains before filing under section 263 must be deposited in a specified bank or institution.', 'Example 1 — A company shifts its industrial undertaking from an urban area to a non-urban area in Tax Year 2026-27, selling urban plant and land. Within three years it buys new machinery, acquires rural land, and incurs shifting expenses. Under section 87, capital gains are taxed only to the extent they exceed that combined qualifying spend.', 'ICAI tests all four qualifying expenditure items, especially shifting expenses and new machinery or plant (not secondhand), plus the one-year-before or three-year-after window and three-year lock-in. Missing that shifting costs count as new asset spend is a trap.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (559, 9, 'Sec 88', 'Exemption of capital gains on transfer of assets in cases of shifting of industrial undertaking from urban area to any Special Economic Zone.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 88.	(1) Irrespective of anything contained in section 87, if the assessee has—
 (a)	capital gains arising from the transfer of a capital asset, being machin­
 ery or plant or building or land or any rights in building or land used
 for the business of an industrial undertaking situated in an urban area,
@@ -193,7 +205,7 @@ or any other area; and
 undertaking in such Special Economic Zone;
 (ii)	acquired building or land or constructed building for his business
 in such Special Economic Zone;
-(iii)	shifted the original asset an, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 114, '88.	(1) Irrespective of anything contained in section 87, if the assessee has—
+(iii)	shifted the original asset an, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 88: Urban to SEZ (urban or non-urban): overrides Sec 87; 1 yr before / 3 yrs after; 3-yr lock-in.', 114, '88.	(1) Irrespective of anything contained in section 87, if the assessee has—
 (a)	capital gains arising from the transfer of a capital asset, being machin­
 ery or plant or building or land or any rights in building or land used
 for the business of an industrial undertaking situated in an urban area,
@@ -243,8 +255,12 @@ accordance with the scheme referred to in sub-section (2).
 (5) For the purpose of this section, the expression “urban area” shall have the mean­
 ing assigned to it in section 87.
 Extension of time for acquiring new asset or depositing or investing amount
-of capital gains.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (560, 9, 'Sec 89', 'of capital gains.', 'Income-tax Act, 2025', '2026-27', null, 89.	Irrespective of anything contained in sections 82, 83, 84, 85 and 86,—
+of capital gains.', false, null, 'What it does — Grants Capital gains exemption on shifting an urban industrial undertaking to any Special Economic Zone, overriding section 87.
+Who it binds — Any assessee transferring urban industrial machinery, plant, building, land, or rights therein while shifting to a Special Economic Zone.
+When it bites — When shifting to a Special Economic Zone (urban or non-urban) with qualifying spend within one year before or three years after transfer.
+What happens — Qualifying spend covers machinery or plant, acquiring building or land or constructing building, shifting the original asset and establishment, and notified scheme expenses. Only gains exceeding qualifying spend are taxed under section 67. Transferring the new asset within three years sets cost to nil if spend equalled or exceeded gains, or reduces cost by the gain otherwise.
+The exception / carve-out — Unlike section 87, the destination SEZ may lie in an urban area, and clause (b)(i) writes machinery or plant without the word new.', 'Example 1 — An assessee relocates its urban industrial unit to a Special Economic Zone situated inside an urban belt in Tax Year 2026-27. Because section 88 overrides section 87, the assessee still qualifies for exemption on gains reinvested within one year before or three years after the transfer.', 'ICAI contrasts section 88 with section 87: section 88 allows shifting to a Special Economic Zone even inside an urban area and does not restrict clause (b)(i) to the word new before machinery or plant. Applying the non-urban restriction of section 87 here is the trap.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (560, 9, 'Sec 89', 'Extension of time for acquiring new asset or depositing or investing amount of capital gains.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 89.	Irrespective of anything contained in sections 82, 83, 84, 85 and 86,—
 (a)	if the transfer of the original asset mentioned in those sections is by way
 of compulsory acquisition under any law; and
 (b)	if the compensation awarded for such acquisition is not received by the
@@ -252,7 +268,7 @@ assessee on the date of transfer, then, the period available to him under
 those sections for acquisition of the new asset or investment or deposit
 of capital gain in specified bank or institution shall be reckoned from
 the date of receipt of compensation.
-Meaning of “adjusted”, “cost of improvement” and “cost of acquisition”., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 116, '89.	Irrespective of anything contained in sections 82, 83, 84, 85 and 86,—
+Meaning of “adjusted”, “cost of improvement” and “cost of acquisition”., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 89: Compulsory acq delayed payout resets clock under Sec 82-86 to date of receipt.', 116, '89.	Irrespective of anything contained in sections 82, 83, 84, 85 and 86,—
 (a)	if the transfer of the original asset mentioned in those sections is by way
 of compulsory acquisition under any law; and
 (b)	if the compensation awarded for such acquisition is not received by the
@@ -260,8 +276,12 @@ assessee on the date of transfer, then, the period available to him under
 those sections for acquisition of the new asset or investment or deposit
 of capital gain in specified bank or institution shall be reckoned from
 the date of receipt of compensation.
-Meaning of “adjusted”, “cost of improvement” and “cost of acquisition”.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (561, 9, 'Sec 90', 'Meaning of “adjusted”, “cost of improvement” and “cost of acquisition”.', 'Income-tax Act, 2025', '2026-27', null, 90.	(1) For the purposes of sections 72 and 73, “cost of improvement”,—
+Meaning of “adjusted”, “cost of improvement” and “cost of acquisition”.', false, null, 'What it does — Shifts the starting point of reinvestment and deposit deadlines for Capital gains exemptions when compensation from compulsory acquisition is received late.
+Who it binds — Assessees claiming exemption under sections 82, 83, 84, 85, or 86 where the original asset is compulsorily acquired under any law.
+When it bites — Whenever the compensation awarded for compulsory acquisition is not received by the assessee on the date of transfer.
+What happens — Irrespective of anything contained in sections 82 to 86, the statutory period available for acquiring the new asset, making the investment, or depositing capital gains in a specified bank or institution is reckoned from the date of receipt of compensation instead of the date of transfer.
+The exception / carve-out — This relief covers only sections 82, 83, 84, 85, and 86, and only where transfer is by compulsory acquisition under law with delayed receipt of compensation; voluntary transfers and sections 87 or 88 are outside this text.', 'Example 1 — Land qualifying under section 83 or section 84 is compulsorily acquired in Tax Year 2026-27, but the compensation is actually received only in a later tax year. Under section 89, the time limit to acquire the new asset or deposit the gain runs from the date of receipt of compensation.', 'ICAI tests which exemption sections get the clock reset (sections 82 to 86 only) and whether the clock runs from transfer date or compensation receipt date. Counting from transfer date when compensation is delayed is the classic trap.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (561, 9, 'Sec 90', 'Meaning of “adjusted”, “cost of improvement” and “cost of acquisition”.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 90.	(1) For the purposes of sections 72 and 73, “cost of improvement”,—
 (a)	in relation to a capital asset being goodwill or any intangible asset of a
 business, or a right to manufacture, produce or process any article or
 thing, or right to carry on any business or profession, or any other right,
@@ -273,7 +293,7 @@ a capital nature incurred on or after the said date in making any
 additions or alterations to the capital asset by the previous owner
 or the assessee; and
 (ii)	in any other case, means all expenditure of a capital nature incurred
-in making any additions or alterations to the capital asset b, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 118, '90.	(1) For the purposes of sections 72 and 73, “cost of improvement”,—
+in making any additions or alterations to the capital asset b, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 90: Intangibles/rights COI = NIL; other assets COI on/after 1 Apr 2001; exclude HP/PGBP/IFOS exp.', 118, '90.	(1) For the purposes of sections 72 and 73, “cost of improvement”,—
 (a)	in relation to a capital asset being goodwill or any intangible asset of a
 business, or a right to manufacture, produce or process any article or
 thing, or right to carry on any business or profession, or any other right,
@@ -376,8 +396,12 @@ sale to the public included in an initial public offer);
 and which became the property of the assessee in consideration
 of share which is not listed on such exchange as on the 31st
 January, 2
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (562, 9, 'Sec 91', 'Reference to Valuation Officer.', 'Income-tax Act, 2025', '2026-27', null, 91.	(1) For ascertaining the fair market value of a capital asset for this
+[... provision continues in the bare Act ...]', false, null, 'What it does — Defines cost of improvement and cost of acquisition for specified assets for computing Capital gains under sections 72 and 73.
+Who it binds — Assessees transferring goodwill, intangible assets, trademarks, brand names, manufacturing rights, business/profession rights, tenancy rights, stage carriage permits, loom hours, or other capital assets.
+When it bites — Whenever cost of improvement or cost of acquisition must be determined for sections 72 and 73.
+What happens — Cost of improvement is nil for goodwill, any business intangible asset, right to manufacture/produce/process, right to carry on business or profession, or any other right. For other capital assets, capital additions or alterations made on or after 1st April, 2001 count (including by the previous owner under section 73 Table Sl. No. 1). Cost of acquisition for listed intangibles and rights is purchase price, or previous owner''s purchase price under section 73 Table Sl. No. 1.
+The exception / carve-out — Cost of improvement excludes any expenditure deductible under Income from house property, Profits and gains of business or profession, or Income from other sources.', 'Example 1 — A business owner incurs capital expenditure before 1st April, 2001 on a property acquired earlier, and separately spends money to improve self-generated goodwill, before selling both in Tax Year 2026-27. Under section 90, improvement cost on goodwill is nil, and pre-1st April, 2001 improvements on the property are ignored.', 'ICAI tests the 1st April, 2001 cutoff for cost of improvement on regular capital assets, the nil improvement rule for goodwill and specified rights, and excluding expenditure deductible under HP, PGBP, or IFOS. Claiming pre-2001 improvements is the trap.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (562, 9, 'Sec 91', 'Reference to Valuation Officer.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 91.	(1) For ascertaining the fair market value of a capital asset for this
 Chapter, the Assessing Officer may refer the valuation of the capital asset to a
 Valuation Officer,—
 (a)	if the value of the asset claimed by the assessee is as per the estimate by
@@ -389,7 +413,7 @@ the assessee by more than the percentage of value of such asset or
 amount, as may be prescribed; or
 (ii)	having regard to the nature of the asset and other relevant circum­
 stances, it is necessary so to do.
-(2) The provisions of section 269(3) to (8) shall, with necess, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 120, '91.	(1) For ascertaining the fair market value of a capital asset for this
+(2) The provisions of section 269(3) to (8) shall, with necess, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 91: Registered valuer = variance triggers DVO; else prescribed gap or circumstances; Sec 269(3)-(8).', 120, '91.	(1) For ascertaining the fair market value of a capital asset for this
 Chapter, the Assessing Officer may refer the valuation of the capital asset to a
 Valuation Officer,—
 (a)	if the value of the asset claimed by the assessee is as per the estimate by
@@ -404,8 +428,12 @@ stances, it is necessary so to do.
 (2) The provisions of section 269(3) to (8) shall, with necessary modifications,
 apply in relation to such reference made under sub-section (1).
 F.—Income from other sources
-Income from other sources.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (563, 10, 'Sec 93', 'Deductions.', 'Income-tax Act, 2025', '2026-27', null, 93.	(1) The income chargeable under the head “Income from other sources”
+Income from other sources.', false, null, 'What it does — Empowers the Assessing Officer to refer determination of a capital asset''s fair market value to a Valuation Officer for Capital gains Chapter purposes.
+Who it binds — Any assessee whose claimed fair market value of a capital asset is questioned by the Assessing Officer during assessment.
+When it bites — In two situations: where the claimed value rests on a registered valuer''s estimate and the Assessing Officer believes it is at variance with fair market value; or in any other case, where fair market value exceeds claimed value by more than the prescribed percentage or amount, or where the asset''s nature and relevant circumstances make a reference necessary.
+What happens — The Assessing Officer refers valuation of the capital asset to a Valuation Officer, and the procedural provisions of section 269(3) to (8) apply with necessary modifications.
+The exception / carve-out — Notice the wording difference: for a registered valuer''s report, any variance suffices; without one, the excess must cross the prescribed percentage or amount (unless nature and circumstances justify reference).', 'Example 1 — In Tax Year 2026-27 assessment, a taxpayer submits a registered valuer''s estimate for a capital asset, and the Assessing Officer forms the opinion that it is at variance with fair market value. Under section 91, the Assessing Officer may refer the asset to a Valuation Officer, following section 269(3) to (8).', 'ICAI tests the twin triggers under clause (a) (registered valuer estimate—at variance) versus clause (b) (no registered valuer—exceeds prescribed percentage/amount, or nature/circumstances). Students often wrongly assume a registered valuer''s report blocks referral to the Valuation Officer.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (563, 10, 'Sec 93', 'Deductions under Income from Other Sources.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 93.	(1) The income chargeable under the head “Income from other sources”
 shall be computed after making the following deductions:—
 10b[(a)	for interest on securities, any reasonable sum paid as commission or
 remuneration to a banker or any other person for the purpose of realising
@@ -418,7 +446,7 @@ subject to the provisions of section 28(2);
 (d)	for income in the nature of family pension (a regular monthly amount
 payable by the employer to a family member of an employee upon the
 death of such employee),—
-(i, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 4, '93.	(1) The income chargeable under the head “Income from other sources”
+(i, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 93: Fam pension 1/3 or 25k (202(1)) / 15k else; 92(2)(i) = 50% only; FA 2026 cuts dividend from (a).', 4, '93.	(1) The income chargeable under the head “Income from other sources”
 shall be computed after making the following deductions:—
 10b[(a)	for interest on securities, any reasonable sum paid as commission or
 remuneration to a banker or any other person for the purpose of realising
@@ -456,8 +484,12 @@ income or income from units of a Mutual Fund specified under Schedule VII (Table
 Sl. No. 20 or 21) or income from units of a specified company as referred to in section
 2(h) of the Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002 (58 of
 2002), no deduction shall be allowed.]
-Amounts not deductible.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (564, 10, 'Sec 94', 'Amounts not deductible.', 'Income-tax Act, 2025', '2026-27', null, 94.	(1) Irrespective of anything contained in section 93, the following amounts
+Amounts not deductible.', false, null, 'What it does — Lists allowable deductions when computing income under the head Income from other sources.
+Who it binds — Any assessee reporting income chargeable under Income from other sources.
+When it bites — When claiming expenses or statutory deductions against interest on securities, family pension, enhanced compensation interest under section 92(2)(i), commuted pension, death gratuity, or other taxable receipts.
+What happens — Reasonable commission or remuneration to a banker or other person for realising interest on securities is allowed (note Finance Act, 2026 w.e.f. 1-4-2026 omitted dividends from clause (a)). Family pension deduction is lower of one-third or Rs. 25,000 under section 202(1), or lower of one-third or Rs. 15,000 in any other case. Section 92(2)(i) income gets a flat 50% deduction with no other deduction. Wholly and exclusively incurred non-capital expenses are allowed under clause (e). Commutation of pension from Schedule VII (Table: Sl. No. 3) fund and death gratuity under section 19(2)(g) are deductible in full.
+The exception / carve-out — Capital expenditure is barred under clause (e), and section 92(2)(i) allows no deduction beyond 50%.', 'Example 1 — A spouse receives family pension in Tax Year 2026-27 while computing tax under section 202(1). Under section 93(1)(d)(i), the deduction is the lower of one-third of family pension or Rs. 25,000 (instead of the Rs. 15,000 cap that applies in other cases).', 'ICAI tests the dual family pension cap (Rs. 25,000 under section 202(1) versus Rs. 15,000 otherwise), the exclusive 50% deduction for section 92(2)(i) income, and the Finance Act, 2026 change restricting clause (a) to interest on securities rather than dividends.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (564, 10, 'Sec 94', 'Amounts not deductible.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 94.	(1) Irrespective of anything contained in section 93, the following amounts
 shall not be deductible in computing the income of any assessee chargeable
 under the head “Income from other sources”:—
 (a)	any personal expenses of the assessee; or
@@ -469,7 +501,7 @@ India, unless tax has been paid or deducted under Chapter XIX-B.
 income chargeable under the head “Income from other sources” as they apply in
 computing the income chargeable under the head “Profits and gains of business
 or profession”.
-(3) For an assessee, be, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 6, '94.	(1) Irrespective of anything contained in section 93, the following amounts
+(3) For an assessee, be, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 94: No personal exp, no foreign int/sal without XIX-B TDS; PGBP 29/35(b)(i)/36 apply to IFOS.', 6, '94.	(1) Irrespective of anything contained in section 93, the following amounts
 shall not be deductible in computing the income of any assessee chargeable
 under the head “Income from other sources”:—
 (a)	any personal expenses of the assessee; or
@@ -506,8 +538,12 @@ owner of horses maintained for running in horse races, from the activity of owni
 and maintaining such horses.
 (6) For the purposes of this section, the expression “horse race” means a horse race
 upon which wagering or betting may be lawfully made.
-Profits chargeable to tax.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (565, 10, 'Sec 95', 'Profits chargeable to tax.', 'Income-tax Act, 2025', '2026-27', null, 95.	The provision of section 38(1), (2), (3) and (4) shall apply in computing the
+Profits chargeable to tax.', false, null, 'What it does — Bars specific deductions under Income from other sources even if section 93 would otherwise allow them, and imports key business disallowance rules.
+Who it binds — All assessees computing income under Income from other sources, plus foreign companies under sub-section (3).
+When it bites — Whenever an assessee incurs personal expenses, pays interest or salaries outside India without tax paid or deducted under Chapter XIX-B, or earns winnings from lotteries, crossword puzzles, races including horse races, card games, other games, or gambling or betting.
+What happens — Personal expenses and untaxed/non-TDS foreign interest or salary payments are disallowed. Sections 29, 35(b)(i), and 36 apply to Income from other sources just as they apply to Profits and gains of business or profession. For foreign companies, section 59 applies similarly. Note that Finance Act, 2026 w.e.f. 1-4-2026 replaced the earlier dividend-interest 20% cap wording in sub-section (2).
+The exception / carve-out — Interest or salary payable outside India is disallowed only if tax has not been paid or deducted under Chapter XIX-B.', 'Example 1 — A taxpayer pays interest outside India in Tax Year 2026-27 to earn taxable Income from other sources, but neither deducts nor pays tax under Chapter XIX-B. Under section 94(1)(b), that interest is disallowed even if it would otherwise qualify under section 93.', 'ICAI tests the disallowance of foreign interest and salary payments lacking Chapter XIX-B TDS, plus recognising that sections 29, 35(b)(i), and 36 carry over from PGBP into IFOS. Also watch the Finance Act, 2026 amendment to sub-section (2).', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (565, 10, 'Sec 95', 'Profits chargeable to tax.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 95.	The provision of section 38(1), (2), (3) and (4) shall apply in computing the
 income of an assessee under section 92, as they apply in computing the income
 of an assessee under the head “Profits and gains of business or profession”.
 CHAPTER V
@@ -520,7 +556,7 @@ CHAPTER V
 INCOME OF OTHER PERSONS INCLUDED
 IN TOTAL INCOME OF ASSESSEE
 Transfer of income without transfer of assets.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (566, 11, 'Sec 96', 'Transfer of income without transfer of assets.', 'Income-tax Act, 2025', '2026-27', null, 96.	All income arising to any person by virtue of a transfer,—
+  (566, 11, 'Sec 96', 'Transfer of income without transfer of assets.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 96.	All income arising to any person by virtue of a transfer,—
 (a)	whether revocable or not, and whether effected before or after the com­
 mencement of this Act; and
 (b)	where there is no transfer of assets from which such income arises,
@@ -533,7 +569,7 @@ mencement of this Act; and
 shall be chargeable to income-tax as the income of the transferor and shall be
 included in his total income.
 Chargeability of income in transfer of assets.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (567, 11, 'Sec 97', 'Chargeability of income in transfer of assets.', 'Income-tax Act, 2025', '2026-27', null, 97.	(1) All income arising to any person by virtue of a revocable transfer of assets
+  (567, 11, 'Sec 97', 'Chargeability of income in transfer of assets.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 97.	(1) All income arising to any person by virtue of a revocable transfer of assets
 shall be chargeable to income-tax as income of the transferor and shall be
 included in his total income.
 (2) The provisions of sub-section (1) shall not apply,—
@@ -544,7 +580,7 @@ during the lifetime of the transferee; and
 income in cases referred to in clause (a).
 (3) Irrespective of the provisions of sub-section (2), all income arising to any per­
 son by virtue of such transfer shall be chargeable to income-tax as income of the
-transferor as and when the power to revoke such transfer arises, and, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 6, '97.	(1) All income arising to any person by virtue of a revocable transfer of assets
+transferor as and when the power to revoke such transfer arises, and, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 97: Revocable transfer clubs to transferor; safe only if irrevocable for life + no benefit.', 6, '97.	(1) All income arising to any person by virtue of a revocable transfer of assets
 shall be chargeable to income-tax as income of the transferor and shall be
 included in his total income.
 (2) The provisions of sub-section (1) shall not apply,—
@@ -557,8 +593,12 @@ income in cases referred to in clause (a).
 son by virtue of such transfer shall be chargeable to income-tax as income of the
 transferor as and when the power to revoke such transfer arises, and shall then be
 included in his total income.
-“Transfer” and “revocable transfer” defined.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (568, 11, 'Sec 98', '“Transfer” and “revocable transfer” defined.', 'Income-tax Act, 2025', '2026-27', null, 98.	For the purposes of sections 96 and 97, and this section,—
+“Transfer” and “revocable transfer” defined.', false, null, 'What it does — Taxes income arising from a revocable transfer of assets directly in the hands of the transferor rather than the transferee.
+Who it binds — Any transferor who makes a revocable transfer of assets, or who later regains a power to revoke an earlier irrevocable transfer.
+When it bites — Whenever income arises to any person by virtue of a revocable transfer of assets, or as and when the power to revoke arises under sub-section (3).
+What happens — All such income is chargeable to income-tax as income of the transferor and included in the transferor''s total income.
+The exception / carve-out — Sub-section (1) does not apply if the transfer is by a trust not revocable during the lifetime of the beneficiary (or for any other transfer, not revocable during the lifetime of the transferee) and the transferor derives no direct or indirect benefit from that income. However, once the power to revoke arises, sub-section (3) clubs the income back into the transferor''s hands.', 'Example 1 — In Tax Year 2026-27, an individual transfers income-yielding assets under a trust that is irrevocable during the beneficiary''s lifetime, deriving no direct or indirect benefit from it. Under section 97(2), the income is not clubbed with the transferor; if a power to revoke later arises, clubbing starts under sub-section (3).', 'ICAI tests both conditions of the carve-out: irrevocable during the beneficiary''s or transferee''s lifetime AND no direct or indirect benefit to the transferor. Forgetting sub-section (3)—clubbing begins the moment the power to revoke arises, even if unexercised—is a major trap.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (568, 11, 'Sec 98', '“Transfer” and “revocable transfer” defined.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 98.	For the purposes of sections 96 and 97, and this section,—
 (a)	“transfer” includes any settlement, trust, covenant, agreement or
 arrangement;
 (b)	a transfer shall be deemed to be revocable, if—
@@ -566,7 +606,7 @@ arrangement;
 whole or any part of the income or assets to the transferor; or
 (ii)	it, in any way, gives the transferor a right to re-assume power directly
 or indirectly over the whole or any part of the income or assets.
-Income of individual to include income of spouse, minor child, etc., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 8, '98.	For the purposes of sections 96 and 97, and this section,—
+Income of individual to include income of spouse, minor child, etc., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 98: Transfer = trust/covenant/arrangement; revocable = direct/indirect re-transfer or power over any part.', 8, '98.	For the purposes of sections 96 and 97, and this section,—
 (a)	“transfer” includes any settlement, trust, covenant, agreement or
 arrangement;
 (b)	a transfer shall be deemed to be revocable, if—
@@ -574,8 +614,12 @@ arrangement;
 whole or any part of the income or assets to the transferor; or
 (ii)	it, in any way, gives the transferor a right to re-assume power directly
 or indirectly over the whole or any part of the income or assets.
-Income of individual to include income of spouse, minor child, etc.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (569, 11, 'Sec 100', 'Liability of person in respect of income included in income of another person.', 'Income-tax Act, 2025', '2026-27', null, 100. Where, income of a person, other than the assessee, arising from any
+Income of individual to include income of spouse, minor child, etc.', false, null, 'What it does — Defines transfer and revocable transfer for applying sections 96, 97, and 98.
+Who it binds — Transferors and tax authorities testing whether an arrangement triggers revocable-transfer clubbing under section 97.
+When it bites — Whenever assessing whether a legal arrangement counts as a transfer or whether the transferor has retained a revocable hook over income or assets.
+What happens — Transfer is defined broadly to include any settlement, trust, covenant, agreement, or arrangement. A transfer is deemed revocable if it contains any provision for direct or indirect re-transfer of the whole or any part of the income or assets to the transferor, or if it gives the transferor a right in any way to re-assume power directly or indirectly over the whole or any part of the income or assets.
+The exception / carve-out — There is no narrow carve-out for partial rights: even indirect power over part of the income or assets makes the transfer revocable.', 'Example 1 — In Tax Year 2026-27, a taxpayer enters a covenant transferring investments while keeping an indirect right to re-assume control over part of the investment income. Under section 98, the covenant counts as a transfer and that retained right deems it a revocable transfer.', 'ICAI tests whether retaining a right over only part of the income or an indirect re-transfer clause makes the transfer revocable. Assuming only full, direct reversion of the principal asset counts as revocable is the main trap.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (569, 11, 'Sec 100', 'Liability of person in respect of income included in income of another person.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 100. Where, income of a person, other than the assessee, arising from any
 asset, or income from membership of a firm, is included in the total income of
 the assessee under this Chapter or under section 25(a), then, irrespective of anything
 to the contrary contained in any other law in force,—
@@ -588,7 +632,7 @@ be jointly and severally liable to pay such tax; and
 (c)	the provisions of Chapter XIX-D shall apply accordingly.
 CHAPTER VI
 AGGREGATION OF INCOME
-Total , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 10, '100. Where, income of a person, other than the assessee, arising from any
+Total , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 100: Asset holder/partner pays attributable clubbed tax on AO notice; joint = joint & several.', 10, '100. Where, income of a person, other than the assessee, arising from any
 asset, or income from membership of a firm, is included in the total income of
 the assessee under this Chapter or under section 25(a), then, irrespective of anything
 to the contrary contained in any other law in force,—
@@ -601,13 +645,17 @@ be jointly and severally liable to pay such tax; and
 (c)	the provisions of Chapter XIX-D shall apply accordingly.
 CHAPTER VI
 AGGREGATION OF INCOME
-Total income.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (570, 11, 'Sec 101', 'Total income.', 'Income-tax Act, 2025', '2026-27', null, 101. In computing the total income of an assessee, there shall be included all income
+Total income.', false, null, 'What it does — Allows tax recovery from the person holding the asset or firm membership whose income was clubbed into another person''s total income.
+Who it binds — Any person (other than the assessee) in whose name the asset stands, or who is a member of a firm, whose income is included in the assessee''s total income under this Chapter or section 25(a).
+When it bites — Upon service of a notice of demand by the Assessing Officer relating to that attributable tax.
+What happens — Irrespective of anything to the contrary in any other law, that person becomes liable to pay the portion of tax levied on the assessee attributable to the included income. Where an asset is held jointly by more than one person, they are jointly and severally liable. Recovery provisions of Chapter XIX-D apply accordingly.
+The exception / carve-out — Liability arises only for the portion of tax attributable to the clubbed income and only upon service of notice of demand by the Assessing Officer.', 'Example 1 — Asset income belonging to a spouse is clubbed into an individual''s total income for Tax Year 2026-27. If tax remains unpaid, under section 100 the Assessing Officer may serve a notice of demand making the spouse liable for the portion of tax attributable to that clubbed income, recovered under Chapter XIX-D.', 'ICAI tests whether the Department can recover the entire tax bill of the assessee from the asset holder, or only the attributable portion. Also note joint and several liability for jointly held assets and the prerequisite notice of demand.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (570, 11, 'Sec 101', 'Total income.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 101. In computing the total income of an assessee, there shall be included all income
 on which no income-tax is payable under Chapter XVII-A4.
 Unexplained credits., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 12, '101. In computing the total income of an assessee, there shall be included all income
 on which no income-tax is payable under Chapter XVII-A4.
 Unexplained credits.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (571, 11, 'Sec 102', 'Unexplained credits.', 'Income-tax Act, 2025', '2026-27', null, 102.(1) Where any sum is found credited in the books of an assessee
+  (571, 11, 'Sec 102', 'Unexplained credits.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 102.(1) Where any sum is found credited in the books of an assessee
 maintained for any tax year, and—
 (a)	the assessee offers no explanation about the nature and source of such
 credit; or
@@ -619,7 +667,7 @@ of that tax year.
 or borrowing or any such amount, by whatever name called, the explanation offered
 by such assessee shall be deemed to be not satisfactory, unless,—
 (a)	the person in whose name such credit is recorded in the books of such
-assessee also offers an explanation about the nature and sour, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 14, '102.(1) Where any sum is found credited in the books of an assessee
+assessee also offers an explanation about the nature and sour, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 102: Credits = income if unexplained; loan/closely-held share money needs creditor proof (VCF exempt).', 14, '102.(1) Where any sum is found credited in the books of an assessee
 maintained for any tax year, and—
 (a)	the assessee offers no explanation about the nature and source of such
 credit; or
@@ -648,8 +696,12 @@ to be satisfactory.
 (4) Nothing contained in sub-section (2) or (3) shall apply if the person, in whose
 name the sum referred to in those sub-sections is recorded, is a venture capital
 fund or a venture capital company as referred to in Schedule V (Table: Sl. No. 6).
-Unexplained investment.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (572, 11, 'Sec 103', 'Unexplained investment.', 'Income-tax Act, 2025', '2026-27', null, 103. Where in any tax year, any investment has been made by the assessee
+Unexplained investment.', false, null, 'What it does — Taxes unexplained cash credits recorded in an assessee''s books of account when nature and source are not satisfactorily explained.
+Who it binds — Any assessee maintaining books, with stricter source-of-source proof for loans or borrowings and for share capital, share premium, or share application money in closely held companies.
+When it bites — When any sum is found credited in the books for a tax year and the assessee offers no explanation or an explanation the Assessing Officer finds unsatisfactory.
+What happens — The credited sum is charged to tax as income of that tax year. For loans or borrowings, the lender must also satisfactorily explain nature and source. For companies where public are not substantially interested, a resident creditor providing share application money, share capital, or share premium must also satisfactorily explain nature and source.
+The exception / carve-out — Sub-sections (2) and (3) source-of-source requirements do not apply where the creditor is a venture capital fund or venture capital company under Schedule V (Table: Sl. No. 6).', 'Example 1 — A closely held company credits share premium received from a resident investor in Tax Year 2026-27, and the investor fails to offer a satisfactory explanation of the nature and source. Under section 102(3), the company''s explanation is deemed unsatisfactory and the credited sum is taxed as its income.', 'ICAI tests the source-of-source mandate: loans apply to any assessee, share capital/premium applies to closely held companies (resident creditor), and both carve out registered venture capital funds or companies under Schedule V (Table: Sl. No. 6). Applying sub-section (3) to a widely held company is the trap.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (572, 11, 'Sec 103', 'Unexplained investment.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 103. Where in any tax year, any investment has been made by the assessee
 which is not recorded in the books of account, if any, maintained by such
 assessee for any source of income, or, the Assessing Officer finds that the amount
 of such investment exceeds the amount recorded in such books of account and—
@@ -659,7 +711,7 @@ investment, or such excess amount, as the case may be; or
 by the assessee, is not satisfactory in the opinion of the Assessing Officer,
 then, the value of such investment, or such excess amount, as the case may be, shall
 be deemed to be the income of the assessee of that tax year.
-Unexplained asset., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 16, '103. Where in any tax year, any investment has been made by the assessee
+Unexplained asset., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 103: Unexplained investment (or excess over books) = deemed income of investment yr.', 16, '103. Where in any tax year, any investment has been made by the assessee
 which is not recorded in the books of account, if any, maintained by such
 assessee for any source of income, or, the Assessing Officer finds that the amount
 of such investment exceeds the amount recorded in such books of account and—
@@ -669,8 +721,12 @@ investment, or such excess amount, as the case may be; or
 by the assessee, is not satisfactory in the opinion of the Assessing Officer,
 then, the value of such investment, or such excess amount, as the case may be, shall
 be deemed to be the income of the assessee of that tax year.
-Unexplained asset.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (573, 11, 'Sec 104', 'Unexplained asset.', 'Income-tax Act, 2025', '2026-27', null, 104. (1) Where in any tax year, any asset has been found to be owned by or belong-
+Unexplained asset.', false, null, 'What it does — Taxes unexplained investments or the unrecorded excess portion of investments made by an assessee during a tax year.
+Who it binds — Any assessee who makes an investment during a tax year, whether or not books of account are maintained.
+When it bites — When an investment is not recorded in books maintained for any source of income, or the Assessing Officer finds the investment amount exceeds the recorded book amount, and the assessee offers no explanation or an explanation unsatisfactory to the Assessing Officer.
+What happens — The value of the unrecorded investment, or the excess amount over the recorded value, is deemed to be income of the assessee for that tax year.
+The exception / carve-out — Only the excess over the recorded amount is taxed where part of the investment is properly recorded in the books, and a satisfactory explanation of nature and source blocks the deeming fiction.', 'Example 1 — In Tax Year 2026-27, an assessee makes an investment whose actual cost exceeds the amount recorded in his books, and gives no satisfactory explanation of the source of that excess. Under section 103, the excess amount is deemed to be his income for Tax Year 2026-27.', 'ICAI tests the exact year of taxation (the tax year in which the investment is made) and ensures students tax only the unrecorded excess when part of the investment is recorded in the books, not the entire investment value.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (573, 11, 'Sec 104', 'Unexplained asset.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 104. (1) Where in any tax year, any asset has been found to be owned by or belong-
 ing to the assessee which is not recorded in the books of account, if any, main­
 tained by such assessee for any source of income, or the Assessing Officer finds that
 the amount expended in acquiring such asset exceeds the amount recorded in such
@@ -681,7 +737,7 @@ sition of such asset, or such excess amount, as the case may be; or
 asset by the assessee, is not satisfactory in the opinion of the Assessing
 Officer,
 then, the value of such asset, or such excess amount, as the case may be, shall be
-deemed to be the income of the assessee of the tax year i, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 18, '104. (1) Where in any tax year, any asset has been found to be owned by or belong-
+deemed to be the income of the assessee of the tax year i, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 104: Unexplained asset (money/bullion/jewellery/VDA/valuable) = income in yr found owned.', 18, '104. (1) Where in any tax year, any asset has been found to be owned by or belong-
 ing to the assessee which is not recorded in the books of account, if any, main­
 tained by such assessee for any source of income, or the Assessing Officer finds that
 the amount expended in acquiring such asset exceeds the amount recorded in such
@@ -696,8 +752,12 @@ deemed to be the income of the assessee of the tax year in which such asset has
 been found to be owned by, or belonging to, the assessee.
 (2) For the purposes of this section, “asset” includes money, bullion, jewellery, virtual
 digital asset or other valuable article.
-Unexplained expenditure.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (574, 11, 'Sec 105', 'Unexplained expenditure.', 'Income-tax Act, 2025', '2026-27', null, 105.(1) Where any expenditure has been incurred by the assessee in any tax
+Unexplained expenditure.', false, null, 'What it does — Taxes unexplained assets owned by or belonging to an assessee, including excess acquisition amounts over recorded book figures.
+Who it binds — Any assessee found to own or hold any asset (including money, bullion, jewellery, virtual digital asset, or other valuable article).
+When it bites — When an asset found owned by or belonging to the assessee in a tax year is not recorded in books maintained for any source of income, or its acquisition cost exceeds the recorded book amount, and the assessee gives no explanation or an explanation unsatisfactory to the Assessing Officer.
+What happens — The value of the asset, or the excess acquisition amount, is deemed to be income of the assessee for the tax year in which the asset is found to be owned by or belonging to the assessee.
+The exception / carve-out — Where part of the acquisition amount is recorded in books, only the unrecorded excess is deemed income, and a satisfactory explanation of nature and source avoids taxation.', 'Example 1 — During Tax Year 2026-27, an assessee is found to own unrecorded jewellery and a virtual digital asset, and cannot satisfactorily explain their nature and source of acquisition. Under section 104, their value is deemed income of Tax Year 2026-27.', 'ICAI tests the expanded statutory definition of asset—specifically including virtual digital asset alongside money, bullion, jewellery, or other valuable article—and checks the tax year: the year the asset is found owned by or belonging to the assessee.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (574, 11, 'Sec 105', 'Unexplained expenditure.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 105.(1) Where any expenditure has been incurred by the assessee in any tax
 year, and—
 (a)	the assessee offers no explanation about the source of such expenditure
 or part thereof; or
@@ -707,7 +767,7 @@ then, the amount covered by such expenditure or part thereof, shall be deemed to
 be the income of the assessee for that tax year.
 (2) Irrespective of any other provision of this Act, the amount deemed as income in
 sub-section (1) shall not be allowed as a deduction under this Act.
-Amount borrowed or repaid through negotiable instrument, hundi, etc., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 20, '105.(1) Where any expenditure has been incurred by the assessee in any tax
+Amount borrowed or repaid through negotiable instrument, hundi, etc., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 105: Unexplained spend = deemed income, no deduction allowed.', 20, '105.(1) Where any expenditure has been incurred by the assessee in any tax
 year, and—
 (a)	the assessee offers no explanation about the source of such expenditure
 or part thereof; or
@@ -717,8 +777,12 @@ then, the amount covered by such expenditure or part thereof, shall be deemed to
 be the income of the assessee for that tax year.
 (2) Irrespective of any other provision of this Act, the amount deemed as income in
 sub-section (1) shall not be allowed as a deduction under this Act.
-Amount borrowed or repaid through negotiable instrument, hundi, etc.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (575, 11, 'Sec 106', 'Amount borrowed or repaid through negotiable instrument, hundi, etc.', 'Income-tax Act, 2025', '2026-27', null, 106.(1) Where any amount (including interest thereof) is borrowed or repaid
+Amount borrowed or repaid through negotiable instrument, hundi, etc.', false, null, 'What it does — Taxes unexplained expenditure incurred during a tax year as deemed income and bars claiming it as a deduction.
+Who it binds — Every assessee who incurs any expenditure in a tax year.
+When it bites — When the assessee offers no explanation about the source of the expenditure (or part of it), or when the Assessing Officer finds the explanation unsatisfactory.
+What happens — The unexplained portion of the expenditure is deemed to be the income of the assessee for that tax year. Regardless of any other provision of the Act, this deemed income cannot be allowed as a deduction under the Act.
+The exception / carve-out — The section applies only to the extent the source is unexplained or the explanation is unsatisfactory; a satisfactory explanation supported by the assessee prevents the addition for that portion.', 'Example 1 — During Tax Year 2026-27, A incurs expenditure on a family function but fails to satisfactorily explain the source for Rs. 4,00,000 of it. The Assessing Officer adds Rs. 4,00,000 as deemed income under Sec 105(1) for Tax Year 2026-27, and Sec 105(2) bars A from claiming any deduction for that amount.', 'ICAI tests both limbs: deemed income under sub-section (1) and the overriding bar on deduction under sub-section (2). The common trap is allowing a business expense deduction for the unexplained expenditure once it has been added back as income.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (575, 11, 'Sec 106', 'Amount borrowed or repaid through negotiable instrument, hundi, etc.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 106.(1) Where any amount (including interest thereof) is borrowed or repaid
 through a negotiable instrument or on a hundi, otherwise than an account
 payee cheque, or through any mode as specified by the Board in this behalf, the
 amount so borrowed or repaid (including interest paid on the borrowed amount)
@@ -727,7 +791,7 @@ may be, for the tax year in which the amount was borrowed or repaid.
 (2) Where the amount borrowed under sub-section (1) has been deemed to be the
 income of any person, such person shall not be liable to be assessed again in respect
 of such amount under that sub-section on repayment of such amount.
-Charge of tax., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 22, '106.(1) Where any amount (including interest thereof) is borrowed or repaid
+Charge of tax., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 106: Hundi outside account-payee mode = income; no double tax on repayment.', 22, '106.(1) Where any amount (including interest thereof) is borrowed or repaid
 through a negotiable instrument or on a hundi, otherwise than an account
 payee cheque, or through any mode as specified by the Board in this behalf, the
 amount so borrowed or repaid (including interest paid on the borrowed amount)
@@ -736,8 +800,12 @@ may be, for the tax year in which the amount was borrowed or repaid.
 (2) Where the amount borrowed under sub-section (1) has been deemed to be the
 income of any person, such person shall not be liable to be assessed again in respect
 of such amount under that sub-section on repayment of such amount.
-Charge of tax.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (576, 11, 'Sec 107', 'Charge of tax.', 'Income-tax Act, 2025', '2026-27', null, 107. Income referred to in sections 102, 103, 104, 105 and 106 shall be charged
+Charge of tax.', false, null, 'What it does — Deems amounts borrowed or repaid (including interest) through a negotiable instrument or on a hundi in a non-qualifying mode to be income.
+Who it binds — Any person borrowing or repaying an amount through a negotiable instrument or on a hundi.
+When it bites — When the borrowing or repayment is made otherwise than by an account payee cheque or through a mode specified by the Board for that tax year.
+What happens — The amount borrowed or repaid, including interest paid on the borrowed amount, is deemed to be the income of the borrower or repayer, as applicable, for the tax year of borrowing or repayment.
+The exception / carve-out — Under sub-section (2), if a borrowed amount has already been deemed as income on borrowing, the same person is not assessed again on that amount at the time of repayment. Payments by account payee cheque or Board-specified mode are also outside the deeming rule.', 'Example 1 — In Tax Year 2026-27, B borrows money on a hundi using a bearer instrument rather than an account payee cheque or Board-specified mode. The borrowed amount is deemed to be B''s income under Sec 106(1). When B later repays that principal, Sec 106(2) prevents it from being taxed again.', 'ICAI often asks whether both borrowing and subsequent repayment of the same hundi sum are taxed. The trap is taxing the same principal twice; sub-section (2) protects the borrower from double assessment on repayment, while non-account-payee interest still triggers the rule.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (576, 11, 'Sec 107', 'Charge of tax.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 107. Income referred to in sections 102, 103, 104, 105 and 106 shall be charged
 to tax as per the provisions of section 195.
 CHAPTER VII
 SET OFF, OR CARRY FORWARD AND SET OFF OF LOSSES
@@ -746,7 +814,7 @@ to tax as per the provisions of section 195.
 CHAPTER VII
 SET OFF, OR CARRY FORWARD AND SET OFF OF LOSSES
 Set off of losses under same head of income.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (577, 11, 'Sec 110', 'Carry forward and set off of loss from house property.', 'Income-tax Act, 2025', '2026-27', null, 110. (1) Where for any tax year, loss computed under the head “Income from
+  (577, 11, 'Sec 110', 'Carry forward and set off of loss from house property.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 110. (1) Where for any tax year, loss computed under the head “Income from
 house property” cannot be wholly set off against the income under any other
 head as per section 109, so much of the loss not so set off or the whole loss, as the
 case may be, shall be carried forward to the following tax year and—
@@ -756,7 +824,7 @@ for that tax year; and
 shall be carried forward to the following tax year and so on.
 (2) No loss shall be carried forward under this section for more than eight tax years
 immediately succeeding the tax year for which the loss was first computed.
-Carry forward and set off of loss from Capital gains., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 26, '110. (1) Where for any tax year, loss computed under the head “Income from
+Carry forward and set off of loss from Capital gains., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 110: HP loss CF = HP income only, max 8 succeeding tax years.', 26, '110. (1) Where for any tax year, loss computed under the head “Income from
 house property” cannot be wholly set off against the income under any other
 head as per section 109, so much of the loss not so set off or the whole loss, as the
 case may be, shall be carried forward to the following tax year and—
@@ -766,8 +834,12 @@ for that tax year; and
 shall be carried forward to the following tax year and so on.
 (2) No loss shall be carried forward under this section for more than eight tax years
 immediately succeeding the tax year for which the loss was first computed.
-Carry forward and set off of loss from Capital gains.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (578, 11, 'Sec 111', 'Carry forward and set off of loss from Capital gains.', 'Income-tax Act, 2025', '2026-27', null, 111. (1)(a) Where for any tax year, loss computed under the head “Capital gains”
+Carry forward and set off of loss from Capital gains.', false, null, 'What it does — Allows carry forward and set off of unabsorbed loss under the head Income from house property.
+Who it binds — Any assessee whose house property loss cannot be wholly set off against income under any other head under section 109 in a tax year.
+When it bites — When the house property loss remains unabsorbed after applying inter-head set off under section 109 for that tax year.
+What happens — The remaining loss (or the whole loss) is carried forward to the following tax year and set off only against income from house property assessable in that year. Any balance not set off moves forward to subsequent tax years in the same manner.
+The exception / carve-out — The loss cannot be carried forward for more than eight tax years immediately succeeding the tax year for which the loss was first computed. Also, once carried forward, it loses inter-head set off eligibility and matches only house property income.', 'Example 1 — If a house property loss first computed for Tax Year 2026-27 cannot be wholly set off under section 109, the balance carries forward to Tax Year 2027-28 and can be set off only against house property income. It can be carried forward for up to eight immediately succeeding tax years.', 'ICAI tests the shift from current-year inter-head set off under section 109 to brought-forward same-head restriction under section 110. The common trap is setting off a brought-forward house property loss against salary or business income, or extending the period beyond eight tax years.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (578, 11, 'Sec 111', 'Carry forward and set off of loss from Capital gains.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 111. (1)(a) Where for any tax year, loss computed under the head “Capital gains”
 cannot be wholly set off against the income under the head “Capital gains”
 as per section 108, so much of the loss not so set off or the whole loss, as the case
 may be, shall be carried forward to the following tax year and shall be set off in the
@@ -778,7 +850,7 @@ that tax year in respect of any other capital asset;
 (ii)	if such loss relates to a long-term capital asset, it shall be set off only
 against the income under the head “Capital gains”, if any, assessable for
 that tax year in respect of any other long-term capital asset; and
-(b) if the loss cannot , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 28, '111. (1)(a) Where for any tax year, loss computed under the head “Capital gains”
+(b) if the loss cannot , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 111: STCL hits any CG; LTCL hits LTCG only; max 8 tax years.', 28, '111. (1)(a) Where for any tax year, loss computed under the head “Capital gains”
 cannot be wholly set off against the income under the head “Capital gains”
 as per section 108, so much of the loss not so set off or the whole loss, as the case
 may be, shall be carried forward to the following tax year and shall be set off in the
@@ -793,8 +865,12 @@ that tax year in respect of any other long-term capital asset; and
 set off shall be carried forward to the following tax year and so on.
 (2) No loss shall be carried forward under this section for more than eight tax years
 immediately succeeding the tax year for which the loss was first computed.
-Carry forward and set off of business loss.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (579, 11, 'Sec 112', 'Carry forward and set off of business loss.', 'Income-tax Act, 2025', '2026-27', null, 112. (1) Where for any tax year, loss computed under the head “Profits and gains
+Carry forward and set off of business loss.', false, null, 'What it does — Governs carry forward and set off of unabsorbed losses under the head Capital gains.
+Who it binds — Any assessee with a capital loss that cannot be wholly set off against income under Capital gains under section 108 during the tax year.
+When it bites — When short-term or long-term capital loss remains unabsorbed at the end of the tax year.
+What happens — The unabsorbed loss is carried forward to the following tax year. A short-term capital loss can be set off only against Capital gains from any other capital asset (short-term or long-term). A long-term capital loss can be set off only against Capital gains from any other long-term capital asset. Any remaining balance moves forward similarly.
+The exception / carve-out — Carry forward is capped at eight tax years immediately succeeding the tax year in which the loss was first computed. Long-term capital loss cannot be set off against short-term capital gains.', 'Example 1 — In Tax Year 2026-27, C has an unabsorbed short-term capital loss and an unabsorbed long-term capital loss. In Tax Year 2027-28, C may set off the short-term capital loss against either short-term or long-term capital gains, whereas the long-term capital loss can be set off only against long-term capital gains.', 'ICAI frequently creates mixed capital gain scenarios to check ordering and compatibility. The classic trap is setting off a brought-forward long-term capital loss against short-term capital gains, or claiming carry forward past eight immediately succeeding tax years.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (579, 11, 'Sec 112', 'Carry forward and set off of business loss.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 112. (1) Where for any tax year, loss computed under the head “Profits and gains
 of business or profession” (not being a loss sustained in a speculation business)
 cannot be wholly set off against the income under any other head as per section
 109, so much of the loss not so set off or the whole loss, as the case may be, shall
@@ -804,7 +880,7 @@ sion carried on by him for that tax year; and
 (ii)	if the loss cannot be wholly so set off, the amount of loss not so set off
 shall be carried forward to the following tax year and so on.
 (2) No loss shall be carried forward under this section for more than eight tax years
-immediately succeeding the tax year for which the loss was first co, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 30, '112. (1) Where for any tax year, loss computed under the head “Profits and gains
+immediately succeeding the tax year for which the loss was first co, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 112: Business loss (non-spec) CF 8 yrs; beats Sec 33(11)/45(7).', 30, '112. (1) Where for any tax year, loss computed under the head “Profits and gains
 of business or profession” (not being a loss sustained in a speculation business)
 cannot be wholly set off against the income under any other head as per section
 109, so much of the loss not so set off or the whole loss, as the case may be, shall
@@ -818,8 +894,12 @@ immediately succeeding the tax year for which the loss was first computed.
 (3) Where any allowance of part thereof under section 33(11) or 45(7) is to be carried
 forward, effect shall first be given to the provision of this section.
 Set off and carry forward of losses computed in respect of speculation
-business.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (580, 11, 'Sec 113', 'business.', 'Income-tax Act, 2025', '2026-27', null, 113.(1) Any loss, computed in respect of a speculation business carried on by
+business.', false, null, 'What it does — Provides for carry forward and set off of normal business or profession loss (excluding speculation business loss).
+Who it binds — Any assessee whose loss under Profits and gains of business or profession cannot be wholly set off against income under any other head under section 109.
+When it bites — When a non-speculative business loss remains unabsorbed after applying section 109 for the tax year.
+What happens — The unabsorbed loss is carried forward to the following tax year and set off against profits and gains of any business or profession carried on by the assessee for that tax year. Any remaining loss moves forward to subsequent tax years.
+The exception / carve-out — Speculation business loss is excluded and handled separately. Carry forward cannot exceed eight tax years immediately succeeding the tax year of first computation. Under sub-section (3), brought-forward business loss gets priority over any allowance carried forward under section 33(11) or section 45(7).', 'Example 1 — D incurs a normal business loss in Tax Year 2026-27 that cannot be wholly set off under section 109. In Tax Year 2027-28, D must set off this brought-forward business loss against profits of any business or profession before giving effect to allowances under section 33(11) or section 45(7).', 'ICAI tests both the priority rule in sub-section (3) and the eight-year cap. A frequent trap is applying section 33(11) or section 45(7) carried-forward allowances before the brought-forward business loss, or including speculation losses under this section.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (580, 11, 'Sec 113', 'Set off and carry forward of losses computed in respect of speculation business.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 113.(1) Any loss, computed in respect of a speculation business carried on by
 the assessee shall be set off only against profits and gains of another spec­
 ulation business.
 (2) Where for any tax year, loss computed in respect of a speculation business cannot
@@ -830,7 +910,7 @@ carried on by him for such tax year; and
 (ii)	if the loss cannot be wholly so set off, the amount of loss not so set off
 shall be carried forward to the following tax year and so on.
 (3) No loss shall be carried forward under this section for more than four tax years
-immediately succeed, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 32, '113.(1) Any loss, computed in respect of a speculation business carried on by
+immediately succeed, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 113: Speculation loss = spec profit only, 4 yrs; share-deeming carve-outs.', 32, '113.(1) Any loss, computed in respect of a speculation business carried on by
 the assessee shall be set off only against profits and gains of another spec­
 ulation business.
 (2) Where for any tax year, loss computed in respect of a speculation business cannot
@@ -856,8 +936,12 @@ under the heads “Income from house property”, “Capital gains” or
 “Income from other sources”; or
 (b)	its principal business is of trading in shares or banking or the granting
 of loans and advances.
-Set off and carry forward of losses computed in respect of specified business.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (581, 11, 'Sec 114', 'Set off and carry forward of losses computed in respect of specified business.', 'Income-tax Act, 2025', '2026-27', null, 114. (1) Any loss, computed in respect of a specified business, referred to in section
+Set off and carry forward of losses computed in respect of specified business.', false, null, 'What it does — Restricts set off and carry forward of speculation business losses and deems certain share-trading companies to carry on speculation business.
+Who it binds — Assessees carrying on a speculation business, and companies buying and selling shares of other companies.
+When it bites — When a loss arises in a speculation business or when a company trades in shares of other companies outside the statutory exclusions.
+What happens — Speculation loss sets off only against speculation business profits, in the current year and on carry forward, taking priority over related allowances under section 33(11) or 45(7). Under sub-section (5), a company buying and selling shares of other companies is deemed to carry on speculation business to that extent.
+The exception / carve-out — Carry forward is capped at four immediately succeeding tax years. Sub-section (5) excludes companies whose gross total income is mainly from house property, capital gains, or other sources, or whose principal business is trading in shares, banking, or granting loans and advances.', 'Example 1 — In Tax Year 2026-27, E Ltd. (whose principal business is neither share trading, banking, nor granting loans, and whose income is mainly business income) incurs a loss in purchase and sale of shares of other companies. Under Sec 113(5), it is deemed speculation loss, usable only against speculation profits for up to four succeeding tax years.', 'ICAI tests the four-year carry forward limit and the deeming fiction for corporate share-trading losses. Students often miss the two carve-outs in sub-section (6), wrongly treating banking, lending, or investment-income companies as carrying on speculation business.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (581, 11, 'Sec 114', 'Set off and carry forward of losses computed in respect of specified business.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 114. (1) Any loss, computed in respect of a specified business, referred to in section
 46, shall be set off only against profits and gains of another specified business.
 (2) Where for any tax year, loss computed in respect of a specified business cannot
 be wholly set off under sub-section (1), so much of the loss not so set off or the whole
@@ -866,7 +950,7 @@ loss, as the case may be, shall be carried forward to the following tax year and
 carried on by him for such tax year; and
 (ii)	if the loss cannot be wholly so set off, the amount of loss not so set off
 shall be carried forward to the following tax year and so on.
-Set off and carry forward of losses from specified activity., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 34, '114. (1) Any loss, computed in respect of a specified business, referred to in section
+Set off and carry forward of losses from specified activity., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 114: Sec 46 specified business loss = specified profits only, no year cap.', 34, '114. (1) Any loss, computed in respect of a specified business, referred to in section
 46, shall be set off only against profits and gains of another specified business.
 (2) Where for any tax year, loss computed in respect of a specified business cannot
 be wholly set off under sub-section (1), so much of the loss not so set off or the whole
@@ -875,8 +959,12 @@ loss, as the case may be, shall be carried forward to the following tax year and
 carried on by him for such tax year; and
 (ii)	if the loss cannot be wholly so set off, the amount of loss not so set off
 shall be carried forward to the following tax year and so on.
-Set off and carry forward of losses from specified activity.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (582, 11, 'Sec 115', 'Set off and carry forward of losses from specified activity.', 'Income-tax Act, 2025', '2026-27', null, 115. (1) Any loss incurred by the assessee in specified activity in any tax year shall
+Set off and carry forward of losses from specified activity.', false, null, 'What it does — Governs set off and carry forward of losses computed in respect of a specified business referred to in section 46.
+Who it binds — Any assessee carrying on a specified business referred to in section 46.
+When it bites — When a loss is computed in respect of a specified business in any tax year.
+What happens — The loss can be set off only against profits and gains of another specified business. Any portion not wholly set off in that tax year is carried forward to the following tax year and set off against profits and gains of any specified business carried on by the assessee in that year, continuing to subsequent tax years in the same manner.
+The exception / carve-out — Cross-head set off and set off against non-specified business profits are barred. Unlike the general loss sections, the text of section 114 sets no maximum number of tax years for carry forward, so any unabsorbed specified business loss keeps rolling forward against future specified business profits.', 'Example 1 — In Tax Year 2026-27, F incurs a loss from a specified business referred to in section 46 while also earning profits from a regular trading business. Under Sec 114(1), the specified business loss cannot be set off against trading profits; it carries forward under Sec 114(2) to match profits of any specified business in later years.', 'ICAI contrasts specified business loss with normal business loss and speculation loss. The two classic traps are setting off a section 46 loss against ordinary business profits and artificially capping its carry forward at eight or four years.', '2026-12-04 16:15:38', '2026-12-22 13:48:08'),
+  (582, 11, 'Sec 115', 'Set off and carry forward of losses from specified activity.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 115. (1) Any loss incurred by the assessee in specified activity in any tax year shall
 be set off only against income from specified activity.
 (2) Where for any tax year, loss computed in respect of a specified activity cannot be
 wholly set off under sub-section (1), so much of the loss not so set off or the whole
@@ -886,7 +974,7 @@ by him for such tax year; and
 (ii)	if the loss cannot be wholly so set off, the amount of loss not so set off
 shall be carried forward to the following tax year and so on.
 (3) No loss shall be carried forward under this section for more than four tax years
-immediately succeeding the tax year for which the loss was first , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 36, '115. (1) Any loss incurred by the assessee in specified activity in any tax year shall
+immediately succeeding the tax year for which the loss was first , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 115: Race horses loss = stake money minus rev exp; 4 yrs only.', 36, '115. (1) Any loss incurred by the assessee in specified activity in any tax year shall
 be set off only against income from specified activity.
 (2) Where for any tax year, loss computed in respect of a specified activity cannot be
 wholly set off under sub-section (1), so much of the loss not so set off or the whole
@@ -913,8 +1001,12 @@ ning in a horse race;
 (e)	“specified activity” means the activity of owning and maintaining race
 horses.
 Treatment of accumulated losses and unabsorbed depreciation in amalgamation
-or demerger, etc.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (583, 11, 'Sec 116', 'or demerger, etc.', 'Income-tax Act, 2025', '2026-27', null, 116. (1) Where there has been an amalgamation of,—
+or demerger, etc.', false, null, 'What it does — Restricts set off and carry forward of losses from the specified activity of owning and maintaining race horses.
+Who it binds — Any assessee engaged in owning and maintaining race horses for running in horse races where wagering or betting may be lawfully made.
+When it bites — When revenue expenditure (not capital expenditure) incurred wholly and exclusively for maintaining race horses exceeds the gross prize money (stake money) received.
+What happens — The loss can be set off only against income from the same specified activity. Any unabsorbed loss is carried forward to the following tax year and set off only against income from owning and maintaining race horses carried on in that tax year, rolling forward similarly.
+The exception / carve-out — Carry forward is capped at four tax years immediately succeeding the tax year in which the loss was first computed. Capital expenditure is excluded from computing the loss, and only lawful horse races qualify.', 'Example 1 — In Tax Year 2026-27, G owns and maintains race horses for lawful races. G''s revenue maintenance expenditure exceeds gross stake money received. Under Sec 115, that shortfall is a loss from specified activity, usable only against future race-horse income for up to four immediately succeeding tax years.', 'ICAI tests the exact definition of loss (stake money minus non-capital maintenance expense) and the four-year carry forward cap. Candidates often wrongly include capital expenditure or try to set off the loss against other casual winnings or business income.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (583, 11, 'Sec 116', 'Treatment of accumulated losses and unabsorbed depreciation in amalgamation or demerger, etc.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 116. (1) Where there has been an amalgamation of,—
 (a)	a company owning an industrial undertaking or a ship or a hotel with
 another company; or
 (b)	a banking company referred to in section 5(c) of the Banking Regulation
@@ -927,7 +1019,7 @@ disinvestment restricted immediate amalgamation of the said public
 sector company and the amalgamation is carried out within five years
 from the end of the tax year in which the restriction on amalgamation
 in the share purchase agreement ends,
-then, irrespective of anything contained in any other provi, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 38, '116. (1) Where there has been an amalgamation of,—
+then, irrespective of anything contained in any other provi, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 116: Qualifying amalgamation carries loss/dep; PSU cap at disinvestment date.', 38, '116. (1) Where there has been an amalgamation of,—
 (a)	a company owning an industrial undertaking or a ship or a hotel with
 another company; or
 (b)	a banking company referred to in section 5(c) of the Banking Regulation
@@ -1028,8 +1120,12 @@ of the company chargeable to tax in the year in which the non-compliance occurs.
 unlisted public company is succeeded by a limited liability partnership fulfilling the
 conditions laid down in section 70(1)(ze), then, irrespective of anything contained
 in any other provision of this Act, the accumulated loss and the unabsorbed 
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (584, 11, 'Sec 117', 'amalgamation in certain cases.', 'Income-tax Act, 2025', '2026-27', null, 117. (1) Irrespective of anything contained in section 2(6)(a) to (c) or section 116,
+[... provision continues in the bare Act ...]', false, null, 'What it does — Lets an amalgamated company treat the amalgamating company''s accumulated loss and unabsorbed depreciation as its own for set off and carry forward.
+Who it binds — Companies amalgamating where the transferor owns an industrial undertaking, ship, or hotel; a banking company under section 5(c) of the Banking Regulation Act, 1949 merging with a specified bank; public sector companies merging together; or an erstwhile public sector company.
+When it bites — Upon qualifying amalgamation in a tax year; for an erstwhile PSU, the disinvestment share purchase agreement must have restricted immediate amalgamation, occurring within five years after the tax year the restriction ends.
+What happens — Accumulated loss and unabsorbed depreciation of the amalgamating company are deemed to be those of the amalgamated company for that tax year.
+The exception / carve-out — Under sub-section (2), for an erstwhile PSU under clause (d), deemed loss and unabsorbed depreciation cannot exceed the balances on the date it ceased to be a PSU due to strategic disinvestment.', 'Example 1 — In Tax Year 2026-27, a company owning a hotel amalgamates with another company. Under Sec 116(1)(a), the amalgamating company''s accumulated loss and unabsorbed depreciation are deemed to be those of the amalgamated company for Tax Year 2026-27, enabling set off and carry forward under the Act''s provisions.', 'ICAI tests which categories qualify under sub-section (1) and the cap in sub-section (2) for erstwhile public sector companies. A frequent trap is allowing losses accumulated after the strategic disinvestment date to pass through in a clause (d) amalgamation.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (584, 11, 'Sec 117', 'Treatment of accumulated losses and unabsorbed depreciation in scheme of amalgamation in certain cases.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 117. (1) Irrespective of anything contained in section 2(6)(a) to (c) or section 116,
 where there has been an amalgamation of,—
 (a)	one or more banking company with—
 (i)	any other banking institution under a scheme sanctioned and
@@ -1042,7 +1138,7 @@ carried out; or
 (b)	one or more corresponding new bank or banks with any other corre­
 sponding new bank under a scheme brought into force by the Central
 Government under section 9 of the Banking Companies (Acquisition
-and Transfer of Undertakings) Act, , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 40, '117. (1) Irrespective of anything contained in section 2(6)(a) to (c) or section 116,
+and Transfer of Undertakings) Act, , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 117: Govt bank/insurer mergers override Sec 116; 5-yr disinvestment window.', 40, '117. (1) Irrespective of anything contained in section 2(6)(a) to (c) or section 116,
 where there has been an amalgamation of,—
 (a)	one or more banking company with—
 (i)	any other banking institution under a scheme sanctioned and
@@ -1117,8 +1213,12 @@ sponding new bank or banks or amalgamating Government company
 or companies which remains to be allowed and which would have been
 allowed to such predecessor entity, had the amalgamation not occurred.
 Carry forward and set off of losses and unabsorbed depreciation in business
-reorganization of co-operative banks.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (585, 11, 'Sec 118', 'reorganization of co-operative banks.', 'Income-tax Act, 2025', '2026-27', null, 118. (1) The assessee, being a successor co-operative bank, shall, in a case where the
+reorganization of co-operative banks.', false, null, 'What it does — Overrides section 2(6)(a)-(c) and section 116 to pass accumulated loss and unabsorbed depreciation in specified bank, corresponding new bank, and Government insurance mergers.
+Who it binds — Banking companies, banking institutions, corresponding new banks, and Government companies amalgamating under specified Central Government schemes or disinvestment rules.
+When it bites — When a banking company merges under section 45(7) of the Banking Regulation Act, 1949, or within five years from the end of the tax year of strategic disinvestment; corresponding new banks merge under section 9 of the 1970 or 1980 Acts; or Government companies merge under section 16 of the General Insurance Business (Nationalisation) Act, 1972.
+What happens — The predecessor''s accumulated loss and unabsorbed depreciation become those of the successor for the tax year the scheme takes force.
+The exception / carve-out — Sub-section (2) applies where a scheme under sub-section (1) takes force on or after 1st April, 2025, addressing the predecessor''s accumulated loss.', 'Example 1 — A banking company amalgamates with another banking institution under a Central Government scheme under section 45(7) of the Banking Regulation Act, 1949 brought into force during Tax Year 2026-27. Under Sec 117(1)(a)(i), its accumulated loss and unabsorbed depreciation become those of the successor banking institution for Tax Year 2026-27.', 'ICAI distinguishes section 117 from section 116 because section 117 overrides both section 2(6)(a)-(c) and section 116. Students often forget the five-year post-disinvestment window for banking companies or mix up the statutory scheme references across banking and general insurance.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (585, 11, 'Sec 118', 'Carry forward and set off of losses and unabsorbed depreciation in business reorganization of co-operative banks.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 118. (1) The assessee, being a successor co-operative bank, shall, in a case where the
 amalgamation has taken place during the tax year, be allowed to set off the
 accumulated loss and the unabsorbed depreciation, if any, of the predecessor
 co-operative bank as if the amalgamation had not taken place, and all the other
@@ -1129,7 +1229,7 @@ and where the accumulated loss or unabsorbed depreciation of the demerged
 co-operative bank—
 (a)	is directly relatable to the undertaking transferred, the whole of such
 accumulated loss or unabsorbed depreciation shall be allowed to be car­
-ried forward and set off agains, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 42, '118. (1) The assessee, being a successor co-operative bank, shall, in a case where the
+ried forward and set off agains, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 118: Co-op bank 3-yr banking; 3/4 FA held 2 yrs pre, 5 yrs post.', 42, '118. (1) The assessee, being a successor co-operative bank, shall, in a case where the
 amalgamation has taken place during the tax year, be allowed to set off the
 accumulated loss and the unabsorbed depreciation, if any, of the predecessor
 co-operative bank as if the amalgamation had not taken place, and all the other
@@ -1198,8 +1298,12 @@ ciation in the hands of amalgamating co-operative bank or demerged
 co-operative bank, which remains to be allowed and which would have
 been allowed to such banks, if the business reorganisation had not taken
 place.
-Carry forward and set off of losses not permissible in certain cases.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (586, 11, 'Sec 119', 'Carry forward and set off of losses not permissible in certain cases.', 'Income-tax Act, 2025', '2026-27', null, 119. (1) In case of change in constitution of a firm during a tax year, nothing in
+Carry forward and set off of losses not permissible in certain cases.', false, null, 'What it does — Enables successor or resulting co-operative banks to carry forward and set off accumulated loss and unabsorbed depreciation after amalgamation or demerger.
+Who it binds — Predecessor, demerged, successor, and resulting co-operative banks undergoing business reorganisation.
+When it bites — When amalgamation or demerger occurs during the tax year and continuity conditions are met.
+What happens — In an amalgamation, the successor sets off the predecessor''s accumulated loss and unabsorbed depreciation as if no amalgamation occurred. In a demerger, amounts directly relatable to the transferred undertaking go wholly to the resulting bank; non-relatable amounts are apportioned between both banks in the ratio in which undertaking assets are distributed.
+The exception / carve-out — The predecessor must have carried on banking for three or more years and held at least three-fourths of fixed asset book value continuously for two years prior. The successor must hold at least three-fourths of acquired fixed assets continuously for five years after reorganisation.', 'Example 1 — During Tax Year 2026-27, a co-operative bank demerges an undertaking whose assets represent a portion of total assets. Under Sec 118(2), losses directly relatable to the transferred undertaking pass wholly to the resulting co-operative bank, while non-relatable losses are apportioned in the asset-distribution ratio.', 'ICAI heavily tests the asset-ratio apportionment in demergers and the numerical continuity thresholds (three years banking, three-fourths fixed assets for two years pre-reorganisation and five years post-reorganisation). Mixing up two years versus five years is a frequent trap.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (586, 11, 'Sec 119', 'Carry forward and set off of losses not permissible in certain cases.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 119. (1) In case of change in constitution of a firm during a tax year, nothing in
 this Chapter shall entitle the firm to have carried forward and set off so much
 of the loss proportionate to the share of a retired or deceased partner as exceeds
 his share of profits, if any, in the firm in respect of the tax year.
@@ -1209,7 +1313,7 @@ shall entitle any person other than the person incurring the loss to have it car
 forward and set off against his income.
 (3) Irrespective of anything contained in this Chapter, in case of a change in share­
 holding during the tax year of a company (not being a company in which the public
-are substantially intere, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 44, '119. (1) In case of change in constitution of a firm during a tax year, nothing in
+are substantially intere, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 119: Firm retirement bar; no succession save inheritance; 51% vote rule.', 44, '119. (1) In case of change in constitution of a firm during a tax year, nothing in
 this Chapter shall entitle the firm to have carried forward and set off so much
 of the loss proportionate to the share of a retired or deceased partner as exceeds
 his share of profits, if any, in the firm in respect of the tax year.
@@ -1284,8 +1388,12 @@ assigned to it in section 116(3)(b);
 (d)	“Tribunal” shall have the same meaning as assigned to it in section
 2(90) of the Companies Act, 2013 (18 of 2013).
 No set off of losses against undisclosed income consequent to search, requi-
-sition and survey.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (587, 11, 'Sec 120', 'sition and survey.', 'Income-tax Act, 2025', '2026-27', null, 120. (1) Irrespective of anything contained in any other provision of this Act,
+sition and survey.', false, null, 'What it does — Bars carry forward and set off of losses after certain changes in firm constitution, succession, or closely held company shareholding.
+Who it binds — Firms with retiring or deceased partners, business successors, and companies where the public is not substantially interested.
+When it bites — Upon partner retirement/death, succession other than by inheritance, or voting-power shareholding changes during the tax year.
+What happens — A firm loses the retired or deceased partner''s loss share exceeding his profit share for that year. A successor cannot carry forward another''s loss. A closely held company loses prior-year losses unless persons beneficially holding at least 51% of voting power at the loss year-end still hold at least 51% at the current tax year-end.
+The exception / carve-out — Inheritance preserves succession losses. Eligible start-ups under section 140 retain losses incurred within ten years of incorporation if all voting shareholders from the loss year-end still hold those shares at the current tax year-end.', 'Example 1 — In Tax Year 2026-27, a closely held company (not an eligible start-up) experiences a voting power shift leaving only 40% beneficially held by the loss-year shareholders on the last day of Tax Year 2026-27. Under Sec 119(3)(a), prior-year losses cannot be carried forward and set off.', 'ICAI loves testing the 51% beneficial voting power test on the two year-end dates alongside the eligible start-up carve-out (all original shareholders must continue holding, within ten years of incorporation). Another trap is applying the bar to inheritance succession.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (587, 11, 'Sec 120', 'No set off of losses against undisclosed income consequent to search, requisition and survey.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 120. (1) Irrespective of anything contained in any other provision of this Act,
 any loss, whether brought forward or otherwise or unabsorbed depreciation,
 shall not be allowed to be set off against any undisclosed income which is included
 in the total income of any tax year, consequent to a search conducted under section
@@ -1293,7 +1401,7 @@ in the total income of any tax year, consequent to a search conducted under sect
 being a survey under section 253(4).
 (2) For the purposes of this section, the expression “undisclosed income” for any
 tax year shall have the meaning as referred to in section 301.
-Submission of return for losses., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 46, '120. (1) Irrespective of anything contained in any other provision of this Act,
+Submission of return for losses., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 120: No loss/dep set off vs undisclosed income (except Sec 253(4) survey).', 46, '120. (1) Irrespective of anything contained in any other provision of this Act,
 any loss, whether brought forward or otherwise or unabsorbed depreciation,
 shall not be allowed to be set off against any undisclosed income which is included
 in the total income of any tax year, consequent to a search conducted under section
@@ -1301,8 +1409,12 @@ in the total income of any tax year, consequent to a search conducted under sect
 being a survey under section 253(4).
 (2) For the purposes of this section, the expression “undisclosed income” for any
 tax year shall have the meaning as referred to in section 301.
-Submission of return for losses.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (588, 11, 'Sec 121', 'Submission of return for losses.', 'Income-tax Act, 2025', '2026-27', null, 121. Irrespective of anything contained in this Chapter, no loss which has not been
+Submission of return for losses.', false, null, 'What it does — Prohibits setting off any loss or unabsorbed depreciation against undisclosed income uncovered through search, requisition, or survey.
+Who it binds — Any assessee whose total income for a tax year includes undisclosed income as referred to in section 301.
+When it bites — When undisclosed income is included in total income consequent to a search under section 247, a requisition under section 248, or a survey under section 253.
+What happens — Irrespective of any other provision in the Act, neither brought-forward losses, current-year losses, nor unabsorbed depreciation may be set off against that undisclosed income.
+The exception / carve-out — A survey under section 253(4) is expressly carved out from the restriction, so only non-253(4) surveys trigger the bar along with searches and requisitions.', 'Example 1 — Consequent to a search under section 247 during Tax Year 2026-27, undisclosed income (as referred to in section 301) is included in H''s total income. Under Sec 120(1), H cannot set off brought-forward business loss, current-year loss, or unabsorbed depreciation against that undisclosed income.', 'ICAI checks whether candidates notice the override (''irrespective of anything contained in any other provision'') and the inclusion of both current and brought-forward losses plus unabsorbed depreciation. The narrow trap is applying this bar to a survey under section 253(4).', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (588, 11, 'Sec 121', 'Submission of return for losses.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 121. Irrespective of anything contained in this Chapter, no loss which has not been
 determined in pursuance of a return filed under section 263(1), shall be
 carried forward and set off under section 111(1) or 112(1) or 113(2) or 114(2) or
 115(2).
@@ -1317,7 +1429,7 @@ CHAPTER VIII
 DEDUCTIONS TO BE MADE IN COMPUTING TOTAL INCOME
 A.—General
 Deductions to be made in computing total income.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (589, 12, 'Sec 122', 'Deductions to be made in computing total income.', 'Income-tax Act, 2025', '2026-27', null, 122. (1) In computing the total income of an assessee, the deductions specified in
+  (589, 12, 'Sec 122', 'Deductions to be made in computing total income.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 122. (1) In computing the total income of an assessee, the deductions specified in
 this Chapter shall be allowed from his gross total income, as per and subject
 to the provisions of this Chapter.
 (2) The aggregate amount of the deductions under this Chapter shall not, in any
@@ -1328,7 +1440,7 @@ individuals, no deduction under the same section shall be made in relation to th
 share of income of a member of such association of persons or body of individuals
 in computing the total income of such member.
 (4) Irrespective of anything to the contrary contained in any of the provisions of
-Part C of t, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 127, '122. (1) In computing the total income of an assessee, the deductions specified in
+Part C of t, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 122: Cap = GTI; no double claim; Part C needs timely Sec 263(1) return.', 127, '122. (1) In computing the total income of an assessee, the deductions specified in
 this Chapter shall be allowed from his gross total income, as per and subject
 to the provisions of this Chapter.
 (2) The aggregate amount of the deductions under this Chapter shall not, in any
@@ -1395,8 +1507,12 @@ total income computed as per the provisions of this Act, before making deduction
 under this Chapter.
 B.—Deductions in respect of certain payments
 Deduction for life insurance premia, deferred annuity, contributions to pro-
-vident fund, etc.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (590, 12, 'Sec 125', 'Deduction in respect of contribution to Agnipath Scheme.', 'Income-tax Act, 2025', '2026-27', null, 125. (1) An assessee, being an individual who has enrolled in the Agnipath Scheme
+vident fund, etc.', false, null, 'What it does — Sets general governing rules, ceilings, anti-double-deduction limits, and return-filing conditions for Chapter deductions.
+Who it binds — Every assessee claiming any deduction specified in the Chapter, including AOPs/BOIs and their members, and undertakings claiming Part C deductions.
+When it bites — Whenever total income is computed after applying Chapter deductions, especially where Part C profit-based deductions are claimed.
+What happens — Aggregate Chapter deductions cannot exceed gross total income. If an AOP or BOI gets a deduction under section 133, 135, 137, 138, 141, 142, or 143, members cannot claim the same deduction on their share of income. Any Part C deduction allowed cannot be claimed again under another provision and cannot exceed the profits of that undertaking, unit, enterprise, or eligible business.
+The exception / carve-out — Under sub-section (5), no Part C deduction is allowed if the assessee fails to furnish the return of income on or before the due date under section 263(1) or fails to claim the deduction in that return.', 'Example 1 — In Tax Year 2026-27, an eligible undertaking earns business profits qualifying for a Part C deduction but files its return after the due date under section 263(1). Under Sec 122(5), the Part C deduction is completely disallowed even though the substantive conditions are met.', 'ICAI frequently tests sub-section (5) as a compliance trap: missing the section 263(1) due date or omitting the claim in that return forfeits Part C deductions entirely. Candidates also forget the cap restricting aggregate deductions to gross total income and the AOP/BOI member restriction.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (590, 12, 'Sec 125', 'Deduction in respect of contribution to Agnipath Scheme.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 125. (1) An assessee, being an individual who has enrolled in the Agnipath Scheme
 and subscribes to the Agniveer Corpus Fund on or after the 1st November,
 2022, shall be allowed a deduction in the computation of his total income, of the
 whole of the amount paid or deposited in his account in the said Fund during the
@@ -1426,7 +1542,7 @@ Defence;
 butions of all the Agniveers and matching contributions of the Central
 Government along with interest on both these contributions are held.
 Deduction in respect of health insurance premia.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (591, 12, 'Sec 127', 'dependant who is a person with disability.', 'Income-tax Act, 2025', '2026-27', null, 127. (1) An assessee being an individual or a Hindu undivided family, who is a
+  (591, 12, 'Sec 127', 'Deduction in respect of maintenance including medical treatment of a dependant who is a person with disability.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 127. (1) An assessee being an individual or a Hindu undivided family, who is a
 resident in India, shall be allowed a deduction up to ` 75000 from his gross
 total income of a tax year, subject to the provisions of this section, if during that
 year he has—
@@ -1438,7 +1554,7 @@ Insurance Corporation or any other insurer or the Administrator, or the
 specified company, for the maintenance of a dependant, being a person
 with disability, subject to the conditions specified in sub-section (2) and
 approved by the Board in this behalf.
-(2) The deduction under sub-section (1)(b) shall be allowed only if the, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 131, '127. (1) An assessee being an individual or a Hindu undivided family, who is a
+(2) The deduction under sub-section (1)(b) shall be allowed only if the, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 127: Resident only; disabled dependant 75K (severe 1.25L); death clawback.', 131, '127. (1) An assessee being an individual or a Hindu undivided family, who is a
 resident in India, shall be allowed a deduction up to ` 75000 from his gross
 total income of a tax year, subject to the provisions of this section, if during that
 year he has—
@@ -1533,8 +1649,12 @@ Palsy, Mental Retardation and Multiple Disabilities Act, 1999
 (h)	“specified company” means a company as referred to section 2(h) of the
 Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002 (58
 of 2002).
-Deduction in respect of medical treatment, etc.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (592, 12, 'Sec 128', 'Deduction in respect of medical treatment, etc.', 'Income-tax Act, 2025', '2026-27', null, 128. (1) An assessee who is resident in India, shall be allowed a deduction of the
+Deduction in respect of medical treatment, etc.', false, null, 'What it does — Allows a flat deduction for maintenance, medical treatment, training, and rehabilitation of a dependant who is a person with disability.
+Who it binds — Resident individuals and resident HUFs.
+When it bites — When the assessee incurs expenditure on medical treatment (including nursing), training, and rehabilitation of a disabled dependant, or pays/deposits into an approved scheme of LIC, another insurer, the Administrator, or a specified company.
+What happens — A deduction of up to Rs. 75,000 is allowed from gross total income; if the dependant has severe disability, the deduction is Rs. 1,25,000.
+The exception / carve-out — For approved schemes, the scheme must pay an annuity or lump sum for the dependant''s benefit upon the subscriber''s death or upon attaining age sixty or more (with payments discontinued), and the dependant, another person, or a trust must be nominated. If the dependant predeceases the subscriber, the amount paid/deposited becomes deemed income in the year of receipt under sub-section (4).', 'Example 1 — In Tax Year 2026-27, a resident individual incurs Rs. 40,000 for medical treatment and training of a dependant who is a person with severe disability. Under Sec 127(3), the eligible deduction amount is Rs. 1,25,000 (not Rs. 75,000).', 'ICAI tests resident-only eligibility, the jump from Rs. 75,000 to Rs. 1,25,000 for severe disability, and the clawback rule under sub-section (4) if the disabled dependant dies before the subscriber. Another trap is allowing the deduction to a non-resident.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (592, 12, 'Sec 128', 'Deduction in respect of medical treatment, etc.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 128. (1) An assessee who is resident in India, shall be allowed a deduction of the
 amount actually paid during the tax year or a sum of ` 40000, whichever is
 less, from income chargeable to tax of that tax year, for the medical treatment of
 such disease or ailment as may be prescribed—
@@ -1545,7 +1665,7 @@ Hindu undivided family.
 prescription for the medical treatment from a neurologist, oncologist, urologist,
 haematologist, immunologist, or any other specialist, as may be prescribed.
 (3) The deduction under this section shall be reduced by any amount received un­
-der an insurance , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 133, '128. (1) An assessee who is resident in India, shall be allowed a deduction of the
+der an insurance , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 128: Actual or 40K (Sr 1L), specialist Rx, less insurance/employer refund.', 133, '128. (1) An assessee who is resident in India, shall be allowed a deduction of the
 amount actually paid during the tax year or a sum of ` 40000, whichever is
 less, from income chargeable to tax of that tax year, for the medical treatment of
 such disease or ailment as may be prescribed—
@@ -1566,8 +1686,12 @@ the amount of deduction as referred to in sub-section (1) shall be substituted w
 (a)	“dependant” shall have the meaning as assigned to it in section 127(9);
 (b)	“insurer” shall have the meaning assigned to it in section 2(9) of the
 Insurance Act, 1938 (4 of 1938).
-Deduction in respect of interest on loan taken for higher education.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (593, 12, 'Sec 129', 'Deduction in respect of interest on loan taken for higher education.', 'Income-tax Act, 2025', '2026-27', null, 129. (1) An assessee, being an individual, shall be allowed a deduction of amount
+Deduction in respect of interest on loan taken for higher education.', false, null, 'What it does — Grants a deduction for medical treatment expenditure of prescribed diseases or ailments.
+Who it binds — Resident individuals (for self or dependant as defined in section 127(9)) and resident HUFs (for any member).
+When it bites — When money is actually paid during the tax year for medical treatment of prescribed diseases or ailments.
+What happens — The deduction is the amount actually paid or Rs. 40,000, whichever is less. If the patient is a senior citizen, the cap rises from Rs. 40,000 to Rs. 1,00,000.
+The exception / carve-out — The assessee must obtain a prescription from a neurologist, oncologist, urologist, haematologist, immunologist, or other prescribed specialist. Under sub-section (3), the deduction must be reduced by any amount received under insurance from an insurer or reimbursed by an employer for that person''s medical treatment.', 'Example 1 — In Tax Year 2026-27, a resident individual actually pays Rs. 90,000 for prescribed disease treatment of a senior citizen dependant (with a valid specialist prescription) and receives Rs. 25,000 from an insurer. Under Sec 128, the Rs. 90,000 (within the Rs. 1,00,000 cap) is reduced by Rs. 25,000, giving Rs. 65,000.', 'ICAI tests the insurance/employer reimbursement offset in sub-section (3) and the distinction between Rs. 40,000 (non-senior) and Rs. 1,00,000 (senior citizen). Note also that actual payment (not accrued expense) and a specialist prescription are mandatory.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (593, 12, 'Sec 129', 'Deduction in respect of interest on loan taken for higher education.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 129. (1) An assessee, being an individual, shall be allowed a deduction of amount
 paid as interest during a tax year, subject to the provisions of this section,
 on a loan taken by him from any financial institution or any approved charitable
 institution, if the—
@@ -1579,7 +1703,7 @@ total income in respect of the initial tax year and seven tax years immediately 
 ceeding the initial tax year, or until the interest referred to in sub-section (1) is fully
 paid by the assessee, whichever is earlier.
 (3) For the purposes of this section,—
-(a)	“approved charitable institution” mean, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 135, '129. (1) An assessee, being an individual, shall be allowed a deduction of amount
+(a)	“approved charitable institution” mean, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 129: Higher ed loan interest (no cap), 1+7 tax yrs from first payment.', 135, '129. (1) An assessee, being an individual, shall be allowed a deduction of amount
 paid as interest during a tax year, subject to the provisions of this section,
 on a loan taken by him from any financial institution or any approved charitable
 institution, if the—
@@ -1609,8 +1733,12 @@ the interest on the loan;
 (e)	“relative”, in relation to an individual, means the spouse and children
 of that individual, or the student for whom the individual is the legal
 guardian.
-Deduction in respect of interest on loan taken for residential house property.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (594, 12, 'Sec 130', 'Deduction in respect of interest on loan taken for residential house property.', 'Income-tax Act, 2025', '2026-27', null, 130. (1) An assessee, being an individual, shall be allowed a deduction of
+Deduction in respect of interest on loan taken for residential house property.', false, null, 'What it does — Allows deduction of interest paid on a loan taken for pursuing higher education.
+Who it binds — Individual assessees paying interest out of income chargeable to tax.
+When it bites — When the individual takes a loan from a financial institution (banking company, bank under section 51 of the Banking Regulation Act, or notified institution) or an approved charitable institution (registered NPO earlier approved under section 10(23C) or section 80G(2)(a) of the 1961 Act) for higher education of self or relative.
+What happens — The entire amount paid as interest during the tax year is deductible, with no rupee ceiling stated in the section. Deduction runs for the initial tax year (when interest payment starts) and the seven immediately succeeding tax years, or until interest is fully paid, whichever is earlier.
+The exception / carve-out — Principal repayment does not qualify. ''Relative'' means only spouse, children, or a student for whom the individual is legal guardian; higher education means any course after passing Senior Secondary or equivalent from a recognised institution.', 'Example 1 — In Tax Year 2026-27, J starts paying interest out of taxable income on an education loan from a bank for J''s child''s course after Senior Secondary. Tax Year 2026-27 is the initial tax year; J may claim the interest paid for Tax Year 2026-27 and seven succeeding tax years, or until full repayment, whichever is earlier.', 'ICAI traps students by counting eight tax years from loan sanction instead of from the initial tax year of interest payment. Other traps include allowing deduction on principal repayment, private loans from friends, or loans for siblings/parents (outside the definition of relative).', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (594, 12, 'Sec 130', 'Deduction in respect of interest on loan taken for residential house property.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 130. (1) An assessee, being an individual, shall be allowed a deduction of
 interest payable on loan taken by him from any financial institution for the
 purpose of acquisition of a residential house property as per the provisions of this
 section.
@@ -1621,7 +1749,7 @@ in computing the total income of the individual for the tax year beginning on th
 (a)	the loan has been sanctioned by the financial institution during the period
 beginning on the 1st April, 2016 and ending on the 31st March, 2017;
 (b)	the amount of loan sanctioned for acquisition of the residential house
-property does not exceed thirty-f, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 137, '130. (1) An assessee, being an individual, shall be allowed a deduction of
+property does not exceed thirty-f, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 130: 2016-17 loan <=35L, value <=50L, first home = Rs. 50K interest.', 137, '130. (1) An assessee, being an individual, shall be allowed a deduction of
 interest payable on loan taken by him from any financial institution for the
 purpose of acquisition of a residential house property as per the provisions of this
 section.
@@ -1648,8 +1776,12 @@ tution referred to in section 51 of that Act or a housing finance company;
 in India with the main object of carrying on the business of providing
 long-term finance for construction or purchase of houses in India for
 residential purposes.
-Deduction in respect of interest on loan taken for certain house property.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (595, 12, 'Sec 131', 'Deduction in respect of interest on loan taken for certain house property.', 'Income-tax Act, 2025', '2026-27', null, 131. (1) An assessee, being an individual not eligible to claim deduction under
+Deduction in respect of interest on loan taken for certain house property.', false, null, 'What it does — Grants an additional deduction up to Rs. 50,000 for interest payable on a loan for acquiring a residential house property.
+Who it binds — Individual assessees acquiring a residential house property with a loan from a banking company or housing finance company.
+When it bites — When the loan was sanctioned between 1st April, 2016 and 31st March, 2017, the loan sanctioned does not exceed Rs. 35 lakh, the property value does not exceed Rs. 50 lakh, and the individual owns no residential house property on the sanction date.
+What happens — Interest payable up to Rs. 50,000 is allowed for the tax year beginning 1st April, 2016 and subsequent tax years.
+The exception / carve-out — Under sub-section (4), interest allowed under this section cannot be claimed again under any other provision of the Act for the same or any other tax year.', 'Example 1 — K owns no residential house on 10th October, 2016, when a bank sanctions a Rs. 30 lakh loan to buy a house valued at Rs. 45 lakh. In Tax Year 2026-27, K may claim up to Rs. 50,000 of interest payable under Sec 130, and cannot claim that same Rs. 50,000 again elsewhere.', 'ICAI tests all four cumulative conditions in sub-section (3), especially the exact sanction window (FY 2016-17), the Rs. 35 lakh loan cap, and the Rs. 50 lakh property value cap. Watch for double-claiming the same interest under house property deductions.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (595, 12, 'Sec 131', 'Deduction in respect of interest on loan taken for certain house property.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 131. (1) An assessee, being an individual not eligible to claim deduction under
 section 130, shall be allowed a deduction of interest payable on loan taken by
 him from any financial institution for the purpose of acquisition of a residential
 house property, subject to a maximum limit of ` 150000 in a tax year and on fulfil­
@@ -1660,7 +1792,7 @@ ment of conditions specified in sub-section (2), for the tax year beginning on t
 beginning on the 1st April, 2019 and ending on the 31st March, 2022;
 (b)	the stamp duty value of residential house property does not exceed
 forty-five lakh rupees; and
-(c)	the assessee does not own, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 139, '131. (1) An assessee, being an individual not eligible to claim deduction under
+(c)	the assessee does not own, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 131: Not 130; 2019-22 loan, SDV <=45L, first home = Rs. 1.5L interest.', 139, '131. (1) An assessee, being an individual not eligible to claim deduction under
 section 130, shall be allowed a deduction of interest payable on loan taken by
 him from any financial institution for the purpose of acquisition of a residential
 house property, subject to a maximum limit of ` 150000 in a tax year and on fulfil­
@@ -1678,8 +1810,12 @@ sub-section (1), deduction shall not be allowed in respect of such interest unde
 other provision of this Act for the same or any other tax year.
 (4) For the purposes of this section, the expression “financial institution” shall have
 the meaning assigned to it in section 130(5)(a).
-Deduction in respect of purchase of electric vehicle.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (596, 12, 'Sec 132', 'Deduction in respect of purchase of electric vehicle.', 'Income-tax Act, 2025', '2026-27', null, 132. (1) An assessee, being an individual, shall be allowed a deduction of interest
+Deduction in respect of purchase of electric vehicle.', false, null, 'What it does — Allows a deduction up to Rs. 1,50,000 for interest payable on a loan taken for acquiring a residential house property.
+Who it binds — Individual assessees who are not eligible to claim deduction under section 130.
+When it bites — When the loan from a financial institution (same meaning as section 130(5)(a)) was sanctioned between 1st April, 2019 and 31st March, 2022, the stamp duty value of the property does not exceed Rs. 45 lakh, and the assessee owns no residential house property on the sanction date.
+What happens — Interest payable up to Rs. 1,50,000 per tax year is deductible for the tax year beginning 1st April, 2019 and subsequent tax years.
+The exception / carve-out — Anyone eligible under section 130 is excluded from section 131. Under sub-section (3), interest allowed under this section cannot be claimed under any other provision for the same or any other tax year.', 'Example 1 — L (ineligible under Sec 130) owns no house on 15th May, 2021 when a housing finance company sanctions a loan to buy a flat with a stamp duty value of Rs. 42 lakh. In Tax Year 2026-27, L can claim up to Rs. 1,50,000 interest under Sec 131, without double-claiming it elsewhere.', 'ICAI contrasts Sec 131 with Sec 130: Sec 131 uses stamp duty value (up to Rs. 45 lakh) rather than property value, has no loan-amount cap, covers sanctions from 1st April, 2019 to 31st March, 2022, and caps interest at Rs. 1,50,000.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (596, 12, 'Sec 132', 'Deduction in respect of purchase of electric vehicle.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 132. (1) An assessee, being an individual, shall be allowed a deduction of interest
 payable on loan taken by him from any financial institution for the purpose
 of purchase of an electric vehicle, as per the provisions of this section.
 (2) The deduction under sub-section (1) shall be subject to the condition that the
@@ -1689,7 +1825,7 @@ on the 1st April, 2019 and ending on the 31st March, 2023.
 allowed in computing the total income of the individual for the tax year beginning
 on the 1st April, 2019 and subsequent tax years.
 (4) Where a deduction under this section is allowed for any interest referred to in
-sub-section (1), deduction shall not be allowe, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 141, '132. (1) An assessee, being an individual, shall be allowed a deduction of interest
+sub-section (1), deduction shall not be allowe, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 132: EV loan (incl NBFC) 2019-23 = Rs. 1.5L interest; no double claim.', 141, '132. (1) An assessee, being an individual, shall be allowed a deduction of interest
 payable on loan taken by him from any financial institution for the purpose
 of purchase of an electric vehicle, as per the provisions of this section.
 (2) The deduction under sub-section (1) shall be subject to the condition that the
@@ -1711,8 +1847,12 @@ electrical energy;
 Regulation Act, 1949 (10 of 1949) applies, or any bank or banking insti­
 tution referred to in section 51 of that Act and includes a non-banking
 financial company.
-Deduction in respect of donations to certain funds, charitable institutions, etc.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (597, 12, 'Sec 134', 'Deductions in respect of rents paid.', 'Income-tax Act, 2025', '2026-27', null, 134. (1) In computing the total income of an assessee, subject to other provisions
+Deduction in respect of donations to certain funds, charitable institutions, etc.', false, null, 'What it does — Allows a deduction up to Rs. 1,50,000 for interest payable on a loan taken to purchase an electric vehicle.
+Who it binds — Individual assessees borrowing from a financial institution (banking company, section 51 bank, or NBFC).
+When it bites — When the loan is sanctioned between 1st April, 2019 and 31st March, 2023 to purchase a qualifying electric vehicle.
+What happens — Interest payable up to Rs. 1,50,000 is allowed in computing total income for the tax year beginning 1st April, 2019 and subsequent tax years.
+The exception / carve-out — The vehicle must be powered exclusively by an electric motor, supplied exclusively by an installed traction battery, and equipped with an electric regenerative braking system. Under sub-section (4), interest allowed under this section cannot be claimed under any other provision for the same or any other tax year.', 'Example 1 — M takes a loan from an NBFC sanctioned on 1st February, 2023 to buy a qualifying electric car with regenerative braking. In Tax Year 2026-27, M claims interest payable up to Rs. 1,50,000 under Sec 132, and cannot claim that same interest again as a business expense.', 'ICAI tests whether NBFC loans qualify (yes, under sub-section (5)(b)), the exact sanction window (1st April, 2019 to 31st March, 2023), and the technical definition requiring exclusive electric propulsion plus regenerative braking (excluding hybrids).', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (597, 12, 'Sec 134', 'Deductions in respect of rents paid.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 134. (1) In computing the total income of an assessee, subject to other provisions
 of this section, there shall be deducted any expenditure incurred by him
 towards payment of rent (by whatever name called) in respect of any furnished or
 unfurnished accommodation occupied by him for the purposes of his own residence.
@@ -1723,7 +1863,7 @@ exceeding 10% of his total income, subject to a maximum of ` 5000 per month, or
 or limitations having regard to the area or place in which such accommodation
 is situated and other relevant consideration, as may be prescribed, shall be taken
 into account.
-(4) No deduc, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 143, '134. (1) In computing the total income of an assessee, subject to other provisions
+(4) No deduc, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 134: Rent least of (Rent-10% TI, 5K/m, 25% TI); no own/spouse house.', 143, '134. (1) In computing the total income of an assessee, subject to other provisions
 of this section, there shall be deducted any expenditure incurred by him
 towards payment of rent (by whatever name called) in respect of any furnished or
 unfurnished accommodation occupied by him for the purposes of his own residence.
@@ -1751,8 +1891,12 @@ mined under section 21(6) or (7)(a); or
 income of the assessee before allowing deduction for any expenditure under this
 section.
 Deduction in respect of certain donations for scientific research or rural
-development.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (598, 12, 'Sec 135', 'development.', 'Income-tax Act, 2025', '2026-27', null, 135. (1) In computing the total income of an assessee, there shall be deducted,
+development.', false, null, 'What it does — Grants a deduction for rent paid on furnished or unfurnished residential accommodation occupied for the assessee''s own residence.
+Who it binds — Assessees paying residential rent who do not receive income falling in Schedule III (Table: Sl. No. 11) and satisfy ownership restrictions.
+When it bites — When rent paid exceeds 10% of the assessee''s total income (computed before this deduction).
+What happens — The deduction is the least of: (a) rent paid minus 10% of total income; (b) Rs. 5,000 per month; or (c) 25% of total income for the tax year.
+The exception / carve-out — No deduction is allowed if any residential accommodation is owned by the assessee, spouse, minor child, or HUF (where the assessee is a member) at the place where the assessee ordinarily resides, works, or carries on business/profession, or if the assessee owns accommodation elsewhere valued under section 21(6) or (7)(a), or has income in Schedule III (Table: Sl. No. 11).', 'Example 1 — In Tax Year 2026-27, N pays Rs. 12,000 per month rent (Rs. 1,44,000/year), has total income before Sec 134 of Rs. 4,00,000, and owns no house. Comparing excess over 10% (Rs. 1,04,000), Rs. 5,000/month (Rs. 60,000), and 25% of total income (Rs. 1,00,000), Sec 134 allows Rs. 60,000.', 'ICAI tests all three formula limbs and the definition of total income (computed before allowing Sec 134 itself). The classic trap is allowing Sec 134 when the spouse or minor child owns a house at the work location, or when the assessee has Schedule III (Table: Sl. No. 11) income.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (598, 12, 'Sec 135', 'Deduction in respect of certain donations for scientific research or rural development.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 135. (1) In computing the total income of an assessee, there shall be deducted,
 as per the provisions of this section, any sum paid by the assessee in the tax
 year to,—
 (a)	a research association which has as its object the undertaking of scientific
@@ -1763,7 +1907,7 @@ in social science or statistical research, or a University, college or other
 institution approved for the purposes of section 45(3)(a)(ii) to be used
 for research in social science or statistical research.
 (2) Deduction for contributions made as per sub-section (1) shall not be allowed, if—
-(a)	the gross total income of the asse, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 145, '135. (1) In computing the total income of an assessee, there shall be deducted,
+(a)	the gross total income of the asse, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 135: Non-PGBP research gift; cash <=2K; post-payment withdrawal safe.', 145, '135. (1) In computing the total income of an assessee, there shall be deducted,
 as per the provisions of this section, any sum paid by the assessee in the tax
 year to,—
 (a)	a research association which has as its object the undertaking of scientific
@@ -1790,38 +1934,50 @@ Board from time to time.
 (5) Where a deduction for any tax year has been claimed and allowed in respect of
 any payment of the nature referred to in this section, no deduction in respect of
 such payment shall be allowed under any other provision of this Act in any tax year.
-Deduction in respect of contributions given by companies to political parties.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (599, 12, 'Sec 136', 'Deduction in respect of contributions given by companies to political parties.', 'Income-tax Act, 2025', '2026-27', null, 136. (1) An assessee, being an Indian company, shall be allowed a deduction for
+Deduction in respect of contributions given by companies to political parties.', false, null, 'What it does — Grants deduction for donations made to approved research associations, universities, colleges, or institutions for scientific, social science, or statistical research.
+Who it binds — Assessees whose gross total income does not include income under Profits and gains of business or profession.
+When it bites — When a sum is paid during the tax year to entities approved under section 45(3)(a)(i) (scientific research) or section 45(3)(a)(ii) (social science or statistical research).
+What happens — The eligible contribution is deducted in computing total income, based on information furnished by the payee to the prescribed income-tax authority (subject to the Board''s risk management strategy). Subsequent withdrawal of approval does not deny the deduction.
+The exception / carve-out — Disallowed if the assessee has any business or profession income in gross total income, or if the contribution is made in cash exceeding Rs. 2,000. Once allowed under this section, no deduction is permitted for the same payment under any other provision.', 'Example 1 — In Tax Year 2026-27, O (having only salary income and no business income) pays Rs. 10,000 by bank transfer to a university approved under section 45(3)(a)(i) for scientific research. Under Sec 135, O claims the deduction, even if the university''s approval is withdrawn after payment.', 'ICAI tests the disqualifier for having business/profession income in GTI, the Rs. 2,000 cash limit, and the protection in sub-section (3) against subsequent withdrawal of approval. Candidates often miss payee reporting under sub-section (4) and the no-double-deduction rule.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (599, 12, 'Sec 136', 'Deduction in respect of contributions given by companies to political parties.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 136. (1) An assessee, being an Indian company, shall be allowed a deduction for
 the amount contributed by it, other than by way of cash, during a tax year to
 a political party registered under section 29A of the Representation of the People
 Act, 1951 (43 of 1951) or an electoral trust.
 (2) For the purposes of this section, the term “contribute”, with its grammatical
 variations and cognate expressions shall have the same meaning as assigned to it
 in section 182 of the Companies Act, 2013 (18 of 2013).
-Deduction in respect of contributions given by any person to political parties., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 147, '136. (1) An assessee, being an Indian company, shall be allowed a deduction for
+Deduction in respect of contributions given by any person to political parties., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 136: Indian co political gift (Sec 29A/electoral trust); no cash.', 147, '136. (1) An assessee, being an Indian company, shall be allowed a deduction for
 the amount contributed by it, other than by way of cash, during a tax year to
 a political party registered under section 29A of the Representation of the People
 Act, 1951 (43 of 1951) or an electoral trust.
 (2) For the purposes of this section, the term “contribute”, with its grammatical
 variations and cognate expressions shall have the same meaning as assigned to it
 in section 182 of the Companies Act, 2013 (18 of 2013).
-Deduction in respect of contributions given by any person to political parties.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (600, 12, 'Sec 137', 'Deduction in respect of contributions given by any person to political parties.', 'Income-tax Act, 2025', '2026-27', null, 137. An assessee, (other than a local authority and an artificial juridical person
+Deduction in respect of contributions given by any person to political parties.', false, null, 'What it does — Grants a deduction to Indian companies for contributions made to registered political parties or electoral trusts.
+Who it binds — Assessees that are Indian companies.
+When it bites — When an Indian company contributes during a tax year to a political party registered under section 29A of the Representation of the People Act, 1951 or to an electoral trust.
+What happens — The amount contributed (with ''contribute'' taking its meaning from section 182 of the Companies Act, 2013) is allowed as a deduction in computing total income.
+The exception / carve-out — Any contribution made by way of cash is barred; the payment must be by a mode other than cash. Non-Indian companies are outside this section.', 'Example 1 — In Tax Year 2026-27, P Ltd., an Indian company, contributes Rs. 2,00,000 by bank transfer to a political party registered under section 29A of the Representation of the People Act, 1951. Under Sec 136(1), the non-cash contribution is allowed as a deduction.', 'ICAI tests the non-cash requirement (cash gives nil deduction, unlike a small cash allowance elsewhere), the restriction to Indian companies, and the requirement that the political party be registered under section 29A of the Representation of the People Act, 1951.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (600, 12, 'Sec 137', 'Deduction in respect of contributions given by any person to political parties.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 137. An assessee, (other than a local authority and an artificial juridical person
 wholly or partly funded by the Government), shall be allowed a deduction for
 the amount contributed by him, other than by way of cash, during a tax year to a
 political party registered under section 29A of the Representation of the People Act,
 1951 (43 of 1951), or an electoral trust.
 C.—Deductions in respect of certain incomes
 Deductions in respect of profits and gains from industrial undertakings or
-enterprises engaged in infrastructure development, etc., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 149, '137. An assessee, (other than a local authority and an artificial juridical person
+enterprises engaged in infrastructure development, etc., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 137: Any person (not local auth/Govt AJP) political gift; no cash.', 149, '137. An assessee, (other than a local authority and an artificial juridical person
 wholly or partly funded by the Government), shall be allowed a deduction for
 the amount contributed by him, other than by way of cash, during a tax year to a
 political party registered under section 29A of the Representation of the People Act,
 1951 (43 of 1951), or an electoral trust.
 C.—Deductions in respect of certain incomes
 Deductions in respect of profits and gains from industrial undertakings or
-enterprises engaged in infrastructure development, etc.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (601, 12, 'Sec 138', 'enterprises engaged in infrastructure development, etc.', 'Income-tax Act, 2025', '2026-27', null, 138. In respect of any tax year, where—
+enterprises engaged in infrastructure development, etc.', false, null, 'What it does — Grants a deduction to non-company or general assessees for contributions to registered political parties or electoral trusts.
+Who it binds — Every assessee except a local authority and an artificial juridical person wholly or partly funded by the Government.
+When it bites — When a qualifying assessee contributes during a tax year to a political party registered under section 29A of the Representation of the People Act, 1951 or to an electoral trust.
+What happens — The non-cash amount contributed during the tax year is allowed as a deduction in computing total income.
+The exception / carve-out — Local authorities and wholly or partly Government-funded artificial juridical persons are expressly barred. Any contribution made in cash is disallowed regardless of amount.', 'Example 1 — In Tax Year 2026-27, an individual pays Rs. 15,000 by cheque to a registered political party under section 29A and Rs. 1,000 in cash to an electoral trust. Under Sec 137, the Rs. 15,000 cheque contribution qualifies, while the Rs. 1,000 cash contribution is disallowed.', 'ICAI checks two traps: allowing a tiny cash donation (even Rs. 1,000 in cash is completely disallowed under Sec 137) and allowing the deduction to a local authority or a Government-funded artificial juridical person.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (601, 12, 'Sec 138', 'Deductions in respect of profits and gains from industrial undertakings or enterprises engaged in infrastructure development, etc.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 138. In respect of any tax year, where—
 (a)	the gross total income of an assessee includes any profits and gains
 derived by an undertaking or an enterprise from any business referred
 to in section 80-IA of the Income-tax Act, 1961 (43 of 1961); and
@@ -1832,7 +1988,7 @@ there shall be allowed, in computing the total income of the assessee, a deducti
 from the profits and gains derived from such business, subject to the conditions that—
 (i)	the amount of deduction is calculated as per the provisions of section
 80-IA of the Income-tax Act, 1961 (43 of 1961); and
-(ii)	the deduction under this Act shall be allo, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 151, '138. In respect of any tax year, where—
+(ii)	the deduction under this Act shall be allo, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 138: Grandfathers 1961 Sec 80-IA infra deduction for remaining years.', 151, '138. In respect of any tax year, where—
 (a)	the gross total income of an assessee includes any profits and gains
 derived by an undertaking or an enterprise from any business referred
 to in section 80-IA of the Income-tax Act, 1961 (43 of 1961); and
@@ -1847,8 +2003,12 @@ from the profits and gains derived from such business, subject to the conditions
 as would have been allowed under section 80-IA of the Income-tax Act,
 1961 (43 of 1961), as if the said Act had not been repealed.
 Deductions in respect of profits and gains by an undertaking or enterprise
-engaged in development of Special Economic Zone.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (602, 12, 'Sec 139', 'engaged in development of Special Economic Zone.', 'Income-tax Act, 2025', '2026-27', null, 139. In respect of any tax year, where—
+engaged in development of Special Economic Zone.', false, null, 'What it does — Preserves continuity of tax-holiday deductions for undertakings or enterprises engaged in infrastructure development businesses.
+Who it binds — Assessees whose gross total income includes profits and gains derived from a business referred to in section 80-IA of the Income-tax Act, 1961.
+When it bites — For any tax year in which the assessee remains eligible to claim the deduction under section 80-IA of the 1961 Act, as if that Act had not been repealed.
+What happens — In computing total income under the 2025 Act, a deduction from those eligible profits and gains is allowed, calculated strictly according to the provisions of section 80-IA of the 1961 Act.
+The exception / carve-out — The deduction continues only for the remaining tax years that would have been allowed under section 80-IA of the 1961 Act as if it had not been repealed; it does not create a fresh deduction window.', 'Example 1 — An undertaking eligible under section 80-IA of the 1961 Act still has unexpired deduction years remaining in Tax Year 2026-27. Under Sec 138, it continues to compute and claim that deduction from eligible infrastructure profits as if the 1961 Act had not been repealed.', 'ICAI tests whether students recognize section 138 as a grandfathering bridge to section 80-IA of the 1961 Act. The trap is assuming repeal of the 1961 Act terminates unexpired holiday years or resets the eligible tax-year count.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (602, 12, 'Sec 139', 'Deductions in respect of profits and gains by an undertaking or enterprise engaged in development of Special Economic Zone.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 139. In respect of any tax year, where—
 (a)	the gross total income of an assessee, being a Developer, includes any
 profits and gains derived by an undertaking or an enterprise from any
 business of developing a Special Economic Zone, notified on or after the
@@ -1861,7 +2021,7 @@ said section, as if the said Act had not been repealed,
 there shall be allowed, in computing the total income of the assessee, a deduction
 from the profits and gains derived from such business, subject to the conditions
 that—
-(i)	the amount of, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 153, '139. In respect of any tax year, where—
+(i)	the amount of, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 139: Grandfathers 1961 Sec 80-IAB SEZ Developer (post 1-4-2005).', 153, '139. In respect of any tax year, where—
 (a)	the gross total income of an assessee, being a Developer, includes any
 profits and gains derived by an undertaking or an enterprise from any
 business of developing a Special Economic Zone, notified on or after the
@@ -1879,8 +2039,12 @@ that—
 (ii)	the deduction under this Act shall be allowed only for such tax years, as
 would have been allowed under section 80-IAB of the Income-tax Act,
 1961 (43 of 1961), as if the said Act had not been repealed.
-Special provision in respect of specified business.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (603, 12, 'Sec 140', 'Special provision in respect of specified business.', 'Income-tax Act, 2025', '2026-27', null, 140. (1) Where the gross total income of an assessee, being an eligible start-up,
+Special provision in respect of specified business.', false, null, 'What it does — Preserves continuity of deductions for Developers of Special Economic Zones (SEZs) notified on or after 1st April, 2005.
+Who it binds — Assessees being Developers whose gross total income includes profits and gains from developing an SEZ under the Special Economic Zones Act, 2005, referred to in section 80-IAB of the Income-tax Act, 1961.
+When it bites — For any tax year in which the Developer remains eligible under section 80-IAB of the 1961 Act, as if that Act had not been repealed.
+What happens — A deduction is allowed from those SEZ development profits, calculated as per section 80-IAB of the 1961 Act.
+The exception / carve-out — Allowed only for such tax years as would have been allowed under section 80-IAB of the 1961 Act as if unrepealed. SEZs notified before 1st April, 2005 are outside the scope.', 'Example 1 — An SEZ Developer notified after 1st April, 2005 with unexpired eligibility under section 80-IAB of the 1961 Act earns SEZ development profits in Tax Year 2026-27. Under Sec 139, the Developer claims the deduction computed under section 80-IAB for its remaining eligible years.', 'ICAI tests the grandfathering link to section 80-IAB of the 1961 Act and the cutoff date (SEZ notified on or after 1st April, 2005). A common trap is confusing SEZ Developers (Sec 139) with other infrastructure undertakings (Sec 138).', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (603, 12, 'Sec 140', 'Special provision in respect of specified business.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 140. (1) Where the gross total income of an assessee, being an eligible start-up,
 includes any profits and gains derived from eligible business, there shall, as
 per and subject to the provisions of this section, be allowed, in computing the total
 income of the assessee, a deduction of an amount equal to 100% of the profits and
@@ -1891,7 +2055,7 @@ the year in which the eligible start-up is incorporated.
 (3) This section applies to a start-up which fulfils the following conditions:—
 (a)	it is not formed by splitting up, or the reconstruction, of a business
 already in existence;
-(b, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 155, '140. (1) Where the gross total income of an assessee, being an eligible start-up,
+(b, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 140: Eligible start-up = full profit deduction, 3 consecutive of 10 yrs.', 155, '140. (1) Where the gross total income of an assessee, being an eligible start-up,
 includes any profits and gains derived from eligible business, there shall, as
 per and subject to the provisions of this section, be allowed, in computing the total
 income of the assessee, a deduction of an amount equal to 100% of the profits and
@@ -1983,8 +2147,12 @@ business, the Assessing Officer shall, in computing the profits and gains of suc
 eligible business for the purposes of the deduction under this section, take the
 amount of profits as may be reasonably deemed to have been derived therefrom.
 (14) Where the arrangement as mentioned in sub-section (13) involv
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (604, 12, 'Sec 141', 'Deduction in respect of profits and gains from certain industrial under-takings.', 'Income-tax Act, 2025', '2026-27', null, 141. In respect of any tax year, where—
+[... provision continues in the bare Act ...]', false, null, 'What it does — Provides a tax holiday for eligible start-ups on profits and gains derived from eligible business.
+Who it binds — Assessees that are eligible start-ups meeting the formation and machinery conditions.
+When it bites — For any three consecutive tax years selected by the assessee out of ten years beginning from the year of incorporation.
+What happens — The eligible start-up receives a deduction equal to the full profits and gains derived from the eligible business for those three consecutive tax years.
+The exception / carve-out — The start-up must not be formed by splitting up or reconstructing an existing business, and must not be formed by transferring previously used machinery or plant. Under sub-section (4), the anti-reconstruction bar does not apply if a discontinued business affected by specified natural calamities, riot, fire, or enemy action is revived within three years from the end of that tax year. Under sub-section (5), machinery previously used outside India by another person is treated favorably subject to conditions.', 'Example 1 — An eligible start-up incorporated five years ago earns profits from an eligible business in Tax Year 2026-27 and satisfies the non-splitting and new-machinery rules. Under Sec 140, it may opt to claim a full deduction of those profits for three consecutive tax years within its ten-year incorporation window.', 'ICAI tests the ''3 consecutive out of 10 years'' selection window and the two formation disqualifiers (splitting/reconstruction and old machinery). Students often forget the disaster-revival carve-out in sub-section (4) allowing reconstruction within three years of discontinuation.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (604, 12, 'Sec 141', 'Deduction in respect of profits and gains from certain industrial under-takings.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 141. In respect of any tax year, where—
 (a)	the gross total income of an assessee, includes any profits and gains
 derived from any business referred to in section 80-IB of the Income-
 tax Act, 1961 (43 of 1961); and
@@ -1992,7 +2160,7 @@ tax Act, 1961 (43 of 1961); and
 derived from such business for such tax year under the provisions of the
 said section, as if the said Act had not been repealed,
 there shall be allowed, in computing the total income of the assessee, a deduction
-from the profits and gains derived from such business, subject to the conditions that—, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 157, '141. In respect of any tax year, where—
+from the profits and gains derived from such business, subject to the conditions that—, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 141: Grandfathers 1961 Sec 80-IB industrial undertaking deduction.', 157, '141. In respect of any tax year, where—
 (a)	the gross total income of an assessee, includes any profits and gains
 derived from any business referred to in section 80-IB of the Income-
 tax Act, 1961 (43 of 1961); and
@@ -2000,8 +2168,12 @@ tax Act, 1961 (43 of 1961); and
 derived from such business for such tax year under the provisions of the
 said section, as if the said Act had not been repealed,
 there shall be allowed, in computing the total income of the assessee, a deduction
-from the profits and gains derived from such business, subject to the conditions that—', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (605, 12, 'Sec 142', 'Deductions in respect of profits and gains from housing projects.', 'Income-tax Act, 2025', '2026-27', null, 142. In respect of any tax year, where—
+from the profits and gains derived from such business, subject to the conditions that—', false, null, 'What it does — Preserves continuity of deductions for profits and gains from certain industrial undertakings referred to in section 80-IB of the Income-tax Act, 1961.
+Who it binds — Assessees whose gross total income includes profits and gains from any business referred to in section 80-IB of the 1961 Act.
+When it bites — For any tax year in which the assessee remains eligible to claim the deduction under section 80-IB of the 1961 Act, as if that Act had not been repealed.
+What happens — In computing total income under the 2025 Act, a deduction from those profits and gains is allowed, subject to the conditions linked to section 80-IB of the 1961 Act.
+The exception / carve-out — No new eligibility is created; only assessees already eligible under section 80-IB as if unrepealed qualify for the deduction.', 'Example 1 — An industrial undertaking eligible under section 80-IB of the 1961 Act continues operations in Tax Year 2026-27 and remains within its eligible period. Under Sec 141, it claims the deduction from those undertaking profits as if the 1961 Act had not been repealed.', 'ICAI uses section 141 to test awareness of transitional grandfathering from the 1961 Act. The main trap is assuming section 80-IB deductions lapse immediately upon enactment of the 2025 Act, or overlooking that eligibility is determined under section 80-IB rules.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (605, 12, 'Sec 142', 'Deductions in respect of profits and gains from housing projects.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 142. In respect of any tax year, where—
 (a)	the gross total income of an assessee, includes any profits and gains
 derived from the business of developing and building housing projects or
 rental housing projects referred to in section 80-IBA of the Income-tax
@@ -2013,7 +2185,7 @@ there shall be allowed, in computing the total income of the assessee, a deducti
 from the profits and gains derived from such business, subject to the conditions that—
 (i)	the amount of deduction is calculated as per the provisions of section
 80-IBA of the Income-tax Act, 1961 (43 of 1961); and
-(ii)the , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 159, '142. In respect of any tax year, where—
+(ii)the , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 142: Grandfathers 1961 Sec 80-IBA housing/rental housing projects.', 159, '142. In respect of any tax year, where—
 (a)	the gross total income of an assessee, includes any profits and gains
 derived from the business of developing and building housing projects or
 rental housing projects referred to in section 80-IBA of the Income-tax
@@ -2028,8 +2200,12 @@ from the profits and gains derived from such business, subject to the conditions
 (ii)the deduction under this Act shall be allowed only for such tax years, as
 would have been allowed under section 80-IBA of the Income-tax Act,
 1961 (43 of 1961), as if the said Act had not been repealed.
-Special provisions in respect of certain undertakings in North-Eastern States.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (606, 12, 'Sec 143', 'Special provisions in respect of certain undertakings in North-Eastern States.', 'Income-tax Act, 2025', '2026-27', null, 143. (1) Where the gross total income of an assessee includes any profits and gains
+Special provisions in respect of certain undertakings in North-Eastern States.', false, null, 'What it does — Preserves continuity of deductions for profits and gains from developing and building housing projects or rental housing projects.
+Who it binds — Assessees whose gross total income includes profits and gains from housing or rental housing projects referred to in section 80-IBA of the Income-tax Act, 1961.
+When it bites — For any tax year in which the assessee remains eligible under section 80-IBA of the 1961 Act, as if that Act had not been repealed.
+What happens — A deduction is allowed from those project profits, calculated strictly as per section 80-IBA of the 1961 Act.
+The exception / carve-out — The deduction applies only for such tax years as would have been allowed under section 80-IBA of the 1961 Act as if it had not been repealed; fresh eligibility outside section 80-IBA is not granted.', 'Example 1 — A developer earning profits from a housing project qualifying under section 80-IBA of the 1961 Act remains eligible in Tax Year 2026-27. Under Sec 142, the deduction is allowed for the eligible tax years and computed strictly under section 80-IBA rules.', 'ICAI tests whether candidates recognize both housing projects and rental housing projects under section 142 and apply the transitional rule that both computation and duration come from section 80-IBA of the 1961 Act.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (606, 12, 'Sec 143', 'Special provisions in respect of certain undertakings in North-Eastern States.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 143. (1) Where the gross total income of an assessee includes any profits and gains
 derived by an undertaking, to which this section applies, from any busi­
 ness referred to in sub-section (2), there shall be allowed, in computing the total
 income of the assessee, a deduction of an amount equal to 100% of the profits and
@@ -2041,7 +2217,7 @@ any of the North-Eastern States,—
 (a)	to manufacture or produce any eligible article or thing; or
 (b)	to undertake substantial expansion to manufacture or produce any eli­
 gible article or thing; or
-(c)	to carry , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 161, '143. (1) Where the gross total income of an assessee includes any profits and gains
+(c)	to carry , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 143: NE States (2007-17) = full profit deduction, 10 consecutive yrs.', 161, '143. (1) Where the gross total income of an assessee includes any profits and gains
 derived by an undertaking, to which this section applies, from any busi­
 ness referred to in sub-section (2), there shall be allowed, in computing the total
 income of the assessee, a deduction of an amount equal to 100% of the profits and
@@ -2112,8 +2288,12 @@ and machinery by at least 25% of the book value of plant and machinery
 (before taking depreciation in any year), as on the first day of the tax
 year in which the substantial expansion is undertaken.
 Special provisions in respect of newly established Units in Special Economic
-Zones.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (607, 12, 'Sec 144', 'Zones.', 'Income-tax Act, 2025', '2026-27', null, 144. In respect of any tax year, where—
+Zones.', false, null, 'What it does — Provides a ten-year deduction on profits of eligible undertakings located in the North-Eastern States.
+Who it binds — Undertakings that began, between 1st April, 2007 and before 1st April, 2017, to manufacture/produce an eligible article or thing, undertake substantial expansion for that purpose, or carry on an eligible business in the North-Eastern States.
+When it bites — For ten consecutive tax years commencing with the initial tax year.
+What happens — The assessee gets a deduction equal to the full profits and gains derived from that eligible business.
+The exception / carve-out — The undertaking must not be formed by splitting up or reconstruction (save the section 140(4) calamity-revival exception) or by transferring previously used machinery or plant (applying section 140(5) and (6)). Under sub-section (5), no deduction is allowed under any other section of this Chapter on those profits. Sub-section (6) also caps the total cumulative deduction period including earlier claims such as section 80-IB(4).', 'Example 1 — An undertaking in a North-Eastern State began manufacturing an eligible article in 2016 and meets the new-business and new-machinery conditions. Under Sec 143, it claims a full deduction of those profits for ten consecutive tax years from its initial tax year, without claiming any other Chapter deduction on those profits.', 'ICAI tests the commencement window (1st April, 2007 to before 1st April, 2017), the ten-consecutive-year cap including prior periods under section 80-IB(4), and the exclusivity bar in sub-section (5) preventing any overlapping deduction under the same Chapter.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (607, 12, 'Sec 144', 'Special provisions in respect of newly established Units in Special Economic Zones.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 144. In respect of any tax year, where—
 (a)	in computing the total income of an assessee, being an entrepreneur
 as referred to in section 2(j) of the Special Economic Zones Act, 2005
 (28 of 2005), who begins to manufacture or produce articles or things
@@ -2125,7 +2305,7 @@ such tax year under the provisions of the said section, if the said Act had
 not been repealed,
 there shall be allowed, in computing the total income of the assessee, a deduction
 from the profits and gains derived from such business, subject to the conditions that—
-(i)	the amount of deduction i, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 163, '144. In respect of any tax year, where—
+(i)	the amount of deduction i, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '144 continues 10AA: same SEZ math, only balance years left.', 163, '144. In respect of any tax year, where—
 (a)	in computing the total income of an assessee, being an entrepreneur
 as referred to in section 2(j) of the Special Economic Zones Act, 2005
 (28 of 2005), who begins to manufacture or produce articles or things
@@ -2143,8 +2323,12 @@ from the profits and gains derived from such business, subject to the conditions
 as would have been allowed under section 10AA of the Income-tax Act,
 1961 (43 of 1961), as if the said Act had not been repealed.
 Deduction for businesses engaged in collecting and processing of bio-de­
-gradable waste.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (608, 12, 'Sec 145', 'gradable waste.', 'Income-tax Act, 2025', '2026-27', null, 145. If the gross total income of an assessee includes any profits and gains
+gradable waste.', false, null, 'What it does — Preserves transitional export-profit deductions for Special Economic Zone units under the Income-tax Act, 2025 by importing the calculation rules and remaining tax-year eligibility of section 10AA of the Income-tax Act, 1961.
+Who it binds — An assessee who is an entrepreneur under section 2(j) of the Special Economic Zones Act, 2005 and begins manufacturing or producing articles or things, or providing services, as covered by section 10AA of the 1961 Act.
+When it bites — In any tax year in which the entrepreneur remains eligible to claim the export-profit deduction as if the 1961 Act had not been repealed.
+What happens — A deduction from business profits and gains is allowed in computing total income, calculated strictly as per section 10AA of the 1961 Act.
+The exception / carve-out — The deduction continues only for the remaining tax years that would have been allowed under section 10AA had the 1961 Act not been repealed; it does not grant a fresh deduction period.', 'Example 1 — During Tax Year 2026-27, an SEZ entrepreneur eligible under section 10AA of the Income-tax Act, 1961 claims export-profit deduction under section 144 of the Income-tax Act, 2025. The amount is computed under section 10AA rules and allowed only for the balance years remaining from the original eligibility period.', 'ICAI tests whether students remember that section 144 is a transitional continuation of section 10AA of the 1961 Act rather than a fresh tax holiday. The common trap is restarting the deduction period instead of counting only the remaining eligible tax years.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (608, 12, 'Sec 145', 'Deduction for businesses engaged in collecting and processing of bio-degradable waste.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 145. If the gross total income of an assessee includes any profits and gains
 derived from the business of collecting and processing or treating of bio-
 degradable waste for,—
 (a)	generating power; or
@@ -2154,7 +2338,7 @@ degradable waste for,—
 there shall be allowed a deduction equal to the whole amount of such profits and
 gains for five consecutive tax years, beginning with the tax year in which such
 business commences.
-Deduction in respect of additional employee cost., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 165, '145. If the gross total income of an assessee includes any profits and gains
+Deduction in respect of additional employee cost., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '145 = 5 full years for Waste-to-Power, Bio-agents, Bio-gas, or Pellets.', 165, '145. If the gross total income of an assessee includes any profits and gains
 derived from the business of collecting and processing or treating of bio-
 degradable waste for,—
 (a)	generating power; or
@@ -2164,8 +2348,12 @@ degradable waste for,—
 there shall be allowed a deduction equal to the whole amount of such profits and
 gains for five consecutive tax years, beginning with the tax year in which such
 business commences.
-Deduction in respect of additional employee cost.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (609, 12, 'Sec 147', 'Financial Services Centre.', 'Income-tax Act, 2025', '2026-27', null, 147. (1) Where the following assessee has any income of the nature referred to
+Deduction in respect of additional employee cost.', false, null, 'What it does — Grants a full profit-based deduction to businesses that collect and process or treat bio-degradable waste into specified eco-friendly outputs.
+Who it binds — Any assessee whose gross total income includes profits and gains from collecting and processing or treating bio-degradable waste.
+When it bites — Only when the waste processing is carried out for generating power, producing bio-fertilizers, bio-pesticides or other biological agents, producing bio-gas, or making pellets or briquettes for fuel or organic manure.
+What happens — The whole amount of such profits and gains is allowed as a deduction from gross total income for five consecutive tax years.
+The exception / carve-out — The five-year clock begins with the tax year in which such business commences and is strictly tied to those four listed output categories; waste activities outside those outputs or beyond five consecutive tax years do not qualify.', 'Example 1 — A firm starts a bio-gas plant by collecting and processing bio-degradable waste in Tax Year 2026-27 and earns Rs. 12,00,000 in profit from that business. Under section 145, the whole Rs. 12,00,000 is deductible for Tax Year 2026-27 and the next four consecutive tax years.', 'ICAI frames section 145 as a targeted deduction for qualifying green businesses and checks the exact five-year window. Students often slip by applying the deduction to ordinary waste trading or miscounting the start year instead of beginning from the tax year of commencement.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (609, 12, 'Sec 147', 'Financial Services Centre.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 147. (1) Where the following assessee has any income of the nature referred to
 in sub-section (3), there shall be allowed a deduction equal to 100% of such
 income:—
 (a)	a scheduled bank, or a bank incorporated under the laws of a country
@@ -2179,7 +2367,7 @@ Zone; or
 and
 (ii)	in a case, where the tenth year, out of the period of ten consecutive
 years of deduction allowed under section 80LA(1) of the said Act has
-ended on the 31, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 167, '147. (1) Where the following assessee has any income of the nature referred to
+ended on the 31, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '147 OBU/IFSC: whole income deductible; 20 years, or +10 if 10th ended 31-Mar-25.', 167, '147. (1) Where the following assessee has any income of the nature referred to
 in sub-section (3), there shall be allowed a deduction equal to 100% of such
 income:—
 (a)	a scheduled bank, or a bank incorporated under the laws of a country
@@ -2193,8 +2381,12 @@ Zone; or
 and
 (ii)	in a case, where the tenth year, out of the period of ten consecutive
 years of deduction allowed under section 80LA(1) of the said Act has
-ended on the 31st March, 2025, for further ten consecutive years from', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (610, 12, 'Sec 148', 'Deduction in respect of certain inter-corporate dividends.', 'Income-tax Act, 2025', '2026-27', null, 148. (1) If the gross total income of a domestic company in any tax year includes
+ended on the 31st March, 2025, for further ten consecutive years from', false, null, 'What it does — Provides a full deduction on specified income earned by Offshore Banking Units in Special Economic Zones and units operating in an International Financial Services Centre.
+Who it binds — A scheduled bank or foreign-law bank having an Offshore Banking Unit in an SEZ, or a unit of an International Financial Services Centre.
+When it bites — When the assessee derives income of the nature referred to in sub-section (3) and claims the deduction across its eligible consecutive tax years.
+What happens — The whole amount of such qualifying income is allowed as a deduction from total income; for an SEZ Offshore Banking Unit, the period is twenty consecutive tax years from the relevant tax year, overriding section 80LA of the 1961 Act.
+The exception / carve-out — Where a bank''s tenth consecutive year under section 80LA(1) of the 1961 Act ended on 31st March, 2025, it receives a further ten consecutive years rather than a new twenty-year block.', 'Example 1 — A scheduled bank running an Offshore Banking Unit in an SEZ completed its tenth year under section 80LA(1) of the 1961 Act on 31st March, 2025. Under section 147(2)(a)(ii), it can claim the full deduction on qualifying income for a further ten consecutive years starting from Tax Year 2025-26, including Tax Year 2026-27.', 'ICAI tests the interplay between section 147 and legacy section 80LA of the 1961 Act, especially the transitional ten-year extension. A frequent trap is granting a fresh twenty-year period to a unit whose initial ten years already ended on 31st March, 2025.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (610, 12, 'Sec 148', 'Deduction in respect of certain inter-corporate dividends.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 148. (1) If the gross total income of a domestic company in any tax year includes
 any income by way of dividends from—
 (a)	any other domestic company; or
 (b)	a foreign company; or
@@ -2206,7 +2398,7 @@ one month before the due date for filing the return of income under section 263(
 (2) Where any deduction, in respect of the amount of dividend distributed by the
 domestic company, has been allowed under sub-section (1) in any tax year, no
 deduction shall be allowed in respect of such amount in any other tax year.
-Deduction in respect of income of, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 169, '148. (1) If the gross total income of a domestic company in any tax year includes
+Deduction in respect of income of, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '148 Dividend Pass-through: lower of received or distributed 1 month pre-263(1); no double claim.', 169, '148. (1) If the gross total income of a domestic company in any tax year includes
 any income by way of dividends from—
 (a)	any other domestic company; or
 (b)	a foreign company; or
@@ -2218,8 +2410,12 @@ one month before the due date for filing the return of income under section 263(
 (2) Where any deduction, in respect of the amount of dividend distributed by the
 domestic company, has been allowed under sub-section (1) in any tax year, no
 deduction shall be allowed in respect of such amount in any other tax year.
-Deduction in respect of income of co-operative societies.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (611, 12, 'Sec 149', 'Deduction in respect of income of co-operative societies.', 'Income-tax Act, 2025', '2026-27', null, 149. (1) If the gross total income of an assessee, being a co-operative society,
+Deduction in respect of income of co-operative societies.', false, null, 'What it does — Prevents cascading taxation on inter-corporate dividends by allowing a domestic company to deduct dividends it receives when it passes them onward as its own dividend distribution.
+Who it binds — A domestic company whose gross total income includes dividend income from another domestic company, a foreign company, or a business trust.
+When it bites — When the recipient domestic company distributes a dividend at least one month before the due date for filing its return of income under section 263(1).
+What happens — A deduction is allowed equal to the dividends received from those three sources, capped at the amount of dividend distributed by the company within that timeline.
+The exception / carve-out — Dividends distributed after the one-month cutoff do not support a deduction, and under sub-section (2), once a deduction has been allowed for a distributed dividend amount in any tax year, no deduction for that same amount can be claimed in any other tax year.', 'Example 1 — In Tax Year 2026-27, A Ltd (a domestic company) receives Rs. 8,00,000 dividend from B Ltd (another domestic company) and distributes Rs. 6,00,000 to its shareholders at least one month before its section 263(1) due date. Under section 148, A Ltd gets a deduction of Rs. 6,00,000.', 'ICAI tests the lower-of cap between dividend received and dividend distributed, along with the strict deadline of one month before the return filing due date. Another trap is claiming a second deduction in a later year for the same distributed dividend amount.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (611, 12, 'Sec 149', 'Deduction in respect of income of co-operative societies.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 149. (1) If the gross total income of an assessee, being a co-operative society,
 includes any income referred to in sub-section (2), the sums specified in
 the said sub-section shall, in accordance with and subject to the provisions of this
 section, be allowed as deduction in computing the total income of such assessee.
@@ -2232,7 +2428,7 @@ to its members; or
 (iv)	the purchase of agricultural implements, seeds, livestock or other
 articles intended for agriculture for the purpose of supplying them
 to its members; or
-(v)	the pr, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 171, '149. (1) If the gross total income of an assessee, being a co-operative society,
+(v)	the pr, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '149 Co-op Shield: member activities full deduction; primary produce to Fed/Govt only.', 171, '149. (1) If the gross total income of an assessee, being a co-operative society,
 includes any income referred to in sub-section (2), the sums specified in
 the said sub-section shall, in accordance with and subject to the provisions of this
 section, be allowed as deduction in computing the total income of such assessee.
@@ -2274,8 +2470,12 @@ attributable to such activities as does not exceed—
 (i)	` 100000, if the society is a consumers’ co-operative society; and
 (ii)	` 50000, in any other case;
 16[(d)	in respect of any income derived by the co-operative society from its invest­
-ments with any other co-operative society by way of—', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (612, 12, 'Sec 150', 'Income-tax Act, 2025 — Section 150', 'Income-tax Act, 2025', '2026-27', null, 150. (1) If the gross total income of an assessee being a federal co-operative, in any
+ments with any other co-operative society by way of—', false, null, 'What it does — Allows co-operative societies to deduct profits and gains attributable to specified member-focused economic activities from their gross total income.
+Who it binds — An assessee that is a co-operative society carrying on activities listed in sub-section (2), including primary societies supplying specified produce raised or grown by members.
+When it bites — When the society earns profits from banking or credit facilities to members, cottage industry, marketing members'' agricultural produce, supplying agricultural implements, seeds or livestock to members, processing agricultural produce without power, collective disposal of members'' labour, or fishing and allied activities.
+What happens — Under clause (a), the whole amount of business profits attributable to those activities is allowed as a deduction in computing total income.
+The exception / carve-out — Under clause (b), primary societies supplying milk, oilseeds, cotton seed, cattle feed, fruits, or vegetables raised by members qualify only when supplying to a federal co-operative society, Government, local authority, Government company under section 2(45) of the Companies Act, 2013, or a statutory corporation.', 'Example 1 — In Tax Year 2026-27, a primary co-operative society supplies milk raised by its members to a Government company engaged in supplying milk to the public. Under section 149(2)(b), the qualifying income is deductible from gross total income in computing total income.', 'ICAI distinguishes between eligible member-based activities and ineligible outside dealings, and tests the buyer restriction for primary societies. A classic trap is allowing the deduction where agricultural produce is processed with the aid of power instead of without power.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (612, 12, 'Sec 150', 'Income-tax Act, 2025 — Section 150', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 150. (1) If the gross total income of an assessee being a federal co-operative, in any
 tax year, includes any income by way of dividends received from its investment
 with any company, a deduction shall be allowed from such income, to the extent of
 the amount which,—
@@ -2286,7 +2486,7 @@ date for filing the return of income under section 263(1).
 (2) The provisions of this section shall not apply to any tax year beginning on or after
 the 1st April, 2029.
 (3) For the purposes of this section, “federal co-operative” means a “federal co-opera­
-tive” as defined in section 3(k)of the Multi-State Co-operative Societies Act, 2002, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 173, '150. (1) If the gross total income of an assessee being a federal co-operative, in any
+tive” as defined in section 3(k)of the Multi-State Co-operative Societies Act, 2002, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '150 Federal Co-op Div: books <= 31-Jan-26, distribute 1 mo pre-263(1), sunset 1-Apr-29.', 173, '150. (1) If the gross total income of an assessee being a federal co-operative, in any
 tax year, includes any income by way of dividends received from its investment
 with any company, a deduction shall be allowed from such income, to the extent of
 the amount which,—
@@ -2300,8 +2500,12 @@ the 1st April, 2029.
 tive” as defined in section 3(k)of the Multi-State Co-operative Societies Act, 2002 (39
 of 2002) and notified as such by the Central Government.]
 Deduction in respect of royalty income, etc., of authors of certain books other
-than text-books.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (613, 12, 'Sec 151', 'than text-books.', 'Income-tax Act, 2025', '2026-27', null, 151. (1) Where, in the case of an individual, being an author resident in India,
+than text-books.', false, null, 'What it does — Provides a time-limited deduction to a notified federal co-operative society for dividends earned from company investments and passed on to its members.
+Who it binds — A federal co-operative as defined in section 3(k) of the Multi-State Co-operative Societies Act, 2002 and notified by the Central Government.
+When it bites — When its gross total income includes dividend income from investments with any company recorded in its books of account on or before 31st January, 2026, and distributed to members at least one month before the return due date under section 263(1).
+What happens — A deduction is allowed from such dividend income to the extent it satisfies both the investment cutoff date and the onward distribution deadline.
+The exception / carve-out — Investments made or recorded after 31st January, 2026 do not qualify, and under sub-section (2), the entire section ceases to apply to any tax year beginning on or after 1st April, 2029.', 'Example 1 — A notified federal co-operative holds shares recorded in its books on 15th January, 2026. In Tax Year 2026-27, it receives Rs. 5,00,000 dividend and distributes Rs. 4,00,000 to its members at least one month before the section 263(1) due date. Section 150 allows a deduction of Rs. 4,00,000.', 'ICAI tests the dual conditions—the 31st January, 2026 book-entry cutoff and the one-month pre-return distribution rule—along with the sunset date. The common trap is assuming the deduction continues beyond Tax Year 2028-29 or covers post-cutoff investments.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (613, 12, 'Sec 151', 'Deduction in respect of royalty income, etc., of authors of certain books other than text-books.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 151. (1) Where, in the case of an individual, being an author resident in India,
 the gross total income includes any income, derived by him in the exercise
 of his profession, on account of any lump sum consideration for the assignment or
 grant of any of his interests in the copyright of any book being a work of literary,
@@ -2311,7 +2515,7 @@ provisions of this section, be allowed, in computing the total income of the ass
 a deduction from such income, computed in the manner specified in sub-section
 (2).
 (2) The deduction under this section shall be equal to the whole of such income
-referred to in sub-section (1), or an amount of ` 3000, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 175, '151. (1) Where, in the case of an individual, being an author resident in India,
+referred to in sub-section (1), or an amount of ` 3000, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '151 Author: min(qualifying income, 3L); non-lump-sum capped at 15% of book sales.', 175, '151. (1) Where, in the case of an individual, being an author resident in India,
 the gross total income includes any income, derived by him in the exercise
 of his profession, on account of any lump sum consideration for the assignment or
 grant of any of his interests in the copyright of any book being a work of literary,
@@ -2326,8 +2530,12 @@ referred to in sub-section (1), or an amount of ` 300000, whichever is less.
 consideration in lieu of all rights of the assessee in the book, so much of the income,
 before allowing expenses attributable to such income, as is in excess of 15% of the
 value of such books sold during the tax year shall be ignored for the purposes of
-deduction under this section.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (614, 12, 'Sec 152', 'Deduction in respect of royalty on patents.', 'Income-tax Act, 2025', '2026-27', null, 152. (1) An assessee, being an individual, who is—
+deduction under this section.', false, null, 'What it does — Grants a capped deduction to resident authors for royalty, copyright fees, or lump sum consideration earned from qualifying literary, artistic, or scientific books.
+Who it binds — An individual who is an author resident in India and earns the income in the exercise of his profession from a qualifying book (other than text-books, as indicated in the heading).
+When it bites — When gross total income includes lump sum consideration for assigning or granting copyright interests, or royalty/copyright fees received in lump sum or otherwise.
+What happens — The deduction equals the whole of the qualifying income or Rs. 3,00,000, whichever is less, in computing total income.
+The exception / carve-out — Where the royalty or copyright fee is not a lump sum consideration in lieu of all rights in the book, any amount before attributable expenses that exceeds 15% of the value of such books sold during the tax year must be ignored for computing the deduction.', 'Example 1 — In Tax Year 2026-27, a resident author receives non-lump-sum royalty of Rs. 2,50,000 on a scientific book whose sales value is Rs. 10,00,000. Under section 151(3), royalty is capped at 15% of sales (Rs. 1,50,000), so the deduction is Rs. 1,50,000 rather than Rs. 2,50,000.', 'ICAI frequently combines the Rs. 3,00,000 overall ceiling with the 15% sales-value cap for non-lump-sum royalties. Students often overlook the 15% cap and deduct the full royalty up to Rs. 3,00,000, or forget that the author must be resident in India.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (614, 12, 'Sec 152', 'Deduction in respect of royalty on patents.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 152. (1) An assessee, being an individual, who is—
 (a)	resident in India;
 (b)	a patentee;
 (c)	in receipt of income by way of royalty in respect of a patent registered
@@ -2340,7 +2548,7 @@ in sub-sections (2) to (7).
 referred to in sub-section (1) or ` 300000, whichever is less.
 (3) Where a compulsory licence is granted in respect of any patent under the Patents
 Act, 1970 (39 of 1970), the income by way of royalty for the purpose of allowing
-deduction under this section shall not exceed the amount of royalty , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 177, '152. (1) An assessee, being an individual, who is—
+deduction under this section shall not exceed the amount of royalty , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '152 Patent: Resident patentee, post 1-Apr-03, max 3L; foreign FX in 6 months + cert.', 177, '152. (1) An assessee, being an individual, who is—
 (a)	resident in India;
 (b)	a patentee;
 (c)	in receipt of income by way of royalty in respect of a patent registered
@@ -2401,8 +2609,12 @@ process or of the patented article for commercial use;
 (h)	“true and first inventor” shall have the same meaning as assigned to it
 in section 2(1)(y) of the Patents Act, 1970 (39 of 1970).
 D.—Deductions in respect of other incomes
-Deduction for interest on deposits.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (615, 12, 'Sec 154', 'Deduction in case of a person with disability.', 'Income-tax Act, 2025', '2026-27', null, 154.	(1) An individual, being resident in India, who is certified by a medical
+Deduction for interest on deposits.', false, null, 'What it does — Provides a capped deduction to resident patentees for royalty income earned from patents registered under the Patents Act, 1970.
+Who it binds — An individual who is resident in India, is a patentee, and earns royalty income included in gross total income.
+When it bites — Only for a patent registered on or after 1st April, 2003 under the Patents Act, 1970, and subject to furnishing the prescribed certificate along with the return of income.
+What happens — The deduction allowed is the whole of the qualifying royalty income or Rs. 3,00,000, whichever is less, and no double deduction is allowed for the same income.
+The exception / carve-out — For a compulsory licence under the Patents Act, 1970, eligible royalty cannot exceed the amount settled by the Controller. For foreign-source royalty, only the sum brought into India in convertible foreign exchange within six months from the end of the tax year (or extended period allowed by the competent authority under section 151(8)(c)) qualifies, backed by a prescribed certificate.', 'Example 1 — A resident individual patentee earns Rs. 4,20,000 royalty in Tax Year 2026-27 from an Indian patent registered in 2018 and files the prescribed certificate with his return. Under section 152, his deduction is restricted to Rs. 3,00,000.', 'ICAI tests the registration date cutoff (on or after 1st April, 2003), the Rs. 3,00,000 cap, the Controller limit for compulsory licences, and the six-month foreign exchange repatriation rule. Missing the prescribed certificate condition disqualifies the deduction entirely.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (615, 12, 'Sec 154', 'Deduction in case of a person with disability.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 154.	(1) An individual, being resident in India, who is certified by a medical
 authority, at any time during the tax year, as a person with disability or
 person with severe disability, shall be allowed a deduction of ` 75000 or ` 125000,
 respectively, while computing his total income.
@@ -2414,7 +2626,7 @@ authority;
 extent after a period stipulated in it, the deduction shall not be allowed
 for any tax year succeeding the tax year in which the certificate expires,
 unless a new disability certificate is obtained and furnished; and
-(c)	the certifica, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 179, '154.	(1) An individual, being resident in India, who is certified by a medical
+(c)	the certifica, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '154 Disability: Flat 75K / 1.25L (severe) for resident; renew expired cert.', 179, '154.	(1) An individual, being resident in India, who is certified by a medical
 authority, at any time during the tax year, as a person with disability or
 person with severe disability, shall be allowed a deduction of ` 75000 or ` 125000,
 respectively, while computing his total income.
@@ -2436,8 +2648,12 @@ vided in section 127.
 CHAPTER IX
 REBATES AND RELIEFS
 A.—Rebates and reliefs
-Rebate to be allowed in computing income-tax.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (616, 34, 'Sec 199', 'Tax on income of certain manufacturing domestic companies.', 'Income-tax Act, 2025', '2026-27', null, 199. (1) Irrespective of anything contained in this Act, but subject to the provisions
+Rebate to be allowed in computing income-tax.', false, null, 'What it does — Grants a flat deduction in computing total income to a resident individual certified as having a disability or severe disability.
+Who it binds — An individual who is resident in India and certified by a medical authority at any time during the tax year as a person with disability or severe disability (definitions as in section 127).
+When it bites — When the assessee claims the deduction while filing the return of income under section 263 and furnishes a copy of the medical authority''s certificate in the prescribed form and manner.
+What happens — A flat deduction of Rs. 75,000 is allowed for a person with disability, and Rs. 1,25,000 for a person with severe disability, regardless of actual medical expenditure.
+The exception / carve-out — If the certificate requires reassessment after a stipulated period, no deduction is allowed for any tax year after the year in which the certificate expires unless a fresh disability certificate is obtained and furnished along with the return.', 'Example 1 — A resident individual obtains a valid medical authority certificate in Tax Year 2026-27 certifying severe disability and submits it with her return under section 263. Under section 154, she claims a flat deduction of Rs. 1,25,000.', 'ICAI tests the exact flat amounts—Rs. 75,000 versus Rs. 1,25,000—and checks residency and certificate expiry rules. A common trap is prorating the deduction when certified mid-year or continuing the claim after a temporary certificate expires without renewal.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (616, 34, 'Sec 199', 'Tax on income of certain manufacturing domestic companies.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 199. (1) Irrespective of anything contained in this Act, but subject to the provisions
 of Parts A, B, E and this Part (other than sections 20071 and 201) of this Chapter,
 the income-tax payable in respect of the total income of a person, being a domestic
 company, for any tax year, shall, at the option of such person, be computed at the
@@ -2450,7 +2666,7 @@ to, or distribution of, such article or thing manufactured or produced by
 it; and
 (c)	the total income of the company has been computed,—
 (i)	without any deduction under—
-(A)	section , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 196, '199. (1) Irrespective of anything contained in this Act, but subject to the provisions
+(A)	section , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '199 Mfg Co: 25%, reg >=1-Mar-16, no withdrawal except to Sec 200.', 196, '199. (1) Irrespective of anything contained in this Act, but subject to the provisions
 of Parts A, B, E and this Part (other than sections 20071 and 201) of this Chapter,
 the income-tax payable in respect of the total income of a person, being a domestic
 company, for any tax year, shall, at the option of such person, be computed at the
@@ -2480,8 +2696,12 @@ quent tax years.
 (4) Once the option under sub-section (3) has been exercised for any tax year, it
 cannot be subsequently withdrawn for the same or any other tax year, except where
 the person exercises option under section 200.
-Tax on income of certain domestic companies.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (617, 34, 'Sec 200', 'Tax on income of certain domestic companies.', 'Income-tax Act, 2025', '2026-27', null, 200. (1) Irrespective of anything contained in this Act but subject to the provisions
+Tax on income of certain domestic companies.', false, null, 'What it does — Offers an optional concessional income-tax rate of 25% to newly set-up manufacturing domestic companies that forego specified deductions and carried-forward losses.
+Who it binds — A domestic company set up and registered on or after 1st March, 2016 and engaged solely in manufacturing or producing any article or thing (plus related research or distribution).
+When it bites — When the company exercises the option in the prescribed manner on or before the due date under section 263(1) for furnishing its first return of income.
+What happens — Tax is computed at 25% on total income computed without deductions under section 45(2), 47(1)(b), Chapter VIII-C (other than section 146), or sections in section 205(1)(a) to (g), and without set-off of carried-forward losses attributable to those deductions. Such barred losses are deemed given full effect.
+The exception / carve-out — Once exercised, the option applies to subsequent years and cannot be withdrawn, except where the company exercises the option under section 200.', 'Example 1 — A domestic manufacturing company incorporated in 2018 timely exercised the section 199 option. For Tax Year 2026-27, it computes total income without disallowed deductions under Chapter VIII-C (keeping section 146 if eligible) and pays tax at 25%.', 'ICAI tests the eligibility conditions—incorporation on or after 1st March, 2016 and exclusive manufacturing business—plus the list of barred deductions (noting section 146 survives). Students often miss that withdrawal is barred unless moving to section 200.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (617, 34, 'Sec 200', 'Tax on income of certain domestic companies.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 200. (1) Irrespective of anything contained in this Act but subject to the provisions
 of Parts A, B, E and this Part (other than sections 199 and 201) of this
 Chapter, the income-tax payable for a tax year shall be at the rate of 22%, at the
 option of a person being a domestic company, in respect of the total income of such
@@ -2493,7 +2713,7 @@ person computed in the following manner:—
 (b)	without set off of any loss carried forward or depreciation from any
 earlier tax year, if such loss or depreciation is attributable to any of the
 deductions referred to in clause (a);
-(c)	without set off of any loss or allowance for unabsorb, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 198, '200. (1) Irrespective of anything contained in this Act but subject to the provisions
+(c)	without set off of any loss or allowance for unabsorb, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '200 Domestic Co: 22%; keep 146, 148 (& 147 IFSC); fail once = out forever.', 198, '200. (1) Irrespective of anything contained in this Act but subject to the provisions
 of Parts A, B, E and this Part (other than sections 199 and 201) of this
 Chapter, the income-tax payable for a tax year shall be at the rate of 22%, at the
 option of a person being a domestic company, in respect of the total income of such
@@ -2530,8 +2750,12 @@ not be subsequently withdrawn for the same or any other tax year.
 it under section 201, has been rendered invalid due to violation of the conditions
 contained in section 205(2)(b) or (c) or (d), such person may exercise the option
 under this section.
-Tax on income of new manufacturing domestic companies.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (618, 34, 'Sec 395', 'Certificates.', 'Income-tax Act, 2025', '2026-27', null, 395. (1) Where tax is required to be deducted on any income or sum under this
+Tax on income of new manufacturing domestic companies.', false, null, 'What it does — Provides an optional concessional income-tax rate of 22% to any domestic company that computes total income without specified deductions, attributable losses, or unabsorbed depreciation.
+Who it binds — Any domestic company opting into this regime in the prescribed manner on or before the section 263(1) return due date.
+When it bites — For any tax year in which the option is valid and all sub-section (1) computation conditions are satisfied.
+What happens — Total income is taxed at 22% without deductions under section 45(2), 47(1)(b), Chapter VIII (other than sections 146 or 148), or section 205(1)(a) to (g), and without setting off earlier-year losses or depreciation (including section 116 deemed amounts) attributable to those deductions. Barred losses and depreciation are deemed given full effect.
+The exception / carve-out — If the company fails to satisfy sub-section (1) requirements in any tax year, the option becomes invalid for that year and all subsequent years. A Unit in an IFSC exercising the option may still claim the section 147 deduction on meeting its conditions.', 'Example 1 — In Tax Year 2026-27, a domestic company opting under section 200 earns inter-corporate dividends eligible under section 148. Because sections 146 and 148 are carved out from the disallowance list, it may still claim section 148 and pay tax at 22% on the remaining total income.', 'ICAI tests which deductions survive under section 200—specifically sections 146 and 148, plus section 147 for IFSC units—versus those barred. Another trap is forgetting that violating the conditions permanently invalidates the option for that year and subsequent years.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (618, 34, 'Sec 395', 'Certificates.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 395. (1) Where tax is required to be deducted on any income or sum under this
 Chapter, then subject to the rules made under this Act,—
 (a)the payee may make an application before the Assessing Officer for
 deduction of income-tax at a lower rate or no deduction of income-tax,
@@ -2543,7 +2767,7 @@ appropriate; and
 90[(c)	when a certificate is issued under clause (b) or sub-section (6), as the case
 may be, the person responsible for paying the income or sum shall deduct
 the tax at the rate specified in such certificate, or deduct no income-tax, as
-the case may be, till its vali, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 200, '395. (1) Where tax is required to be deducted on any income or sum under this
+the case may be, till its vali, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '395 Certs: (1) Payee gets lower/nil rate; (2) Payer asks AO for NR taxable slice.', 200, '395. (1) Where tax is required to be deducted on any income or sum under this
 Chapter, then subject to the rules made under this Act,—
 (a)the payee may make an application before the Assessing Officer for
 deduction of income-tax at a lower rate or no deduction of income-tax,
@@ -2562,13 +2786,17 @@ in such form and manner as may be prescribed, where he considers that the whole
 of such sum would not be chargeable in the case of the recipient;
 (b)the application under clause (a) shall be for determination of the appropriate
 proportion of the sum chargeable to tax, by the Assessing Officer in the manner as
-may be prescribed; and', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (619, 34, 'Sec 396', 'Tax deducted is income received.', 'Income-tax Act, 2025', '2026-27', null, 396. The following sums shall be deemed as income received for the purposes of
+may be prescribed; and', false, null, 'What it does — Enables payees to obtain lower-deduction or nil-deduction TDS certificates, and payers to seek determination of the taxable proportion of certain non-resident sums.
+Who it binds — Any payee facing TDS under this Chapter, and any person responsible for paying a non-resident a sum covered by section 393(2) (Table: Sl. No. 17), along with the Assessing Officer.
+When it bites — When a payee applies claiming total income justifies a lower or nil rate, or when a payer believes the entire non-resident payment is not chargeable to tax in the recipient''s hands.
+What happens — On satisfaction, the Assessing Officer issues an appropriate certificate under clause (b) or sub-section (6); the payer must then deduct tax at the certificate rate (or nil) for the period of its validity. For non-resident sums, the payer applies to the Assessing Officer to determine the appropriate chargeable proportion.
+The exception / carve-out — Without a valid certificate, the payer must deduct at the regular Chapter rate; the concessional or nil rate applies strictly while the certificate remains valid.', 'Example 1 — Before receiving a Tax Year 2026-27 payment subject to TDS, a payee applies under section 395(1) and receives a certificate allowing 2% deduction for that tax year. The payer must deduct tax at 2%—not the standard rate—while the certificate stays valid.', 'ICAI distinguishes sub-section (1) (payee applies for lower/nil TDS certificate) from sub-section (2) (payer applies to determine the chargeable proportion for non-resident payments). The trap is letting a payer unilaterally deduct less without an Assessing Officer certificate in force.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (619, 34, 'Sec 396', 'Tax deducted is income received.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 396. The following sums shall be deemed as income received for the purposes of
 computing the income of an assessee—
 (a)	sums deducted under this Chapter; and, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 202, '396. The following sums shall be deemed as income received for the purposes of
 computing the income of an assessee—
 (a)	sums deducted under this Chapter; and', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (620, 34, 'Sec 397', 'Compliance and reporting.', 'Income-tax Act, 2025', '2026-27', null, 397. (1)(a) Every person deducting or collecting tax shall apply for allotment
+  (620, 34, 'Sec 397', 'Compliance and reporting.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 397. (1)(a) Every person deducting or collecting tax shall apply for allotment
 of a tax deduction and collection account number to the Assessing Officer
 within such time as may be prescribed, if that person has not already been allotted
 such number;
@@ -2579,7 +2807,7 @@ may be prescribed in the interests of revenue;
 92[(c) the provisions of clause (a) shall not apply to—
 (i)	a person in respect of a transaction where he is required to deduct tax under
 section 393(1) [Table: Sl. No. 2(i), 3(i) or 6(ii)]; or
-(ii)	a person referred to in section 393(4) [Table: Sl. No. , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 204, '397. (1)(a) Every person deducting or collecting tax shall apply for allotment
+(ii)	a person referred to in section 393(4) [Table: Sl. No. , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '397 TAN & PAN: Missing PAN = 5% (8(ii)/(v)) or 20% others; check 1(c) TAN exemptions.', 204, '397. (1)(a) Every person deducting or collecting tax shall apply for allotment
 of a tax deduction and collection account number to the Assessing Officer
 within such time as may be prescribed, if that person has not already been allotted
 such number;
@@ -2674,8 +2902,12 @@ in Note 1 to section 393(1) (Table: Sl. No. 5) responsible for paying to a resid
 any income by way of interest, not exceeding the threshold limit mentioned in
 section 393(1) [Table: Sl. No. 5(ii) and (iii)], shall deliver or cause to be delivered to
 the prescribed income-
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (621, 34, 'Sec 399', 'Processing.', 'Income-tax Act, 2025', '2026-27', null, 399. (1) All statements of tax deducted at source or tax collected at source
+[... provision continues in the bare Act ...]', false, null, 'What it does — Sets core TDS/TCS compliance rules on TAN allotment, quoting TAN, mandatory PAN furnishing, and higher deduction rates for missing PAN.
+Who it binds — Every deductor or collector, and every person receiving sums subject to TDS or paying sums subject to TCS.
+When it bites — When an entity deducts/collects tax without a TAN, or a payee/payer fails to furnish a valid PAN.
+What happens — The deductor/collector must apply for TAN and quote it on challans, statements, and certificates. Missing valid PAN triggers TDS at the higher of the Act''s rate, rates in force, or 5% for section 393(1) Sl. No. 8(ii) or 8(v) and 20% in other cases.
+The exception / carve-out — Sub-section (1)(c) exempts TAN for section 393(1) Sl. No. 2(i), 3(i), or 6(ii), VDA transfers under Sl. No. 8(vi) by specified persons, resident Individual/HUF immovable property payments under section 393(2) Sl. No. 17, and notified persons.', 'Example 1 — In Tax Year 2026-27, a resident seller receives payment for purchase of goods under section 393(1) Sl. No. 8(ii) without furnishing a valid PAN. Under section 397(2)(b), the buyer deducts TDS at 5% (the higher rate for that entry) instead of 20%.', 'ICAI tests two high-frequency traps: quoting 20% flat for missing PAN on goods purchases under Sl. No. 8(ii) or 8(v) instead of 5%, and requiring a TAN in transactions specifically carved out under section 397(1)(c).', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (621, 34, 'Sec 399', 'Processing of TDS/TCS statements.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 399. (1) All statements of tax deducted at source or tax collected at source
 including a correction statement shall be processed in the following
 manner:—
 (a)	the amounts deductible or collectible under this Chapter shall be com­
@@ -2690,7 +2922,7 @@ and (2)];
 (i)	the amount payable by; or
 (ii)	the amount of refund due to,
 the deductor or collector shall be determined after adjustment of the
-amount computed under clauses (b) and (c) ag, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 206, '399. (1) All statements of tax deducted at source or tax collected at source
+amount computed under clauses (b) and (c) ag, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '399 Processing: Arith/apparent errors + interest + 427 fee; intimation <= 1 yr from TY end.', 206, '399. (1) All statements of tax deducted at source or tax collected at source
 including a correction statement shall be processed in the following
 manner:—
 (a)	the amounts deductible or collectible under this Chapter shall be com­
@@ -2718,20 +2950,24 @@ collector.
 the tax year in which the statement is filed.
 (3) The Board may make a scheme for centralised processing of statements, as
 required under sub-section (1).
-Power of Central Government to relax provisions of this Chapter.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (622, 34, 'Sec 400', 'Power of Central Government to relax provisions of this Chapter.', 'Income-tax Act, 2025', '2026-27', null, 400. (1) The Central Government may, by notification provide that deduction or
+Power of Central Government to relax provisions of this Chapter.', false, null, 'What it does — Authorizes automated processing of TDS and TCS statements, including correction statements, to compute tax, interest, fees, demands, and refunds.
+Who it binds — Every deductor or collector filing a TDS or TCS statement (original or correction) and the tax administration.
+When it bites — Whenever a TDS or TCS statement is filed and processed centrally under any Board scheme.
+What happens — Statements are adjusted for any arithmetical error or incorrect claim apparent from information in the statement. Interest is computed on amounts reflected in the statement, and any fee under section 427(1) and (2) is added. After adjusting amounts paid under section 397(3), 398, 427(1)/(2), or otherwise, an intimation specifies the net payable or refund due, and refunds are granted.
+The exception / carve-out — Adjustments are restricted to arithmetical errors and apparent incorrect claims; no roving inquiry occurs at processing stage. Under sub-section (2), the intimation must be sent within one year from the end of the tax year in which the statement is filed.', 'Example 1 — A deductor files a TDS statement during Tax Year 2026-27 containing an arithmetical error. Under section 399, the statement is processed with interest and any section 427 fee adjusted against amounts already paid, and the intimation must be sent by 31st March, 2028.', 'ICAI focuses on the permissible scope of adjustments (arithmetical errors and apparent incorrect claims only) and the exact intimation deadline—one year from the end of the tax year in which the statement is filed, not from the due date of filing.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
+  (622, 34, 'Sec 400', 'Power of Central Government to relax provisions of this Chapter.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 400. (1) The Central Government may, by notification provide that deduction or
 collection of tax shall not be made or is to be made at such lower rate, from
 such payment or receipt and in respect of such person or class of persons., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 208, '400. (1) The Central Government may, by notification provide that deduction or
 collection of tax shall not be made or is to be made at such lower rate, from
 such payment or receipt and in respect of such person or class of persons.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (623, 34, 'Sec 401', 'Bar against direct demand on assessee.', 'Income-tax Act, 2025', '2026-27', null, 401.	Where tax is deductible at the source under this Chapter, the assessee
+  (623, 34, 'Sec 401', 'Bar against direct demand on assessee.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 401.	Where tax is deductible at the source under this Chapter, the assessee
 shall not be called upon to pay the tax himself to the extent to which tax
 has been deducted from that income.
 Interpretation., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 210, '401.	Where tax is deductible at the source under this Chapter, the assessee
 shall not be called upon to pay the tax himself to the extent to which tax
 has been deducted from that income.
 Interpretation.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (624, 34, 'Sec 402', 'Interpretation.', 'Income-tax Act, 2025', '2026-27', null, 402. For the purposes of this Chapter,—
+  (624, 34, 'Sec 402', 'Interpretation.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 402. For the purposes of this Chapter,—
 (1) “Administrator” shall have the same meaning as assigned to it in section
 2(a) of the Unit Trust of India (Transfer of Undertaking and Repeal)
 Act, 2002 (58 of 2002);
@@ -2744,7 +2980,7 @@ Act, 2002 (58 of 2002);
 shall mean a claim, on the basis of an entry, in the statement—
 (a)of an item, which is inconsistent with another entry of the same or
 some other item in such statement;
-(b)in respect of r, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 212, '402. For the purposes of this Chapter,—
+(b)in respect of r, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '402 Defs: Agri land flips (3(i) excludes urban, 3(iii) includes); wrong rate = apparent claim.', 212, '402. For the purposes of this Chapter,—
 (1) “Administrator” shall have the same meaning as assigned to it in section
 2(a) of the Unit Trust of India (Transfer of Undertaking and Repeal)
 Act, 2002 (58 of 2002);
@@ -2762,15 +2998,19 @@ of tax at source, where such rate is not as per the provisions of the
 Act;
 (4)“authorised dealer” means a person authorised by the Reserve Bank of
 India under section 10(1) of the Foreign Exchange Management Act,
-1999 (42 of 1999) to deal in foreign exchange or foreign security;', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (625, 34, 'Sec 404', 'Conditions of liability to pay advance tax.', 'Income-tax Act, 2025', '2026-27', null, 404. Advance tax shall be payable by the assessee during a financial year, where
+1999 (42 of 1999) to deal in foreign exchange or foreign security;', false, null, 'What it does — Supplies key definitions governing the TDS and TCS Chapter so terms apply consistently across specific table entries and processing rules.
+Who it binds — Deductors, collectors, payees, and authorities interpreting provisions within this Chapter.
+When it bites — Whenever Chapter terms—specifically Administrator, agricultural land, an incorrect claim apparent from any information in the statement, or authorised dealer—must be applied.
+What happens — Administrator follows section 2(a) of the Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002; authorised dealer refers to an RBI-authorised FEMA 1999 section 10(1) person; and an incorrect claim apparent means an entry inconsistent with another entry in the statement or a TDS/TCS rate not matching the Act.
+The exception / carve-out — Agricultural land carries a split definition: for section 393(1) Table Sl. No. 3(i) it excludes urban land referred to in section 2(22)(iii), whereas for Table Sl. No. 3(iii) it includes land situated in any area referred to in section 2(22)(iii).', 'Example 1 — While processing a Tax Year 2026-27 TDS statement, the CPC sees a deduction rate lower than the statutory rate under the Act. Under section 402(3)(b), that entry is treated as an incorrect claim apparent from information in the statement and can be adjusted under section 399.', 'ICAI tests the dual definition of agricultural land—excluded urban areas for Sl. No. 3(i) versus included urban areas for Sl. No. 3(iii)—and the two limbs defining an apparent incorrect claim during statement processing.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (625, 34, 'Sec 404', 'Conditions of liability to pay advance tax.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 404. Advance tax shall be payable by the assessee during a financial year, where
 the amount of such tax payable during that year, as computed under this Part,
-is ` 10000 or more.
+is Rs. 10,000 or more.
 Computation of advance tax., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 214, '404. Advance tax shall be payable by the assessee during a financial year, where
 the amount of such tax payable during that year, as computed under this Part,
-is ` 10000 or more.
+is Rs. 10,000 or more.
 Computation of advance tax.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (626, 34, 'Sec 405', 'Computation of advance tax.', 'Income-tax Act, 2025', '2026-27', null, 405.	(1) The amount of advance tax payable by an assessee under section 404,
+  (626, 34, 'Sec 405', 'Computation of advance tax.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 405.	(1) The amount of advance tax payable by an assessee under section 404,
 on his own accord under section 406, or in pursuance of an order of an
 Assessing Officer under section 407, in the financial year shall, subject to the
 provisions of sub-section (2), be computed as under—
@@ -2784,7 +3024,7 @@ C =	amount of income-tax which would be deductible or collectible at source
 during the said financial year under any provision of this Act from any
 income subject to the following:—
 (a)	such income is computed before allowing any deduction admissible
-under this Act , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 216, '405.	(1) The amount of advance tax payable by an assessee under section 404,
+under this Act , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '405 Formula: A = B (tax on specified sum) - C (TDS/TCS on included income).', 216, '405.	(1) The amount of advance tax payable by an assessee under section 404,
 on his own accord under section 406, or in pursuance of an order of an
 Assessing Officer under section 407, in the financial year shall, subject to the
 provisions of sub-section (2), be computed as under—
@@ -2799,8 +3039,12 @@ during the said financial year under any provision of this Act from any
 income subject to the following:—
 (a)	such income is computed before allowing any deduction admissible
 under this Act and has been taken into account in computing the
-specified sum; and', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (627, 34, 'Sec 406', 'Payment of advance tax by assessee on his own accord.', 'Income-tax Act, 2025', '2026-27', null, 406. (1) Every person, who is liable to pay advance tax under section 404
+specified sum; and', false, null, 'What it does — Prescribes the statutory formula for computing advance tax payable by an assessee during a financial year.
+Who it binds — Any assessee liable to pay advance tax under section 404, whether paying voluntarily under section 406 or pursuant to an Assessing Officer''s order under section 407.
+When it bites — Whenever advance tax liability is calculated for self-payment or official order instalments.
+What happens — Advance tax equals A = B minus C, where B is income-tax calculated at rates in force on the specified sum (as defined in section 406 or 407), and C is income-tax deductible or collectible at source during that financial year under any provision of the Act from any income.
+The exception / carve-out — The TDS/TCS credit under C is allowable only where the underlying income is computed before any admissible deduction under the Act and has actually been taken into account in computing the specified sum; TDS on excluded income cannot reduce B.', 'Example 1 — In Tax Year 2026-27, an assessee estimates tax on current income (B) at Rs. 1,40,000, and TDS deductible on income included in that estimate (C) is Rs. 35,000. Under section 405, advance tax payable (A) is Rs. 1,05,000.', 'ICAI tests whether students properly link C (TDS/TCS) to income actually included in the specified sum before admissible deductions. The trap is subtracting TDS/TCS relating to income omitted from the advance tax estimate.', '2026-12-04 16:15:38', '2026-12-22 13:48:09'),
+  (627, 34, 'Sec 406', 'Payment of advance tax by assessee on his own accord.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 406. (1) Every person, who is liable to pay advance tax under section 404
 (whether or not he has been previously assessed by way of regular assessment)
 shall, on his own accord, pay advance tax on the specified sum, calculated in the
 manner laid down in section 405, at the appropriate percentage, on or before the
@@ -2810,7 +3054,7 @@ tion (1), may increase or reduce the amount of advance tax payable in the remain
 ing instalment or instalments to accord with specified sum and the advance tax
 payable thereon, and make payment of the said tax in the remaining instalment or
 instalments accordingly.
-(3) For the purposes of this section, the expression “specified sum” means cur, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 218, '406. (1) Every person, who is liable to pay advance tax under section 404
+(3) For the purposes of this section, the expression “specified sum” means cur, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '406 Self-pay: New or old taxpayer, pay per 408; revise up/down in later instalments.', 218, '406. (1) Every person, who is liable to pay advance tax under section 404
 (whether or not he has been previously assessed by way of regular assessment)
 shall, on his own accord, pay advance tax on the specified sum, calculated in the
 manner laid down in section 405, at the appropriate percentage, on or before the
@@ -2822,8 +3066,12 @@ payable thereon, and make payment of the said tax in the remaining instalment or
 instalments accordingly.
 (3) For the purposes of this section, the expression “specified sum” means current
 income as estimated by the assessee.
-Payment of advance tax by assessee in pursuance of order of Assessing Officer.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (628, 34, 'Sec 407', 'Payment of advance tax by assessee in pursuance of order of Assessing Officer.', 'Income-tax Act, 2025', '2026-27', null, 407. (1) Where a person has already been assessed for the total income of any tax
+Payment of advance tax by assessee in pursuance of order of Assessing Officer.', false, null, 'What it does — Mandates voluntary self-estimation and payment of advance tax instalments without waiting for any notice or order from the Assessing Officer.
+Who it binds — Every person liable to pay advance tax under section 404, whether or not previously assessed by way of regular assessment.
+When it bites — On or before each instalment due date prescribed under section 408 during the financial year.
+What happens — The assessee computes advance tax on his own estimated current income (the specified sum) using the section 405 formula and pays the applicable percentage on or before each due date.
+The exception / carve-out — Under sub-section (2), after paying any instalment, the assessee is permitted to revise—either increase or reduce—the advance tax payable in the remaining instalments so that total payments align with the updated estimate of current income; there is no need to re-file an intimation with the officer for voluntary adjustments.', 'Example 1 — A first-time earner liable for advance tax in Tax Year 2026-27 pays the June instalment on an initial estimate. In September, profits rise, so under section 406(2) she increases her remaining instalments to match her revised current-income estimate without needing an AO order.', 'ICAI checks two misconceptions: thinking a first-time taxpayer not previously assessed is exempt from voluntary advance tax, and thinking early-year estimates cannot be revised upward or downward in later instalments.', '2026-12-04 16:15:38', '2026-12-22 13:48:10'),
+  (628, 34, 'Sec 407', 'Payment of advance tax by assessee in pursuance of order of Assessing Officer.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 407. (1) Where a person has already been assessed for the total income of any tax
 year by way of regular assessment and the Assessing Officer is of the opinion
 that such person is liable to pay advance tax, he may require such person to pay
 advance tax on the specified sum, calculated in the manner laid down in section
@@ -2834,7 +3082,7 @@ that such person is liable to pay advance tax, he may require such person to pay
 advance tax on the specified sum, calculated in the manner laid down in section
 405, by an order in writing, specifying the instalment or instalments in which such
 tax is to be paid, on or before the due date of each instalment specified in section', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (629, 34, 'Sec 409', 'When assessee is deemed to be in default.', 'Income-tax Act, 2025', '2026-27', null, 409. A person shall be deemed to be an assessee in default, if such person—
+  (629, 34, 'Sec 409', 'When assessee is deemed to be in default.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 409. A person shall be deemed to be an assessee in default, if such person—
 (a)	does not pay on the date specified in section 408, any instalment of the
 advance tax that he is required to pay by an order of the Assessing Officer
 under section 407(1) and (4); or
@@ -2844,7 +3092,7 @@ becomes due; or
 (c)	does not pay on the basis of his estimate of his current income, the ad­
 vance tax payable by him under section 407(9),
 in respect of such instalment or instalments.
-Credit for advance tax., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 222, '409. A person shall be deemed to be an assessee in default, if such person—
+Credit for advance tax., null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '409 Default: Miss 407(1)/(4) pay, miss 407(8) intimation, or miss 407(9) estimate pay.', 222, '409. A person shall be deemed to be an assessee in default, if such person—
 (a)	does not pay on the date specified in section 408, any instalment of the
 advance tax that he is required to pay by an order of the Assessing Officer
 under section 407(1) and (4); or
@@ -2854,8 +3102,12 @@ becomes due; or
 (c)	does not pay on the basis of his estimate of his current income, the ad­
 vance tax payable by him under section 407(9),
 in respect of such instalment or instalments.
-Credit for advance tax.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (630, 34, 'Sec 410', 'Credit for advance tax.', 'Income-tax Act, 2025', '2026-27', null, 410. Any sum, other than a penalty or interest, paid by or recovered from an
+Credit for advance tax.', false, null, 'What it does — Specifies the exact circumstances in which an assessee is deemed to be an assessee in default for advance tax purposes.
+Who it binds — Persons subject to an advance tax order issued by the Assessing Officer under section 407(1) and (4), or required to act under section 407(8) or (9).
+When it bites — When an instalment due under section 408 passes without the required payment or intimation.
+What happens — The person is deemed an assessee in default with respect to the unpaid instalment(s) if they: (a) fail to pay any instalment ordered by the Assessing Officer under section 407(1) and (4); (b) fail to send an intimation to the Assessing Officer under section 407(8) on or before the due date of the unpaid instalment; or (c) fail to pay advance tax on their own current-income estimate under section 407(9).
+The exception / carve-out — Default status attaches only to the specific instalment or instalments where the failure occurs, rather than automatically invalidating compliant instalments paid on time.', 'Example 1 — An Assessing Officer passes an advance tax order under section 407(1) for Tax Year 2026-27, and the assessee neither pays the 15th September instalment nor sends an intimation under section 407(8) by that date. Under section 409, the assessee is deemed in default for that instalment.', 'ICAI frames MCQs distinguishing ordinary interest-bearing shortfalls from formal assessee-in-default status under section 409. The key trap is assuming default arises only on non-payment, forgetting that omitting the section 407(8) intimation by the due date also triggers default.', '2026-12-04 16:15:38', '2026-12-22 13:48:10'),
+  (630, 34, 'Sec 410', 'Credit for advance tax.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 410. Any sum, other than a penalty or interest, paid by or recovered from an
 assessee as advance tax in pursuance of this Part shall be treated as a
 payment of tax in respect of the income of the tax year in which it was payable, and
 credit therefor shall be given to such assessee in the regular assessment.
@@ -2866,7 +3118,7 @@ payment of tax in respect of the income of the tax year in which it was payable,
 credit therefor shall be given to such assessee in the regular assessment.
 D.—Collection and Recovery
 When tax payable and when assessee deemed in default.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (631, 35, 'Sec 261', 'Interpretation.', 'Income-tax Act, 2025', '2026-27', null, 261. For the purposes of this Part,—
+  (631, 35, 'Sec 261', 'Interpretation.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 261. For the purposes of this Part,—
 (a)	“approving authority” means––
 (i)the Principal Director General or the Director General; or
 (ii) the Principal Chief Commissioner or the Chief Commissioner; or
@@ -2880,7 +3132,7 @@ other valuable article or thing, held in physical or virtual form;
 (iii) the Assistant Director or the Deputy Director; or
 (iv)	the Assistant Commissioner or the Deputy Commissioner; or
 (v)	the Income-tax Officer or the Tax Recovery Officer;
-(d)	“competent authority” me, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 3, '261. For the purposes of this Part,—
+(d)	“competent authority” me, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '261 Defs: VDA=asset; Cloud=computer; Approving >=CIT; Competent adds JD/JC.', 3, '261. For the purposes of this Part,—
 (a)	“approving authority” means––
 (i)the Principal Director General or the Director General; or
 (ii) the Principal Chief Commissioner or the Chief Commissioner; or
@@ -2946,8 +3198,12 @@ or exchange and includes––
 CHAPTER XV
 RETURN OF INCOME
 A.—Allotment of Permanent Account Number
-Permanent Account Number.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (632, 35, 'Sec 264', 'Scheme for submission of returns through tax return preparers.', 'Income-tax Act, 2025', '2026-27', null, 264. (1) The Board may make a Scheme for furnishing returns of income through
+Permanent Account Number.', false, null, 'What it does — Defines core authority and search-execution terms used across this Part of the Income-tax Act, 2025.
+Who it binds — Income-tax authorities, authorised officers, and taxpayers involved in proceedings governed by this Part.
+When it bites — Whenever statutory notices, search warrants, requisitions, or digital-data inspections require identifying the exact authority, asset scope, or conclusion date.
+What happens — Defines approving authority (PDG/DG, PCC/CC, PD/Director, PCIT/CIT), competent authority (same ranks plus JD/Addl. Director and JC/Addl. Commissioner), and authorised officer (JD/Addl. D, JC/Addl. C, AD/DD, AC/DC, ITO, TRO). Expands asset to include money, bullion, jewellery, virtual digital asset, or valuable articles in physical or virtual form. Computer system covers networks, communication devices, storage devices, remote servers, cloud servers, and virtual digital space.
+The exception / carve-out — Execution date means conclusion date in the last panchnama for a search, or actual receipt date of books, documents, computer system, or assets by the requisitioning officer for a requisition under section 248.', 'Example 1 — During a Tax Year 2026-27 search, officers examine cloud-stored records and virtual digital assets across two premises, drawing the final panchnama on 14th November, 2026. Under section 261, cloud storage counts as a computer system, VDAs count as assets, and 14th November, 2026 is the execution date.', 'ICAI tests which authorities appear in approving authority versus competent authority (JD/JC ranks are in competent authority but not approving authority), and checks digital updates covering VDAs and cloud servers alongside the last-panchnama execution rule.', '2026-12-04 16:15:38', '2026-12-22 13:48:10'),
+  (632, 35, 'Sec 264', 'Scheme for submission of returns through tax return preparers.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 264. (1) The Board may make a Scheme for furnishing returns of income through
 a tax return preparer and such Scheme shall be notified, which—
 (a)	may enable any specified class or classes of persons in preparing and
 furnishing returns of income through a tax return preparer authorised
@@ -2959,7 +3215,7 @@ to in section 515(3)(a)(ii) or an employee of the “specified class or class­
 es of persons”, who has been authorised to act as a tax return preparer
 under the Scheme made under this section;
 (b)	“specified class or classes of persons” means any person, other than a
-company or a person, whose accounts are re, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 5, '264. (1) The Board may make a Scheme for furnishing returns of income through
+company or a person, whose accounts are re, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '264 TRP: No companies, no audit cases; no employees or 515(3)(a)(ii) as TRPs.', 5, '264. (1) The Board may make a Scheme for furnishing returns of income through
 a tax return preparer and such Scheme shall be notified, which—
 (a)	may enable any specified class or classes of persons in preparing and
 furnishing returns of income through a tax return preparer authorised
@@ -2976,8 +3232,12 @@ section 63 or under any other law, who is required to furnish a return of
 income under this Act.
 (3) Every notification for the Scheme referred to in sub-section (1) shall be issued
 as per section 534 of this Act.
-Return by whom to be verified.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (633, 35, 'Sec 265', 'Return by whom to be verified.', 'Income-tax Act, 2025', '2026-27', null, 265. The return of income under section 263 required to be furnished by
+Return by whom to be verified.', false, null, 'What it does — Empowers the Board to notify a Scheme allowing eligible taxpayers to prepare and furnish returns of income through authorised Tax Return Preparers (TRPs).
+Who it binds — The Board (issuing the notification as per section 534), authorised Tax Return Preparers, and the specified class or classes of persons opting to use them.
+When it bites — Whenever the Board notifies such a Scheme, which may operate irrespective of provisions of section 263.
+What happens — Eligible taxpayers within the specified class can prepare and submit their income-tax returns through an individual authorised under the Scheme as a Tax Return Preparer.
+The exception / carve-out — A company, and any person whose accounts require audit under section 63 or any other law, are excluded from the specified class. Additionally, a person referred to in section 515(3)(a)(ii) and an employee of the specified class of persons cannot act as a Tax Return Preparer under the Scheme.', 'Example 1 — For Tax Year 2026-27, a small resident individual not subject to audit under section 63 or any other law files his return through an authorised TRP. A company or a business requiring section 63 audit cannot use a TRP under section 264.', 'ICAI tests the dual exclusions under section 264: who cannot file through a TRP (companies and persons required to have accounts subject to audit under section 63 or another law) and who cannot become a TRP (employees of the taxpayer or section 515(3)(a)(ii) persons).', '2026-12-04 16:15:38', '2026-12-22 13:48:10'),
+  (633, 35, 'Sec 265', 'Return by whom to be verified.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 265. The return of income under section 263 required to be furnished by
 the person specified in column B of the Table below shall be verified by the
 person specified in corresponding entry in column C of the said Table:
 TABLE
@@ -3000,7 +3260,7 @@ To be verified
 A
 B
 C', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (634, 35, 'Sec 266', 'Self-assessment.', 'Income-tax Act, 2025', '2026-27', null, 266. (1) Where, after taking into account the amounts referred to in sub-
+  (634, 35, 'Sec 266', 'Self-assessment.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 266. (1) Where, after taking into account the amounts referred to in sub-
 section (2), any tax is payable on the basis of any return required to be furnished
 under section 263 or 268 or 280 or 294, then––
 (a)	the assessee shall be liable to pay such tax together with interest and
@@ -3013,7 +3273,7 @@ fee.
 (a)	the amount of tax, if any, already paid under any provision of this Act;
 (b)any tax deducted or collected at source;
 (c)	any relief of tax claimed under section 157;
-(d)	any relief of tax or deduction of tax, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 9, '266. (1) Where, after taking into account the amounts referred to in sub-
+(d)	any relief of tax or deduction of tax, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '266 Self-Assessment: Pay pre-filing; shortfall order = Fee -> Interest -> Tax.', 9, '266. (1) Where, after taking into account the amounts referred to in sub-
 section (2), any tax is payable on the basis of any return required to be furnished
 under section 263 or 268 or 280 or 294, then––
 (a)	the assessee shall be liable to pay such tax together with interest and
@@ -3051,8 +3311,12 @@ any specified territory outside India referred to in that section; and
 (e) to (h) and 206(3) and (4).]
 (5) For the purposes of sub-section (1), interest payable under section 424 shall be
 computed on an amount equal to the assessed tax or, as the case may be, on the
-amount by which the advance tax paid falls short of the assessed tax.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (635, 35, 'Sec 267', 'Tax on updated return.', 'Income-tax Act, 2025', '2026-27', null, 267. (1) Where no return of income under section 263(1) or (4) has been furnished
+amount by which the advance tax paid falls short of the assessed tax.', false, null, 'What it does — Requires an assessee to settle any remaining tax, interest, and fee before filing a return of income and sets the adjustment order when payment falls short (self-assessment tax).
+Who it binds — Every assessee required to furnish a return under section 263, 268, 280, or 294 where tax remains payable after allowable credits.
+When it bites — Before furnishing the return of income for the tax year.
+What happens — After deducting tax already paid, TDS/TCS, reliefs under sections 157, 159(1)/(2), and 160, tax credits under section 206, and section 391(2) items, the assessee must pay the balance tax plus any interest and fee for filing delay or advance-tax default, attaching proof of payment to the return. Interest under section 423 is computed on declared-income tax less advance tax, TDS/TCS, and specified reliefs.
+The exception / carve-out — Under sub-section (3), if the payment falls short of the aggregate tax, interest, and fee, it is adjusted first toward fee, then toward interest, and only the remaining balance toward tax.', 'Example 1 — Before filing his Tax Year 2026-27 return, an assessee owes Rs. 5,000 fee, Rs. 3,000 interest, and Rs. 20,000 tax, but pays only Rs. 12,000. Under section 266(3), Rs. 5,000 clears fee, Rs. 3,000 clears interest, and Rs. 4,000 adjusts against tax, leaving Rs. 16,000 tax unpaid.', 'ICAI repeatedly tests the mandatory shortfall appropriation order in sub-section (3): fee first, interest second, tax last. Students often mistakenly adjust partial payments against principal tax first, miscalculating remaining interest exposure.', '2026-12-04 16:15:38', '2026-12-22 13:48:10'),
+  (635, 35, 'Sec 267', 'Tax on updated return.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 267. (1) Where no return of income under section 263(1) or (4) has been furnished
 by an assessee and, after taking into account the amounts referred to in
 sub-section (2), tax is payable on the basis of return to be furnished by such assessee
 under section 263(6), then—
@@ -3064,7 +3328,7 @@ additional income-tax computed as per sub-section (5), before furnishing
 the return; and
 (c)	the return shall be accompanied by proof of payment of such tax, addi­
 tional income-tax, interest and fee.
-(2) The amounts referred to in sub-s, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 11, '267. (1) Where no return of income under section 263(1) or (4) has been furnished
+(2) The amounts referred to in sub-s, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '267 Updated Return: Credit AT & TDS, then pay Tax + Addl Tax + Interest + Fee pre-filing.', 11, '267. (1) Where no return of income under section 263(1) or (4) has been furnished
 by an assessee and, after taking into account the amounts referred to in
 sub-section (2), tax is payable on the basis of return to be furnished by such assessee
 under section 263(6), then—
@@ -3078,8 +3342,12 @@ the return; and
 tional income-tax, interest and fee.
 (2) The amounts referred to in sub-section (1) shall be,—
 (a)	the amount of tax, if any, already paid as advance tax;
-(b)	any tax deducted or collected at source;', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (636, 35, 'Sec 268', 'Inquiry before assessment.', 'Income-tax Act, 2025', '2026-27', null, 268. (1) For the purpose of making an assessment under this Act, the Assessing
+(b)	any tax deducted or collected at source;', false, null, 'What it does — Governs payment of tax, interest, fee, and additional income-tax before furnishing an updated return under section 263(6) where no original or belated return was filed.
+Who it binds — Any assessee who has not furnished a return under section 263(1) or (4) and chooses to file an updated return under section 263(6).
+When it bites — Before submitting the updated return of income when tax is payable after considering credits in sub-section (2).
+What happens — After factoring in advance tax already paid and TDS/TCS under sub-section (2), the assessee must pay the balance tax together with applicable interest and fee for return-filing delay or advance-tax default, plus additional income-tax computed under sub-section (5). Proof of payment of all four components must accompany the updated return.
+The exception / carve-out — An updated return under this rule cannot be validly furnished without upfront payment and proof of tax, additional income-tax, interest, and fee; advance tax and TDS/TCS are credited first against the payable base.', 'Example 1 — A taxpayer who skipped filing under section 263(1) and (4) for a prior year files an updated return under section 263(6) during Tax Year 2026-27. After crediting advance tax and TDS, he pays the net tax, interest, fee, and section 267(5) additional income-tax and attaches proof before filing.', 'ICAI tests that updated returns require full upfront payment of all four items—tax, additional income-tax, interest, and fee—with proof attached to the return. A common trap is omitting the additional income-tax or forgetting to credit advance tax and TDS/TCS first.', '2026-12-04 16:15:38', '2026-12-22 13:48:10'),
+  (636, 35, 'Sec 268', 'Inquiry before assessment.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 268. (1) For the purpose of making an assessment under this Act, the Assessing
 Officer may serve on any person who has made a return under section 263
 or in whose case the time allowed under section 263(1) for furnishing the return
 has expired, a notice requiring him, on a date to be specified therein,—
@@ -3091,7 +3359,7 @@ form and verified in such manner and setting forth such other particulars
 as may be prescribed;
 (b)	to produce, or cause to be produced, such accounts or documents as the
 Assessing Officer may require;
-(, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 13, '268. (1) For the purpose of making an assessment under this Act, the Assessing
+(, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '268 Inquiry: Max 3 yrs old accounts; JC prior ok for unrecorded assets/liabilities.', 13, '268. (1) For the purpose of making an assessment under this Act, the Assessing
 Officer may serve on any person who has made a return under section 263
 or in whose case the time allowed under section 263(1) for furnishing the return
 has expired, a notice requiring him, on a date to be specified therein,—
@@ -3169,8 +3437,12 @@ ment.
 (13) For the purposes of this section, “cost accountant” means a cost accountant as
 defined in section 2(1)(b)of the Cost and Works Accountants Act, 1959 (23 of 1959)
 and who holds a valid certificate of practice under section 6(1) of the said Act.
-Estimation of value of assets by Valuation Officer.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (637, 35, 'Sec 269', 'Estimation of value of assets by Valuation Officer.', 'Income-tax Act, 2025', '2026-27', null, 269. (1) The Assessing Officer may, for the purposes of assessment or reassessment,
+Estimation of value of assets by Valuation Officer.', false, null, 'What it does — Authorizes the Assessing Officer to issue pre-assessment inquiry notices seeking a return, accounts, documents, or duly attested written information.
+Who it binds — Any person who filed a section 263 return or whose section 263(1) deadline has expired.
+When it bites — Before assessment, or under sub-section (1)(a) when no return was filed within section 263(1) or before the end of the succeeding financial year.
+What happens — The notice may require a return (also servable by a prescribed authority), accounts or documents, or written information including a statement of all assets and liabilities (recorded or unrecorded). The officer may also make necessary inquiries under sub-section (4).
+The exception / carve-out — Under sub-section (2), the officer needs prior Joint Commissioner approval before requiring a statement of assets and liabilities not in the accounts, and cannot demand accounts from more than three years prior to the relevant tax year.', 'Example 1 — During a Tax Year 2026-27 inquiry, an Assessing Officer issues a section 268 notice asking for accounts from four years before the tax year and a list of unrecorded assets without Joint Commissioner approval. Both demands exceed the limits in section 268(2).', 'ICAI frequently tests the two hard guardrails in section 268(2): the three-year look-back ceiling on demanding past accounts, and the mandatory prior approval of the Joint Commissioner before asking for a statement of off-books assets and liabilities.', '2026-12-04 16:15:38', '2026-12-22 13:48:10'),
+  (637, 35, 'Sec 269', 'Estimation of value of assets by Valuation Officer.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 269. (1) The Assessing Officer may, for the purposes of assessment or reassessment,
 make a reference to a Valuation Officer to estimate the value, including the
 fair market value, of any asset, property or investment and submit a copy of report
 to him.
@@ -3181,7 +3453,7 @@ of the accounts of the assessee.
 or investment, the Valuation Officer or any engineer, overseer, surveyor, or assessor
 authorized by such Valuation Officer, may, subject to any rules made in this regard
 and at such reasonable times, as may be prescribed,—
-(i)	enter any land within the limits , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 15, '269. (1) The Assessing Officer may, for the purposes of assessment or reassessment,
+(i)	enter any land within the limits , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '269 Valuation Ref: No need to reject books; enter premises only with consent.', 15, '269. (1) The Assessing Officer may, for the purposes of assessment or reassessment,
 make a reference to a Valuation Officer to estimate the value, including the
 fair market value, of any asset, property or investment and submit a copy of report
 to him.
@@ -3251,8 +3523,12 @@ Chief Commissioner, or a Chief Commissioner, or a Principal Commis­
 sioner or a Commissioner may appoint as many engineers, overseers,
 surveyors and assessors as may be necessary to assist the Valuation
 Officers in the performance of their functions.
-Assessment.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
-  (638, 35, 'Sec 270', 'Assessment.', 'Income-tax Act, 2025', '2026-27', null, 270. (1) Where a return has been made under section 263, or in response to a notice
+Assessment.', false, null, 'What it does — Empowers the Assessing Officer to refer any asset, property, or investment to a Valuation Officer to estimate its value, including fair market value, during assessment or reassessment.
+Who it binds — The Assessing Officer, the Valuation Officer (and any authorized engineer, overseer, surveyor, or assessor), and the person owning, occupying, or possessing the asset or premises.
+When it bites — Whenever an assessment or reassessment is underway and the Assessing Officer seeks an independent valuation report.
+What happens — The Valuation Officer may enter relevant land, building, or place at reasonable prescribed times, inspect the asset or relevant books and records, and require the person in charge to provide necessary facilities to survey, inspect, and estimate value, submitting a report copy to the Assessing Officer.
+The exception / carve-out — Under sub-section (2), the officer can make a reference whether or not satisfied about the correctness or completeness of accounts. However, under sub-section (3)(c), entry into occupied premises or inspection of the asset requires the consent of the person in charge, occupation, or possession.', 'Example 1 — While assessing Tax Year 2026-27, an Assessing Officer doubts the reported cost of a building even without rejecting the books and refers it under section 269 to a Valuation Officer. The Valuation Officer must obtain the occupant''s consent before entering the building to inspect it.', 'ICAI tests sub-section (2): the Assessing Officer does not need to reject books of account as incorrect or incomplete before referring a matter to a Valuation Officer. Students also overlook the requirement of occupant consent for physical entry and inspection.', '2026-12-04 16:15:38', '2026-12-22 13:48:10'),
+  (638, 35, 'Sec 270', 'Assessment of Return of Income.', 'Income-tax Act, 2025', 'Tax Year 2026-27 (May 2027)', null, 270. (1) Where a return has been made under section 263, or in response to a notice
 under section 268(1) such return shall be processed in the following manner:—
 (a)	the total income or loss shall be computed after making the adjustments
 towards the following:—
@@ -3265,7 +3541,7 @@ in the return of any preceding tax year, as may be prescribed; or
 off of loss is claimed was furnished beyond the due date specified
 under section 263(1); or
 (v)	disallowance of expenditure or increase in income indicated in
-the audit report , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 17, '270. (1) Where a return has been made under section 263, or in response to a notice
+the audit report , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '270 Processing: 6 adjustments (arith, apparent, prior-yr, late loss, audit-rpt, late VIII-C) + prior notice.', 17, '270. (1) Where a return has been made under section 263, or in response to a notice
 under section 268(1) such return shall be processed in the following manner:—
 (a)	the total income or loss shall be computed after making the adjustments
 towards the following:—
@@ -3304,13 +3580,17 @@ in writing or in electronic mode;
 (b)	the response received from the assessee in this regard, if any, shall be
 considered; and in a case where no response is received within thirty
 days of the issue of such communication, such adjustments shall be made
-and thereafter the intimation under sub-section (1)(d) shall be sent.', false, null, null, null, null, '2026-12-04 16:15:38', '2026-12-04 16:15:38'),
+and thereafter the intimation under sub-section (1)(d) shall be sent.', false, null, 'What it does — Sets summary processing rules for returns filed under section 263 or a section 268(1) notice, determining final tax payable or refund due.
+Who it binds — Every assessee whose return is processed and the tax administration.
+When it bites — Whenever a return under section 263 or section 268(1) is processed.
+What happens — Income or loss is adjusted for: arithmetical errors; apparent incorrect claims; prescribed inconsistencies with preceding-year returns; loss set-off disallowance if filed past section 263(1) due date; audit-report expenditure disallowances or income additions omitted from the return; and Chapter VIII-C deduction disallowance if filed late. Tax, interest, and fee are computed; TDS, TCS, advance tax, Chapter IX relief, self-assessment tax, and other payments are credited; an intimation issues; and refunds are granted.
+The exception / carve-out — Under sub-section (2), a prior communication must be given to the assessee before making any adjustment under sub-section (1)(a).', 'Example 1 — A taxpayer files her Tax Year 2026-27 return after the section 263(1) due date claiming a Chapter VIII-C deduction and a brought-forward loss set-off. Under section 270(1)(a), CPC sends a prior communication proposing to disallow those claims before issuing the intimation.', 'ICAI tests the exact six permissible adjustments under section 270(1)(a), especially audit-report mismatches and late-return disallowances of losses and Chapter VIII-C deductions. Another classic trap is forgetting the mandatory prior communication to the assessee before applying adjustments.', '2026-12-04 16:15:38', '2026-12-25 18:54:33'),
   (639, 7, 'Sec 1', 'Short title, extent and commencement', 'CGST Act, 2017', '2026-27', null, '1. The Act may be called the Central Goods and Services Tax Act, 2017.
 2. The Act extends to the whole of India.
 3. The Act comes into force on such date as the Central Government may appoint, by notification in the Official Gazette.
 4. Different dates may be appointed for different provisions of the Act.
 5. A reference in any provision to the commencement of the Act is construed as a reference to the coming into force of that provision.
-6. The words ''except the State of Jammu and Kashmir'' were omitted by the Central Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017 (No. 26 of 2017), brought into force w.e.f. 8th July, 2017.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 3, '*Section 1. Short title, extent and commencement.-
+6. The words ''except the State of Jammu and Kashmir'' were omitted by the Central Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017 (No. 26 of 2017), brought into force w.e.f. 8th July, 2017.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 1 CGST = Whole of India (J&K added w.e.f. 8 July 2017); staggered commencement dates allowed!', 3, '*Section 1. Short title, extent and commencement.-
 (1) This Act may be called the Central Goods and Services Tax Act, 2017.
 (2) It extends to the whole of India 1[****]2
 (3) It shall come into force on such date as the Central Government may, by notification in the
@@ -3333,14 +3613,14 @@ Who it binds: the Central Government, which chooses the dates, and every taxpaye
 When it bites: from the appointed date, and in the manner the proviso allows, section by section.
 What happens: different provisions may be brought into force on different dates, and where a provision refers to the commencement of this Act, that reference is read as a reference to the coming into force of that very provision.
 The exception: there is no carve-out from the Act''s reach once it is in force; the only flexibility is in the timing and in the staggering of different dates.', 'Example 1 - The Central Government notifies that the Act comes into force on a particular date and, in the same notification, provides that the provisions on levy are brought into force three months later. The levy provisions therefore bite only from their own appointed date, and a reference in any of those provisions to the commencement of the Act is construed as a reference to the coming into force of that provision and not to the earlier date.
-Example 2 - The footnotes to the section record that the words ''except the State of Jammu and Kashmir'' were omitted by the Central Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017 (No. 26 of 2017), brought into force w.e.f. 8th July, 2017, and that the earlier CGST (Extension to Jammu and Kashmir) Ordinance, 2017 was repealed w.e.f. the same date, with anything done or any action taken under the Ordinance deemed to have been done or taken under the corresponding provisions of the Act.', 'ICAI asks you to note the short title, the extent and the date of commencement, then apply the proviso to facts. The trap is treating the reference to commencement as one single date when different provisions may be notified on different dates, and overlooking that the Jammu and Kashmir carve-out has since been removed.', '2026-12-04 16:38:50', '2026-12-04 16:43:39'),
+Example 2 - The footnotes to the section record that the words ''except the State of Jammu and Kashmir'' were omitted by the Central Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017 (No. 26 of 2017), brought into force w.e.f. 8th July, 2017, and that the earlier CGST (Extension to Jammu and Kashmir) Ordinance, 2017 was repealed w.e.f. the same date, with anything done or any action taken under the Ordinance deemed to have been done or taken under the corresponding provisions of the Act.', 'ICAI asks you to note the short title, the extent and the date of commencement, then apply the proviso to facts. The trap is treating the reference to commencement as one single date when different provisions may be notified on different dates, and overlooking that the Jammu and Kashmir carve-out has since been removed.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (640, 7, 'Sec 2', 'Definitions', 'CGST Act, 2017', '2026-27', null, '1. The definitions apply throughout the Act, unless the context otherwise requires.
-2. Some terms borrow their meaning from other statutes: actionable claim from section 3 of the Transfer of Property Act, 1882, associated enterprises from section 92A of the Income-tax Act, 1961, cess from the Goods and Services Tax (Compensation to States) Act, and chartered accountant from the Chartered Accountants Act, 1949.
+2. Some terms borrow their meaning from other statutes: actionable claim from section 3 of the Transfer of Property Act, 1882, associated enterprises from section 92A of the Income-tax Act, 1961 [succeeded by Income-tax Act, 2025 w.e.f. 1-4-2026], cess from the Goods and Services Tax (Compensation to States) Act, and chartered accountant from the Chartered Accountants Act, 1949.
 3. Adjudicating authority means any authority appointed or authorised to pass an order or decision under the Act, but does not include the Central Board of Indirect Taxes and Customs, the Revisional Authority, the Authority for Advance Ruling, the Appellate Authority for Advance Ruling, the National Appellate Authority for Advance Ruling, the Appellate Authority, the Appellate Tribunal and the authority referred to in sub-section (2) of section 171.
 4. Aggregate turnover covers taxable supplies other than inward supplies on which tax is payable on reverse charge, exempt supplies, exports of goods or services, and inter-State supplies of persons having the same Permanent Account Number, computed on an all-India basis and excluding central tax, State tax, Union territory tax, integrated tax and cess.
 5. Address of delivery is the address of the recipient indicated on the tax invoice, while address on record is the address of the recipient as available in the records of the supplier.
 6. Assessment covers self-assessment, re-assessment, provisional assessment, summary assessment and best judgment assessment.
-7. Business is an inclusive list that includes trade, commerce, manufacture, profession, vocation, adventure, wager or any similar activity whether or not for a pecuniary benefit, and also ancillary activities, club facilities to members, admission for a consideration, and activities of a race club including a totalisator or a licence to a book maker.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 5, '*Section 2. Definitions.-
+7. Business is an inclusive list that includes trade, commerce, manufacture, profession, vocation, adventure, wager or any similar activity whether or not for a pecuniary benefit, and also ancillary activities, club facilities to members, admission for a consideration, and activities of a race club including a totalisator or a licence to a book maker.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 2: PAN-India Aggregate Turnover excludes RCM inward & GST/Cess; Adjudicating Authority excludes Board/AAAR/Tribunal/GSTAT!', 5, '*Section 2. Definitions.-
 In this Act, unless the context otherwise requires,-
 (1) "actionable claim" shall have the same meaning as assigned to it in section 3 of the
 Transfer of Property Act, 1882 (4 of 1882);
@@ -3441,12 +3721,12 @@ Who it binds: the tax officer, the assessee and the appellate authority, all of 
 When it bites: whenever a defined term appears in a section, including while computing aggregate turnover for registration and while deciding who is a proper officer.
 What happens: the definition governs. Adjudicating authority is any authority appointed or authorised to pass an order, but it excludes the Board, the Revisional Authority, the advance ruling authorities and their appellate bodies, the Appellate Authority and the Appellate Tribunal.
 The exception: ''unless the context otherwise requires'' allows a departure, and the two address definitions point in opposite directions, address of delivery to the tax invoice and address on record to the supplier''s records.', 'Example 1 - A registered person has taxable supplies of Rs. 50,00,000, exempt supplies of Rs. 20,00,000, exports of Rs. 10,00,000 and inter-State supplies of Rs. 15,00,000 to persons having the same Permanent Account Number, and also inward supplies of Rs. 8,00,000 on which tax is payable on reverse charge. Aggregate turnover is Rs. 95,00,000, being Rs. 50,00,000 plus Rs. 20,00,000 plus Rs. 10,00,000 plus Rs. 15,00,000; the reverse-charge inward supplies are excluded, as are central tax, State tax, Union territory tax, integrated tax and cess, and inter-State supplies count only where the persons share the same Permanent Account Number.
-Example 2 - The supplier''s records show the recipient''s address as 18 Ring Road, but the tax invoice issued to the recipient carries 22 Park Street as the address of delivery. Address of delivery is 22 Park Street, since it is the address indicated on the tax invoice, and address on record is 18 Ring Road, since it is the address available in the records of the supplier.', 'ICAI uses the definitions to test whether a fact pattern fits a defined term, most often aggregate turnover for registration. The trap is computing aggregate turnover tax-inclusive, adding reverse-charge inward supplies, counting inter-State supplies to persons with different Permanent Account Numbers, and reading the two address definitions as one.', '2026-12-04 16:38:50', '2026-12-04 16:43:39'),
+Example 2 - The supplier''s records show the recipient''s address as 18 Ring Road, but the tax invoice issued to the recipient carries 22 Park Street as the address of delivery. Address of delivery is 22 Park Street, since it is the address indicated on the tax invoice, and address on record is 18 Ring Road, since it is the address available in the records of the supplier.', 'ICAI uses the definitions to test whether a fact pattern fits a defined term, most often aggregate turnover for registration. The trap is computing aggregate turnover tax-inclusive, adding reverse-charge inward supplies, counting inter-State supplies to persons with different Permanent Account Numbers, and reading the two address definitions as one.', '2026-12-04 16:38:50', '2026-12-25 18:54:33'),
   (641, 7, 'Sec 3', 'Officers under this Act', 'CGST Act, 2017', '2026-27', null, '1. The Government appoints officers for the purposes of the Act by notification.
 2. The classes appointed are, in order of rank: Principal Chief Commissioners or Principal Directors General of Central Tax; Chief Commissioners or Directors General of Central Tax; Principal Commissioners or Principal Additional Directors General of Central Tax; Commissioners or Additional Directors General of Central Tax; Additional Commissioners or Additional Directors of Central Tax; Joint Commissioners or Joint Directors of Central Tax; Deputy Commissioners or Deputy Directors of Central Tax; and Assistant Commissioners or Assistant Directors of Central Tax.
 3. The Government may appoint any other class of officers as it deems fit.
 4. Officers appointed under the Central Excise Act, 1944 are deemed to be officers appointed under the provisions of this Act.
-5. The Board may appoint further officers under section 4, in addition to the officers notified under this section.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 7, '* Section 3. Officers under this Act.-
+5. The Board may appoint further officers under section 4, in addition to the officers notified under this section.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 3 Ranks: PCC -> CC -> PC -> C -> AC -> JC -> DC -> Asst.C (Excise officers deemed GST officers!)', 7, '* Section 3. Officers under this Act.-
 The Government shall, by notification, appoint the following classes of officers for the
 purposes of this Act, namely:-
 (a) Principal Chief Commissioners of Central Tax or Principal Directors General of Central
@@ -3470,11 +3750,11 @@ Who it binds: the Government, which makes the appointments, and the officers the
 When it bites: the moment the notification appointing the class is issued.
 What happens: the appointed officers become the machinery for assessment, demand and recovery under the Act, and the Board may separately appoint additional persons under section 4.
 The exception: there is none on the face of the list, but the proviso carries in the officers appointed under the Central Excise Act, 1944, deeming them to be officers appointed under this Act, so an excise officer is not outside the Act.', 'Example 1 - A Deputy Commissioner of Central Tax issues an assessment order under the Act. Deputy Commissioners of Central Tax fall within clause (g) of the list in section 3, so the officer belongs to a class the Government may appoint for the purposes of the Act and the order is made by an officer appointed under it.
-Example 2 - A Senior Tax Assistant of Central Excise is posted in a GST jurisdiction. Officers appointed under the Central Excise Act, 1944 are deemed to be officers appointed under this Act by the proviso to section 3, so the officer can function under the CGST Act without a separate appointment, and the Government may in addition appoint any other class of officers it deems fit under clause (i).', 'ICAI asks you to state the classes of officers appointed under the Act, or to place a given officer in the hierarchy and say whether the officer can act under it. The trap is forgetting the deemed-appointment proviso for Central Excise officers and the open-ended power in clause (i) to appoint any other class of officers.', '2026-12-04 16:38:50', '2026-12-04 16:43:39'),
+Example 2 - A Senior Tax Assistant of Central Excise is posted in a GST jurisdiction. Officers appointed under the Central Excise Act, 1944 are deemed to be officers appointed under this Act by the proviso to section 3, so the officer can function under the CGST Act without a separate appointment, and the Government may in addition appoint any other class of officers it deems fit under clause (i).', 'ICAI asks you to state the classes of officers appointed under the Act, or to place a given officer in the hierarchy and say whether the officer can act under it. The trap is forgetting the deemed-appointment proviso for Central Excise officers and the open-ended power in clause (i) to appoint any other class of officers.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (642, 7, 'Sec 4', 'Appointment of Officers', 'CGST Act, 2017', '2026-27', null, '1. The Board may, in addition to the officers notified by the Government under section 3, appoint such persons as it may think fit to be officers under the Act.
 2. The Board may, by order, authorise any officer referred to in clauses (a) to (h) of section 3 to appoint officers of central tax below the rank of Assistant Commissioner of central tax for the administration of the Act.
 3. The delegation under sub-section (2) is confined to officers below the rank of Assistant Commissioner of central tax.
-4. The power under sub-section (1) is in addition to, and not in substitution for, the officers notified by the Government under section 3.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 9, '*Section 4. Appointment of Officers-
+4. The power under sub-section (1) is in addition to, and not in substitution for, the officers notified by the Government under section 3.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 4: Board appoints EXTRA officers beyond Sec 3 & delegates hiring BELOW Asst. Commissioner!', 9, '*Section 4. Appointment of Officers-
 (1) The Board may, in addition to the officers as may be notified by the Government
 under section 3, appoint such persons as it may think fit to be the officers under this Act.
 (2) Without prejudice to the provisions of sub-section (1), the Board may, by order,
@@ -3487,12 +3767,12 @@ Who it binds: the Board, which exercises the power, and the persons it appoints,
 When it bites: when the Board makes the appointment; the power operates in addition to the section 3 list and not in place of it.
 What happens: the appointee becomes an officer under the Act, and the Board may, by order, authorise any officer in clauses (a) to (h) of section 3 to appoint officers of central tax below the rank of Assistant Commissioner of central tax for the administration of this Act.
 The exception: the delegation under sub-section (2) reaches only officers below the rank of Assistant Commissioner of central tax, so an officer of that rank or above cannot be appointed through this route.', 'Example 1 - The Board appoints a person who is not an officer of the Central Tax cadre as an officer under the Act. That appointment is valid under sub-section (1), and the appointee becomes an officer under the Act for the administration of it, in addition to the officers notified by the Government under section 3.
-Example 2 - By order, the Board authorises a Joint Commissioner of Central Tax to appoint officers of central tax below the rank of Assistant Commissioner of central tax. The Joint Commissioner may appoint an officer of that lower rank, but cannot appoint an officer of the rank of Assistant Commissioner or above, because the delegated authority stops below that rank.', 'ICAI frames this as a short note on how the officer strength is built: Board appointments in addition to the notified classes, and the power of delegation with its rank limit. The trap is saying the Board may appoint anyone, or that an authorised officer can appoint an Assistant Commissioner.', '2026-12-04 16:38:50', '2026-12-04 16:43:39'),
+Example 2 - By order, the Board authorises a Joint Commissioner of Central Tax to appoint officers of central tax below the rank of Assistant Commissioner of central tax. The Joint Commissioner may appoint an officer of that lower rank, but cannot appoint an officer of the rank of Assistant Commissioner or above, because the delegated authority stops below that rank.', 'ICAI frames this as a short note on how the officer strength is built: Board appointments in addition to the notified classes, and the power of delegation with its rank limit. The trap is saying the Board may appoint anyone, or that an authorised officer can appoint an Assistant Commissioner.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (643, 7, 'Sec 5', 'Powers of officers under GST', 'CGST Act, 2017', '2026-27', null, '1. An officer of central tax may exercise the powers and discharge the duties conferred or imposed on him, subject to such conditions and limitations as the Board may impose.
 2. An officer of central tax may exercise the powers and discharge the duties conferred on any other officer of central tax who is subordinate to him.
 3. The Commissioner may, subject to such conditions and limitations as may be specified by him, delegate his powers to any other officer who is subordinate to him.
 4. Notwithstanding anything in the section, an Appellate Authority shall not exercise the powers and discharge the duties conferred or imposed on any other officer of central tax.
-5. Delegation under sub-section (3) is confined to subordinate officers.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 11, '* Section 5. Powers of officers under GST-
+5. Delegation under sub-section (3) is confined to subordinate officers.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 5 Powers: Subordinate step-in OK, Commissioner delegates down, Appellate Authority CANNOT act as other officer!', 11, '* Section 5. Powers of officers under GST-
 (1) Subject to such conditions and limitations as the Board may impose, an officer of central
 tax may exercise the powers and discharge the duties conferred or imposed on him under
 this Act.
@@ -3509,12 +3789,12 @@ Who it binds: the officers of central tax and, through them, the assessees who d
 When it bites: whenever an officer has to act, and sub-section (2) allows a senior officer to act for a subordinate one, that is to exercise the powers and discharge the duties conferred on any other officer of central tax who is subordinate to him.
 What happens: a Joint Commissioner may step in and perform the duties of a Deputy Commissioner, and the Commissioner may, subject to such conditions and limitations as he may specify, delegate his powers to any subordinate officer.
 The exception: sub-section (4) takes the Appellate Authority out of the arrangement altogether, for it shall not exercise the powers and discharge the duties conferred on any other officer of central tax, and sub-section (3) permits delegation only to a subordinate officer, not sideways or upward.', 'Example 1 - A notice under the Act falls due but the officer normally authorised to issue it is on leave. The Joint Commissioner, being senior to the Deputy Commissioner who would issue the notice, may exercise that officer''s powers and discharge that officer''s duties, subject to any conditions and limitations the Board has imposed.
-Example 2 - The Commissioner delegates his powers in writing to an Additional Commissioner, a subordinate officer, with conditions specified by him, and the Additional Commissioner acts within those limits. The Appellate Authority, however, cannot act for any officer of central tax, so a similar delegation to it has no effect.', 'ICAI asks how a power may be exercised by someone other than the officer who holds it, and the sections 3 to 6 chain is usually tested together. The trap is delegating the Commissioner''s powers to the Appellate Authority, which sub-section (4) expressly excludes, or delegating to an officer who is not subordinate.', '2026-12-04 16:38:50', '2026-12-04 16:43:39'),
+Example 2 - The Commissioner delegates his powers in writing to an Additional Commissioner, a subordinate officer, with conditions specified by him, and the Additional Commissioner acts within those limits. The Appellate Authority, however, cannot act for any officer of central tax, so a similar delegation to it has no effect.', 'ICAI asks how a power may be exercised by someone other than the officer who holds it, and the sections 3 to 6 chain is usually tested together. The trap is delegating the Commissioner''s powers to the Appellate Authority, which sub-section (4) expressly excludes, or delegating to an officer who is not subordinate.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (644, 7, 'Sec 6', 'Authorisation of officers of State tax or Union territory tax as proper officer in', 'CGST Act, 2017', '2026-27', null, '1. Officers appointed under the State Goods and Services Tax Act or the Union Territory Goods and Services Tax Act are authorised to be the proper officers for the purposes of this Act.
 2. The authorisation is subject to such conditions as the Government specifies, on the recommendations of the Council, by notification.
 3. Where such a proper officer issues an order under this Act, he shall also issue an order under the State or Union territory Act, under intimation to the jurisdictional officer of State tax or Union territory tax.
 4. Where a proper officer under the State or Union territory Act has initiated proceedings on a subject matter, no proceedings shall be initiated by the proper officer under this Act on the same subject matter.
-5. Proceedings for rectification, appeal and revision of any order passed by an officer appointed under this Act shall not lie before an officer appointed under the State or Union territory Act.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 13, '* Section 6. Authorisation of officers of State tax or Union territory tax as proper officer in
+5. Proceedings for rectification, appeal and revision of any order passed by an officer appointed under this Act shall not lie before an officer appointed under the State or Union territory Act.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 6 Cross-Empowerment: One proceeding per subject matter (SGST/UTGST blocks CGST); appeals stay in same Act!', 13, '* Section 6. Authorisation of officers of State tax or Union territory tax as proper officer in
 certain circumstances-
 (1) Without prejudice to the provisions of this Act, the officers appointed under the State
 Goods and Services Tax Act or the Union Territory Goods and Services Tax Act are
@@ -3546,12 +3826,12 @@ Who it binds: the State and Union territory tax officers, the Central Government
 When it bites: when such an officer acts under this Act, and again in the parallel proceedings under the State Act.
 What happens: where such a proper officer issues an order under this Act, he shall also issue an order under the State or Union territory Act, under intimation to the jurisdictional officer of State tax or Union territory tax; and where a proper officer under the State or Union territory Act has already initiated proceedings on a subject matter, no proceedings shall be initiated under this Act on the same subject matter.
 The exception: proceedings for rectification, appeal and revision of an order passed by an officer appointed under this Act shall not lie before an officer appointed under the State or Union territory Act.', 'Example 1 - A proper officer appointed under the State Goods and Services Tax Act issues an order under the CGST Act on a matter that has also been raised under the State Act. He must also issue the corresponding order under the State Act and intimate the jurisdictional officer of State tax. If the State proper officer had already initiated proceedings on that same subject matter, the proper officer under this Act could not have started proceedings on it.
-Example 2 - A taxpayer is dissatisfied with an order passed by an officer appointed under the CGST Act and moves for rectification, appeal or revision. The application lies before an officer appointed under this Act and not before an officer appointed under the State or Union territory Act, even though State tax officers are authorised as proper officers under sub-section (1).', 'ICAI frames this as a coordination question: who may act as a proper officer for central tax, what the officer must do in parallel under the State Act, and where a challenge to an order lies. The trap is letting rectification, appeal or revision of a CGST order go before a State tax officer, or starting proceedings under the Act on a subject matter already taken up by the State proper officer.', '2026-12-04 16:38:50', '2026-12-04 16:43:39'),
+Example 2 - A taxpayer is dissatisfied with an order passed by an officer appointed under the CGST Act and moves for rectification, appeal or revision. The application lies before an officer appointed under this Act and not before an officer appointed under the State or Union territory Act, even though State tax officers are authorised as proper officers under sub-section (1).', 'ICAI frames this as a coordination question: who may act as a proper officer for central tax, what the officer must do in parallel under the State Act, and where a challenge to an order lies. The trap is letting rectification, appeal or revision of a CGST order go before a State tax officer, or starting proceedings under the Act on a subject matter already taken up by the State proper officer.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (645, 13, 'Sec 11', 'Power to grant Exemption', 'CGST Act, 2017', '2026-27', null, '1. Where the Government is satisfied that it is necessary in the public interest, on the recommendations of the Council, it may by notification exempt generally, either absolutely or subject to conditions, goods or services of any specified description from the whole or any part of the tax leviable, with effect from a specified date.
 2. The Government may, on the recommendations of the Council, by special order in each case, under circumstances of an exceptional nature stated in the order, exempt from payment of tax any goods or services on which tax is leviable.
 3. The Government may insert an explanation in a notification or order for clarifying its scope or applicability, by notification at any time within one year of issue of the notification or order.
 4. Every such explanation has effect as if it had always been part of the first such notification or order.
-5. Where an exemption from the whole or part of the tax is granted absolutely, the registered person supplying the goods or services shall not collect tax in excess of the effective rate on that supply.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 12, 'Section 11. Power to grant Exemption.-
+5. Where an exemption from the whole or part of the tax is granted absolutely, the registered person supplying the goods or services shall not collect tax in excess of the effective rate on that supply.', null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 11 Exemption: General (Notification) or Exceptional (Special Order); 1-year window for clarifying Explanation!', 12, 'Section 11. Power to grant Exemption.-
 (1) Where the Government is satisfied that it is necessary in the public interest so to do, it
 may, on the recommendations of the Council, by notification, exempt generally, either
 absolutely or subject to such conditions as may be specified therein, goods or services or
@@ -3583,7 +3863,7 @@ When it bites: from the date specified in the notification.
 What happens: the specified goods or services carry no tax, or carry it only to the extent the notification leaves it, and sub-section (2) allows a special order in each case, under circumstances of an exceptional nature to be stated in the order, to exempt from payment of tax any goods or services on which tax is leviable.
 The exception: sub-section (3) allows an explanation to be inserted in a notification or order by notification at any time within one year of its issue, and every such explanation has effect as if it had always been part of the original notification or order; the Explanation also says that where the exemption is granted absolutely, the registered person shall not collect tax in excess of the effective rate on that supply.', 'Example 1 - A notification exempts a specified category of goods from the whole of the tax with effect from 1 April 2026, subject to the condition that the supplier is registered. A registered supplier of those goods is not liable to tax on that supply, and under the Explanation the supplier shall not collect tax in excess of the effective rate on it; a supplier who does not satisfy the condition cannot take the exemption, because the notification is conditional.
 Example 2 - In a case of circumstances of an exceptional nature, which the order itself states, the Government exempts from payment of tax a particular consignment of services. The exemption operates through a special order under sub-section (2) for that case alone, unlike the general notification under sub-section (1).
-Example 3 - Nine months after issuing a notification, the Government issues a further notification inserting an explanation to clarify its scope or applicability. The explanation has effect as if it had always been part of the original notification, so it operates from the date of the original notification and not from the date of the clarification; an explanation cannot be inserted under sub-section (3) once one year has run from the issue of the original notification or order.', 'ICAI asks you to distinguish the general exemption notification from the special order in exceptional cases, and to fix the one-year window for explanations. The trap is treating every exemption as absolute when the notification imposes conditions, and reading an explanation inserted within one year as operating only from the date of the clarification.', '2026-12-04 16:38:50', '2026-12-04 16:43:39'),
+Example 3 - Nine months after issuing a notification, the Government issues a further notification inserting an explanation to clarify its scope or applicability. The explanation has effect as if it had always been part of the original notification, so it operates from the date of the original notification and not from the date of the clarification; an explanation cannot be inserted under sub-section (3) once one year has run from the issue of the original notification or order.', 'ICAI asks you to distinguish the general exemption notification from the special order in exceptional cases, and to fix the one-year window for explanations. The trap is treating every exemption as absolute when the notification imposes conditions, and reading an explanation inserted within one year as operating only from the date of the clarification.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (646, 58, 'Sec 18', 'Availability of credit in special circumstances', 'CGST Act, 2017', '2026-27', null, * Section 18. Availability of credit in special circumstances.-
 (1) Subject to such conditions and restrictions as may be prescribed-
 (a) a person who has applied for registration under this Act within thirty days from the date
@@ -3593,7 +3873,7 @@ semi-finished or finished goods held in stock on the day immediately preceding t
 from which he becomes liable to pay tax under the provisions of this Act;
 (b) a person who takes registration under sub-section (3) of section 25 shall be entitled to
 take credit of input tax in respect of inputs held in stock and inputs contained in semi-
-finished or finished goods held in stock, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 19, '* Section 18. Availability of credit in special circumstances.-
+finished or finished goods held in stock, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 18 Stock ITC: 30-day apply = day before liable; Voluntary = day before grant; Exit Sec 10 = inputs + capital goods!', 19, '* Section 18. Availability of credit in special circumstances.-
 (1) Subject to such conditions and restrictions as may be prescribed-
 (a) a person who has applied for registration under this Act within thirty days from the date
 on which he becomes liable to registration and has been granted such registration shall be
@@ -3648,7 +3928,12 @@ machinery determined under section 15, whichever is higher:
 Provided that where refractory bricks, moulds and dies, jigs and fixtures are supplied as
 scrap, the taxable person may pay tax on the transaction value of such goods determined
 undersection 15.
-*Enforced w.e.f. 1st July, 2017.', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+*Enforced w.e.f. 1st July, 2017.', false, null, 'What it does — Grants input tax credit on opening stock of inputs (and capital goods on exiting composition) in special transitional situations.
+Who it binds — Newly registered taxpayers, voluntary registrants, and registered persons exiting the Section 10 composition scheme.
+When it bites — When a person applies for registration within 30 days of becoming liable, obtains voluntary registration under Sec 25(3), or ceases to pay tax under Sec 10.
+What happens — Under Sec 18(1)(a), applicants applying within 30 days of liability claim ITC on inputs in stock (including semi-finished and finished goods) on the day before liability arose. Under Sec 18(1)(b), voluntary registrants claim ITC on inputs in stock on the day before grant of registration. Under Sec 18(1)(c), persons leaving Sec 10 claim ITC on inputs in stock and capital goods on the day before normal tax liability starts.
+The exception / carve-out — Applying beyond 30 days of becoming liable forfeits the retrospective opening-stock credit under Sec 18(1)(a).', 'Example 1 — A trader crosses the registration threshold on 10 August and applies on 25 August (within 30 days). After grant of registration, the trader can claim ITC on inputs in stock held on 9 August.
+Example 2 — A voluntary registrant under Sec 25(3) receives the certificate on 15 September; stock ITC is anchored to inputs held on 14 September.', 'ICAI tests the exact cut-off date (''day immediately preceding'') and checks whether the mandatory applicant applied within the 30-day window.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (647, 58, 'Sec 19', 'Taking input tax credit in respect of inputs and capital goods sent for job', 'CGST Act, 2017', '2026-27', null, * Section 19. Taking input tax credit in respect of inputs and capital goods sent for job
 work.-
 (1) The principal shall, subject to such conditions and restrictions as may be prescribed, be
@@ -3659,7 +3944,7 @@ sent to a job worker for job work without being first brought to his place of bu
 (3) Where the inputs sent for job work are not received back by the principal after
 completion of job work or otherwise or are not supplied from the place of business of the
 job worker in accordance with clause (a) or clause (b) of sub-section (1) of
-section 143, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 21, '* Section 19. Taking input tax credit in respect of inputs and capital goods sent for job
+section 143, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 19 Job Work: Direct delivery OK; 1-year return (receipt date if direct) else Deemed Supply!', 21, '* Section 19. Taking input tax credit in respect of inputs and capital goods sent for job
 work.-
 (1) The principal shall, subject to such conditions and restrictions as may be prescribed, be
 allowed input tax credit on inputs sent to a job worker for job work.
@@ -3691,7 +3976,12 @@ years shall be counted from the date of receipt of capital goods by the job work
 jigs and fixtures, or tools sent out to a job worker for job work.
 Explanation .- For the purpose of this section, "principal" means the person referred to in
 section 143.
-*Enforced w.e.f. 1st July, 2017.', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+*Enforced w.e.f. 1st July, 2017.', false, null, 'What it does — Allows a principal to claim ITC on inputs sent to a job worker, including direct dispatch, subject to timely return.
+Who it binds — Registered principals outsourcing processing or job work under GST.
+When it bites — Whenever inputs are sent to a job worker (directly from a supplier or from the principal''s premises) without payment of tax.
+What happens — The principal may take ITC on inputs even if delivered directly to the job worker without first entering the principal''s premises (overriding Sec 16(2)(b)). However, inputs must be returned after job work or supplied from the job worker''s premises per Sec 143(1) within one year of being sent out. If not, the dispatch is deemed a supply by the principal to the job worker on the original dispatch date.
+The exception / carve-out — When inputs are sent directly to the job worker, the one-year clock runs from the date the job worker receives the inputs.', 'Example 1 — Principal dispatches steel sheets to a job worker on 1 May. They must return or be supplied by 1 May of the following year; otherwise, the dispatch is deemed a taxable supply retroactive to 1 May.
+Example 2 — A supplier sends raw material directly to the job worker on 10 June; the job worker receives it on 15 June. The one-year limit runs from 15 June.', 'ICAI tests the starting date of the one-year clock on direct shipments (date of receipt by job worker, not dispatch date) and the deemed-supply consequence on default.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (648, 58, 'Sec 21', 'Manner of recovery of credit distributed in excess', 'CGST Act, 2017', '2026-27', null, *Section 21. Manner of recovery of credit distributed in excess.-
 Where the Input Service Distributor distributes the credit in contravention of the provisions
 contained in section 20 resulting in excess distribution of credit to one or more recipients of
@@ -3705,7 +3995,7 @@ Rules
 Input Tax Credit
 Rule 36. Documentary requirements and conditions for claiming input tax credit.-
 (1) The input tax credit shall be availed by a registered person, including the Input Service
-Distributor, on the ba, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 23, '*Section 21. Manner of recovery of credit distributed in excess.-
+Distributor, on the ba, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 21 Excess ISD Credit: Recover from RECIPIENT + interest u/s 73/74!', 23, '*Section 21. Manner of recovery of credit distributed in excess.-
 Where the Input Service Distributor distributes the credit in contravention of the provisions
 contained in section 20 resulting in excess distribution of credit to one or more recipients of
 credit, the excess credit so distributed shall be recovered from such recipients along with
@@ -3795,7 +4085,11 @@ sub-section (2) of section 16:
 Provided further that the value of supplies on account of any amount added in accordance
 with the provisions of clause (b) of sub-section (2) of section 15 shall be deemed to have
 been paid for the purposes of the second proviso to sub-section (2) of section 16
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+[... provision continues in the bare Act ...]', false, null, 'What it does — Provides the recovery mechanism when an Input Service Distributor (ISD) distributes excess ITC in breach of Section 20.
+Who it binds — Recipient branches/units that received excess credit and the GST authorities initiating recovery.
+When it bites — Whenever an ISD violates Section 20 distribution rules, resulting in excess credit passing to one or more recipients.
+What happens — The excess credit distributed must be recovered from those recipient units (not from the ISD) along with applicable interest. Determination of the recoverable amount follows the adjudication provisions of Section 73 or Section 74 mutatis mutandis.
+The exception / carve-out — There is no carve-out excusing a recipient from interest when excess ISD credit is recovered.', 'Example 1 — An ISD wrongly distributes Rs. 2 lakh extra credit to its Pune branch contrary to Section 20. Recovery proceedings under Section 73/74 with interest are initiated against the Pune branch (the recipient).', 'ICAI tests who faces recovery under Sec 21 — students mistakenly answer ''the ISD'', whereas the Act recovers excess credit with interest from the recipient units.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (649, 59, 'Sec 26', 'Deemed registration', 'CGST Act, 2017', '2026-27', null, *Section 26. Deemed registration.-
 (1) The grant of registration or the Unique Identity Number under the State Goods and
 Services Tax Act or the Union Territory Goods and Services Tax Act shall be deemed to be a
@@ -3806,7 +4100,7 @@ under this Act within the time specified in sub-section (10) of section 25.
 application for registration or the Unique Identity Number under the State Goods and
 Services Tax Act or the Union Territory Goods and Services Tax Act shall be deemed to be a
 rejection of application for registration under this Act.
-* Enf, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 4, '*Section 26. Deemed registration.-
+* Enf, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 26 Deemed Reg: SGST Grant = CGST Grant (unless rejected in time); SGST Reject = CGST Reject!', 4, '*Section 26. Deemed registration.-
 (1) The grant of registration or the Unique Identity Number under the State Goods and
 Services Tax Act or the Union Territory Goods and Services Tax Act shall be deemed to be a
 grant of registration or the Unique Identity Number under this Act subject to the condition
@@ -3818,7 +4112,12 @@ Services Tax Act or the Union Territory Goods and Services Tax Act shall be deem
 rejection of application for registration under this Act.
 * Enforced w.e.f. 22nd June, 2017.
 CGST Act and Rules and IGST Act and Rules
-103', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+103', false, null, 'What it does — Links CGST registration and UIN decisions directly with SGST/UTGST decisions to avoid duplicate registration approvals.
+Who it binds — Applicants seeking GST registration or Unique Identity Numbers (UIN) and proper officers under CGST/SGST/UTGST.
+When it bites — Whenever registration or UIN is granted or rejected under the corresponding State or Union Territory GST Act.
+What happens — Grant of registration or UIN under SGST/UTGST is deemed a grant under CGST unless rejected under CGST within the time prescribed in Section 25(10). Conversely, any rejection of registration or UIN under SGST/UTGST is deemed a rejection under CGST notwithstanding Section 25(10).
+The exception / carve-out — Deemed grant under CGST fails if the CGST proper officer rejects the application within the Section 25(10) timeframe.', 'Example 1 — A State tax officer grants GST registration to a trader and the CGST officer raises no rejection within the Section 25(10) timeline. Registration is deemed granted under CGST automatically.
+Example 2 — If the SGST officer rejects the application, it is automatically treated as rejected under CGST as well.', 'ICAI asks short conceptual questions checking whether cross-Act approval and rejection both flow automatically between SGST/UTGST and CGST.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (650, 59, 'Sec 27', 'Special provisions relating to casual taxable person and non-resident taxable', 'CGST Act, 2017', '2026-27', null, * Section 27. Special provisions relating to casual taxable person and non-resident taxable
 person.-
 (1) The certificate of registration issued to a casual taxable person or a non-resident taxable
@@ -3828,7 +4127,7 @@ taxable supplies only after the issuance of the certificate of registration:
 Provided that the proper officer may, on sufficient cause being shown by the said taxable
 person, extend the said period of ninety days by a further period not exceeding ninety days.
 (2) A casual taxable person or a non-resident taxable person shall, at the time of submission
-of application for registration under sub-section (1) of secti, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 6, '* Section 27. Special provisions relating to casual taxable person and non-resident taxable
+of application for registration under sub-section (1) of secti, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 27 CTP/NRTP: Earlier of applied period or 90d (+90d max ext) + Advance Estimated Tax Deposit!', 6, '* Section 27. Special provisions relating to casual taxable person and non-resident taxable
 person.-
 (1) The certificate of registration issued to a casual taxable person or a non-resident taxable
 person shall be valid for the period specified in the application for registration or ninety
@@ -3845,7 +4144,11 @@ person shall deposit an additional amount of tax equivalent to the estimated tax
 such person for the period for which the extension is sought.
 (3) The amount deposited under sub-section (2) shall be credited to the electronic cash
 ledger of such person and shall be utilised in the manner provided under section 49.
-* Enforced w.e.f. 22nd June, 2017.', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+* Enforced w.e.f. 22nd June, 2017.', false, null, 'What it does — Regulates validity period, extension limits, and mandatory advance tax deposit for Casual Taxable Persons (CTPs) and Non-Resident Taxable Persons (NRTPs).
+Who it binds — CTPs and NRTPs making occasional taxable supplies in a State/UT where they have no fixed place of business.
+When it bites — At the time of applying for GST registration under Section 25(1) and when requesting any validity extension.
+What happens — The certificate of registration is valid for the period specified in the application or 90 days from the effective date, whichever is earlier. Supplies may begin only after the certificate is issued. On sufficient cause, the proper officer may extend validity by up to a further 90 days. Both initial registration and any extension require an advance deposit equal to the estimated tax liability for that period.
+The exception / carve-out — Maximum total extension is capped at 90 days beyond the initial period, and no supplies are permitted before certificate issuance.', 'Example 1 — A trader applies for CTP registration for a 120-day exhibition. Initial validity is capped at 90 days (earlier of 120 or 90 days). To cover the remaining 30 days, the trader applies for an extension with an additional advance deposit equal to estimated tax for those 30 days.', 'ICAI checks the ''earlier of application period or 90 days'' rule, the single 90-day extension cap, and the upfront estimated tax deposit requirement.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (651, 59, 'Sec 28', 'Amendment of registration', 'CGST Act, 2017', '2026-27', null, * Section 28. Amendment of registration.-
 (1) Every registered person and a person to whom a Unique Identity Number has been
 assigned shall inform the proper officer of any changes in the information furnished at the
@@ -3857,7 +4160,7 @@ manner and within such period as may be prescribed:
 Provided that approval of the proper officer shall not be required in respect of amendment
 of such particulars as may be prescribed:
 Provided further that the proper officer shall not reject the application for amendment in
-the registra, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 8, '* Section 28. Amendment of registration.-
+the registra, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 28 Amendment: Non-core needs NO approval; Reject ONLY after hearing; SGST order = CGST order!', 8, '* Section 28. Amendment of registration.-
 (1) Every registered person and a person to whom a Unique Identity Number has been
 assigned shall inform the proper officer of any changes in the information furnished at the
 time of registration or subsequent thereto, in such form and manner and within such
@@ -3874,7 +4177,12 @@ CGST Act and Rules and IGST Act and Rules
 (3) Any rejection or approval of amendments under the State Goods and Services Tax Act or
 the Union Territory Goods and Services Tax Act, as the case may be, shall be deemed to be
 a rejection or approval under this Act.
-* Enforced w.e.f. 22nd June, 2017.', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+* Enforced w.e.f. 22nd June, 2017.', false, null, 'What it does — Requires registered persons and UIN holders to notify changes in registration particulars and governs officer approval or rejection.
+Who it binds — Every registered person, UIN holder, and the jurisdictional proper officer.
+When it bites — Whenever core or non-core information submitted at registration (or subsequently) changes.
+What happens — Taxpayers must intimate changes in prescribed form, manner, and time. Based on those details, the proper officer approves or rejects the amendment within the prescribed period. Core amendments require officer approval, while prescribed non-core particulars do not require approval. Any approval or rejection under SGST/UTGST is deemed approval or rejection under CGST.
+The exception / carve-out — The proper officer cannot reject an amendment application without first granting an opportunity of being heard.', 'Example 1 — A registered firm updates its mobile number (non-core field). Officer approval is not required under the proviso to Sec 28(2).
+Example 2 — Before rejecting a core change to business constitution, the officer must issue a hearing opportunity.', 'ICAI focuses on the mandatory opportunity of being heard before rejection and the deemed CGST effect of SGST/UTGST orders.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (652, 59, 'Sec 29', 'Cancellation 1[or suspension] of registration', 'CGST Act, 2017', '2026-27', null, * Section 29. Cancellation 1[or suspension] of registration.-
 (1) The proper officer may, either on his own motion or on an application filed by the
 registered person or by his legal heirs, in case of death of such person, cancel the
@@ -3885,7 +4193,7 @@ the proprietor, amalgamated with other legal entity, demerged or otherwise dispo
 (b) there is any change in the constitution of the business; or
 2[(c) the taxable person is no longer liable to be registered under section 22 or section 24 or
 intends to optout of the registration voluntarily made under sub-section (3) of section 25:]
-3[Provided th, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 10, '* Section 29. Cancellation 1[or suspension] of registration.-
+3[Provided th, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 29 Cancel/Suspend: Discontinue / Constitution change / No longer liable; pending = Suspend; Sec 29(2) can be retrospective!', 10, '* Section 29. Cancellation 1[or suspension] of registration.-
 (1) The proper officer may, either on his own motion or on an application filed by the
 registered person or by his legal heirs, in case of death of such person, cancel the
 registration, in such manner and within such period as may be prescribed, having regard to
@@ -3958,7 +4266,12 @@ CGST Act and Rules and IGST Act and Rules
 six months".
 6 Inserted by s. 14 of The Central Goods and Services Tax (Amendment) Act, 2018 (No. 31 of
 2018) - Brought into force w.e.f. 01st February, 2019 notified through Notification No.
-02/2019 - CT dated 29.01.2019.', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+02/2019 - CT dated 29.01.2019.', false, null, 'What it does — Empowers the proper officer to cancel or suspend GST registration either on application or on the officer''s own motion.
+Who it binds — Registered persons, their legal heirs (on death), and proper officers under CGST.
+When it bites — On discontinuance/full transfer/death/amalgamation/demerger, change in business constitution, voluntary opt-out/no longer liable under Sec 22 or 24, or prescribed contraventions.
+What happens — The officer may cancel registration on own motion, on the taxpayer''s application, or on a legal heir''s application. During pendency of cancellation proceedings, registration may be suspended for the prescribed period. Under Sec 29(2), the officer may cancel registration from any date, including a retrospective date, where contraventions occur.
+The exception / carve-out — Cancellation pending verification triggers suspension rather than immediate termination.', 'Example 1 — A sole proprietor passes away and the legal heir continues no further business; the heir may apply under Sec 29(1)(a) for cancellation of registration.
+Example 2 — While a voluntary cancellation application awaits processing, the proper officer suspends the registration under the proviso to Sec 29(1).', 'ICAI tests whether students include legal heirs among applicants, recognise retrospective cancellation under Sec 29(2), and distinguish suspension from final cancellation.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (653, 59, 'Sec 30', 'Revocation of cancellation of registration', 'CGST Act, 2017', '2026-27', null, * Section 30. Revocation of cancellation of registration.-
 **(1) Subject to such conditions as may be prescribed, any registered person, whose
 registration is cancelled by the proper officer on his own motion, may apply to such officer
@@ -3970,7 +4283,7 @@ for a period not exceeding thirty days;
 (b) by the Commissioner, for a further period not exceeding thirty days, beyond the
 period specified in clause (a).]
 (2) The proper officer may, in such manner and within such period as may be prescribed, by
-order, either revoke cancellation of the registration or reject the, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 12, '* Section 30. Revocation of cancellation of registration.-
+order, either revoke cancellation of the registration or reject the, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 30 Revocation: Suo motu ONLY; +30d Addl/Jt Comm, +30d more Comm; Hearing before reject!', 12, '* Section 30. Revocation of cancellation of registration.-
 **(1) Subject to such conditions as may be prescribed, any registered person, whose
 registration is cancelled by the proper officer on his own motion, may apply to such officer
 for revocation of cancellation of the registration in 1[such manner, within such time and
@@ -4068,7 +4381,12 @@ shall be issued electronically to the applicant in FORM GST REG-02 .
 (6) A person applying for registration as a casual taxable person shall be given a temporary
 reference number by the common portal for making advance deposit of tax in accordance
 with the provisions of section 27 and the acknowled
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+[... provision continues in the bare Act ...]', false, null, 'What it does — Lets a taxpayer whose registration was cancelled suo motu apply for revocation (restoration) of that registration.
+Who it binds — Taxpayers facing suo motu cancellation by the proper officer, plus Additional/Joint Commissioners and Commissioners handling extensions.
+When it bites — Only when the proper officer cancels registration on own motion (not when the taxpayer voluntarily cancelled).
+What happens — The taxpayer may apply for revocation within the prescribed manner and time. Condonation/extension powers allow up to 30 days by the Additional or Joint Commissioner, and a further period not exceeding 30 days by the Commissioner beyond that. The officer may either revoke cancellation or reject the application, and revocation under SGST/UTGST is deemed revocation under CGST.
+The exception / carve-out — Rejection requires an opportunity of being heard first, and no revocation application applies to voluntary cancellations.', 'Example 1 — A taxpayer''s GSTIN is cancelled suo motu by the proper officer. After curing the default, the taxpayer applies for revocation within the prescribed window; if delayed, Additional/Joint Commissioner may extend up to 30 days and the Commissioner for a further 30 days.
+Example 2 — Revocation under SGST automatically revokes cancellation under CGST.', 'ICAI tests the two-tier 30-day + 30-day extension authorities and the mandatory hearing before rejecting revocation.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (654, 60, 'Sec 32', 'Prohibition of unauthorised collection of tax', 'CGST Act, 2017', '2026-27', null, *Section 32. Prohibition of unauthorised collection of tax.-
 (1) A person who is not a registered person shall not collect in respect of any supply of
 goods or services or both any amount by way of tax under this Act.
@@ -4103,7 +4421,7 @@ to the recipient 2[one or more credit notes for supplies made in a financial yea
 such particulars as may be prescribed.
 (2) Any registered person who issues a credit note in relation to a supply of goods or
 services or both shall declare the details of such credit note in the return for the month
-dur, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 8, '* Section 34. Credit and debit notes.-
+dur, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 34 Credit Note: Earlier of 30 Nov next FY OR Annual Return date; No reduction if tax passed on!', 8, '* Section 34. Credit and debit notes.-
 (1) 1[Where one or more tax invoices have] been issued for supply of any goods or services
 or both and the taxable value or tax charged in that tax invoice is found to exceed the
 taxable value or tax payable in respect of such supply, or where the goods supplied are
@@ -4198,7 +4516,11 @@ inter-State trade or commerce;
 invoice has been issued in the manner prescribed under sub-rule (4) of rule 48].
 5[(s) a declaration as below, that invoice is not required to be issued in the manner specified
 under sub-rule (4) of rule 48, in all cases wher
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+[... provision continues in the bare Act ...]', false, null, 'What it does — Allows suppliers to issue Credit Notes to adjust excess tax/value charged, goods returned, or deficient supplies, and sets the declaration deadline.
+Who it binds — Registered suppliers who issued one or more original tax invoices.
+When it bites — When invoiced taxable value/tax exceeds actual value/tax payable, goods are returned by the recipient, or goods/services are deficient.
+What happens — The supplier may issue one or more credit notes for supplies made in a financial year. The credit note must be declared in the return for the month of issue, no later than 30th November following the end of the financial year of the supply, or the date of filing the relevant annual return, whichever is earlier. Output tax liability is adjusted accordingly.
+The exception / carve-out — No reduction in output tax liability is permitted if the incidence of tax and interest has been passed on to another person.', 'Example 1 — Goods supplied in January of FY 2025-26 are returned in May 2026. If the annual return is filed on 20 December 2026, the credit note must be declared latest by 30 November 2026 (earlier of 30 November or annual return filing date).', 'ICAI checks the ''earlier of 30th November following FY end or annual return filing date'' deadline and the rule denying output tax reduction if tax incidence was passed on.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (657, 89, 'Sec 35', 'Accounts and other records', 'CGST Act, 2017', '2026-27', null, *Section 35. Accounts and other records.-
 (1) Every registered person shall keep and maintain, at his principal place of business, as
 mentioned in the certificate of registration, a true and correct account of-
@@ -4213,7 +4535,7 @@ registration, the accounts relating to each place of business shall be kept at s
 business:
 Provided further that the registered person may keep and maintain such accounts and
 other particulars in electronic form in such manner as may be prescribed.
-(2) , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 4, '*Section 35. Accounts and other records.-
+(2) , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 35 Accounts: Principal place + each branch; Electronic OK; Warehouse/Transporter even if UNREGISTERED!', 4, '*Section 35. Accounts and other records.-
 (1) Every registered person shall keep and maintain, at his principal place of business, as
 mentioned in the certificate of registration, a true and correct account of-
 (a) production or manufacture of goods;
@@ -4259,7 +4581,12 @@ subject to audit by the Comptroller and Auditor-General of India or an auditor a
 auditing the accounts of local authorities under any law for the time being in force].
 By s. 110 of The Finance Act, 2021 (No. 13 of 2021). Brought into force w.e.f. 01.08.2021
 vide Notification no.29/2021- C.T. dated 30th July, 2021.
-* Inserted vide CGST (Amendment) Act, 2018 - Brought into force w.e.f. 01.02.2019', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+* Inserted vide CGST (Amendment) Act, 2018 - Brought into force w.e.f. 01.02.2019', false, null, 'What it does — Mandates true and correct maintenance of production, supply, stock, ITC, and output tax accounts at the principal place of business.
+Who it binds — Every registered person, plus owners/operators of warehouses/godowns and transporters (even if unregistered).
+When it bites — Continuously throughout registration whenever goods are manufactured, supplied, stored, or transported.
+What happens — Registered persons must keep records of production/manufacture, inward and outward supplies, stock of goods, ITC availed, output tax payable and paid, and other prescribed particulars at the principal place of business. Where multiple places of business appear on the certificate, records relating to each place must be kept there. Electronic maintenance is allowed in the prescribed manner. Warehouse/godown operators and transporters must record consigner, consignee, and relevant goods details regardless of registration status.
+The exception / carve-out — Unregistered transporters and warehouse operators are NOT exempt from keeping consigner/consignee records under Sec 35(2).', 'Example 1 — An unregistered warehouse operator stores taxable goods for three dealers. Under Sec 35(2), the operator must still maintain consigner, consignee, and relevant goods records.
+Example 2 — A firm with a branch office listed on its GST certificate keeps branch stock and supply records at that branch.', 'ICAI tests whether students remember that warehouse operators and transporters must maintain records even when unregistered.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (658, 89, 'Sec 36', 'Period of retention of accounts', 'CGST Act, 2017', '2026-27', null, *Section 36. Period of retention of accounts.-
 Every registered person required to keep and maintain books of account or other records in
 accordance with the provisions of sub-section (1) of section 35 shall retain them until the
@@ -4271,7 +4598,7 @@ Provided that a registered person, who is a party to an appeal or revision or an
 proceedings before any Appellate Authority or Revisional Authority or Appellate Tribunal or
 court, whether filed by him or by the Commissioner, or is under investigation for an offence
 under Chapter XIX, shall retain the books of account and other records pertaining to the
-subject matter of such appeal , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 6, '*Section 36. Period of retention of accounts.-
+subject matter of such appeal , null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 36 Retention: 72 months (6 yrs) from Annual Return DUE DATE; if appeal/investigation -> LATER of 72m or +1 yr post-disposal!', 6, '*Section 36. Period of retention of accounts.-
 Every registered person required to keep and maintain books of account or other records in
 accordance with the provisions of sub-section (1) of section 35 shall retain them until the
 expiry of seventy-two months from the due date of furnishing of annual return for the year
@@ -4367,7 +4694,12 @@ execution of works contract;
 (e) the names and addresses of suppliers from whom he received goods or services.
 (15) The records under the provisions of this Chapter may be maintained in electronic form
 and the record so maintained shall be authenticated by means of a digita
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+[... provision continues in the bare Act ...]', false, null, 'What it does — Sets the minimum retention period for GST books of account and records maintained under Section 35(1).
+Who it binds — Every registered person required to maintain accounts under Section 35(1).
+When it bites — Starting from the due date of furnishing the annual return for the relevant financial year.
+What happens — Records must be retained until the expiry of 72 months (6 years) from the due date of furnishing the annual return for that year. If the registered person is a party to an appeal, revision, other proceeding before an Appellate Authority, Revisional Authority, Tribunal, or court, or under offence investigation, relevant records must be retained for 1 year after final disposal or 72 months from annual return due date, whichever is later.
+The exception / carve-out — Pending litigation or investigation extends retention beyond 72 months to 1 year post-final disposal if later.', 'Example 1 — For FY 2025-26, assume the annual return due date is 31 December 2026. Normal 72-month retention expires on 31 December 2032.
+Example 2 — If an appeal for FY 2025-26 is finally disposed of on 31 March 2033, records must be kept until 31 March 2034 (1 year after disposal, being later than 31 December 2032).', 'ICAI measures the 72-month clock from the annual return due date (not financial year end) and tests the ''later of 72 months or 1 year post-disposal'' litigation rule.', '2026-12-04 16:38:50', '2026-12-25 18:54:33'),
   (659, 89, 'Sec 50', 'Interest on delayed payment of tax', 'CGST Act, 2017', '2026-27', null, *Section 50. Interest on delayed payment of tax.-
 (1) Every person who is liable to pay tax in accordance with the provisions of this Act or the
 rules made thereunder, but fails to pay the tax or any part thereof to the Government
@@ -4377,7 +4709,7 @@ may be notified by the Government on the recommendations of the Council:
 1[Provided that the interest on tax payable in respect of supplies made during a tax period
 and declared in the return for the said period furnished after the due date in accordance
 with the provisions of section 39, except where such return is furnished after
-commencement of any proceedings under section 73 or s, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 8, '*Section 50. Interest on delayed payment of tax.-
+commencement of any proceedings under section 73 or s, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 50 Interest: Max 18% p.a.; Late return = Cash Ledger ONLY (unless Sec 73/74 started); Sec 50(3) = Availed AND Utilised!', 8, '*Section 50. Interest on delayed payment of tax.-
 (1) Every person who is liable to pay tax in accordance with the provisions of this Act or the
 rules made thereunder, but fails to pay the tax or any part thereof to the Government
 within the period prescribed, shall for the period for which the tax or any part thereof
@@ -4472,7 +4804,11 @@ accordance with the provisions of section 49 1[or section 49A or section 49B].
 electronic credit ledger in accordance with the provisions of section 54, the amount to the
 extent of the claim shall be debited in the said ledger.
 (4) If the refund so fil
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+[... provision continues in the bare Act ...]', false, null, 'What it does — Levies mandatory self-assessed interest on delayed payment of GST and on wrongly availed and utilised ITC.
+Who it binds — Every person liable to pay tax who pays past the prescribed due date or wrongly avails and utilises ITC.
+When it bites — From the day succeeding the tax payment due date for every day the tax remains unpaid.
+What happens — General delayed payment attracts notified interest not exceeding 18% per annum, computed on the amount unpaid. Under the proviso to Sec 50(1), for supplies declared in a return filed after the due date (where proceedings under Sec 73/74 have not commenced), interest applies solely on the net portion paid by debiting the Electronic Cash Ledger. Under Sec 50(3), wrongly availed AND utilised ITC attracts interest.
+The exception / carve-out — Filing a late return after Sec 73/74 proceedings begin forfeits the Cash-Ledger-only benefit, and wrongly availed ITC that is not yet utilised does not trigger Sec 50(3) interest.', 'Example 1 — A taxpayer owes Rs. 1,00,000 output tax for a month, pays Rs. 70,000 via Electronic Credit Ledger and Rs. 30,000 via Electronic Cash Ledger 30 days late (no Sec 73/74 proceedings). Interest under Sec 50(1) applies on Rs. 30,000 only.', 'ICAI tests the Cash-Ledger-only interest rule (including the Sec 73/74 exception) and the twin condition ''wrongly availed AND utilised'' for Sec 50(3).', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (660, 89, 'Sec 53', 'Transfer of input tax credit', 'CGST Act, 2017', '2026-27', null, *Section 53. Transfer of input tax credit.-
 On utilisation of input tax credit availed under this Act for payment of tax dues under the
 Integrated Goods and Services Tax Act in accordance with the provisions of sub-section (5)
@@ -4484,7 +4820,7 @@ within such time as may be prescribed.
 *Enforced w.e.f. 1st July, 2017.
 1[Section 53A. Transfer of certain amounts.-
 Where any amount has been transferred from the electronic cash ledger under this Act to
-the electr, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 10, '*Section 53. Transfer of input tax credit.-
+the electr, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 53 = CGST Credit -> IGST Transfer; Sec 53A = Cash Ledger -> SGST/UTGST Account!', 10, '*Section 53. Transfer of input tax credit.-
 On utilisation of input tax credit availed under this Act for payment of tax dues under the
 Integrated Goods and Services Tax Act in accordance with the provisions of sub-section (5)
 of section 49, as reflected in the valid return furnished under sub-section (1) of section 39,
@@ -4505,7 +4841,11 @@ CGST Act and Rules and IGST Act and Rules
 239
 CHAPTER - XI
 Act
-Refund', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+Refund', false, null, 'What it does — Governs internal government fund transfers when CGST credit pays IGST dues (Sec 53) or when cash is shifted between ledgers (Sec 53A).
+Who it binds — The Central Government and State/UT Governments settling inter-account GST transfers.
+When it bites — Whenever a valid Sec 39 return reflects CGST ITC utilised toward IGST dues under Sec 49(5), or when a taxpayer moves balances between CGST and SGST/UTGST Electronic Cash Ledgers.
+What happens — Under Sec 53, when CGST ITC discharges IGST liability, the central tax account reduces by that sum and the Central Government transfers an equal amount from the central tax account to the integrated tax account. Under Sec 53A, when cash is transferred from the CGST Electronic Cash Ledger to the SGST or UTGST Electronic Cash Ledger, the Government transfers an equal amount to the State or UT tax account.
+The exception / carve-out — Cross-utilisation requires a valid return under Sec 39(1); taxpayers do not manually perform this government-level accounting transfer.', 'Example 1 — A trader utilises Rs. 50,000 of CGST credit to pay IGST liability in a valid GSTR-3B return. The Central Government transfers Rs. 50,000 internally from the Central Tax account to the Integrated Tax account.', 'ICAI tests which account funds move between under Sec 53 (CGST ITC paying IGST) versus Sec 53A (Electronic Cash Ledger cross-State/UT transfer).', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (661, 90, 'Sec 37', 'Furnishing details of outward supplies', 'CGST Act, 2017', '2026-27', null, * Section 37. Furnishing details of outward supplies. -
 (1) Every registered person, other than an Input Service Distributor, a non-resident taxable
 person and a person paying tax under the provisions of section10 or section 51 or section
@@ -4516,7 +4856,7 @@ the said tax period and such details 2[shall, subject to such conditions and res
 within such time and in such manner as may be prescribed, be communicated to the
 recipient of the said supplies]:
 3[***]
-4[Provided that] the Commissioner may, for reasons to be recorded in writing,, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 4, '* Section 37. Furnishing details of outward supplies. -
+4[Provided that] the Commissioner may, for reasons to be recorded in writing,, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 37 Outward Supplies: Statutory 10th of next month; Exclude ISD, NRTP, 10, 51, 52!', 4, '* Section 37. Furnishing details of outward supplies. -
 (1) Every registered person, other than an Input Service Distributor, a non-resident taxable
 person and a person paying tax under the provisions of section10 or section 51 or section
 52, shall furnish, electronically 1[subject to such conditions and restrictions and] in such
@@ -4607,7 +4947,11 @@ Order No. 02/2018-Central Tax dated 31.12.2018.
 Notification No. 18/2022 - CT dated 28.09.2022. It was brought into force w.e.f. 01.10.2022.
 11 Inserted vide The Finance Act, 2023 dated 31.03.2023, notified through Notification No.
 28/202
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+[... provision continues in the bare Act ...]', false, null, 'What it does — Requires registered persons to electronically furnish outward supply details for each tax period so recipients receive matching credit data.
+Who it binds — Every registered person except ISDs, NRTPs, Sec 10 composition taxpayers, Sec 51 TDS deductors, and Sec 52 TCS collectors.
+When it bites — On or before the 10th day of the month succeeding the tax period (unless extended by Commissioner notification).
+What happens — Taxpayers submit outward supply details electronically in the prescribed form and manner; those details are then communicated to the recipient. The Commissioner may extend the due date in writing by notification, and any extension notified by a State/UT Commissioner is deemed notified under CGST.
+The exception / carve-out — ISDs, NRTPs, composition suppliers (Sec 10), TDS deductors (Sec 51), and TCS operators (Sec 52) are excluded from Sec 37 filing.', 'Example 1 — A regular registered wholesaler must upload April outward supply details electronically under Sec 37 by 10 May (subject to any notified extension).', 'ICAI tests the exact five categories excluded from Sec 37 outward supply statements and the deemed CGST effect of State/UT due-date extensions.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (662, 90, 'Sec 38', 'Furnishing details of inward supplies', 'CGST Act, 2017', '2026-27', null, Section 38. Furnishing details of inward supplies. -
 (1) Every registered person, other than an Input Service Distributor or a non-resident
 taxable person or a person paying tax under the provisions of section 10 or section
@@ -4618,7 +4962,7 @@ therein, the details of inward supplies and credit or debit notes received by hi
 of such supplies that have not been declared by the supplier under sub-section (1)
 of section 37.
 (2) Every registered person, other than an Input Service Distributor or a nonresident taxable
-person or a pe, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 6, 'Section 38. Furnishing details of inward supplies. -
+person or a pe, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 38 Inward Supplies: Verify Sec 37 feed + RCM inward; Exclude ISD, NRTP, 10, 51, 52!', 6, 'Section 38. Furnishing details of inward supplies. -
 (1) Every registered person, other than an Input Service Distributor or a non-resident
 taxable person or a person paying tax under the provisions of section 10 or section
 51 or section 52, shall verify, validate, modify or delete, if required, the details relating to
@@ -4660,7 +5004,11 @@ such error or omission, in the return to be furnished for such tax period:
 Provided that no rectification of error or omission in respect of the details furnished under
 sub-section (2) shall be allowed after furnishing of the return under section 39 for the
 month of September following the end of the financial year to which such details pertain, or
-furnishing of the relevant annual return, whichever is earlier.', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+furnishing of the relevant annual return, whichever is earlier.', false, null, 'What it does — Sets the framework for recipients to review, verify, validate, and furnish details of inward supplies (including reverse charge).
+Who it binds — Every registered person except ISDs, NRTPs, Sec 10 composition taxpayers, Sec 51 TDS deductors, and Sec 52 TCS collectors.
+When it bites — After outward supply and credit/debit note details are communicated under Sec 37(1).
+What happens — Recipients verify, validate, modify, or delete communicated details to prepare inward supply records, adding any inward supplies not declared by suppliers. They furnish inward supplies of taxable goods/services electronically, including supplies liable under reverse charge.
+The exception / carve-out — Same five excluded categories (ISD, NRTP, Sec 10, Sec 51, Sec 52) do not file under Sec 38.', 'Example 1 — A regular manufacturer reviews supplier invoices communicated via Sec 37(1) and separately captures inward legal services liable under reverse charge.', 'ICAI checks which taxpayers are excluded from Sec 38 and verifies that reverse-charge inward supplies are expressly covered.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (663, 90, 'Sec 39', 'Furnishing of returns', 'CGST Act, 2017', '2026-27', null, *Section 39. Furnishing of returns.-
 1[(1) Every registered person, other than an Input Service Distributor or a non-resident
 taxable person or a person paying tax under the provisions of section 10 or section
@@ -4672,7 +5020,7 @@ CGST Act and Rules and IGST Act and Rules
 168
 Provided that the Government may, on the recommendations of the Council, notify certain
 class of registered persons who shall furnish a return for every quarter or part thereof,
-subject to such conditions and restrictions as may be speci, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 8, '*Section 39. Furnishing of returns.-
+subject to such conditions and restrictions as may be speci, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 39 Returns: Regular = Monthly (or notified Quarterly); Sec 10 Comp = Annual FY return!', 8, '*Section 39. Furnishing of returns.-
 1[(1) Every registered person, other than an Input Service Distributor or a non-resident
 taxable person or a person paying tax under the provisions of section 10 or section
 51 or section 52 shall, for every calendar month or part thereof, furnish, a return,
@@ -4760,7 +5108,11 @@ CGST Act and Rules and IGST Act and Rules
 170
 "(1) Every registered person, other than an Input Service Distributor or a non-resident
 taxable person or a person paying tax under the provisi
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+[... provision continues in the bare Act ...]', false, null, 'What it does — Mandates periodic electronic returns summarizing inward/outward supplies, ITC availed, tax payable, and tax paid.
+Who it binds — Regular taxpayers (monthly, or quarterly if notified) and Sec 10 composition taxpayers (financial year return).
+When it bites — For every calendar month (or quarter for notified classes) or financial year for composition dealers.
+What happens — Regular registered persons (excluding ISD, NRTP, Sec 10, Sec 51, Sec 52) file electronic returns declaring inward and outward supplies, ITC availed, tax payable, and tax paid within prescribed timelines. Composition taxpayers under Sec 10 file an annual return for each financial year covering State/UT turnover, inward supplies, and tax payable/paid.
+The exception / carve-out — The Government may, on GST Council recommendations, notify classes permitted to file quarterly instead of monthly.', 'Example 1 — A small regular taxpayer notified for quarterly filing submits returns quarterly rather than monthly, while a Sec 10 composition dealer files a single financial-year return under Sec 39(2).', 'ICAI distinguishes monthly/quarterly regular returns under Sec 39(1) from the Sec 10 composition taxpayer''s annual return under Sec 39(2).', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (664, 90, 'Sec 40', 'First return', 'CGST Act, 2017', '2026-27', null, *Section 40. First return. -
 Every registered person who has made outward supplies in the period between the date on
 which he became liable to registration till the date on which registration has been granted
@@ -4784,7 +5136,7 @@ the supplier, shall be reversed along with applicable interest, by the said pers
 manner as may be prescribed:
 Provided that where the said supplier makes payment of the tax payable in respect of the
 aforesaid supplies, the said registered person may re-avail the amount of credit reversed by
-him in such m, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 12, '* Section 41. 1[Availment of input tax credit
+him in such m, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 41 ITC: Self-assess -> Supplier unpaid? Reverse + Interest -> Supplier pays? Re-avail!', 12, '* Section 41. 1[Availment of input tax credit
 (1) Every registered person shall, subject to such conditions and restrictions as may be
 prescribed, be entitled to avail the credit of eligible input tax, as self-assessed, in his return
 and such amount shall be credited to his electronic credit ledger.
@@ -4804,7 +5156,11 @@ prescribed, be entitled to take the credit of eligible input tax, as self-assess
 and such amount shall be credited on a provisional basis to his electronic credit ledger.
 (2) The credit referred to in sub-section (1) shall be utilised only for payment of self-assessed
 output tax as per the return referred to in the said sub-section."
-OMITTED', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+OMITTED', false, null, 'What it does — Allows self-assessed ITC credit into the Electronic Credit Ledger and enforces reversal with interest when the supplier fails to pay tax.
+Who it binds — Every registered person claiming eligible input tax credit in a return.
+When it bites — Upon filing the return claiming self-assessed ITC, and subsequently if the supplier has not paid the tax payable on those supplies.
+What happens — Eligible self-assessed ITC is credited directly to the Electronic Credit Ledger. If tax payable on those supplies has not been paid by the supplier, the recipient must reverse the availed credit along with applicable interest in the prescribed manner. Once the supplier pays the tax, the recipient may re-avail the previously reversed credit.
+The exception / carve-out — Reversal is not permanent — the recipient regains the right to re-avail the credit once the supplier actually pays the tax.', 'Example 1 — A buyer avails Rs. 18,000 ITC on an invoice, but the supplier fails to pay the tax to the Government. The buyer must reverse Rs. 18,000 with applicable interest; if the supplier pays later, the buyer may re-avail Rs. 18,000.', 'ICAI tests the substituted Sec 41 rule (effective 1 October 2022): reversal WITH interest on supplier non-payment, followed by re-availment once the supplier pays.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (666, 90, 'Sec 42', 'CGST Act, 2017 — Section 42', 'CGST Act, 2017', '2026-27', null, *Section 42. 1[***].
 * Enforced w.e.f. 22nd June, 2017.
 1 Omitted (w.e.f. 1st October, 2022 vide Notification No. 18/2022 - CT dated 28.09.2022) by
@@ -4851,7 +5207,7 @@ of his turnover in the State or Union territory.
 * Enforced w.e.f. 22nd June, 2017.
 CGST Act and Rules and IGST Act and Rules
 179
-1Omitted (w, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 22, '*Section 47. Levy of late fee. -
+1Omitted (w, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 47 Late Fee: Rs. 100/day; Max Rs. 5,000 (37/39/45/52) vs 0.25% Turnover (44 Annual)!', 22, '*Section 47. Levy of late fee. -
 (1) Any registered person who fails to furnish the details of outward or 1[***] supplies
 required under section 37 2[***] or returns required under section 39 or section 45 3[or
 section 52] by the due date shall pay a late fee of one hundred rupees for every day during
@@ -4949,7 +5305,12 @@ CGST Act and Rules and IGST Act and Rules
 182
 (f) a registered person shall not be allowed to furnish the details of outward supplies of
 goods or servi
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
+[... provision continues in the bare Act ...]', false, null, 'What it does — Imposes statutory daily late fees for delayed filing of GST outward statements, returns, and annual returns.
+Who it binds — Any registered person filing Sec 37, Sec 39, Sec 44, Sec 45, or Sec 52 returns/statements after the due date.
+When it bites — For every day of continuing delay beyond the statutory due date.
+What happens — For delayed Sec 37, Sec 39, Sec 45, or Sec 52 filings, statutory late fee is Rs. 100 per day subject to a maximum of Rs. 5,000. For delayed Sec 44 Annual Return, statutory late fee is Rs. 100 per day subject to a maximum of 0.25% (a quarter per cent) of turnover in the State or Union Territory.
+The exception / carve-out — Note that references to inward supplies under Sec 38 were omitted w.e.f. 1 October 2022; these figures reflect the statutory CGST cap.', 'Example 1 — A regular taxpayer files a Sec 39 return 60 days late. At Rs. 100/day, raw fee is Rs. 6,000, capped at the Rs. 5,000 CGST statutory maximum.
+Example 2 — A business with Rs. 40 lakh turnover files its Sec 44 Annual Return 150 days late. Raw fee is Rs. 15,000, capped at 0.25% × Rs. 40 lakh = Rs. 10,000.', 'ICAI checks the statutory Rs. 100/day cap (Rs. 5,000 for periodic returns vs 0.25% of State/UT turnover for Annual Returns) and notes the omission of Sec 38.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
   (671, 90, 'Sec 48', 'Goods and services tax practitioners', 'CGST Act, 2017', '2026-27', null, *Section 48. Goods and services tax practitioners. -
 (1) The manner of approval of goods and services tax practitioners, their eligibility
 conditions, duties and obligations, manner of removal and other conditions relevant for
@@ -4960,7 +5321,7 @@ under section 39 or section 44 or section 45 2[and to perform such other functio
 manner as may be prescribed.
 (3) Notwithstanding anything contained in sub-section (2), the responsibility for correctness
 of any particulars furnished in the return or other details filed by the goods and services tax
-practitioners shall continue, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 24, '*Section 48. Goods and services tax practitioners. -
+practitioners shall continue, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Sec 48 GSTP: May file 37/38/39/44/45; Correctness responsibility STAYS with taxpayer!', 24, '*Section 48. Goods and services tax practitioners. -
 (1) The manner of approval of goods and services tax practitioners, their eligibility
 conditions, duties and obligations, manner of removal and other conditions relevant for
 their functioning shall be such as may be prescribed.
@@ -5057,14 +5418,90 @@ activities on behalf of a registered person, if so authorised by him to-
 (e) file an application for amendment or cancellation of registration;
 (f) furnish information for generation of e-way bill;
 (g) furnish details of challan in FORM GST ITC-
-[... provision continues in the bare Act ...]', false, null, null, null, null, '2026-12-04 16:38:50', '2026-12-04 16:38:50'),
-  (672, 93, 'AS 14.1', 'Introduction to Amalgamation - Why Companies Combine', 'Accounting Standards (AS)', '2026-27', null, Introduction to Amalgamation - Why Companies Combine, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 5, null, false, null, null, null, null, '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
-  (673, 93, 'AS 14.2', 'Meaning of Amalgamation as Defined in AS 14', 'Accounting Standards (AS)', '2026-27', null, Meaning of Amalgamation as Defined in AS 14, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 10, null, false, null, null, null, null, '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
-  (674, 93, 'AS 14.3', 'Types of Amalgamation - Merger vs Purchase, Absorption vs Amalgamation', 'Accounting Standards (AS)', '2026-27', null, Types of Amalgamation - Merger vs Purchase, Absorption vs Amalgamation, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 15, null, false, null, null, null, null, '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
-  (675, 93, 'AS 14.4', 'Purchase Consideration - Meaning and Calculation under Each Method', 'Accounting Standards (AS)', '2026-27', null, Purchase Consideration - Meaning and Calculation under Each Method, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 20, null, false, null, null, null, null, '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
-  (676, 93, 'AS 14.5', 'Methods of Accounting for Amalgamations - Pooling of Interests and Purchase', 'Accounting Standards (AS)', '2026-27', null, Methods of Accounting for Amalgamations - Pooling of Interests and Purchase, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 25, null, false, null, null, null, null, '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
-  (677, 93, 'AS 14.6', 'Journal Entries to Close the Books of the Vendor Company', 'Accounting Standards (AS)', '2026-27', null, Journal Entries to Close the Books of the Vendor Company, null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 30, null, false, null, null, null, null, '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
-  (678, 93, 'AS 14.7', 'Entries in the Books of the Purchasing Company (Transferee Company)', 'Accounting Standards (AS)', '2026-27', null, Entries in the Books of the Purchasing Company (Transferee Company), null, null, 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', null, 35, null, false, null, null, null, null, '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
+[... provision continues in the bare Act ...]', false, null, 'What it does — Permits registered persons to authorize approved GST Practitioners (GSTPs) to file returns and perform prescribed functions while keeping legal responsibility on the taxpayer.
+Who it binds — Registered taxpayers and approved GST Practitioners.
+When it bites — Whenever a taxpayer authorizes a GSTP to furnish statements under Sec 37/38 or returns under Sec 39, Sec 44, or Sec 45.
+What happens — Eligibility, approval, duties, obligations, and removal of GSTPs follow prescribed rules. Authorized GSTPs may submit specified outward/inward statements, periodic returns, annual returns, final returns, and other prescribed functions.
+The exception / carve-out — Responsibility for the correctness of all particulars filed by the GSTP stays solely with the registered person, not the practitioner.', 'Example 1 — A retailer authorizes a GSTP to file monthly GSTR-3B. If turnover is understated due to an error in the submitted return, the registered retailer remains legally responsible for correctness under Sec 48(3).', 'ICAI tests who bears statutory liability for filing errors made by an authorized GSTP — always the registered person on whose behalf the return is furnished.', '2026-12-04 16:38:50', '2026-12-22 13:43:51'),
+  (672, 93, 'AS 14.1', 'Introduction to Amalgamation - Why Companies Combine', 'Accounting Standards (AS)', '2026-27', null, '1. Core Purpose of Corporate Combination: Companies combine for economies of scale, vertical or horizontal integration, operational synergy, tax planning, or financial revival.
+2. Amalgamation vs Absorption vs External Reconstruction: In amalgamation, two or more companies wind up to form a new company (A + B -> New AB). In absorption, an existing company takes over another without forming a new entity (A takes over B -> A continues). In external reconstruction, an existing company transfers its business to a newly incorporated company formed specifically for revival.
+3. Key Parties under AS 14: The company which is amalgamated into another company is the Transferor (Vendor) Company, and the company into which a transferor company is amalgamated is the Transferee (Purchasing) Company.
+4. AS 14 Uniformity: Accounting treatment under AS 14 depends on whether the substance is a Merger or a Purchase, regardless of whether the legal form is amalgamation or absorption.', null, 'Applying AS 14 when a holding company merely buys 80% equity shares of another company in the market without liquidating or transferring the undertaking.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'A+B=AB is Amalgamation; A eats B is Absorption; Sick A -> New A is External Reconstruction; AS 14 needs Business Transfer, not just share purchase.', 5, 'Accounting Standard (AS) 14, Accounting for Amalgamations, prescribes the accounting treatment for amalgamations and the treatment of any resultant goodwill or reserves in the books of the transferee company. Under corporate restructuring, entities combine through amalgamation (two or more existing companies merge into a new company), absorption (one existing company takes over one or more existing companies), or external reconstruction (a new company is formed to take over an existing company).', false, null, 'What it does: sets the terminology and scope for corporate combinations before you classify a deal or pass entries.
+Who it binds: both the transferor (selling) company that winds up and the transferee (acquiring) company that takes over the business.
+When it bites: whenever a scheme of amalgamation, absorption, or external reconstruction transfers the undertaking of one company to another.
+What happens: AS 14 ignores the label (amalgamation vs absorption) and tests substance to choose Pooling of Interests or Purchase accounting.
+The exception: AS 14 does not apply when one company merely acquires shares of another company without transferring its business (subsidiary investment under AS 13/AS 21).', 'Example 1 — Alpha Ltd and Beta Ltd liquidate and transfer all assets and liabilities to a newly formed entity AlphaBeta Ltd. Both transferor companies cease to exist; this is an amalgamation in legal form.
+Example 2 — Alpha Ltd acquires the entire undertaking of Beta Ltd, and Beta Ltd goes into liquidation while Alpha Ltd survives. This is absorption, yet AS 14 still applies in full to Alpha Ltd.', 'ICAI tests the distinction between amalgamation, absorption, and external reconstruction in short theory questions or Case Study MCQs, and checks whether AS 14 applies when only shares are acquired without business transfer.', '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
+  (673, 93, 'AS 14.2', 'Meaning of Amalgamation as Defined in AS 14', 'Accounting Standards (AS)', '2026-27', null, '1. Statutory Definition (AS 14 Para 3): Amalgamation covers combinations executed under the Companies Act, 2013 (Sections 230–232) or other applicable statutes, and expressly includes mergers.
+2. Reserve Categories Defined by AS 14: ''Reserve'' means the portion of earnings, receipts, or other surplus of an enterprise (whether capital or revenue) appropriated by management for a general or specific purpose, other than a provision for depreciation, renewal, diminution in asset value, or known liability.
+3. Appointed Date vs Effective Date: Accounting entries are anchored to the Appointed Date specified in the scheme once NCLT sanction makes the scheme effective.
+4. Scope Exclusion: Acquisition of controlling shares where the acquired company retains its separate legal existence as a subsidiary is outside AS 14.', null, 'Treating Employees Provident Fund, Pension Fund, or Provision for Doubtful Debts as ''reserves'' transferred to Equity Shareholders A/c instead of external liabilities/provisions.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Reserve = Free or Capital Surplus; Provision = Known Liability or Asset Wear (never a Reserve in AS 14).', 10, 'As per AS 14 (Paragraph 3), ''Amalgamation'' means an amalgamation pursuant to the provisions of the Companies Act, 2013 or any other statute which may be applicable to companies, and includes ''merger''. Transferor company means the company which is amalgamated into another company, and transferee company means the company into which a transferor company is amalgamated.', false, null, 'What it does: defines ''amalgamation'', ''transferor'', ''transferee'', and ''reserve'' for AS 14 accounting.
+Who it binds: companies amalgamating under the Companies Act, 2013 or sector statutes (such as banking or insurance acts).
+When it bites: when classifying surpluses as ''reserves'' (which may carry forward in a merger) versus ''provisions'' (which adjust asset or liability values).
+What happens: depreciation funds or doubtful debt provisions are NOT treated as reserves under AS 14.
+The exception: a reserve under AS 14 excludes any amount set aside for depreciation, renewals, diminution in asset value, or a known liability.', 'Example 1 — Transferor has General Reserve Rs. 15,00,000, Workmen Compensation Provision (estimated claim) Rs. 2,00,000, and Capital Reserve Rs. 4,00,000. Under AS 14, only General Reserve and Capital Reserve qualify as ''Reserves''; the Rs. 2,00,000 known liability is a provision.', 'ICAI tests whether items like Provision for Taxation, Provision for Doubtful Debts, or Employees Provident Fund are ''reserves'' or ''external liabilities/provisions'' when computing Net Assets or closing Transferor books.', '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
+  (674, 93, 'AS 14.3', 'Types of Amalgamation - Merger vs Purchase, Absorption vs Amalgamation', 'Accounting Standards (AS)', '2026-27', null, '1. Five Cumulative Conditions for Merger (AS 14 Para 3(e)):
+   (i) All assets and liabilities of the transferor company become assets and liabilities of the transferee company.
+   (ii) Shareholders holding not less than 90% of the face value of the equity shares of the transferor company (other than equity shares already held therein immediately before amalgamation by the transferee or its subsidiaries/nominees) become equity shareholders of the transferee.
+   (iii) Consideration for amalgamation receivable by those equity shareholders of the transferor who agree to become equity shareholders of the transferee is discharged wholly by the issue of equity shares in the transferee company, EXCEPT that cash may be paid in respect of any fractional shares.
+   (iv) The business of the transferor company is intended to be carried on, after the amalgamation, by the transferee company.
+   (v) No adjustment is intended to be made to the book values of the assets and liabilities of the transferor company when they are incorporated in the transferee''s financial statements, except to ensure uniformity of accounting policies.
+2. Amalgamation in the Nature of Purchase: Whenever ANY ONE or more of the five conditions above is NOT satisfied.', null, 'Including shares already held by the transferee company in the denominator of the 90% shareholder test, or treating discharge via Preference Shares to equity holders as a Merger.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'ALL-90-EQ-BIZ-BOOK: All assets/liabilities, 90% face value (ex-held), Equity-only (except fractions), Business continued, Book values kept (only policy alignment).', 15, 'AS 14 classifies amalgamations into two categories: (a) Amalgamation in the nature of merger, and (b) Amalgamation in the nature of purchase. An amalgamation is in the nature of merger only if ALL five specified conditions are satisfied; failure of even a single condition classifies the amalgamation as being in the nature of purchase.', false, null, 'What it does: provides the strict 5-point gatekeeper test that separates a Merger from a Purchase.
+Who it binds: the transferee company deciding which accounting method (Pooling vs Purchase) is legally permitted.
+When it bites: at the scheme structuring stage—every single one of the 5 tests must pass.
+What happens: if all 5 pass, it is a Merger (Pooling of Interests). If even one fails—for example, preference shares or cash (beyond fractions) are issued to equity holders, or an asset is revalued—it becomes a Purchase.
+The carve-out: cash is permitted ONLY for fractional shares, and book value adjustments are permitted ONLY to align accounting policies (e.g., harmonising depreciation or inventory valuation policies).', 'Example 1 — Transferee already holds 20% of transferor''s Rs. 10,00,000 equity share capital (Rs. 2,00,000). Remaining external equity capital is Rs. 8,00,000. At least 90% of Rs. 8,00,000 = Rs. 7,20,000 face value holders must become equity shareholders of transferee for Condition (ii) to pass.
+Example 2 — All 5 conditions are met except that transferee discharges 10% of the consideration to equity shareholders in cash (not for fractions) and 90% in equity shares. Condition (iii) fails, so it is an Amalgamation in the Nature of Purchase.', 'ICAI frequently embeds two traps: (1) counting shares already held by the transferee when checking the 90% threshold, and (2) issuing preference shares or cash to equity shareholders or revaluing one asset while asking if it is still a Merger.', '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
+  (675, 93, 'AS 14.4', 'Purchase Consideration - Meaning and Calculation under Each Method', 'Accounting Standards (AS)', '2026-27', null, '1. Strict AS 14 Rule — Shareholders Only: Purchase Consideration (PC) includes ONLY amounts payable by the transferee to Equity and Preference Shareholders of the transferor. Amounts paid to debentureholders, creditors, or for liquidation expenses are excluded from PC.
+2. Four Calculation Methods:
+   (a) Lump Sum Method: Fixed total amount agreed in the scheme.
+   (b) Net Payment Method: Sum total of all shares, debentures, other securities, and cash specifically agreed to be paid to equity and preference shareholders.
+   (c) Net Assets Method (used when Net Payment is incomplete/absent): Agreed Value of Assets Taken Over MINUS Agreed Value of External Liabilities Taken Over. (Exclude fictitious assets like P&L Dr., Preliminary Expenses, Share Issue Expenses, and exclude internal reserves).
+   (d) Intrinsic Value / Share Exchange Ratio Method: PC calculated using intrinsic value per share = (Net Assets available for equity) / (Number of equity shares), determining the swap ratio.', null, 'Adding new debentures issued to transferor debentureholders into Purchase Consideration, or deducting fictitious assets after already excluding them.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'PC = Pay ONLY Proprietors (Equity + Pref Shareholders). Debentureholders & Creditors NEVER enter PC.', 20, 'As per AS 14 Paragraph 3(g), ''Consideration'' for the amalgamation means the aggregate of the shares and other securities issued and the payment made in the form of cash or other assets by the transferee company to the shareholders of the transferor company. Payments made directly to debentureholders or creditors of the transferor company are NOT part of purchase consideration.', false, null, 'What it does: defines exactly what counts inside Purchase Consideration and how to compute it under all four ICAI methods.
+Who it binds: the transferee and transferor when recording the Business Purchase price.
+When it bites: in almost every practical AS 14 exam problem—an error in PC cascades into wrong Goodwill/Capital Reserve and wrong Realisation profit.
+What happens: if the question gives exact payments to equity and preference shareholders, always use the Net Payment Method first; only fall back to Net Assets if payments to shareholders are not fully specified.
+The carve-out: debentures discharged by issuing new debentures in the transferee, or cash paid to settle creditors/liquidation expenses, are NEVER added to PC—record them as liability settlements.', 'Example 1 (Net Payment) — Transferee issues 1,00,000 equity shares of Rs. 10 each at Rs. 15 per share to equity holders, pays Rs. 5,00,000 in 8% preference shares to preference holders, and issues Rs. 3,00,000 new debentures to old debentureholders. PC = (1,00,000 x 15) + 5,00,000 = Rs. 20,00,000 (Rs. 3,00,000 debentures excluded from PC).
+Example 2 (Net Assets) — Assets taken over at agreed value Rs. 48,00,000 (excluding Rs. 2,00,000 Preliminary Expenses); Trade Payables Rs. 8,00,000 and 10% Debentures Rs. 6,00,000 taken over. PC = 48,00,000 - (8,00,000 + 6,00,000) = Rs. 34,00,000.', 'ICAI routinely puts debenture discharge or liquidation expenses inside the payment paragraph to trap students into inflating Purchase Consideration, and asks students to switch to Net Assets when swap details are partial.', '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
+  (676, 93, 'AS 14.5', 'Methods of Accounting for Amalgamations - Pooling of Interests and Purchase', 'Accounting Standards (AS)', '2026-27', null, '1. Pooling of Interests Method (Mergers Only):
+   - Assets and liabilities recorded at existing book values (adjusted only for uniform accounting policies).
+   - Identity of ALL reserves (General Reserve, Capital Reserve, Securities Premium, P&L balance) of the transferor is preserved.
+   - Difference between Purchase Consideration and Transferor''s Share Capital is adjusted in General Reserve / Reserves (excess PC debited; shortfall credited to Capital/General Reserve).
+2. Purchase Method (Purchases Only):
+   - Assets and liabilities recorded either at book values or by allocating consideration to individual assets/liabilities at fair values.
+   - Reserves of transferor (General Reserve, P&L) are NOT carried forward.
+   - Excess of PC over Net Assets Acquired -> debited to Goodwill (amortised over useful life, ordinarily <= 5 years unless longer period justified under AS 14). Deficit -> credited to Capital Reserve.
+   - Statutory Reserves (e.g. Export Profit Reserve, Investment Allowance Reserve) required by law to remain open are brought in via: Amalgamation Adjustment Deficit A/c Dr. To Statutory Reserve A/c.', null, 'Comparing PC against Net Assets in a Pooling merger, or amortising Capital Reserve in a Purchase, or omitting Amalgamation Adjustment Deficit from Reserves & Surplus.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Pooling = PC vs Share Capital (Reserves survive, no Goodwill); Purchase = PC vs Net Assets (Goodwill/Cap Res, 5-yr amortisation, Stat Res via Deficit).', 25, 'AS 14 prescribes two mutually exclusive accounting methods: the Pooling of Interests Method for an amalgamation in the nature of merger, and the Purchase Method for an amalgamation in the nature of purchase. Under the Pooling of Interests Method, assets, liabilities, and reserves of the transferor are recorded at existing carrying amounts; under the Purchase Method, assets and liabilities are incorporated at carrying amounts or fair values.', false, null, 'What it does: contrasts every line-item rule between Pooling of Interests (Merger) and Purchase accounting.
+Who it binds: the transferee company preparing post-amalgamation Balance Sheet and Reserves notes.
+When it bites: when computing Goodwill/Capital Reserve vs Reserve adjustment, and when handling Statutory Reserves.
+What happens: Merger preserves reserves and adjusts PC-vs-Share-Capital difference in Reserves; Purchase wipes non-statutory reserves, compares PC-vs-Net-Assets for Goodwill/Capital Reserve, and uses Amalgamation Adjustment Deficit for Statutory Reserves.
+The carve-out: under AS 14, goodwill recognised in a Purchase is amortised systematically over its useful life, ordinarily not exceeding 5 years unless a somewhat longer period can be justified.', 'Example 1 (Pooling) — Transferor Equity Share Capital Rs. 20,00,000, General Reserve Rs. 8,00,000; PC paid in equity shares Rs. 23,00,000. Excess PC over Share Capital = Rs. 3,00,000 is deducted from Reserves, leaving Rs. 5,00,000 General Reserve in the merged Balance Sheet (zero Goodwill).
+Example 2 (Purchase) — Net Assets Acquired = Rs. 32,00,000, PC = Rs. 36,00,000, Statutory Export Reserve = Rs. 2,50,000. Goodwill = 36,00,000 - 32,00,000 = Rs. 4,00,000; additionally debit Amalgamation Adjustment Deficit Rs. 2,50,000 and credit Export Reserve Rs. 2,50,000.', 'ICAI tests the exact contrast: in Pooling, compare PC against Share Capital ONLY (adjusting in Reserves); in Purchase, compare PC against Net Assets (Goodwill/Capital Reserve) and show Amalgamation Adjustment Deficit under Reserves & Surplus (negative) as per Schedule III.', '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
+  (677, 93, 'AS 14.6', 'Journal Entries to Close the Books of the Vendor Company', 'Accounting Standards (AS)', '2026-27', null, '1. Step 1 — Transfer Assets at Book Value: Realisation A/c Dr. To Individual Assets A/c (ONLY real assets at book value; exclude fictitious assets like P&L Dr., Preliminary Expenses; transfer cash/bank ONLY if taken over by transferee).
+2. Step 2 — Transfer External Liabilities & Provisions: Individual Liabilities / Provisions (e.g. Provision for Doubtful Debts, Depreciation Fund) Dr. To Realisation A/c.
+3. Step 3 — Record Purchase Consideration Due: Transferee Company A/c Dr. To Realisation A/c.
+4. Step 4 — Assets/Liabilities Not Taken Over: Sale of unacquired asset -> Bank A/c Dr. To Realisation A/c; payment of unacquired liability -> Realisation A/c Dr. To Bank A/c. Liquidation expenses borne by vendor -> Realisation A/c Dr. To Bank A/c.
+5. Step 5 — Preference Shareholders Settlement: Transfer Pref Share Capital to Pref Shareholders A/c; any premium/discount on settlement goes to Realisation A/c.
+6. Step 6 — Close Equity & Realisation: Equity Share Capital + Reserves/P&L(Cr.) Dr. To Equity Shareholders A/c (and transfer fictitious assets/P&L Dr. to Equity Shareholders A/c). Transfer Realisation Profit/Loss to Equity Shareholders A/c.
+7. Step 7 — Receipt & Distribution of PC: Shares in Transferee A/c + Bank A/c Dr. To Transferee Company A/c; then Equity Shareholders A/c Dr. To Shares in Transferee / Bank A/c.', null, 'Crediting Realisation A/c with agreed values when closing vendor assets, or transferring Cash/Bank into Realisation A/c when cash was retained by the vendor to pay liquidation expenses.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'Book Value -> Realisation; Share Cap/Reserves/Fictitious -> Shareholders; PC Due -> Transferee Dr to Realisation; Zero Balance at End.', 30, 'In the books of the transferor (vendor) company, all assets and external liabilities are closed through a Realisation Account, share capital and accumulated reserves/losses are transferred to the Equity Shareholders Account (and Preference Shareholders Account where applicable), and the discharge of Purchase Consideration closes the transferee and shareholder accounts completely.', false, null, 'What it does: gives the 7-step closing sequence in the vendor company''s ledger so every account totals zero at liquidation.
+Who it binds: the transferor (vendor) company winding up its books.
+When it bites: whenever a practical problem asks for Realisation Account, Equity Shareholders Account, or Vendor Journal Entries.
+What happens: every external asset/liability passes through Realisation A/c at book value (never agreed value!), while internal capital, reserves, and fictitious assets go straight to Equity Shareholders A/c.
+The carve-out: if the transferee reimburses or directly pays liquidation expenses on behalf of the vendor, either pass no entry (if paid directly) or debit Transferee & credit Bank, then debit Bank & credit Transferee—leaving Realisation A/c untouched.', 'Example 1 — Vendor has Machinery Book Value Rs. 10,00,000 (agreed takeover value Rs. 12,00,000) and Preliminary Expenses Rs. 50,000. Transfer Machinery at Rs. 10,00,000 to Realisation A/c (never Rs. 12,00,000!), and transfer Preliminary Expenses Rs. 50,000 directly to Debit of Equity Shareholders A/c.
+Example 2 — Vendor bears liquidation expenses Rs. 30,000: Realisation A/c Dr. 30,000 To Bank A/c 30,000. If Transferee bears it directly: no entry in Vendor books.', 'ICAI checks three classic vendor traps: transferring assets at agreed value instead of book value into Realisation A/c, putting fictitious assets into Realisation A/c, and failing to route preference redemption premium/discount through Realisation A/c.', '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
+  (678, 93, 'AS 14.7', 'Entries in the Books of the Purchasing Company (Transferee Company)', 'Accounting Standards (AS)', '2026-27', null, '1. Entry 1 — Business Purchase Due: Business Purchase A/c Dr. To Liquidator of Transferor Co. A/c (with PC).
+2. Entry 2 — Assets & Liabilities Incorporation:
+   - Purchase Method: Assets (at agreed/fair value) Dr., Goodwill A/c Dr. (if balancing debit) To Liabilities (at agreed value), To Business Purchase A/c, To Capital Reserve A/c (if balancing credit).
+   - Pooling Method: Assets (at book value) Dr. To Liabilities (at book value), To Reserves of Transferor (adjusted for PC minus Share Capital), To Business Purchase A/c.
+3. Entry 3 — Discharge of PC: Liquidator of Transferor Co. A/c Dr. To Equity Share Capital / Securities Premium / Preference Share Capital / Bank A/c.
+4. Entry 4 — Statutory Reserve (Purchase Method Only): Amalgamation Adjustment Deficit A/c Dr. To Statutory Reserve A/c.
+5. Entry 5 — Debenture Discharge & Liquidation Expenses: Old Debentures Dr. (if taken over) To New Debentures / Bank; Liquidation expenses paid by transferee in Purchase Method -> Goodwill A/c Dr. (or Capital Reserve Dr.) To Bank A/c; in Pooling -> General Reserve / P&L Dr. To Bank A/c.
+6. Entry 6 — Inter-Company Eliminations: Cancel mutual debtors/creditors (Creditors Dr. To Debtors); eliminate unrealised profit on unsold inter-company stock (Goodwill/Capital Reserve or P&L/General Reserve Dr. To Stock Reserve A/c).', null, 'Debiting liquidation expenses paid by the transferee to P&L in a Purchase instead of Goodwill/Capital Reserve, or forgetting to adjust unrealised profit on unsold inter-company stock.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', 'BP -> Incorporate -> Pay Liquidator -> Stat Reserve (if Purchase) -> Liq Exp to Goodwill -> Cancel Mutuals & Stock Profit.', 35, 'In the books of the transferee (purchasing) company, the amalgamation is initiated by debiting Business Purchase Account and crediting Liquidator of Transferor Company Account with the Purchase Consideration, followed by incorporating assets, liabilities, and (in a merger) reserves or (in a purchase) Goodwill/Capital Reserve, and discharging consideration plus eliminating inter-company balances.', false, null, 'What it does: gives the complete journal blueprint for the transferee company under both Purchase and Pooling methods.
+Who it binds: the purchasing (transferee) company recording the takeover and preparing the post-amalgamation Balance Sheet.
+When it bites: whenever a problem requires Transferee Journal Entries and Post-Amalgamation Balance Sheet (Schedule III).
+What happens: Business Purchase A/c always cancels out to zero in Entry 2; Liquidator A/c cancels out to zero in Entry 3; and inter-company owings plus stock reserve are eliminated.
+The carve-out: when the transferee pays the transferor''s liquidation expenses in a Purchase, debit Goodwill (or Capital Reserve) — NOT P&L — whereas in a Merger/Pooling, debit General Reserve/P&L.', 'Example 1 — Transferee owes Rs. 1,50,000 to Transferor for goods sold at 20% profit on cost; Rs. 60,000 of those goods remain unsold on the amalgamation date. Cancel mutual owing: Trade Payables Dr. 1,50,000 To Trade Receivables 1,50,000. Unrealised profit = 60,000 x (20/120) = Rs. 10,000: Goodwill (Purchase) or General Reserve (Merger) Dr. 10,000 To Stock 10,000.
+Example 2 — Transferee discharges Transferor''s Rs. 5,00,000 10% Debentures at a 10% premium by issuing 12% Debentures at par: incorporate liability at Rs. 5,50,000 in Entry 2, then debit 10% Debentures 5,50,000 To 12% Debentures 5,50,000.', 'ICAI tests three high-mark adjustments in Transferee books: (1) incorporating debentures at agreed discharge value (including premium), (2) debiting liquidation expenses to Goodwill/Capital Reserve (not P&L) in Purchase, and (3) eliminating unrealised stock profit on inter-company inventory.', '2026-12-04 16:41:29', '2026-12-04 16:41:29'),
   (680, 1, 'Sec 2(1)', 'Definition of "Abridged Prospectus"', 'Companies Act, 2013', '2026-27', null, '1. Statutory Meaning: A memorandum containing the salient (key) features of a full prospectus.
 2. Governing Authority: Salient features are specified by SEBI (Securities and Exchange Board of India) through its regulations.
 3. Operational Link (Sec 33): No form of application for the purchase of any securities of a company shall be issued unless accompanied by an abridged prospectus (subject to statutory exceptions like underwriting or private offer).', null, 'ICAI Trap: Writing that the Central Government or ROC prescribes the contents of an abridged prospectus. Under Section 2(1), SEBI specifies the salient features by regulations.', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'CLAUSE', 'ABRIDGED = Mini-Prospectus carrying SEBI-specified Salient Features attached to application forms!', 2, 'Section 2(1) of the Companies Act, 2013:
@@ -5404,13 +5841,13 @@ What happens — Acts performed by an Additional, Joint, Deputy, or Assistant Re
 The exception / carve-out — There is no carve-out; all five ranks qualify provided they hold the duty of registering companies and discharging functions under the Act.', 'Example 1 — A Certificate of Incorporation under Section 7(2) is digitally signed by an Assistant Registrar of Companies. Under Section 2(75), it is validly issued by the ''Registrar''.
 Example 2 — A Special Resolution in Form MGT-14 is registered by a Deputy Registrar; that registration satisfies Section 117 and Section 13.', 'ICAI tests the five ranks covered under ''Registrar'' in Section 2(75) via MCQs.', '2026-12-06 13:08:11', '2026-12-06 13:08:11'),
   (715, 1, 'Sec 2(78)', 'Definition of "Remuneration"', 'Companies Act, 2013', '2026-27', null, '1. Broad Scope: Any money OR its equivalent given or passed to any person for services rendered.
-2. Perquisites Included: Expressly includes perquisites as defined under the Income-tax Act, 1961 (e.g., rent-free accommodation, car, club fees, ESOP perquisite value).', null, 'ICAI Trap: Excluding non-cash perks (such as company car or rent-free flat) from ''remuneration''. Section 2(78) explicitly covers money''s equivalent and Income-tax Act perquisites.', 'LOW', 'ICAI_MODULE_VERIFIED', 'CLAUSE', 'REMUNERATION 2(78) = Money + Money-Equivalent + Income-tax Perquisites!', 61, 'Section 2(78) of the Companies Act, 2013:
+2. Perquisites Included: Expressly includes perquisites as defined under the Income-tax Act, 1961 [succeeded by Income-tax Act, 2025 w.e.f. 1-4-2026] (e.g., rent-free accommodation, car, club fees, ESOP perquisite value).', null, 'ICAI Trap: Excluding non-cash perks (such as company car or rent-free flat) from ''remuneration''. Section 2(78) explicitly covers money''s equivalent and Income-tax Act perquisites.', 'LOW', 'ICAI_MODULE_VERIFIED', 'CLAUSE', 'REMUNERATION 2(78) = Money + Money-Equivalent + Income-tax Perquisites!', 61, 'Section 2(78) of the Companies Act, 2013:
 ''remuneration'' means any money or its equivalent given or passed to any person for services rendered by him and includes perquisites as defined under the Income-tax Act, 1961;', false, null, 'What it does — It defines remuneration broadly as money or its equivalent paid for services rendered, including perquisites under the Income-tax Act.
 Who it binds — Companies paying directors, KMPs, or employees and disclosing remuneration in Board reports or annual returns.
 When it bites — Whenever calculating managerial or employee remuneration limits and disclosures under the Act.
 What happens — Non-monetary benefits and perquisites valued under the Income-tax Act count alongside cash salary and commission.
 The exception / carve-out — Payments unrelated to services rendered (such as pure dividend on shares held or genuine reimbursement of business expenses) are outside remuneration.', 'Example 1 — A Managing Director receives Rs. 40 lakh cash salary plus a rent-free apartment valued as a perquisite under the Income-tax Act at Rs. 6 lakh. Under Section 2(78), total remuneration includes both (Rs. 46 lakh).
-Example 2 — The same MD receives Rs. 3 lakh dividend on equity shares she owns; that dividend is a return on investment, not for services rendered, so it is not remuneration.', 'ICAI tests whether perquisites under the Income-tax Act form part of ''remuneration'' under Section 2(78) (yes).', '2026-12-06 13:08:11', '2026-12-06 13:08:11'),
+Example 2 — The same MD receives Rs. 3 lakh dividend on equity shares she owns; that dividend is a return on investment, not for services rendered, so it is not remuneration.', 'ICAI tests whether perquisites under the Income-tax Act form part of ''remuneration'' under Section 2(78) (yes).', '2026-12-06 13:08:11', '2026-12-25 18:54:33'),
   (716, 1, 'Sec 2(86)', 'Definition of "Subscribed Capital"', 'Companies Act, 2013', '2026-27', null, '1. Statutory Meaning: That part of issued capital which has actually been subscribed (agreed to be taken) by the members for the time being.
 2. Position in Hierarchy: Lies between Issued Capital [Sec 2(50)] and Called-up Capital [Sec 2(15)].', null, 'ICAI Trap: Equating subscribed capital with paid-up capital; if shares are partly paid, subscribed capital equals full face value of subscribed shares while paid-up capital is only the paid portion.', 'LOW', 'ICAI_MODULE_VERIFIED', 'CLAUSE', 'SUBSCRIBED 2(86) = Part of Issued Capital actually taken up by Members!', 64, 'Section 2(86) of the Companies Act, 2013:
 ''subscribed capital'' means such part of the capital which is for the time being subscribed by the members of a company;', false, null, 'What it does — It defines subscribed capital as the portion of capital currently subscribed by the members of the company.
@@ -5490,7 +5927,10 @@ When it bites — Whenever a dispute asks whether a contract signed by company o
 What happens — If the defect is visible on the face of the MOA or AOA (such as requiring two directors'' signatures for cheques above Rs. 1 lakh), Constructive Notice defeats the outsider''s claim. If the MOA/AOA permit the act subject to an internal resolution, Indoor Management lets the outsider presume that internal resolution was duly passed.
 The exception / carve-out — An outsider loses Indoor Management protection in five cases: actual knowledge of irregularity, negligence in suspicious circumstances, forgery, absence of agency, or an act ultra vires the company itself.', 'Example 1 — A company''s articles require cheques above Rs. 1 lakh to be signed by at least two directors. A vendor accepts a Rs. 2.20 lakh cheque signed by only one director (ICAI Module Example). Under Constructive Notice, the vendor is deemed to know the AOA rule and cannot recover when the bank dishonours it.
 Example 2 — Articles empower directors to borrow on bonds if authorised by a general meeting resolution. Directors issue a bond to Turquand without passing the resolution (Royal British Bank v. Turquand). Because passing a resolution is an internal step, Indoor Management protects Turquand and the company is bound — unless Turquand knew of the defect or the signatures were forged.', 'ICAI tests whether Indoor Management is an exception to Constructive Notice, asks for the five exceptions (especially forgery, actual knowledge, and negligence), and sets cheque/borrowing scenarios around AOA restrictions.', '2026-12-06 13:08:11', '2026-12-06 13:08:11'),
-  (724, 3, 'Sec 447', 'Punishment for Fraud', 'Companies Act, 2013', '2026-27', null, '["Trigger threshold (Tier 1): Fraud >= Rs 10 lakh OR >= 1% of turnover of the company (whichever is lower), OR fraud involving public interest:", "Tier 1 Punishment: Imprisonment 6 months to 10 years (minimum 3 years if public interest involved) AND fine from 1x to 3x the amount involved in fraud.", "Tier 2 (2nd Proviso — below threshold AND no public interest): Fraud < Rs 10 lakh and < 1% of turnover (whichever is lower) AND no public interest -> Imprisonment up to 5 years OR fine up to Rs 50 lakh OR both.", "Explanation defines ''fraud'' (any act, omission, concealment, or abuse of position with intent to deceive, gain undue advantage, or injure interests, whether or not wrongful gain/loss occurs), ''wrongful gain'', and ''wrongful loss''."]', null, 'Applying the 6-month minimum jail and 1x-3x fine blindly to a Rs 2 lakh non-public-interest fraud, or forgetting that ''fraud'' exists even without actual wrongful gain or wrongful loss.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', '10L or 1% Turnover (lower) / Public Interest -> 6m (3y PI) to 10y + 1x-3x Fine; Below & No PI -> up to 5y OR Rs 50L OR both.', 21, '447. Punishment for fraud.—Without prejudice to any liability including repayment of any debt under this Act or any other law for the time being in force, any person who is found to be guilty of fraud, involving an amount of at least ten lakh rupees or one per cent. of the turnover of the company, whichever is lower shall be punishable with imprisonment for a term which shall not be less than six months but which may extend to ten years and shall also be liable to fine which shall not be less than the amount involved in the fraud, but which may extend to three times the amount involved in the fraud:
+  (724, 3, 'Sec 447', 'Punishment for Fraud', 'Companies Act, 2013', '2026-27', null, '1. Trigger threshold (Tier 1): Fraud >= Rs 10 lakh OR >= 1% of turnover of the company (whichever is lower), OR fraud involving public interest:
+2. Tier 1 Punishment: Imprisonment 6 months to 10 years (minimum 3 years if public interest involved) AND fine from 1x to 3x the amount involved in fraud.
+3. Tier 2 (2nd Proviso — below threshold AND no public interest): Fraud < Rs 10 lakh and < 1% of turnover (whichever is lower) AND no public interest -> Imprisonment up to 5 years OR fine up to Rs 50 lakh OR both.
+4. Explanation defines ''fraud'' (any act, omission, concealment, or abuse of position with intent to deceive, gain undue advantage, or injure interests, whether or not wrongful gain/loss occurs), ''wrongful gain'', and ''wrongful loss''.', null, 'Applying the 6-month minimum jail and 1x-3x fine blindly to a Rs 2 lakh non-public-interest fraud, or forgetting that ''fraud'' exists even without actual wrongful gain or wrongful loss.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', '10L or 1% Turnover (lower) / Public Interest -> 6m (3y PI) to 10y + 1x-3x Fine; Below & No PI -> up to 5y OR Rs 50L OR both.', 21, '447. Punishment for fraud.—Without prejudice to any liability including repayment of any debt under this Act or any other law for the time being in force, any person who is found to be guilty of fraud, involving an amount of at least ten lakh rupees or one per cent. of the turnover of the company, whichever is lower shall be punishable with imprisonment for a term which shall not be less than six months but which may extend to ten years and shall also be liable to fine which shall not be less than the amount involved in the fraud, but which may extend to three times the amount involved in the fraud:
 Provided that where the fraud in question involves public interest, the term of imprisonment shall not be less than three years:
 Provided further that where the fraud involves an amount less than ten lakh rupees or one per cent. of the turnover of the company, whichever is lower, and does not involve public interest, any person guilty of such fraud shall be punishable with imprisonment for a term which may extend to five years or with fine which may extend to fifty lakh rupees or with both.
 Explanation.—For the purposes of this section—
@@ -5498,7 +5938,10 @@ Explanation.—For the purposes of this section—
 (ii) "wrongful gain" means the gain by unlawful means of property to which the person gaining is not legally entitled;
 (iii) "wrongful loss" means the loss by unlawful means of property to which the person losing is legally entitled.', true, '2017 & 2019 Amendments introduced the 2-tier threshold (Rs 10 lakh or 1% of turnover, whichever is lower) for non-public-interest fraud.', 'Section 447 is the overarching fraud-punishment clause cross-referenced throughout Chapters III and IV (including Sections 34, 36, 38, 46, 56, and 66). It operates on a strict two-tier punishment matrix. Where the fraud involves at least Rs 10 lakh or 1% of the company''s turnover (whichever is lower), the offender faces mandatory imprisonment of 6 months to 10 years (minimum 3 years if public interest is involved) PLUS a mandatory fine of 1x to 3x the fraud amount. Under the Second Proviso, where the fraud involves less than the lower of Rs 10 lakh or 1% of turnover AND does not involve public interest, punishment drops to imprisonment up to 5 years, OR fine up to Rs 50 lakh, OR both. Crucially, the Explanation defines ''fraud'' broadly to include any act, omission, concealment, or abuse of position with intent to deceive, gain undue advantage, or injure interests — even if no actual wrongful gain or wrongful loss results.', 'Example 1 — Turnover comparison: A company has Rs 6 crore turnover (1% = Rs 6 lakh). A fraud of Rs 7 lakh (no public interest) exceeds the lower of Rs 10 lakh and Rs 6 lakh, so Tier 1 mandatory 6m-10y jail + 1x-3x fine applies!
 Example 2 — Below threshold: Same company, fraud of Rs 4 lakh with no public interest -> falls under Tier 2 (up to 5 years jail or up to Rs 50 lakh fine or both).', 'High-frequency numerical/case question testing the ''Rs 10 lakh or 1% of turnover, whichever is lower'' threshold and public-interest 3-year minimum.', '2026-12-06 13:37:19', '2026-12-06 13:37:19'),
-  (726, 27, 'Sec 125', 'Investor Education and Protection Fund (IEPF)', 'Companies Act, 2013', '2026-27', null, '["CG establishes IEPF; credits include: CG grants/donations, 7-year unpaid dividends (Sec 124(5)), matured deposits/debentures & application money due for refund remaining unclaimed for 7 YEARS, disgorgement amounts u/s 38(3), and Sec 90/124(6) shares.", "Fund utilisation (Sec 125(3)): Investor education/awareness/protection, distribution of disgorged amounts to identifiable victims, and REFUNDS of unclaimed dividends/matured deposits/debentures/shares to rightful claimants.", "Claimant right (Sec 125(4)): Any entitled person may apply to the IEPF Authority (Form IEPF-5) for refund of transferred money or shares.", "IEPF Authority accounts audited by CAG and laid annually before both Houses of Parliament."]', null, 'Thinking money or shares transferred to IEPF are permanently forfeited — Sec 125(4) lets rightful claimants reclaim both money and shares from the IEPF Authority!', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'section', 'IEPF = 7y Unclaimed (Div/Dep/Deb/App Money) + Sec 38/90/124(6) | Uses = Education + Refunds + Disgorgement | Audit by CAG.', 3, '125. Investor Education and Protection Fund.— (1) The Central Government shall establish a
+  (726, 27, 'Sec 125', 'Investor Education and Protection Fund (IEPF)', 'Companies Act, 2013', '2026-27', null, '1. CG establishes IEPF; credits include: CG grants/donations, 7-year unpaid dividends (Sec 124(5)), matured deposits/debentures & application money due for refund remaining unclaimed for 7 YEARS, disgorgement amounts u/s 38(3), and Sec 90/124(6) shares.
+2. Fund utilisation (Sec 125(3)): Investor education/awareness/protection, distribution of disgorged amounts to identifiable victims, and REFUNDS of unclaimed dividends/matured deposits/debentures/shares to rightful claimants.
+3. Claimant right (Sec 125(4)): Any entitled person may apply to the IEPF Authority (Form IEPF-5) for refund of transferred money or shares.
+4. IEPF Authority accounts audited by CAG and laid annually before both Houses of Parliament.', null, 'Thinking money or shares transferred to IEPF are permanently forfeited — Sec 125(4) lets rightful claimants reclaim both money and shares from the IEPF Authority!', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'section', 'IEPF = 7y Unclaimed (Div/Dep/Deb/App Money) + Sec 38/90/124(6) | Uses = Education + Refunds + Disgorgement | Audit by CAG.', 3, '125. Investor Education and Protection Fund.— (1) The Central Government shall establish a
 Fund to be called the Investor Education and Protection Fund (herein referred to as the Fund).
 (2) There shall be credited to the Fund—
 (a) the amount given by the Central Government by way of grants after due appropriation made
@@ -5576,11 +6019,17 @@ prescribed its annual report giving a full account of its activities during the 
 copy thereof to the Central Government and the Central Government shall cause the annual report and the
 audit report given by the Comptroller and Auditor-General of India to be laid before each House of
 Parliament.', false, '', 'Section 125 establishes the Investor Education and Protection Fund (IEPF) administered by the IEPF Authority to safeguard unclaimed investor wealth. Alongside Central Government grants, IEPF collects 7-year unclaimed dividends, 7-year unclaimed matured deposits, debentures, and application monies (plus interest), disgorged gains under Section 38(3), and shares transferred under Sections 90 and 124(6). Crucially, IEPF is not a forfeiture pool: under Section 125(3)-(4), funds are used for investor education, victim compensation from disgorgements, and refunding rightful claimants who apply to the IEPF Authority. Accounts undergo CAG audit and are tabled before Parliament.', 'Example 1 — Reclaiming shares & dividend: Eight years after missing dividends, an heir locates old share certificates transferred to IEPF u/s 124(6); he applies to the IEPF Authority u/s 125(4) to reclaim both shares and dividends.', 'Tested on credits to IEPF (7-year unclaimed deposits/debentures/dividends), utilisation purposes, and claimant refund right u/s 125(4).', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
-  (727, 28, 'Sec 129A', 'Periodical Financial Results (Unlisted Companies)', 'Companies Act, 2013', '2026-27', null, '["Central Government may require prescribed classes of UNLISTED companies to:", "(a) Prepare financial results on a periodical basis in prescribed form;", "(b) Obtain Board approval and complete audit OR limited review of such periodical results; and", "(c) File a copy with the Registrar within 30 DAYS of completion of the relevant period with prescribed fees."]', null, 'Confusing Sec 129A (for prescribed UNLISTED companies) with SEBI LODR quarterly results (for LISTED companies).', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 129A (2020) = Large Unlisted Cos -> Periodical Results + Board Approval + Audit/Limited Review + File ROC in 30d.', 3, '129A. Periodical financial results.—The Central Government may, require such class or classes of unlisted companies, as may be prescribed,—
+  (727, 28, 'Sec 129A', 'Periodical Financial Results (Unlisted Companies)', 'Companies Act, 2013', '2026-27', null, '1. Central Government may require prescribed classes of UNLISTED companies to:
+2. (a) Prepare financial results on a periodical basis in prescribed form;
+3. (b) Obtain Board approval and complete audit OR limited review of such periodical results; and
+4. (c) File a copy with the Registrar within 30 DAYS of completion of the relevant period with prescribed fees.', null, 'Confusing Sec 129A (for prescribed UNLISTED companies) with SEBI LODR quarterly results (for LISTED companies).', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 129A (2020) = Large Unlisted Cos -> Periodical Results + Board Approval + Audit/Limited Review + File ROC in 30d.', 3, '129A. Periodical financial results.—The Central Government may, require such class or classes of unlisted companies, as may be prescribed,—
 (a) to prepare the financial results of the company on such periodical basis and in such form as may be prescribed;
 (b) to obtain approval of the Board of Directors and complete audit or limited review of such periodical financial results in such manner as may be prescribed; and
 (c) file a copy with the Registrar within a period of thirty days of completion of the relevant period with such fees as may be prescribed.', true, 'Inserted by Companies (Amendment) Act, 2020 (w.e.f. 22-01-2021) to empower CG to mandate periodical financial results for prescribed large unlisted companies.', 'Section 129A was newly inserted by the Companies (Amendment) Act, 2020 to bring listed-company-style financial discipline to large unlisted companies with wide public stakes. It empowers the Central Government to require prescribed classes of unlisted companies to prepare periodical financial results, obtain Board approval plus an audit or limited review, and file a copy with the Registrar within 30 days of period completion.', 'Example 1 — Unlisted governance: Once prescribed rules notify a class of large unlisted companies, they must get Board-approved periodical results limited-reviewed and filed with ROC within 30 days.', 'Direct MCQ/short note on the 2020-inserted Sec 129A: unlisted companies, audit/limited review, and 30-day ROC filing.', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
-  (728, 28, 'Sec 131', 'Voluntary Revision of Financial Statements or Board''s Report', 'Companies Act, 2013', '2026-27', null, '["If directors believe financial statements (Sec 129) or Board''s Report (Sec 134) do NOT comply with Sec 129 or Sec 134, company may revise them in respect of any of the 3 PRECEDING FINANCIAL YEARS — ONLY after obtaining prior approval of NCLT.", "NCLT gives notice to Central Government and Income-tax authorities and considers their representations.", "Copy of NCLT order filed with ROC; revised FS/Report may be prepared ONLY ONCE in respect of a particular financial year.", "Detailed reasons for revision must be disclosed in the Board''s Report for the relevant FY."]', null, 'Allowing voluntary revision for 8 years (3 preceding FYs only!) or more than once for the same FY (strictly once per FY!).', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 131 (Voluntary) = Non-compliance 129/134 -> NCLT Approval -> Notice CG & IT -> Max 3 Preceding FYs (Once per FY Only).', 5, '131. Voluntary revision of financial statements or Board''s report.—(1) If it appears to the
+  (728, 28, 'Sec 131', 'Voluntary Revision of Financial Statements or Board''s Report', 'Companies Act, 2013', '2026-27', null, '1. If directors believe financial statements (Sec 129) or Board''s Report (Sec 134) do NOT comply with Sec 129 or Sec 134, company may revise them in respect of any of the 3 PRECEDING FINANCIAL YEARS — ONLY after obtaining prior approval of NCLT.
+2. NCLT gives notice to Central Government and Income-tax authorities and considers their representations.
+3. Copy of NCLT order filed with ROC; revised FS/Report may be prepared ONLY ONCE in respect of a particular financial year.
+4. Detailed reasons for revision must be disclosed in the Board''s Report for the relevant FY.', null, 'Allowing voluntary revision for 8 years (3 preceding FYs only!) or more than once for the same FY (strictly once per FY!).', 'MEDIUM', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 131 (Voluntary) = Non-compliance 129/134 -> NCLT Approval -> Notice CG & IT -> Max 3 Preceding FYs (Once per FY Only).', 5, '131. Voluntary revision of financial statements or Board''s report.—(1) If it appears to the
 directors of a company that—
 (a) the financial statement of the company; or
 (b) the report of the Board,
@@ -5608,7 +6057,11 @@ replaced or are supplemented by a document indicating the corrections to be made
 (b) make provisions with respect to the functions of the company''s auditor in relation to the
 revised financial statement or report;
 (c) require the directors to take such steps as may be prescribed.', false, '', 'Section 131 lets directors voluntarily fix non-compliant financial statements (Section 129) or Board''s Reports (Section 134) for any of the 3 immediately preceding financial years — strictly with prior NCLT approval. Before deciding, NCLT notifies and hears the Central Government and Income-tax authorities, and the order is filed with ROC. Revision can be undertaken only once for a given financial year, limited strictly to correcting the Section 129/134 non-compliance, with detailed reasons disclosed in the Board''s Report.', 'Example 1 — 3-FY limit & one-time rule: In FY 2026-27, directors spot a Schedule III error in FY 2024-25 statements; they can apply to NCLT u/s 131 (within 3 preceding FYs), provided FY 2024-25 has not already been revised.', 'Tested on the 3-preceding-FY cap, once-per-FY restriction, and notice to CG & Income-tax authorities.', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
-  (729, 28, 'Sec 137', 'Copy of Financial Statement to be Filed with Registrar (Form AOC-4)', 'Companies Act, 2013', '2026-27', null, '["Adopted at AGM: File FS + CFS + attachments in Form AOC-4 (AOC-4 CFS / AOC-4 XBRL) within 30 DAYS of AGM date.", "Not adopted / Adjourned AGM: File un-adopted FS within 30 DAYS of AGM (taken as provisional), then file adopted FS within 30 DAYS of adjourned AGM.", "AGM NOT held: File FS + statement of facts & reasons within 30 DAYS of the latest date on which AGM should have been held.", "OPC: File within 180 DAYS from closure of financial year!", "Penalty u/s 137(3) (2020 Amendment): Co Rs 10,000 + Rs 100/day (max Rs 2,00,000); MD/CFO (or Board-charged director / all directors) Rs 10,000 + Rs 100/day (max Rs 50,000)."]', null, 'Giving an OPC 30 days instead of 180 days from FY closure (OPCs don''t hold AGMs!), or waiting for an adjourned AGM before filing (provisional un-adopted FS MUST be filed within 30 days of original AGM!).', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'AOC-4 in 30d of AGM (or Un-adopted Provisional 30d + Adjourned 30d, or Due Date 30d if no AGM) | OPC = 180d from FY Close | Penalty: 10k+100/d (Max 2L/50k).', 11, '137. Copy of financial statement to be filed with Registrar.— (1) A copy of the financial
+  (729, 28, 'Sec 137', 'Copy of Financial Statement to be Filed with Registrar (Form AOC-4)', 'Companies Act, 2013', '2026-27', null, '1. Adopted at AGM: File FS + CFS + attachments in Form AOC-4 (AOC-4 CFS / AOC-4 XBRL) within 30 DAYS of AGM date.
+2. Not adopted / Adjourned AGM: File un-adopted FS within 30 DAYS of AGM (taken as provisional), then file adopted FS within 30 DAYS of adjourned AGM.
+3. AGM NOT held: File FS + statement of facts & reasons within 30 DAYS of the latest date on which AGM should have been held.
+4. OPC: File within 180 DAYS from closure of financial year!
+5. Penalty u/s 137(3) (2020 Amendment): Co Rs 10,000 + Rs 100/day (max Rs 2,00,000); MD/CFO (or Board-charged director / all directors) Rs 10,000 + Rs 100/day (max Rs 50,000).', null, 'Giving an OPC 30 days instead of 180 days from FY closure (OPCs don''t hold AGMs!), or waiting for an adjourned AGM before filing (provisional un-adopted FS MUST be filed within 30 days of original AGM!).', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'AOC-4 in 30d of AGM (or Un-adopted Provisional 30d + Adjourned 30d, or Due Date 30d if no AGM) | OPC = 180d from FY Close | Penalty: 10k+100/d (Max 2L/50k).', 11, '137. Copy of financial statement to be filed with Registrar.— (1) A copy of the financial
 statements, including consolidated financial statement, if any, along with all the documents which are
 required to be or attached to such financial statements under this Act, duly adopted at the annual general
 meeting of the company, shall be filed with the Registrar within thirty days of the date of annual general
@@ -5637,18 +6090,30 @@ held and in such manner, with such fees or additional fees as may be prescribed 
 under section 403.
 (3) If a company fails to file the copy of the financial statements under sub-section (1) or sub-section (2), before the expiry of the period specified therein, the company shall be liable to a penalty of ten thousand rupees and in case of continuing failure, with a further penalty of one hundred rupees for each day during which such failure continues, subject to a maximum of two lakh rupees, and the managing director and the Chief Financial Officer of the company, if any, and, in the absence of the managing director and the Chief Financial Officer, any other director who is charged by the Board with the responsibility of complying with the provisions of this section, and, in the absence of any such director, all the directors of the company, shall be liable to a penalty of ten thousand rupees and in case of continuing failure, with a further penalty of one hundred rupees for each day after the first during which such failure continues, subject to a maximum of fifty thousand rupees.', true, '2020 Amendment fixed Sec 137(3) penalties at Rs 10,000 + Rs 100/day, max Rs 2,00,000 (Company) and Rs 50,000 (MD/CFO/designated director).', 'Section 137 mandates filing financial statements with the Registrar in Form AOC-4 (AOC-4 CFS / XBRL where applicable). Normally, adopted financial statements are filed within 30 days of the AGM. If the AGM fails to adopt them (or is adjourned), the un-adopted statements must still be filed within 30 days as provisional records, followed by adopted ones within 30 days of the adjourned AGM; if no AGM is held at all, file within 30 days of the AGM due date with reasons. One Person Companies enjoy 180 days from financial-year close. Under the 2020-amended Section 137(3), late filing attracts Rs 10,000 + Rs 100/day (max Rs 2 lakh company; Rs 50,000 MD/CFO).', 'Example 1 — Provisional filing on adjournment: AGM on 25 Sep adjourns without adopting accounts; company must file un-adopted FS by 25 Oct, then file adopted FS within 30 days of the adjourned AGM.
 Example 2 — OPC filing: An OPC''s FY closes 31 March 2026; Form AOC-4 is due within 180 days (by 27 Sep 2026).', 'High-yield question on the 30-day provisional filing for un-adopted/adjourned AGMs, OPC 180-day window, and 2020 penalties.', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
-  (730, 29, 'Sec 145', 'Auditor to Sign Audit Reports, etc.', 'Companies Act, 2013', '2026-27', null, '["Person appointed as auditor (or, for a firm/LLP, ONLY a partner practising in India who is a CA u/s 141(2)) shall sign the auditor''s report or sign/certify any other document of the company.", "Qualifications, observations, or comments on financial transactions/matters having any adverse effect on the functioning of the company mentioned in the auditor''s report MUST be READ BEFORE THE COMPANY IN GENERAL MEETING and be open to inspection by any member."]', null, 'Thinking ALL audit report paragraphs must be read aloud at AGM — Sec 145 requires reading ONLY qualifications, observations, or comments having an adverse effect on the company''s functioning!', 'LOW', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 145 = CA Auditor Signs + Adverse Remarks MUST Be Read in GM & Open to Member Inspection.', 7, '145. Auditor to sign audit reports, etc.— The person appointed as an auditor of the company shall
+  (730, 29, 'Sec 145', 'Auditor to Sign Audit Reports, etc.', 'Companies Act, 2013', '2026-27', null, '1. Person appointed as auditor (or, for a firm/LLP, ONLY a partner practising in India who is a CA u/s 141(2)) shall sign the auditor''s report or sign/certify any other document of the company.
+2. Qualifications, observations, or comments on financial transactions/matters having any adverse effect on the functioning of the company mentioned in the auditor''s report MUST be READ BEFORE THE COMPANY IN GENERAL MEETING and be open to inspection by any member.', null, 'Thinking ALL audit report paragraphs must be read aloud at AGM — Sec 145 requires reading ONLY qualifications, observations, or comments having an adverse effect on the company''s functioning!', 'LOW', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 145 = CA Auditor Signs + Adverse Remarks MUST Be Read in GM & Open to Member Inspection.', 7, '145. Auditor to sign audit reports, etc.— The person appointed as an auditor of the company shall
 sign the auditor''s report or sign or certify any other document of the company in accordance with the
 provisions of sub-section (2) of section 141, and the qualifications, observations or comments on financial
 transactions or matters, which have any adverse effect on the functioning of the company mentioned in
 the auditor''s report shall be read before the company in general meeting and shall be open to inspection
 by any member of the company.', false, '', 'Section 145 mandates that only the appointed auditor (or a Chartered Accountant partner in case of an audit firm) may sign the audit report or certify company documents. Crucially, any qualifications, observations, or comments in the audit report that adversely affect the functioning of the company must be read out before the company in general meeting and kept open for inspection by any member.', 'Example 1 — Reading adverse remarks: An audit report contains a qualified opinion on unrecorded contingent liabilities affecting going concern; it must be read aloud at the AGM u/s 145.', 'MCQ on who signs the audit report and when remarks must be read out in general meeting.', '2026-12-07 13:27:55', '2026-12-07 13:27:55'),
-  (731, 87, 'Sec 6', 'Minimum Number of Partners & 6-Month Personal Liability', 'Limited Liability Partnership Act, 2008', '2026-27', null, '["Every LLP must have at least 2 partners (no upper limit).", "Sec 6(2): If partners drop below 2 and LLP carries on business for > 6 MONTHS while sole partner knows it, that sole partner is PERSONALLY LIABLE for obligations incurred after those 6 months."]', null, 'Applying Sec 3A Companies Act wording without noting LLP''s 2-partner minimum with no maximum cap.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Min 2 Partners (No Max) | Solo > 6 Months with Knowledge = Unlimited Personal Liability!', 3, '(1) Every LLP shall have at least two partners. (2) If at any time the number of partners of an LLP is reduced below two and the LLP carries on business for more than six months while the number is so reduced, the person who is the only partner of the LLP during the time that it so carries on business after those six months and has the knowledge of the fact that it is carrying on business with him alone, shall be liable personally for the obligations of the LLP incurred during that period.', false, null, 'Section 6 mandates at least two partners for every LLP with no upper ceiling. If membership drops to one and the LLP continues business for more than 6 months while the sole partner knows this fact, that partner loses limited-liability protection and becomes personally liable for all obligations incurred after the 6-month window.', 'Example 1 — Sole partner liability: After one partner exits on 1 Jan, the remaining partner continues trading past 1 July knowing he is alone; he is personally liable for post-1 July debts u/s 6(2).', 'High-yield case question on the 6-month grace period and personal liability trigger u/s 6(2).', '2026-12-07 14:35:54', '2026-12-07 14:35:54'),
-  (732, 87, 'Sec 28', 'Extent of Liability of Partner', 'Limited Liability Partnership Act, 2008', '2026-27', null, '["Partner is NOT personally liable, directly or indirectly, for an obligation of the LLP solely by reason of being a partner.", "Personal liability arises ONLY for the partner''s OWN wrongful act or omission (Sec 28(2)), NOT for another partner''s wrongful act/omission!"]', null, 'Holding an innocent partner personally liable for a co-partner''s fraud — Sec 28(2) protects innocent partners.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 28 = Shielded from LLP Debts & Other Partners'' Wrongs; Liable ONLY for Own Wrongful Act.', 6, '(1) A partner is not personally liable, directly or indirectly, for an obligation referred to in sub-section (3) of section 27 solely by reason of being a partner of the limited liability partnership. (2) The provisions of sub-section (3) of section 27 and sub-section (1) of this section shall not affect the personal liability of a partner for his own wrongful act or omission, but a partner shall not be personally liable for the wrongful act or omission of any other partner of the limited liability partnership.', false, null, 'Section 28 codifies limited liability for partners: a partner is not personally liable for LLP obligations merely by being a partner. While Section 28(2) preserves personal liability for a partner''s own wrongful act or omission, a partner is never personally liable for another partner''s wrongful act or omission.', 'Example 1 — Co-partner negligence: Partner A negligently causes loss to a client; LLP and Partner A are liable, while innocent Partner B is shielded u/s 28(2).', 'Case question distinguishing liability of LLP (Sec 27) vs innocent partner vs negligent partner (Sec 28).', '2026-12-07 14:35:54', '2026-12-07 14:35:54'),
-  (733, 87, 'Sec 35', 'Annual Return of LLP (Form 11)', 'Limited Liability Partnership Act, 2008', '2026-27', null, '["Every LLP must file Annual Return in Form 11 with ROC within 60 DAYS of closure of its financial year (i.e., by 30 May for 31 March FY!).", "2021 Penalty: LLP & each DP liable to Rs 100/day, max Rs 1,00,000 (LLP) and Rs 50,000 (DP)."]', null, 'Counting 60 days from an AGM (LLPs have no AGM!) instead of 60 days from FY close.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 35 = Form 11 within 60 Days of FY Close (30 May) | Penalty Rs 100/day (Max 1L LLP / 50k DP).', 82, '(1) Every limited liability partnership shall file an annual return duly authenticated with the Registrar within sixty days of closure of its financial year in such form and manner and accompanied by such fee as may be prescribed (Form 11). (2) Default in filing attracts a penalty of Rs 100 per day subject to maximum Rs 1,00,000 for LLP and Rs 50,000 for every designated partner.', false, null, 'Section 35 requires every LLP to file an Annual Return in Form 11 with the Registrar within 60 days of the close of its financial year (by 30 May for a 31 March year-end). Under the 2021 Amendment, late filing attracts Rs 100 per day, capped at Rs 1 lakh for the LLP and Rs 50,000 for each Designated Partner.', 'Example 1 — May 30 deadline: For FY ending 31 March 2026, Form 11 is due on or before 30 May 2026 u/s 35.', 'Tested on Form 11 60-day deadline and comparing Form 11 (60d) with Form 8 (30 Oct).', '2026-12-07 14:35:54', '2026-12-07 14:35:54'),
-  (734, 32, 'Sec 8', 'Realisation and Repatriation of Foreign Exchange', 'Foreign Exchange Management Act, 1999', '2026-27', null, '["Applies whenever any foreign exchange is due or has accrued to a Person Resident in India (PRI)", "PRI must take all reasonable steps to realise and repatriate the foreign exchange to India", "Standard export realisation period: 9 months from the date of export", "Warehouse exports outside India: 15 months from the date of shipment", "Unit in SEZ / Status Holder / EOU / RBI-approved extensions follow RBI Master Directions"]', null, 'Writing 6 months or 12 months instead of the statutory 9 months (and 15 months for overseas warehouse exports) for realisation and repatriation of export proceeds.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '9 Months Normal, 15 Months Warehouse — Bring Every Dollar Home under Sec 8!', 7, 'Section 8 of FEMA, 1999: Save as otherwise provided in this Act, where any amount of foreign exchange is due or has accrued to any person resident in India, such person shall take all reasonable steps to realise and repatriate to India such foreign exchange within such period and in such manner as may be specified by the Reserve Bank. Under FEM (Export of Goods and Services) Regulations, export proceeds must generally be realised and repatriated within 9 months from the date of export (15 months for goods exported to a warehouse established outside India).', false, null, 'Section 8 imposes a positive statutory duty on every Person Resident in India to take all reasonable steps to bring back (''realise and repatriate'') any foreign exchange due or accrued to them within the RBI-prescribed timeframe. For exports of goods and software, the normal period is 9 months from the date of export, extended to 15 months when goods are exported to an overseas warehouse.', 'Example 1 — Delayed export collection: An Indian IT firm exports software on 1st January 2026 but leaves the USD 80,000 invoice uncollected abroad until December 2026 without RBI/AD Bank extension. Since 9 months expired on 30th September 2026, it breaches Section 8.
+  (731, 87, 'Sec 6', 'Minimum Number of Partners & 6-Month Personal Liability', 'Limited Liability Partnership Act, 2008', '2026-27', null, '1. Every LLP must have at least 2 partners (no upper limit).
+2. Sec 6(2): If partners drop below 2 and LLP carries on business for > 6 MONTHS while sole partner knows it, that sole partner is PERSONALLY LIABLE for obligations incurred after those 6 months.', null, 'Applying Sec 3A Companies Act wording without noting LLP''s 2-partner minimum with no maximum cap.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Min 2 Partners (No Max) | Solo > 6 Months with Knowledge = Unlimited Personal Liability!', 3, '(1) Every LLP shall have at least two partners. (2) If at any time the number of partners of an LLP is reduced below two and the LLP carries on business for more than six months while the number is so reduced, the person who is the only partner of the LLP during the time that it so carries on business after those six months and has the knowledge of the fact that it is carrying on business with him alone, shall be liable personally for the obligations of the LLP incurred during that period.', false, null, 'Section 6 mandates at least two partners for every LLP with no upper ceiling. If membership drops to one and the LLP continues business for more than 6 months while the sole partner knows this fact, that partner loses limited-liability protection and becomes personally liable for all obligations incurred after the 6-month window.', 'Example 1 — Sole partner liability: After one partner exits on 1 Jan, the remaining partner continues trading past 1 July knowing he is alone; he is personally liable for post-1 July debts u/s 6(2).', 'High-yield case question on the 6-month grace period and personal liability trigger u/s 6(2).', '2026-12-07 14:35:54', '2026-12-07 14:35:54'),
+  (732, 87, 'Sec 28', 'Extent of Liability of Partner', 'Limited Liability Partnership Act, 2008', '2026-27', null, '1. Partner is NOT personally liable, directly or indirectly, for an obligation of the LLP solely by reason of being a partner.
+2. Personal liability arises ONLY for the partner''s OWN wrongful act or omission (Sec 28(2)), NOT for another partner''s wrongful act/omission!', null, 'Holding an innocent partner personally liable for a co-partner''s fraud — Sec 28(2) protects innocent partners.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 28 = Shielded from LLP Debts & Other Partners'' Wrongs; Liable ONLY for Own Wrongful Act.', 6, '(1) A partner is not personally liable, directly or indirectly, for an obligation referred to in sub-section (3) of section 27 solely by reason of being a partner of the limited liability partnership. (2) The provisions of sub-section (3) of section 27 and sub-section (1) of this section shall not affect the personal liability of a partner for his own wrongful act or omission, but a partner shall not be personally liable for the wrongful act or omission of any other partner of the limited liability partnership.', false, null, 'Section 28 codifies limited liability for partners: a partner is not personally liable for LLP obligations merely by being a partner. While Section 28(2) preserves personal liability for a partner''s own wrongful act or omission, a partner is never personally liable for another partner''s wrongful act or omission.', 'Example 1 — Co-partner negligence: Partner A negligently causes loss to a client; LLP and Partner A are liable, while innocent Partner B is shielded u/s 28(2).', 'Case question distinguishing liability of LLP (Sec 27) vs innocent partner vs negligent partner (Sec 28).', '2026-12-07 14:35:54', '2026-12-07 14:35:54'),
+  (733, 87, 'Sec 35', 'Annual Return of LLP (Form 11)', 'Limited Liability Partnership Act, 2008', '2026-27', null, '1. Every LLP must file Annual Return in Form 11 with ROC within 60 DAYS of closure of its financial year (i.e., by 30 May for 31 March FY!).
+2. 2021 Penalty: LLP & each DP liable to Rs 100/day, max Rs 1,00,000 (LLP) and Rs 50,000 (DP).', null, 'Counting 60 days from an AGM (LLPs have no AGM!) instead of 60 days from FY close.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'section', 'Sec 35 = Form 11 within 60 Days of FY Close (30 May) | Penalty Rs 100/day (Max 1L LLP / 50k DP).', 82, '(1) Every limited liability partnership shall file an annual return duly authenticated with the Registrar within sixty days of closure of its financial year in such form and manner and accompanied by such fee as may be prescribed (Form 11). (2) Default in filing attracts a penalty of Rs 100 per day subject to maximum Rs 1,00,000 for LLP and Rs 50,000 for every designated partner.', false, null, 'Section 35 requires every LLP to file an Annual Return in Form 11 with the Registrar within 60 days of the close of its financial year (by 30 May for a 31 March year-end). Under the 2021 Amendment, late filing attracts Rs 100 per day, capped at Rs 1 lakh for the LLP and Rs 50,000 for each Designated Partner.', 'Example 1 — May 30 deadline: For FY ending 31 March 2026, Form 11 is due on or before 30 May 2026 u/s 35.', 'Tested on Form 11 60-day deadline and comparing Form 11 (60d) with Form 8 (30 Oct).', '2026-12-07 14:35:54', '2026-12-07 14:35:54'),
+  (734, 32, 'Sec 8', 'Realisation and Repatriation of Foreign Exchange', 'Foreign Exchange Management Act, 1999', '2026-27', null, '1. Applies whenever any foreign exchange is due or has accrued to a Person Resident in India (PRI)
+2. PRI must take all reasonable steps to realise and repatriate the foreign exchange to India
+3. Standard export realisation period: 9 months from the date of export
+4. Warehouse exports outside India: 15 months from the date of shipment
+5. Unit in SEZ / Status Holder / EOU / RBI-approved extensions follow RBI Master Directions', null, 'Writing 6 months or 12 months instead of the statutory 9 months (and 15 months for overseas warehouse exports) for realisation and repatriation of export proceeds.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '9 Months Normal, 15 Months Warehouse — Bring Every Dollar Home under Sec 8!', 7, 'Section 8 of FEMA, 1999: Save as otherwise provided in this Act, where any amount of foreign exchange is due or has accrued to any person resident in India, such person shall take all reasonable steps to realise and repatriate to India such foreign exchange within such period and in such manner as may be specified by the Reserve Bank. Under FEM (Export of Goods and Services) Regulations, export proceeds must generally be realised and repatriated within 9 months from the date of export (15 months for goods exported to a warehouse established outside India).', false, null, 'Section 8 imposes a positive statutory duty on every Person Resident in India to take all reasonable steps to bring back (''realise and repatriate'') any foreign exchange due or accrued to them within the RBI-prescribed timeframe. For exports of goods and software, the normal period is 9 months from the date of export, extended to 15 months when goods are exported to an overseas warehouse.', 'Example 1 — Delayed export collection: An Indian IT firm exports software on 1st January 2026 but leaves the USD 80,000 invoice uncollected abroad until December 2026 without RBI/AD Bank extension. Since 9 months expired on 30th September 2026, it breaches Section 8.
 Example 2 — Overseas warehouse shipment: An exporter ships machinery to its approved warehouse in Rotterdam. Under FEMA export regulations, it gets 15 months from shipment to realise and repatriate proceeds.', 'Frequently tested date-counting question: calculate the last date for repatriation using 9 months from date of export (or 15 months for overseas warehouse exports).', '2026-12-07 14:38:23', '2026-12-07 14:38:23'),
-  (735, 32, 'Sec 15', 'Power to Compound Contravention', 'Foreign Exchange Management Act, 1999', '2026-27', null, '["Any contravention under Section 13 may be compounded upon voluntary application by the contravener", "Compounding authority must dispose of the application within 180 days from receipt of application", "Power exercised by Director/authorised officers of Directorate of Enforcement or authorised RBI officers", "Once compounded, no proceeding or further proceeding under Section 13 can be initiated or continued", "Compounding cannot be claimed for the same/similar contravention committed within 3 years of an earlier compounding"]', null, 'Confusing the 90-day penalty payment window (Section 14) with the 180-day compounding disposal timeline (Section 15), or forgetting that compounding bars any further Section 13 proceedings.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '180 Days to Compound under Sec 15 — Pay the Fee, End All Proceedings!', 10, 'Section 15 of FEMA, 1999: (1) Any contravention under section 13 may, on an application made by the person committing such contravention, be compounded within one hundred and eighty days from the date of receipt of application by the Director of Enforcement or such other officers of the Directorate of Enforcement and officers of the Reserve Bank as may be authorised in this behalf by the Central Government in such manner as may be prescribed. (2) Where a contravention has been compounded under sub-section (1), no proceeding or further proceeding, as the case may be, shall be initiated or continued against the person committing such contravention under that section.', false, null, 'Section 15 offers a voluntary settlement route for FEMA contraventions punishable under Section 13. On application by the contravener, an authorised officer of the RBI or Directorate of Enforcement must compound the contravention within 180 days of receiving the application. Once compounded and the compounding sum is paid, no Section 13 adjudication proceeding can be initiated or continued.', 'Example 1 — Voluntary compounding of delayed reporting: An Indian startup misses filing FC-GPR within 30 days of receiving foreign FDI. It applies to RBI under Section 15. RBI disposes of the application within 180 days, and on payment of the compounding fee all Section 13 liability ends.
+  (735, 32, 'Sec 15', 'Power to Compound Contravention', 'Foreign Exchange Management Act, 1999', '2026-27', null, '1. Any contravention under Section 13 may be compounded upon voluntary application by the contravener
+2. Compounding authority must dispose of the application within 180 days from receipt of application
+3. Power exercised by Director/authorised officers of Directorate of Enforcement or authorised RBI officers
+4. Once compounded, no proceeding or further proceeding under Section 13 can be initiated or continued
+5. Compounding cannot be claimed for the same/similar contravention committed within 3 years of an earlier compounding', null, 'Confusing the 90-day penalty payment window (Section 14) with the 180-day compounding disposal timeline (Section 15), or forgetting that compounding bars any further Section 13 proceedings.', 'HIGH', 'ICAI_MODULE_VERIFIED', 'SECTION', '180 Days to Compound under Sec 15 — Pay the Fee, End All Proceedings!', 10, 'Section 15 of FEMA, 1999: (1) Any contravention under section 13 may, on an application made by the person committing such contravention, be compounded within one hundred and eighty days from the date of receipt of application by the Director of Enforcement or such other officers of the Directorate of Enforcement and officers of the Reserve Bank as may be authorised in this behalf by the Central Government in such manner as may be prescribed. (2) Where a contravention has been compounded under sub-section (1), no proceeding or further proceeding, as the case may be, shall be initiated or continued against the person committing such contravention under that section.', false, null, 'Section 15 offers a voluntary settlement route for FEMA contraventions punishable under Section 13. On application by the contravener, an authorised officer of the RBI or Directorate of Enforcement must compound the contravention within 180 days of receiving the application. Once compounded and the compounding sum is paid, no Section 13 adjudication proceeding can be initiated or continued.', 'Example 1 — Voluntary compounding of delayed reporting: An Indian startup misses filing FC-GPR within 30 days of receiving foreign FDI. It applies to RBI under Section 15. RBI disposes of the application within 180 days, and on payment of the compounding fee all Section 13 liability ends.
 Example 2 — Immunity after compounding: After RBI issues a compounding order and collects the fee, a separate officer attempts to start Section 13 adjudication for the same delay. Section 15(2) bars any further proceeding.', 'Frequently tested: state the 180-day disposal timeline under Section 15, the compounding authorities (RBI vs ED), and the legal effect of compounding (bar on further proceedings).', '2026-12-07 14:38:23', '2026-12-07 14:38:23');
 select setval(pg_get_serial_sequence('sections','id'), (select max(id) from sections));
 

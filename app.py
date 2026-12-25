@@ -1361,7 +1361,8 @@ if active_tab == "🏛️ Memory Vault":
                     if s.get('is_amended'):
                         amendment_badge = "<span style='background:rgba(245, 158, 11, 0.15); border:1px solid rgba(245, 158, 11, 0.4); color:#fbbf24; padding:3px 10px; border-radius:6px; font-size:0.75rem; font-weight:700;'>⚡ LATEST AMENDMENT</span>"
 
-                    legacy_badge = f"<span class='badge-legacy'>Legacy 1961: Sec {s['legacy_1961_ref']}</span>" if s.get('legacy_1961_ref') else ""
+                    _leg = (s.get('legacy_1961_ref') or '').strip()
+                    legacy_badge = f"<span class='badge-legacy' title='Repealed 1961 Act reference — cite the 2025 Act section in exams'>Old 1961 Act: {_leg}</span>" if _leg else ""
 
                     amend_banner = ""
                     if s.get('is_amended') and s.get('amendment_note'):
@@ -1566,7 +1567,8 @@ if active_tab == "🏛️ Memory Vault":
                         if s.get('is_amended'):
                             amendment_badge = "<span style='background:rgba(245, 158, 11, 0.15); border:1px solid rgba(245, 158, 11, 0.4); color:#fbbf24; padding:2px 8px; border-radius:6px; font-size:0.75rem; font-weight:700;'>⚡ LATEST AMENDMENT</span>"
 
-                        legacy_badge = f"<span class='badge-legacy'>Legacy 1961: Sec {s['legacy_1961_ref']}</span>" if s.get('legacy_1961_ref') else ""
+                        _leg = (s.get('legacy_1961_ref') or '').strip()
+                        legacy_badge = f"<span class='badge-legacy' title='Repealed 1961 Act reference — cite the 2025 Act section in exams'>Old 1961 Act: {_leg}</span>" if _leg else ""
 
                         render_html(f"""
                         <div style='display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:12px; padding:12px 14px; background:rgba(15, 23, 42, 0.7); border:1px solid rgba(56, 189, 248, 0.25); border-radius:8px;'>
@@ -2198,7 +2200,7 @@ Return STRICT JSON with structure:
   "transcript": "verbatim transcription of what the student said in Hinglish/English",
   "cards": [
     {
-      "section_code": "e.g. 'Sec 2(85)', 'Sec 115BAC', 'SA 210', 'Sec 141(3)(d)'",
+      "section_code": "e.g. 'Sec 2(85)', 'Sec 202', 'SA 210', 'Sec 141(3)(d)'",
       "title": "Descriptive section or topic title",
       "subject_code": "One of: PAPER_1, PAPER_2, PAPER_3A, PAPER_3B, PAPER_4, PAPER_5, PAPER_6A, PAPER_6B",
       "applicable_act": "e.g. 'Companies Act, 2013', 'Income-tax Act, 2025', 'CGST Act, 2017', 'Standards on Auditing (SAs)'",

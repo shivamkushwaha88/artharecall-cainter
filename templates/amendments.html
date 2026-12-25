@@ -61,7 +61,7 @@
                 <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;">
                   <span class="row-code" style="color:{{ g.paper.accent }};">{{ item.section_code }}</span>
                   <span class="badge badge-amended">May '27 Amended</span>
-                  {% if item.legacy_1961_ref %}<span class="badge badge-bridge">1961: {{ item.legacy_1961_ref }}</span>{% endif %}
+                  {% if item.legacy_1961_ref %}<span class="badge badge-bridge" title="Repealed 1961 Act cross-reference — cite the 2025 Act section in exams">Old 1961: {{ item.legacy_1961_ref }}</span>{% endif %}
                   <span class="chip">Ch {{ item.chapter_number }}</span>
                 </div>
                 <h3 style="margin:2px 0 6px;font-size:1.05rem;"><a href="{{ item.url }}">{{ item.title }}</a></h3>
