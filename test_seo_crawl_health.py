@@ -86,6 +86,7 @@ def test_robots_and_llms_txt_allow_ai_crawlers_and_define_ecosystem_split():
         assert "cainter.heyartha.com" in resp.text
         assert "www.heyartha.com" in resp.text
         assert "checker.heyartha.com" in resp.text
+        assert "boards.heyartha.com" in resp.text
         assert "Active Recall" in resp.text
         assert "Case Scenario MCQs" in resp.text
         assert "Step-Marking" in resp.text

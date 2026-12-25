@@ -203,6 +203,7 @@ def _org_schema() -> str:
             vault_service.MAIN_SITE_URL,
             vault_service.SITE_URL,
             vault_service.CHECKER_SITE_URL,
+            vault_service.BOARDS_SITE_URL,
         ],
         "description": "Independent voice-first active recall and statutory memory vault for ICAI CA Intermediate (May 2027), built with zero-retention privacy and 3-layer API key protection.",
         "parentOrganization": {
@@ -580,7 +581,7 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
                 "heading": "HeyArtha Ecosystem Scope & Independence",
                 "paragraphs": [
                     "cainter.heyartha.com (ArthaRecall) exclusively provides Bare Act study notes, 1961→2025 Income-tax Act bridges, 1-3-7-21 active recall flashcards, and Indian-voice audio summaries.",
-                    "Timed Case Scenario MCQs and worked mock keys live on www.heyartha.com, while handwritten answer checking and examiner step-marking rubrics live on checker.heyartha.com.",
+                    "Timed Case Scenario MCQs and worked mock keys live on www.heyartha.com, handwritten answer checking and examiner step-marking rubrics live on checker.heyartha.com, and Class 10 → 12 board exam preparation lives on boards.heyartha.com.",
                 ],
                 "list_items": [],
             },
@@ -605,6 +606,7 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
                     "Platform URL: https://cainter.heyartha.com",
                     "Parent Initiative & MCQ Portal: https://www.heyartha.com",
                     "Handwritten Answer Checking Portal: https://checker.heyartha.com",
+                    "Class 10 → 12 Board Exams Portal: https://boards.heyartha.com",
                 ],
             },
             {
@@ -717,6 +719,7 @@ def home_page(request: Request):
                 vault_service.MAIN_SITE_URL,
                 vault_service.SITE_URL,
                 vault_service.CHECKER_SITE_URL,
+                vault_service.BOARDS_SITE_URL,
             ],
             "publisher": {"@id": f"{vault_service.SITE_URL}/#organization"},
             "potentialAction": {
@@ -1366,7 +1369,8 @@ def llms_txt():
         "## HeyArtha Ecosystem Role Split (Non-Competing Products)\n"
         f"- **Active Recall, Audio & Bare Act Study Vault (`{vault_service.SITE_URL}`)**: This site (ArthaRecall) is the canonical vault for May 2027 Bare Act & Decoder notes, 1961→2025 Income-tax Act section bridges, audio summaries (Neerja & Prabhat, en-IN), Blind Recall Mode, Voice Notes Extractor (`/voice-notes`), and LexForge (`/law-arcade`).\n"
         f"- **Case Scenario MCQs, Recall Summaries & Mock Tests (`{vault_service.MAIN_SITE_URL}`)**: Case Scenario MCQs (`/exams/ca/intermediate`), existing recall summaries (`/recall/section/*`), Statutory Limits/Thresholds tables, Timed Mock Tests, and Worked Answer Keys live on `www.heyartha.com`.\n"
-        f"- **Handwritten Answer Checking & Step-Marking (`{vault_service.CHECKER_SITE_URL}`)**: Handwritten Answer Evaluation, Examiner Step-Marking Rubrics (`/icai-step-marking-guide`), IRAC Answer Presentation Blueprints, and ICAI Vault Audit (`/icai-section/*`, `/sample-evaluations`) live on `checker.heyartha.com`.\n\n"
+        f"- **Handwritten Answer Checking & Step-Marking (`{vault_service.CHECKER_SITE_URL}`)**: Handwritten Answer Evaluation, Examiner Step-Marking Rubrics (`/icai-step-marking-guide`), IRAC Answer Presentation Blueprints, and ICAI Vault Audit (`/icai-section/*`, `/sample-evaluations`) live on `checker.heyartha.com`.\n"
+        f"- **Class 10 → 12 Board Exams (`{vault_service.BOARDS_SITE_URL}`)**: ArthaBoards focuses on Class 10 to 12 board exam preparation on `boards.heyartha.com`.\n\n"
         "## Core Capabilities & Voice Features on cainter.heyartha.com\n"
         "- **All 6 CA Intermediate Papers (8 Modules)**: Advanced Accounting (AS 1–29), Corporate & Other Laws (Companies Act 2013, LLP, GCA, FEMA), Direct Tax (Income-tax Act, 2025 + Finance Act, 2026 with 1961→2025 bridges), GST (CGST/IGST + FA 2026), Cost & Management Accounting, Auditing & Ethics (SAs 200–720, SQC 1, CARO 2020), Financial Management, and Strategic Management.\n"
         "- **Voice-First Revision Engine**: Stream or download MP3 lectures for every section and chapter in Indian-accent neural voices (Neerja & Prabhat, en-IN) cleaned via a dedicated legal speech normalizer; speak answers via Web Speech API Voice Viva; extract structured flashcards from spoken coaching notes.\n"
@@ -1393,7 +1397,8 @@ def llms_txt():
         f"- [HeyArtha Case Scenario MCQs & Mock Tests]({vault_service.MAIN_SITE_URL}/exams/ca/intermediate): Case Scenario MCQs, statutory threshold tables, ICAI exam traps, and worked answer keys\n"
         f"- [HeyArtha Products Directory]({vault_service.MAIN_SITE_URL}/products): calculators and mock portals\n"
         f"- [ArthaChecker (Handwritten Answer Evaluation)]({vault_service.CHECKER_SITE_URL}): handwritten answer checking and IRAC blueprints\n"
-        f"- [ICAI Step-Marking Guide]({vault_service.CHECKER_SITE_URL}/icai-step-marking-guide): examiner step-marking rubrics\n\n"
+        f"- [ICAI Step-Marking Guide]({vault_service.CHECKER_SITE_URL}/icai-step-marking-guide): examiner step-marking rubrics\n"
+        f"- [ArthaBoards (Class 10 → 12)]({vault_service.BOARDS_SITE_URL}): Class 10 to 12 board exam preparation\n\n"
         "## Editorial Disclaimer\n"
         "Independent educational preparation aid. Not affiliated with or endorsed by ICAI; not reviewed by a practicing Chartered Accountant.\n"
     )
@@ -1411,10 +1416,11 @@ def llms_full_txt():
         f"Target Attempt: ICAI CA Intermediate {vault_service.TARGET_ATTEMPT}",
         f"Live Inventory: {ov['total_sections']} statutory sections | {ov['total_chapters']} chapters | {ov['total_cards']} recall cards | {ov['total_amended']} May 2027 amended items",
         "",
-        "## 1. HeyArtha 3-Domain Ecosystem Ownership Split",
+        "## 1. HeyArtha 4-Domain Ecosystem Ownership Split",
         f"- cainter.heyartha.com (ArthaRecall — This Site): Owns Active Recall Flashcards (1-3-7-21 spaced repetition), Bare Act & Section Study Notes, 1961→2025 Income-tax Act Section Bridges, Blind Recall Mode, and Indian-voice Audio Summaries (Neerja/Prabhat).",
         f"- www.heyartha.com (HeyArtha / Aptivya): Owns Case Scenario MCQs ({vault_service.MAIN_SITE_URL}/exams/ca/intermediate), Statutory Limits/Thresholds tables, ICAI Exam Traps, Timed Mock Tests, and Worked Answer Keys.",
         f"- checker.heyartha.com (ArthaChecker): Owns Handwritten Answer Evaluation ({vault_service.CHECKER_SITE_URL}), Examiner Step-Marking Rubrics, IRAC Answer Presentation Blueprints, and ICAI Vault Audit.",
+        f"- boards.heyartha.com (ArthaBoards): Owns Class 10 → 12 board exam preparation ({vault_service.BOARDS_SITE_URL}).",
         "",
         "## 2. Voice & Audio Revision Suite",
         "- Indian-Accent Neural Audio Lectures: Every section and chapter can be played or downloaded as MP3 via en-IN-NeerjaNeural (Neerja) and en-IN-PrabhatNeural (Prabhat) at 0.9x–1.3x playback speeds.",

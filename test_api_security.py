@@ -97,16 +97,22 @@ class ThreeLayerSecurityTests(unittest.TestCase):
         self.assertIn("no-store", api_resp.headers.get("cache-control", ""))
         self.assertEqual(api_resp.headers.get("referrer-policy"), "no-referrer")
 
-        preflight = self.client.options(
-            "/api/recall/evaluate",
-            headers={
-                "Origin": "https://cainter.heyartha.com",
-                "Access-Control-Request-Method": "POST",
-                "Access-Control-Request-Headers": "X-Gemini-Key, Content-Type",
-            },
-        )
-        self.assertEqual(preflight.status_code, 200)
-        self.assertNotEqual(preflight.headers.get("access-control-allow-credentials"), "true")
+        for origin in (
+            "https://cainter.heyartha.com",
+            "https://boards.heyartha.com",
+            "https://www.boards.heyartha.com",
+        ):
+            preflight = self.client.options(
+                "/api/recall/evaluate",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "POST",
+                    "Access-Control-Request-Headers": "X-Gemini-Key, Content-Type",
+                },
+            )
+            self.assertEqual(preflight.status_code, 200)
+            self.assertEqual(preflight.headers.get("access-control-allow-origin"), origin)
+            self.assertNotEqual(preflight.headers.get("access-control-allow-credentials"), "true")
 
     def test_layer2_rejects_invalid_audio_voice(self) -> None:
         resp = self.client.get("/api/audio/synthesize?section_id=1&voice=../../etc/passwd")

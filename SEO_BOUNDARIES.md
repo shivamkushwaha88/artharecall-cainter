@@ -18,6 +18,7 @@ ArthaRecall (`cainter.heyartha.com`) is the **canonical CA Intermediate (May 202
 | `cainter.heyartha.com` | Bare Act notes, Decoders, Audio summaries, 1961→2025 bridges, Amendments, Active Recall & LexForge |
 | `www.heyartha.com` | Case Scenario MCQs & Mock hubs (`/exams/ca/intermediate/*`), Statutory Limits/Thresholds tables, and existing `/recall/section/*` pages |
 | `checker.heyartha.com` | Handwritten Answer Evaluation (`/app`), ICAI Examiner Step-Marking Rubrics, and IRAC presentation blueprints |
+| `boards.heyartha.com` | ArthaBoards — Class 10 → 12 board exam preparation |
 
 ## 2. Hard Forbidden Rules
 

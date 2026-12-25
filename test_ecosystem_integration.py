@@ -19,6 +19,7 @@ ECOSYSTEM_URLS = [
     "https://checker.heyartha.com",
     "https://checker.heyartha.com/ca-inter-may-2027-amendments",
     "https://checker.heyartha.com/icai-step-marking-guide",
+    "https://boards.heyartha.com",
 ]
 
 
@@ -63,6 +64,7 @@ def test_seo_schema_same_as_alignment():
         "https://www.heyartha.com",
         "https://cainter.heyartha.com",
         "https://checker.heyartha.com",
+        "https://boards.heyartha.com",
     }
 
     orgs = [ld for ld in lds if ld.get("@type") == "Organization"]

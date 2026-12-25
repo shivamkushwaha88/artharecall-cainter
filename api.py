@@ -44,6 +44,8 @@ ALLOWED_ORIGINS = [
     "https://heyartha.com",
     "https://www.heyartha.com",
     "https://exams.heyartha.com",
+    "https://boards.heyartha.com",
+    "https://www.boards.heyartha.com",
     "http://localhost:3000",
     "http://localhost:5173",
     "http://localhost:8501",
