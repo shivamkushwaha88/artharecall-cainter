@@ -12,7 +12,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="canonical" href="{{ canonical_url }}">
   <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
-  <link rel="apple-touch-icon" href="/static/icon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="/static/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt">
 
@@ -22,11 +23,17 @@
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:url" content="{{ canonical_url }}">
-  <meta property="og:image" content="{{ og_image or 'https://cainter.heyartha.com/static/og-image.svg' }}">
+  <meta property="og:image" content="{{ og_image or 'https://cainter.heyartha.com/static/og-image.png' }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ArthaRecall CA Inter May 2027 — Plain-English Bare Act Decoder, 711 Statutory Sections &amp; Voice Recall Vault">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@hey_artha">
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ meta_description }}">
-  <meta name="twitter:image" content="{{ og_image or 'https://cainter.heyartha.com/static/og-image.svg' }}">
+  <meta name="twitter:image" content="{{ og_image or 'https://cainter.heyartha.com/static/og-image.png' }}">
+  <meta name="twitter:image:alt" content="ArthaRecall CA Inter May 2027 — Plain-English Bare Act Decoder &amp; Voice Recall Vault">
 
   <!-- Distinct ArthaRecall Typography (Space Grotesk + Plus Jakarta Sans + JetBrains Mono).
        The third-party stylesheet is preloaded and applied on load so it never blocks first paint. -->
@@ -35,7 +42,7 @@
   {% set fonts_css = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" %}
   <link rel="preload" as="style" href="{{ fonts_css }}" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="{{ fonts_css }}"></noscript>
-  <link rel="stylesheet" href="/static/styles.css?v=202716">
+  <link rel="stylesheet" href="/static/styles.css?v=202717">
 
   {% if paper_meta %}
   <style>
@@ -64,9 +71,10 @@
       <nav class="ecosystem-links" aria-label="HeyArtha Ecosystem Links">
         <a class="ecosystem-pill" href="https://www.heyartha.com/products" target="_blank" rel="noopener">HeyArtha Main &amp; Products {{ icon('external-link', 11) }}</a>
         <a class="ecosystem-pill ecosystem-pill-accent" href="https://checker.heyartha.com" target="_blank" rel="noopener">ArthaChecker (Handwritten Mock Grader) {{ icon('external-link', 11) }}</a>
+        <a class="ecosystem-pill" href="https://cagames.heyartha.com/" target="_blank" rel="noopener">CA Games by HeyArtha (Memory Drills &amp; Duels) {{ icon('external-link', 11) }}</a>
         <a class="ecosystem-pill" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">May 2027 Amendments Diff Guide {{ icon('external-link', 11) }}</a>
         <a class="ecosystem-pill" href="https://checker.heyartha.com/icai-step-marking-guide" target="_blank" rel="noopener">ICAI Step-Marking Guide {{ icon('external-link', 11) }}</a>
-        <a class="ecosystem-pill" href="https://boards.heyartha.com" target="_blank" rel="noopener noreferrer">ArthaBoards — Class 10 → 12 {{ icon('external-link', 11) }}</a>
+        <a class="ecosystem-pill" href="https://boards.heyartha.com" target="_blank" rel="noopener">ArthaBoards — Class 10 → 12 {{ icon('external-link', 11) }}</a>
       </nav>
     </div>
   </div>
@@ -137,9 +145,10 @@
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <a class="ecosystem-pill" href="https://www.heyartha.com/products" target="_blank" rel="noopener">HeyArtha Main &amp; Products {{ icon('external-link', 11) }}</a>
           <a class="ecosystem-pill ecosystem-pill-accent" href="https://checker.heyartha.com" target="_blank" rel="noopener">ArthaChecker (Handwritten Mock Grader) {{ icon('external-link', 11) }}</a>
+          <a class="ecosystem-pill" href="https://cagames.heyartha.com/" target="_blank" rel="noopener">CA Games by HeyArtha (Memory Drills &amp; Duels) {{ icon('external-link', 11) }}</a>
           <a class="ecosystem-pill" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">May 2027 Amendments Diff Guide {{ icon('external-link', 11) }}</a>
           <a class="ecosystem-pill" href="https://checker.heyartha.com/icai-step-marking-guide" target="_blank" rel="noopener">ICAI Step-Marking Guide {{ icon('external-link', 11) }}</a>
-          <a class="ecosystem-pill" href="https://boards.heyartha.com" target="_blank" rel="noopener noreferrer">ArthaBoards — Class 10 → 12 {{ icon('external-link', 11) }}</a>
+          <a class="ecosystem-pill" href="https://boards.heyartha.com" target="_blank" rel="noopener">ArthaBoards — Class 10 → 12 {{ icon('external-link', 11) }}</a>
         </div>
       </div>
 
@@ -199,8 +208,18 @@
         </details>
       </div>
 
+      <div class="footer-social-strip no-print" aria-label="Official HeyArtha Social Profiles">
+        <span style="font-size:0.76rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.05em;">Follow HeyArtha</span>
+        <div class="footer-social-links">
+          <a class="social-pill" href="https://www.linkedin.com/company/heyartha/" target="_blank" rel="me noopener">LinkedIn Company {{ icon('external-link', 11) }}</a>
+          <a class="social-pill" href="https://www.heyartha.com/about#shivam-kushwaha" target="_blank" rel="me noopener">Founder — Shivam Kushwaha {{ icon('external-link', 11) }}</a>
+          <a class="social-pill" href="https://www.instagram.com/hey_artha_/" target="_blank" rel="me noopener">Instagram (@hey_artha_) {{ icon('external-link', 11) }}</a>
+          <a class="social-pill" href="https://x.com/hey_artha" target="_blank" rel="me noopener">X (@hey_artha) {{ icon('external-link', 11) }}</a>
+        </div>
+      </div>
+
       <div class="footer-bottom-strip">
-        <span>Independent educational aid by Shivam Kushwaha · Part of <a href="https://www.heyartha.com" class="link-teal">HeyArtha</a> · Not affiliated with ICAI.</span>
+        <span>Independent educational aid by Shivam Kushwaha · Part of <a href="https://www.heyartha.com/" class="link-teal">HeyArtha</a> · Not affiliated with ICAI.</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           {% if not hide_feedback_fab %}
           <button class="footer-util-btn" type="button" onclick="ArthaApp.openFeedbackModal({surface:'general', kind:'feedback'})">Feedback &amp; Report</button>

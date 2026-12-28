@@ -20,6 +20,12 @@ SITE_URL = "https://cainter.heyartha.com"
 MAIN_SITE_URL = "https://www.heyartha.com"
 CHECKER_SITE_URL = "https://checker.heyartha.com"
 BOARDS_SITE_URL = "https://boards.heyartha.com"
+CAGAMES_SITE_URL = "https://cagames.heyartha.com"
+LINKEDIN_COMPANY_URL = "https://www.linkedin.com/company/heyartha/"
+INSTAGRAM_URL = "https://www.instagram.com/hey_artha_/"
+X_URL = "https://x.com/hey_artha"
+FOUNDER_PROFILE_URL = "https://www.heyartha.com/about#shivam-kushwaha"
+FOUNDER_ABOUT_URL = "https://www.heyartha.com/about"
 TARGET_ATTEMPT = "May 2027"
 EXAM_START_DATE = date(2027, 5, 1)
 
@@ -938,23 +944,23 @@ def search_vault(query: str, paper_code: str = "", limit: int = 50) -> List[Dict
 @lru_cache(maxsize=1)
 def get_all_sitemap_entries() -> List[Dict[str, str]]:
     entries: List[Dict[str, str]] = [
-        {"loc": f"{SITE_URL}/", "changefreq": "daily", "priority": "1.0"},
-        {"loc": f"{SITE_URL}/syllabus", "changefreq": "weekly", "priority": "0.95"},
-        {"loc": f"{SITE_URL}/amendments-may-2027", "changefreq": "weekly", "priority": "0.95"},
-        {"loc": f"{SITE_URL}/recall", "changefreq": "daily", "priority": "0.90"},
-        {"loc": f"{SITE_URL}/law-arcade", "changefreq": "weekly", "priority": "0.92"},
-        {"loc": f"{SITE_URL}/search", "changefreq": "weekly", "priority": "0.85"},
-        {"loc": f"{SITE_URL}/revision-sheets", "changefreq": "weekly", "priority": "0.90"},
-        {"loc": f"{SITE_URL}/voice-notes", "changefreq": "monthly", "priority": "0.75"},
-        {"loc": f"{SITE_URL}/about", "changefreq": "monthly", "priority": "0.80"},
-        {"loc": f"{SITE_URL}/security", "changefreq": "monthly", "priority": "0.75"},
-        {"loc": f"{SITE_URL}/methodology", "changefreq": "monthly", "priority": "0.75"},
-        {"loc": f"{SITE_URL}/sources", "changefreq": "monthly", "priority": "0.75"},
-        {"loc": f"{SITE_URL}/editorial-standards", "changefreq": "monthly", "priority": "0.70"},
-        {"loc": f"{SITE_URL}/changelog", "changefreq": "weekly", "priority": "0.70"},
-        {"loc": f"{SITE_URL}/privacy", "changefreq": "yearly", "priority": "0.50"},
-        {"loc": f"{SITE_URL}/terms", "changefreq": "yearly", "priority": "0.50"},
-        {"loc": f"{SITE_URL}/contact", "changefreq": "yearly", "priority": "0.60"},
+        {"loc": f"{SITE_URL}/", "changefreq": "daily", "priority": "1.0", "lastmod": "2026-12-28"},
+        {"loc": f"{SITE_URL}/syllabus", "changefreq": "weekly", "priority": "0.95", "lastmod": "2026-12-25"},
+        {"loc": f"{SITE_URL}/amendments-may-2027", "changefreq": "weekly", "priority": "0.95", "lastmod": "2026-12-28"},
+        {"loc": f"{SITE_URL}/recall", "changefreq": "daily", "priority": "0.90", "lastmod": "2026-12-28"},
+        {"loc": f"{SITE_URL}/law-arcade", "changefreq": "weekly", "priority": "0.92", "lastmod": "2026-12-22"},
+        {"loc": f"{SITE_URL}/search", "changefreq": "weekly", "priority": "0.85", "lastmod": "2026-12-22"},
+        {"loc": f"{SITE_URL}/revision-sheets", "changefreq": "weekly", "priority": "0.90", "lastmod": "2026-12-25"},
+        {"loc": f"{SITE_URL}/voice-notes", "changefreq": "monthly", "priority": "0.75", "lastmod": "2026-12-06"},
+        {"loc": f"{SITE_URL}/about", "changefreq": "monthly", "priority": "0.80", "lastmod": "2026-12-28"},
+        {"loc": f"{SITE_URL}/security", "changefreq": "monthly", "priority": "0.75", "lastmod": "2026-11-27"},
+        {"loc": f"{SITE_URL}/methodology", "changefreq": "monthly", "priority": "0.75", "lastmod": "2026-11-27"},
+        {"loc": f"{SITE_URL}/sources", "changefreq": "monthly", "priority": "0.75", "lastmod": "2026-12-22"},
+        {"loc": f"{SITE_URL}/editorial-standards", "changefreq": "monthly", "priority": "0.70", "lastmod": "2026-12-28"},
+        {"loc": f"{SITE_URL}/changelog", "changefreq": "weekly", "priority": "0.70", "lastmod": "2026-12-28"},
+        {"loc": f"{SITE_URL}/privacy", "changefreq": "yearly", "priority": "0.50", "lastmod": "2026-11-27"},
+        {"loc": f"{SITE_URL}/terms", "changefreq": "yearly", "priority": "0.50", "lastmod": "2026-12-28"},
+        {"loc": f"{SITE_URL}/contact", "changefreq": "yearly", "priority": "0.60", "lastmod": "2026-12-28"},
     ]
     for pcode, meta in PAPER_META.items():
         detail = get_paper_detail(pcode)

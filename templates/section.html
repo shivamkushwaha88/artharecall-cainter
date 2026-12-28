@@ -333,11 +333,41 @@
     {% if sec.is_amended %}
     <a class="btn btn-sm" href="https://checker.heyartha.com/ca-inter-may-2027-amendments" target="_blank" rel="noopener">{{ icon('sparkles', 14) }} May 2027 Amendments Diff Guide</a>
     {% else %}
-    <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">{{ icon('book-open', 14) }} 711-Section ICAI Vault</a>
+    <a class="btn btn-sm" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">{{ icon('book-open', 14) }} Examiner Step-Marking Blueprints (ArthaChecker)</a>
     {% endif %}
   </div>
 </section>
 {% endif %}
+
+<!-- 4-Way CA Inter Study Loop -->
+<section class="study-loop-strip no-print" aria-label="4-Way CA Inter Study Loop">
+  <div class="study-loop-head">
+    <h2 class="study-loop-title">{{ icon('layers', 16) }} 4-Way CA Inter Study Loop for {{ sec.section_code }}</h2>
+    <span class="chip">HeyArtha Connected Learning</span>
+  </div>
+  <div class="study-loop-grid">
+    <div class="study-loop-step study-loop-step-active">
+      <span class="study-loop-num">Step 1 · You Are Here</span>
+      <strong>Recall &amp; Audio — ArthaRecall</strong>
+      <span class="study-loop-sub">Plain-English Decoder, Bare Act notes &amp; Neerja/Prabhat audio</span>
+    </div>
+    <a class="study-loop-step study-loop-step-emerald" href="https://www.heyartha.com/exams/ca/intermediate" target="_blank" rel="noopener">
+      <span class="study-loop-num">Step 2 · Objective Practice</span>
+      <strong>Practice MCQs on HeyArtha →</strong>
+      <span class="study-loop-sub">Case Scenario MCQs &amp; timed mock tests</span>
+    </a>
+    <a class="study-loop-step study-loop-step-amber" href="https://cagames.heyartha.com/ca-inter" target="_blank" rel="noopener">
+      <span class="study-loop-num">Step 3 · Speed Drills</span>
+      <strong>Drill this section/limit on CA Games →</strong>
+      <span class="study-loop-sub">Memory sprints, thresholds &amp; head-to-head duels</span>
+    </a>
+    <a class="study-loop-step" href="https://checker.heyartha.com/icai-sections" target="_blank" rel="noopener">
+      <span class="study-loop-num">Step 4 · Exam Presentation</span>
+      <strong>Write &amp; grade on ArthaChecker →</strong>
+      <span class="study-loop-sub">Handwritten answer evaluation &amp; step-marking blueprints</span>
+    </a>
+  </div>
+</section>
 
 {% include "_synergy_banner.html" %}
 
