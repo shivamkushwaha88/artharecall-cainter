@@ -2148,17 +2148,18 @@
       }
 
       if (secCards.length) {
-        chapterRoot.classList.add('focus-mode-active');
+        // Default to Full Workbench (all sections visible); users can toggle Focus 1-by-1 anytime.
+        chapterRoot.classList.remove('focus-mode-active');
         setFocusSection(0);
       }
 
       pills.forEach((p, idx) => {
         p.addEventListener('click', (e) => {
           e.preventDefault();
-          chapterRoot.classList.add('focus-mode-active');
-          if (modeFocusBtn) modeFocusBtn.classList.add('btn-paper');
-          if (modeAllBtn) modeAllBtn.classList.remove('btn-paper');
           setFocusSection(idx);
+          if (!chapterRoot.classList.contains('focus-mode-active') && secCards[idx]) {
+            secCards[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         });
       });
 

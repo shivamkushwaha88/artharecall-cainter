@@ -90,7 +90,7 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/syllabus" class="{% if active_nav == 'syllabus' %}active{% endif %}">Syllabus</a>
-        <a href="/law-arcade" class="{% if active_nav == 'law_arcade' %}active{% endif %}">Law Arcade</a>
+        <a href="https://cagames.heyartha.com/" target="_blank" rel="noopener">CA Games</a>
         <a href="/amendments-may-2027" class="{% if active_nav == 'amendments' %}active{% endif %}">May '27 Updates</a>
         <a href="/recall" class="{% if active_nav == 'recall' %}active{% endif %}">Recall Arena</a>
         <a href="/revision-sheets" class="{% if active_nav == 'sheets' %}active{% endif %}">Cram Sheets</a>
@@ -98,9 +98,9 @@
       </nav>
 
       <div class="topbar-actions">
-        <a class="icon-btn" href="/law-arcade" title="Play LexForge — Paper 2 Law IQ Arcade" style="border-color:rgba(245,158,11,0.48);color:var(--p-amber);font-weight:700;gap:5px;padding:0 10px;width:auto;">
+        <a class="icon-btn" href="https://cagames.heyartha.com/" target="_blank" rel="noopener" title="CA Games by HeyArtha — Memory Drills, Duels, Limit Quizzes &amp; Guides" style="border-color:rgba(245,158,11,0.38);color:var(--p-amber);font-weight:700;gap:5px;padding:0 10px;width:auto;">
           {{ icon('scale', 15) }}
-          <span class="hide-sm-label" style="font-size:0.78rem;">LexForge</span>
+          <span class="hide-sm-label" style="font-size:0.78rem;">CA Games</span>
         </a>
         <button class="icon-btn search-trigger-btn" type="button" onclick="ArthaApp.openSearchModal()" aria-label="Quick Search Sections (Ctrl+K)">
           {{ icon('search', 16) }}
@@ -172,7 +172,7 @@
             <span class="footer-caret" aria-hidden="true">{{ icon('chevron-down', 16) }}</span>
           </summary>
           <div class="footer-links">
-            <a href="/law-arcade">LexForge Law IQ Arcade</a>
+            <a href="https://cagames.heyartha.com/" target="_blank" rel="noopener">CA Games — Drills, Duels &amp; Quizzes</a>
             <a href="/recall">Grill Master Recall Arena</a>
             <a href="/revision-sheets">Exam-Eve Cram Sheets</a>
             <a href="/voice-notes">Voice Notes Extractor</a>
@@ -271,7 +271,7 @@
   <nav class="bottom-nav no-print" aria-label="Mobile Navigation">
     <a class="bnav-item {% if active_nav == 'home' %}active{% endif %}" href="/"><span class="bnav-ico">{{ icon('home', 19) }}</span><span>Home</span></a>
     <a class="bnav-item {% if active_nav == 'syllabus' %}active{% endif %}" href="/syllabus"><span class="bnav-ico">{{ icon('layers', 19) }}</span><span>Papers</span></a>
-    <a class="bnav-item {% if active_nav == 'law_arcade' %}active{% endif %}" href="/law-arcade"><span class="bnav-ico">{{ icon('scale', 19) }}</span><span>Law Game</span></a>
+    <a class="bnav-item" href="https://cagames.heyartha.com/" target="_blank" rel="noopener"><span class="bnav-ico">{{ icon('scale', 19) }}</span><span>CA Games</span></a>
     <a class="bnav-item {% if active_nav == 'recall' %}active{% endif %}" href="/recall"><span class="bnav-ico">{{ icon('zap', 19) }}</span><span>Recall</span></a>
     <a class="bnav-item {% if active_nav == 'amendments' %}active{% endif %}" href="/amendments-may-2027"><span class="bnav-ico">{{ icon('sparkles', 19) }}</span><span>May '27</span></a>
   </nav>
@@ -474,7 +474,7 @@
   </script>
   {% endif %}
 
-  <script src="/static/app.js?v=202713" defer></script>
+  <script src="/static/app.js?v=202714" defer></script>
   {% endif %}
   {% block scripts %}{% endblock %}
 </body>

@@ -589,7 +589,7 @@ TRUST_PAGES: Dict[str, Dict[str, Any]] = {
                 "paragraphs": [
                     "ArthaRecall requires no accounts, emails, phone numbers, or logins. Your Leitner review buckets, scores, streaks, bookmarks, audio preferences, and custom voice cards are stored strictly in your own browser's localStorage and can be exported or erased anytime.",
                     "When you submit an answer to /api/recall/evaluate or notes to /api/voice/extract, our backend processes the request in memory and returns the result immediately without writing your text or results to our database.",
-                    "For the LexForge Paper 2 Law IQ Arcade (/law-arcade), your XP, daily streaks, weak traps, and Paper 2 mastery map sync across sessions under a randomly generated anonymous Player ID and copyable LF-XXXX-XXXX Recovery Code — stored in an isolated progress tracker with zero PII, zero passwords, and zero API keys.",
+                    "For rapid CA Inter Paper 2 Law memory drills, duels, and limit quizzes, ArthaRecall links out to CA Games by HeyArtha (cagames.heyartha.com). Former /law-arcade URLs permanently redirect (HTTP 301) to cagames.heyartha.com/ca-inter/corporate-and-other-laws.",
                 ],
                 "list_items": [],
             },
@@ -1126,40 +1126,13 @@ def recall_page(request: Request):
     })
 
 
-@router.get("/law-arcade", response_class=HTMLResponse)
-def law_arcade_page(request: Request):
-    p2 = vault_service.get_paper_detail("PAPER_2")
-    p2_count = p2["total_sections"] if p2 else 330
-    has_params = bool(request.query_params.get("chapter"))
-    meta_desc = _clean_meta_snippet(
-        f"Master {p2_count} CA Inter Paper 2 Law sections & clauses via 4 active recall modes: Section Detective, Chain Link, Clause Surgery & Trap Sniper.",
-        155,
+@router.get("/law-arcade", include_in_schema=False)
+@router.get("/law-arcade/{subpath:path}", include_in_schema=False)
+def law_arcade_redirect(subpath: str = ""):
+    return RedirectResponse(
+        url="https://cagames.heyartha.com/ca-inter/corporate-and-other-laws",
+        status_code=301,
     )
-    game_schema = _safe_jsonld({
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "LexForge — CA Law Section & Clause IQ Arcade",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "url": f"{vault_service.SITE_URL}/law-arcade",
-        "description": meta_desc,
-    })
-    return TEMPLATES.TemplateResponse(request, "law_arcade.html", {
-        "page_title": "LexForge — CA Inter Law Section & Clause IQ Arcade (May 2027) | ArthaRecall",
-        "meta_description": meta_desc,
-        "canonical_url": f"{vault_service.SITE_URL}/law-arcade",
-        "active_nav": "law_arcade",
-        "noindex": has_params,
-        "p2_count": p2_count,
-        "json_lds": [
-            game_schema,
-            _breadcrumb_schema([
-                ("Vault", "/"),
-                ("Paper 2: Law", "/paper/corporate-and-other-laws"),
-                ("LexForge Law Arcade", "/law-arcade"),
-            ]),
-        ],
-    })
 
 
 @router.get("/search", response_class=HTMLResponse)
@@ -1461,7 +1434,7 @@ def llms_txt():
         f"> Creator: Shivam Kushwaha (Singrauli, Madhya Pradesh, India) · Parent initiative: {vault_service.MAIN_SITE_URL}\n"
         f"> Coverage: {ov['total_sections']} statutory sections, {ov['total_chapters']} chapters, {ov['total_cards']} recall cards, {ov['total_amended']} May 2027 amendments\n\n"
         "## 5-Site HeyArtha Ecosystem Role Split (Non-Competing Products)\n"
-        f"- **Active Recall, Audio & Bare Act Study Vault (`{vault_service.SITE_URL}`)**: This site (ArthaRecall) is the canonical vault for May 2027 Bare Act & Decoder notes, 1961→2025 Income-tax Act section bridges, audio summaries (Neerja & Prabhat, en-IN), Blind Recall Mode, Voice Notes Extractor (`/voice-notes`), and LexForge (`/law-arcade`).\n"
+        f"- **Active Recall, Audio & Bare Act Study Vault (`{vault_service.SITE_URL}`)**: This site (ArthaRecall) is the canonical vault for May 2027 Bare Act & Decoder notes, 1961→2025 Income-tax Act section bridges, audio summaries (Neerja & Prabhat, en-IN), Blind Recall Mode, and Voice Notes Extractor (`/voice-notes`).\n"
         f"- **Case Scenario MCQs, Recall Summaries & Mock Tests (`{vault_service.MAIN_SITE_URL}`)**: Case Scenario MCQs (`/exams/ca/intermediate`), existing recall summaries (`/recall/section/*`), Statutory Limits/Thresholds tables, Timed Mock Tests, and Worked Answer Keys live on `www.heyartha.com`.\n"
         f"- **Handwritten Answer Checking & Step-Marking (`{vault_service.CHECKER_SITE_URL}`)**: Handwritten Answer Evaluation, Examiner Step-Marking Blueprints (`/icai-sections`, `/icai-step-marking-guide`), and IRAC Answer Presentation Rubrics (`/sample-evaluations`) live on `checker.heyartha.com`.\n"
         f"- **CA Games by HeyArtha — Memory Drills & Duels (`{vault_service.CAGAMES_SITE_URL}`)**: Rapid timed drills for statutory sections, limits, thresholds, and head-to-head recall duels live on `cagames.heyartha.com` (`/ca-inter`).\n"
@@ -1483,7 +1456,7 @@ def llms_txt():
         f"- [Complete May 2027 Syllabus Matrix]({vault_service.SITE_URL}/syllabus): all 6 papers and 8 modules\n"
         f"- [May 2027 Statutory Amendments Tracker]({vault_service.SITE_URL}/amendments-may-2027): Act 2025 and FA 2026 study notes\n"
         f"- [Grill Master Active Recall Arena]({vault_service.SITE_URL}/recall): 1-3-7-21 flashcards, blind recall and voice viva\n"
-        f"- [LexForge CA Law Section & Clause IQ Arcade]({vault_service.SITE_URL}/law-arcade): Paper 2 Law 4-mode IQ game\n"
+        f"- [CA Games — Law Memory Drills & Duels]({vault_service.CAGAMES_SITE_URL}/ca-inter/corporate-and-other-laws): Paper 2 Law drills, duels, limit quizzes & guides\n"
         f"- [Exam-Eve Cram Sheets]({vault_service.SITE_URL}/revision-sheets): printable study recall sheets\n"
         f"- [Lecture Voice Notes Extractor]({vault_service.SITE_URL}/voice-notes): spoken notes to flashcards\n"
         f"- [Recall & Voice Methodology]({vault_service.SITE_URL}/methodology): how active recall drills work\n"

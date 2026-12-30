@@ -20,7 +20,8 @@ def test_gst_full_sections_are_indexable_and_in_sitemap():
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = {el.text for el in root.findall("s:url/s:loc", ns)}
     lastmods = root.findall("s:url/s:lastmod", ns)
-    assert len(lastmods) == len(locs) and len(locs) == 571
+    assert len(lastmods) == len(locs) and len(locs) == 570
+    assert f"{vault_service.SITE_URL}/law-arcade" not in locs
 
     for sec_id in (648, 659, 661, 670, 671):
         sec = vault_service.get_section_detail(sec_id)
@@ -102,7 +103,7 @@ def test_section_seo_differentiation_and_sitemap_integrity():
     root = ET.fromstring(sitemap_resp.text)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text for el in root.findall("s:url/s:loc", ns)]
-    assert len(locs) == 571
+    assert len(locs) == 570
 
     # Check Sec 2(87) exact differentiation (exact_www_match -> cross-domain canonical, NO noindex)
     sec_287 = vault_service.get_section_detail(148)
@@ -459,7 +460,6 @@ def test_phase3b_internal_link_hygiene_gate():
         "/syllabus",
         "/amendments-may-2027",
         "/recall",
-        "/law-arcade",
         "/revision-sheets",
         "/voice-notes",
         "/search",

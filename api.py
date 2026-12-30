@@ -122,9 +122,20 @@ async def _agent_friendly_404_handler(request: Request, exc):
 
 @app.middleware("http")
 async def _three_layer_security_middleware(request: Request, call_next):
+    # Phase 6 cutover: single-hop permanent 301 for /law-arcade and /law-arcade/*
+    # (runs before trailing-slash stripping so /law-arcade/ also redirects in 1 hop).
+    path = request.url.path
+    if request.method in ("GET", "HEAD") and (path == "/law-arcade" or path.startswith("/law-arcade/")):
+        from fastapi.responses import RedirectResponse
+        resp = RedirectResponse(
+            url="https://cagames.heyartha.com/ca-inter/corporate-and-other-laws",
+            status_code=301,
+        )
+        security.apply_security_headers(request, resp)
+        return resp
+
     # SEO hygiene: 301 strip trailing slashes on non-root HTML GET/HEAD routes
     # (prevents FastAPI's default 307 Temporary Redirect on /amendments-may-2027/, /section/.../).
-    path = request.url.path
     if (
         request.method in ("GET", "HEAD")
         and len(path) > 1

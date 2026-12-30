@@ -62,7 +62,7 @@
     <a id="sec-audio-dl-link" class="btn btn-sm" data-sec-id="{{ sec.id }}" href="/api/audio/synthesize?section_id={{ sec.id }}&voice=neerja&parts=bare_act,decoder,analysis,hooks&download=1" download rel="nofollow">{{ icon('download', 14) }} MP3</a>
     <button id="blind-recall-btn" class="btn btn-sm" type="button" data-blind-toggle="1">{{ icon('eye-off', 15) }} <span>Blind Recall Mode</span></button>
     <button class="btn btn-sm" type="button" data-bookmark-sec="{{ sec.id }}">{{ icon('bookmark', 14) }} <span>Bookmark</span></button>
-    {% if p.code == 'PAPER_2' %}<a class="btn btn-sm btn-paper" href="/law-arcade?chapter={{ sec.chapter_number }}" rel="nofollow">{{ icon('scale', 14) }} Play LexForge Ch {{ sec.chapter_number }}</a>{% endif %}
+    {% if p.code == 'PAPER_2' %}<a class="btn btn-sm" href="https://cagames.heyartha.com/ca-inter/corporate-and-other-laws" target="_blank" rel="noopener">{{ icon('scale', 14) }} Law Drills &amp; Quizzes (CA Games) {{ icon('external-link', 12) }}</a>{% endif %}
     {% if sec.cross_links %}<a class="btn btn-sm" href="#connected-provisions">{{ icon('link-2', 14) }} {{ sec.cross_links | length }} Linked</a>{% endif %}
   </div>
 

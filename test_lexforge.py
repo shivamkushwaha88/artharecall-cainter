@@ -43,14 +43,12 @@ def test_enrichment_covers_all_218_sections():
         conn.close()
 
 
-def test_law_arcade_ssr_page_has_no_spoilers(isolated_client):
-    resp = isolated_client.get("/law-arcade")
-    assert resp.status_code == 200
-    assert "LexForge" in resp.text
-    assert "/static/lexforge.js?v=202713" in resp.text
-    # Ensure HTML shell contains zero embedded answer keys
-    assert '"lie_index"' not in resp.text
-    assert '"answer_pairs"' not in resp.text
+def test_law_arcade_redirects_permanently_to_cagames(isolated_client):
+    expected = "https://cagames.heyartha.com/ca-inter/corporate-and-other-laws"
+    for path in ("/law-arcade", "/law-arcade/", "/law-arcade/play", "/law-arcade/ch/1?mode=sniper"):
+        resp = isolated_client.get(path, follow_redirects=False)
+        assert resp.status_code == 301, f"{path} returned {resp.status_code}"
+        assert resp.headers.get("location") == expected
 
 
 def test_overview_and_quotes_and_rank_fields(isolated_client):
