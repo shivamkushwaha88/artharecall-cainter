@@ -12,11 +12,14 @@ Security & Zero-Retention Architecture (3 Protection Layers):
 """
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.openapi.utils import get_openapi
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from typing import Any, Dict, List, Optional
 import hashlib
 import os
@@ -64,7 +67,19 @@ def _allowed_origins() -> List[str]:
 
 app = FastAPI(
     title="ArthaRecall API • CA Inter May 2027",
-    description="Zero-retention FastAPI backend & SSR engine for ArthaRecall (cainter.heyartha.com).",
+    description=(
+        "Zero-retention FastAPI backend & SSR engine for ArthaRecall (cainter.heyartha.com).\n\n"
+        "## Versioning & Deprecation Policy\n"
+        "- Current API major version: `v2` (`2.0.0`), served at `/api/*`.\n"
+        "- Breaking changes are introduced under a new major version path (e.g., `/api/v3/*`) with at least 90 days notice.\n"
+        "- Deprecated endpoints emit RFC 8594 `Deprecation` and `Sunset` HTTP headers before removal.\n\n"
+        "## Rate Limiting\n"
+        "- Public API endpoints emit `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Policy`, and `X-RateLimit-Remaining` headers.\n"
+        "- On `429 Too Many Requests`, honor the `Retry-After` header (seconds).\n\n"
+        "## Error Format\n"
+        "- Errors conform to RFC 9457 (`application/problem+json`) with `type`, `title`, `status`, `detail`, `instance`, `code`, and `resolution`.\n\n"
+        "Developer docs: https://cainter.heyartha.com/developers"
+    ),
     version="2.0.0",
 )
 
@@ -74,50 +89,131 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "HEAD", "OPTIONS"],
     allow_headers=["Content-Type", "X-Gemini-Key", "X-Artha-Guard", "X-Requested-With"],
-    expose_headers=["X-RateLimit-Remaining", "Retry-After"],
+    expose_headers=[
+        "RateLimit-Limit",
+        "RateLimit-Remaining",
+        "RateLimit-Policy",
+        "X-RateLimit-Limit",
+        "X-RateLimit-Remaining",
+        "Retry-After",
+    ],
 )
 
 app.add_middleware(GZipMiddleware, minimum_size=500)
 
 
-@app.exception_handler(404)
-async def _agent_friendly_404_handler(request: Request, exc):
-    accept_header = (request.headers.get("accept") or "").lower()
-    if "text/markdown" in accept_header:
-        body = (
-            "# 404 Not Found\n\n"
-            f"The requested path `{request.url.path}` does not exist on ArthaRecall (`{vault_service.SITE_URL}`).\n\n"
-            "## Helpful Resources\n"
-            f"- [llms.txt]({vault_service.SITE_URL}/llms.txt): AI agent & LLM navigation index\n"
-            f"- [XML Sitemap]({vault_service.SITE_URL}/sitemap.xml): Complete list of indexable pages\n"
-            f"- [API Docs]({vault_service.SITE_URL}/docs): Interactive OpenAPI documentation\n"
+_PROBLEM_META = {
+    400: ("Bad Request", "bad_request", "Verify the request parameters and headers, then retry."),
+    401: ("Unauthorized", "unauthorized", "Authenticate or provide the required credentials before retrying."),
+    403: ("Forbidden", "forbidden", "Ensure the request originates from an allowed origin and has required permissions."),
+    404: ("Not Found", "not_found", "Check the requested path against /openapi.json, /sitemap.xml, or /developers."),
+    405: ("Method Not Allowed", "method_not_allowed", "Use an HTTP method supported by this endpoint in /openapi.json."),
+    413: ("Payload Too Large", "payload_too_large", "Reduce the request body size below 32 KB and retry."),
+    422: ("Validation Error", "validation_error", "Match the required field types and constraints documented in /openapi.json."),
+    429: ("Too Many Requests", "rate_limit_exceeded", "Wait for the duration specified in the Retry-After header before retrying."),
+    500: ("Internal Server Error", "internal_error", "Retry after a short delay. If persistent, report via /contact."),
+    503: ("Service Unavailable", "service_unavailable", "Retry shortly after transient capacity recovers."),
+}
+
+
+def problem_json_response(
+    request: Request,
+    status_code: int,
+    detail: str,
+    *,
+    code: Optional[str] = None,
+    title: Optional[str] = None,
+    resolution: Optional[str] = None,
+    headers: Optional[Dict[str, str]] = None,
+    extra: Optional[Dict[str, Any]] = None,
+) -> JSONResponse:
+    default_title, default_code, default_resolution = _PROBLEM_META.get(
+        status_code,
+        ("Request Error", f"http_{status_code}", "Review /developers and /openapi.json for usage details."),
+    )
+    resolved_code = code or default_code
+    payload: Dict[str, Any] = {
+        "type": f"{vault_service.SITE_URL}/developers#error-{resolved_code}",
+        "title": title or default_title,
+        "status": status_code,
+        "detail": detail,
+        "instance": request.url.path,
+        "code": resolved_code,
+        "resolution": resolution or default_resolution,
+    }
+    if extra:
+        payload.update(extra)
+    return JSONResponse(
+        status_code=status_code,
+        content=payload,
+        media_type="application/problem+json",
+        headers=headers,
+    )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def _http_exception_handler(request: Request, exc: StarletteHTTPException):
+    status_code = exc.status_code
+    detail = str(exc.detail) if exc.detail is not None else _PROBLEM_META.get(status_code, ("Error",))[0]
+    headers = dict(exc.headers) if exc.headers else None
+
+    if status_code == 404:
+        accept_header = (request.headers.get("accept") or "").lower()
+        if "text/markdown" in accept_header:
+            body = (
+                "# 404 Not Found\n\n"
+                f"The requested path `{request.url.path}` does not exist on ArthaRecall (`{vault_service.SITE_URL}`).\n\n"
+                "## Helpful Resources\n"
+                f"- [Developer Docs]({vault_service.SITE_URL}/developers): REST API guide, versioning & rate limits\n"
+                f"- [llms.txt]({vault_service.SITE_URL}/llms.txt): AI agent & LLM navigation index\n"
+                f"- [XML Sitemap]({vault_service.SITE_URL}/sitemap.xml): Complete list of indexable pages\n"
+                f"- [OpenAPI Spec]({vault_service.SITE_URL}/openapi.json): Machine-readable OpenAPI 3.1.0 schema\n"
+            )
+            return PlainTextResponse(
+                body,
+                status_code=404,
+                media_type="text/markdown; charset=utf-8",
+                headers={"Vary": "Accept"},
+            )
+        if "text/html" in accept_header and not request.url.path.startswith("/api/"):
+            html_body = (
+                '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                '<meta name="robots" content="noindex, follow">'
+                "<title>404 Page Not Found | ArthaRecall CA Inter</title>"
+                '<link rel="stylesheet" href="/static/styles.css?v=202717"></head>'
+                '<body><main class="container" style="padding:48px 16px;max-width:720px;">'
+                "<h1>404 — Page Not Found</h1>"
+                "<p>This CA Inter May 2027 page could not be found. Browse all sections below:</p>"
+                '<ul><li><a href="/">ArthaRecall Home</a></li>'
+                '<li><a href="/syllabus">Full CA Inter May 2027 Syllabus</a></li>'
+                '<li><a href="/amendments-may-2027">May 2027 Statutory Amendments</a></li>'
+                '<li><a href="/search">Search Sections</a></li>'
+                '<li><a href="/developers">Developer API Docs</a></li>'
+                '<li><a href="/sitemap.xml">XML Sitemap</a></li></ul>'
+                "</main></body></html>"
+            )
+            return HTMLResponse(content=html_body, status_code=404, headers={"Vary": "Accept"})
+        return problem_json_response(
+            request,
+            404,
+            detail,
+            code="route_not_found" if request.url.path.startswith("/api/") else "not_found",
+            headers={"Vary": "Accept", **(headers or {})},
         )
-        return PlainTextResponse(
-            body,
-            status_code=404,
-            media_type="text/markdown; charset=utf-8",
-            headers={"Vary": "Accept"},
-        )
-    if "text/html" in accept_header and not request.url.path.startswith("/api/"):
-        html_body = (
-            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<meta name="robots" content="noindex, follow">'
-            "<title>404 Page Not Found | ArthaRecall CA Inter</title>"
-            '<link rel="stylesheet" href="/static/styles.css?v=202716"></head>'
-            '<body><main class="container" style="padding:48px 16px;max-width:720px;">'
-            "<h1>404 — Page Not Found</h1>"
-            "<p>This CA Inter May 2027 page could not be found. Browse all sections below:</p>"
-            '<ul><li><a href="/">ArthaRecall Home</a></li>'
-            '<li><a href="/syllabus">Full CA Inter May 2027 Syllabus</a></li>'
-            '<li><a href="/amendments-may-2027">May 2027 Statutory Amendments</a></li>'
-            '<li><a href="/search">Search Sections</a></li>'
-            '<li><a href="/sitemap.xml">XML Sitemap</a></li></ul>'
-            "</main></body></html>"
-        )
-        return HTMLResponse(content=html_body, status_code=404, headers={"Vary": "Accept"})
-    detail = getattr(exc, "detail", "Not Found")
-    return JSONResponse({"detail": detail}, status_code=404)
+
+    return problem_json_response(request, status_code, detail, headers=headers)
+
+
+@app.exception_handler(RequestValidationError)
+async def _validation_exception_handler(request: Request, exc: RequestValidationError):
+    return problem_json_response(
+        request,
+        422,
+        "Request validation failed. Check required parameters and field constraints.",
+        code="validation_error",
+        extra={"errors": exc.errors()},
+    )
 
 
 @app.middleware("http")
@@ -158,8 +254,12 @@ async def _three_layer_security_middleware(request: Request, call_next):
         if request.method == "POST" and request.url.path.startswith("/api/"):
             await security.enforce_body_size_limit(request)
     except HTTPException as exc:
-        from fastapi.responses import JSONResponse
-        resp = JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+        resp = problem_json_response(
+            request,
+            exc.status_code,
+            str(exc.detail),
+            code="query_key_blocked" if exc.status_code == 400 else None,
+        )
         security.apply_security_headers(request, resp)
         return resp
 
@@ -169,6 +269,58 @@ async def _three_layer_security_middleware(request: Request, call_next):
 
 
 # Pydantic Schemas
+class ProblemDetails(BaseModel):
+    type: str = Field(..., description="URI reference identifying the problem type.")
+    title: str = Field(..., description="Short, human-readable summary of the problem.")
+    status: int = Field(..., description="HTTP status code.")
+    detail: str = Field(..., description="Human-readable explanation specific to this occurrence.")
+    instance: str = Field(..., description="Request path where the problem occurred.")
+    code: str = Field(..., description="Stable machine-readable error code.")
+    resolution: str = Field(..., description="Actionable guidance to resolve the error.")
+
+
+class HealthOut(BaseModel):
+    status: str
+    target_attempt: str
+    db: str
+    sections: int
+    cards: int
+    cards_due: int
+    zero_user_data_retention: bool
+
+
+class SecurityLayerOut(BaseModel):
+    layer: int
+    name: str
+    controls: List[str]
+
+
+class SecurityStatusOut(BaseModel):
+    status: str
+    zero_user_data_retention: bool
+    server_key_persistence: bool
+    layers: List[SecurityLayerOut]
+
+
+class SearchResultItemOut(BaseModel):
+    id: int
+    section_code: str
+    title: str
+    applicable_act: str
+    key_provisions: Optional[str] = None
+    common_mistakes: Optional[str] = None
+    mnemonic: Optional[str] = None
+    decoder_text: Optional[str] = None
+    exam_priority: str
+
+
+class SearchResponseOut(BaseModel):
+    query: str
+    fts: str
+    count: int
+    results: List[SearchResultItemOut]
+
+
 class SubjectOut(BaseModel):
     id: int
     paper_code: str
@@ -287,8 +439,10 @@ def _is_auth_failure(exc: Exception) -> bool:
 
 
 # Endpoints
-@app.get("/api/health")
-def health():
+@app.get("/api/health", response_model=HealthOut, tags=["System"])
+def health(request: Request):
+    """Return service health, syllabus counts, and zero-retention status."""
+    security.apply_rate_limit(request, "public_read")
     conn = get_db()
     try:
         sections = conn.execute("SELECT count(*) FROM sections").fetchone()[0]
@@ -309,14 +463,17 @@ def health():
     }
 
 
-@app.get("/api/security/status")
-def security_status():
+@app.get("/api/security/status", response_model=SecurityStatusOut, tags=["System"])
+def security_status(request: Request):
     """Public non-sensitive verification of the active 3-layer security architecture."""
+    security.apply_rate_limit(request, "public_read")
     return security.get_security_posture()
 
 
-@app.get("/api/subjects", response_model=List[SubjectOut])
-def get_subjects():
+@app.get("/api/subjects", response_model=List[SubjectOut], tags=["Syllabus"])
+def get_subjects(request: Request):
+    """List all 6 CA Intermediate subjects (8 study modules) for May 2027."""
+    security.apply_rate_limit(request, "public_read")
     conn = get_db()
     try:
         rows = [dict(r) for r in conn.execute(
@@ -327,8 +484,10 @@ def get_subjects():
     return rows
 
 
-@app.get("/api/chapters/{paper_code}", response_model=List[ChapterOut])
-def get_chapters(paper_code: str):
+@app.get("/api/chapters/{paper_code}", response_model=List[ChapterOut], tags=["Syllabus"])
+def get_chapters(request: Request, paper_code: str):
+    """List syllabus chapters and section counts for a given paper code (e.g. P1, P2, P3A, P3B)."""
+    security.apply_rate_limit(request, "public_read")
     conn = get_db()
     try:
         rows = [dict(r) for r in conn.execute("""
@@ -345,12 +504,15 @@ def get_chapters(paper_code: str):
     return rows
 
 
-@app.get("/api/sections/chapter/{chapter_id}", response_model=List[SectionOut])
+@app.get("/api/sections/chapter/{chapter_id}", response_model=List[SectionOut], tags=["Syllabus"])
 def get_sections(
+    request: Request,
     chapter_id: int,
     amendments_only: bool = False,
     limit: int = Query(default=200, ge=1, le=500),
 ):
+    """Fetch statutory sections belonging to a chapter ID, optionally filtered to May 2027 amendments."""
+    security.apply_rate_limit(request, "public_read")
     conn = get_db()
     try:
         query = "SELECT * FROM sections WHERE chapter_id = ?"
@@ -365,8 +527,10 @@ def get_sections(
     return rows
 
 
-@app.get("/api/amendments/may2027", response_model=List[SectionOut])
-def get_may2027_amendments():
+@app.get("/api/amendments/may2027", response_model=List[SectionOut], tags=["Syllabus"])
+def get_may2027_amendments(request: Request):
+    """Return all statutory sections amended for ICAI CA Intermediate May 2027."""
+    security.apply_rate_limit(request, "public_read")
     conn = get_db()
     try:
         rows = [dict(r) for r in conn.execute("""
@@ -379,9 +543,10 @@ def get_may2027_amendments():
     return rows
 
 
-@app.get("/api/recall/due", response_model=List[RecallCardOut])
-def get_due_recall_cards(limit: int = Query(default=20, ge=1, le=200)):
+@app.get("/api/recall/due", response_model=List[RecallCardOut], tags=["Active Recall"])
+def get_due_recall_cards(request: Request, limit: int = Query(default=20, ge=1, le=200)):
     """Cards due for review, capped for lightweight mobile loading."""
+    security.apply_rate_limit(request, "public_read")
     conn = get_db()
     try:
         rows = [dict(r) for r in conn.execute("""
@@ -398,7 +563,7 @@ def get_due_recall_cards(limit: int = Query(default=20, ge=1, le=200)):
     return rows
 
 
-@app.get("/api/search")
+@app.get("/api/search", response_model=SearchResponseOut, tags=["Search"])
 def search_sections(
     request: Request,
     q: str = Query(..., min_length=1, max_length=120),
@@ -407,7 +572,7 @@ def search_sections(
 ):
     """Full-text search across the statutory vault."""
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("search", ip)
+    security.apply_rate_limit(request, "search", ip)
 
     clean_q = security.sanitize_text_input(q, 120)
     conn = get_db()
@@ -444,7 +609,7 @@ def evaluate_card(
     """Stateless 5-mark evaluation (zero server DB writes; ephemeral key execution)."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("ai_compute", ip)
+    security.apply_rate_limit(request, "ai_compute", ip)
 
     clean_answer = security.sanitize_text_input(sub.student_answer, 4000)
     if not clean_answer:
@@ -569,7 +734,7 @@ def stcore_health_alias():
 def api_vault_bundle(request: Request):
     """Lightweight JSON bundle of all CA Inter sections & recall cards for instant mobile recall."""
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("search", ip)
+    security.apply_rate_limit(request, "search", ip)
     return vault_service.get_recall_bundle()
 
 
@@ -633,7 +798,7 @@ def api_audio_synthesize(
 ):
     """Synthesize Indian-accent Neerja or Prabhat MP3 audio for a section or chapter."""
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("audio", ip)
+    security.apply_rate_limit(request, "audio", ip)
 
     v_norm = voice.strip().lower()
     if v_norm not in ("neerja", "prabhat"):
@@ -710,7 +875,7 @@ def api_voice_extract(
     """Stateless extraction of structured CA Inter flashcards from dictated lecture notes."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("ai_compute", ip)
+    security.apply_rate_limit(request, "ai_compute", ip)
 
     clean_text = security.sanitize_text_input(req.text, 6000)
     if len(clean_text) < 10:
@@ -832,7 +997,7 @@ def api_tutor_ask(
     """
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("ai_compute", ip)
+    security.apply_rate_limit(request, "ai_compute", ip)
 
     clean_q = security.sanitize_text_input(req.question, 1500)
     if len(clean_q) < 3:
@@ -955,7 +1120,7 @@ def api_sync_save(request: Request, req: SyncSaveRequest):
     """Store opaque AES-256-GCM encrypted study progress blob (never API keys) in MongoDB."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("sync", ip)
+    security.apply_rate_limit(request, "sync", ip)
 
     if any(("AIza" in val or "AQ." in val) for val in (req.salt, req.iv, req.ct)):
         raise HTTPException(status_code=400, detail="Sync payload must never contain API keys.")
@@ -978,7 +1143,7 @@ def api_sync_restore(request: Request, req: SyncRestoreRequest):
     """Retrieve opaque encrypted study progress blob by SHA-256 hash of anonymous Sync Code."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("sync", ip)
+    security.apply_rate_limit(request, "sync", ip)
 
     if not sync_store.is_mongodb_configured():
         raise HTTPException(
@@ -1033,7 +1198,7 @@ class LexForgeRestoreRequest(BaseModel):
 def api_lexforge_overview(request: Request, player_id: Optional[str] = Query(default=None, max_length=80)):
     """Spoiler-free Paper 2 catalog skeleton + persistent anonymous player mastery state."""
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("lexforge", ip)
+    security.apply_rate_limit(request, "lexforge", ip)
     return law_game_service.get_overview(player_id)
 
 
@@ -1042,7 +1207,7 @@ def api_lexforge_session_start(request: Request, req: LexForgeStartRequest):
     """Create authoritative game session server-side and return only Round 0's stripped prompt."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("lexforge", ip)
+    security.apply_rate_limit(request, "lexforge", ip)
     clean_chapters = [c for c in req.chapters if 1 <= int(c) <= 15]
     started = law_game_service.start_session(
         player_id=req.player_id,
@@ -1063,7 +1228,7 @@ def api_lexforge_round_clue(request: Request, req: LexForgeClueRequest):
     """Unlock next clue in Section Detective mode server-side (adjusting round score cap)."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("lexforge", ip)
+    security.apply_rate_limit(request, "lexforge", ip)
     rnd, err = law_game_service.reveal_clue(req.session_id, req.player_id, req.round_index)
     if err or not rnd:
         raise HTTPException(status_code=400, detail=err or "Unable to reveal clue.")
@@ -1077,7 +1242,7 @@ def api_lexforge_round_answer(request: Request, req: LexForgeAnswerRequest):
     """Verify player answer on server, update persistent progress, and advance to next round."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("lexforge", ip)
+    security.apply_rate_limit(request, "lexforge", ip)
     result, err = law_game_service.submit_answer(
         session_id=req.session_id,
         player_id=req.player_id,
@@ -1107,7 +1272,7 @@ def api_lexforge_progress_restore(request: Request, req: LexForgeRestoreRequest)
     """Restore server-persisted anonymous progress across browsers/devices using Recovery Code."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("sync", ip)
+    security.apply_rate_limit(request, "sync", ip)
     restored = law_game_service.restore_by_code(req.recovery_code)
     if not restored:
         raise HTTPException(status_code=404, detail="No LexForge progress found for that Recovery Code.")
@@ -1153,7 +1318,7 @@ def api_telemetry_batch(request: Request, req: TelemetryBatchRequest):
     """Ingest batched anonymous aggregate engagement events (zero PII, skips admin sessions)."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("telemetry", ip)
+    security.apply_rate_limit(request, "telemetry", ip)
     if security.is_admin_authenticated(request):
         return {"ok": True, "accepted": 0, "skipped": "admin"}
     accepted = telemetry_store.ingest_batch(req.events)
@@ -1165,7 +1330,7 @@ def api_feedback_submit(request: Request, req: FeedbackSubmitRequest):
     """Save universal feedback, quick reaction, post-game pulse, or content error report (zero PII)."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("feedback", ip)
+    security.apply_rate_limit(request, "feedback", ip)
     has_signal = bool(req.message.strip() or req.rating > 0 or req.sentiment or req.tags or req.category)
     if not has_signal:
         raise HTTPException(status_code=400, detail="Please pick a rating/option or write a brief note before submitting.")
@@ -1192,7 +1357,7 @@ def api_admin_setup_local(request: Request, req: AdminLoginRequest):
     """One-time localhost setup of ARTHARECALL_ADMIN_KEY when running locally without shared deploy."""
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin_auth", ip)
+    security.apply_rate_limit(request, "admin_auth", ip)
     if not security.can_setup_local_admin(request):
         raise HTTPException(status_code=403, detail="Local admin setup is disabled.")
     clean = req.passcode.strip()
@@ -1210,7 +1375,7 @@ def api_admin_setup_local(request: Request, req: AdminLoginRequest):
 def api_admin_login(request: Request, req: AdminLoginRequest):
     security.enforce_trusted_origin(request, _allowed_origins())
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin_auth", ip)
+    security.apply_rate_limit(request, "admin_auth", ip)
     if not security.is_admin_configured():
         raise HTTPException(status_code=503, detail="ARTHARECALL_ADMIN_KEY is not configured in environment.")
     if not security.verify_admin_passcode(req.passcode):
@@ -1237,7 +1402,7 @@ def api_admin_overview(
 ):
     security.require_admin(request)
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin", ip)
+    security.apply_rate_limit(request, "admin", ip)
     return telemetry_store.get_admin_overview(days=days, paper_code=paper)
 
 
@@ -1250,7 +1415,7 @@ def api_admin_pages(
 ):
     security.require_admin(request)
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin", ip)
+    security.apply_rate_limit(request, "admin", ip)
     return telemetry_store.get_pages_report(days=days, route_group=group, sort_by=sort)
 
 
@@ -1262,7 +1427,7 @@ def api_admin_opportunities(
 ):
     security.require_admin(request)
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin", ip)
+    security.apply_rate_limit(request, "admin", ip)
     return telemetry_store.get_improvement_opportunities(days=days, paper_code=paper)
 
 
@@ -1273,7 +1438,7 @@ def api_admin_tools_and_game(
 ):
     security.require_admin(request)
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin", ip)
+    security.apply_rate_limit(request, "admin", ip)
     return telemetry_store.get_tools_and_game_analytics(days=days)
 
 
@@ -1290,7 +1455,7 @@ def api_admin_feedback_list(
 ):
     security.require_admin(request)
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin", ip)
+    security.apply_rate_limit(request, "admin", ip)
     return telemetry_store.list_feedback(
         status=status,
         kind=kind,
@@ -1307,7 +1472,7 @@ def api_admin_feedback_update(request: Request, item_id: str, req: AdminFeedback
     security.enforce_trusted_origin(request, _allowed_origins())
     security.require_admin(request)
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin", ip)
+    security.apply_rate_limit(request, "admin", ip)
     try:
         updated = telemetry_store.update_feedback_status(item_id, req.status, req.admin_note)
     except ValueError as exc:
@@ -1322,7 +1487,7 @@ def api_admin_feedback_delete(request: Request, item_id: str):
     security.enforce_trusted_origin(request, _allowed_origins())
     security.require_admin(request)
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin", ip)
+    security.apply_rate_limit(request, "admin", ip)
     deleted = telemetry_store.delete_feedback(item_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="Feedback entry not found.")
@@ -1337,7 +1502,7 @@ def api_admin_export(
 ):
     security.require_admin(request)
     ip = security.extract_client_ip(request)
-    security.RATE_LIMITER.check("admin", ip)
+    security.apply_rate_limit(request, "admin", ip)
     if fmt.lower() == "csv":
         csv_text = telemetry_store.export_feedback_csv()
         return PlainTextResponse(
@@ -1366,3 +1531,101 @@ app.include_router(seo_web.router)
 for _route in app.routes:
     if isinstance(_route, _APIRoute) and "GET" in _route.methods:
         _route.methods.add("HEAD")
+
+
+def _custom_openapi() -> Dict[str, Any]:
+    """Build a clean, deduplicated OpenAPI 3.1.0 schema for public /api/* endpoints."""
+    if app.openapi_schema:
+        return app.openapi_schema
+
+    api_routes = [
+        r for r in app.routes
+        if isinstance(r, _APIRoute) and r.path.startswith("/api/")
+    ]
+    # Temporarily compute methods without HEAD so FastAPI emits zero duplicate operationIds.
+    saved_methods = []
+    for r in api_routes:
+        if "HEAD" in r.methods and "GET" in r.methods:
+            saved_methods.append(r)
+            r.methods.discard("HEAD")
+    try:
+        schema = get_openapi(
+            title=app.title,
+            version=app.version,
+            description=app.description,
+            routes=api_routes,
+        )
+    finally:
+        for r in saved_methods:
+            r.methods.add("HEAD")
+
+    schema["servers"] = [{"url": vault_service.SITE_URL, "description": "Production"}]
+    schema["info"]["contact"] = {
+        "name": "HeyArtha Support",
+        "email": "support@heyartha.com",
+        "url": f"{vault_service.SITE_URL}/developers",
+    }
+    schema["info"]["x-api-versioning"] = {
+        "strategy": "url-path",
+        "current_version": "2.0.0",
+        "major_version": "v2",
+        "deprecation_headers": ["Deprecation", "Sunset"],
+        "sunset_notice_days": 90,
+        "docs_url": f"{vault_service.SITE_URL}/developers",
+    }
+
+    components = schema.setdefault("components", {})
+    schemas = components.setdefault("schemas", {})
+    schemas["ProblemDetails"] = ProblemDetails.model_json_schema()
+
+    problem_ref = {"$ref": "#/components/schemas/ProblemDetails"}
+    seen_op_ids: set[str] = set()
+    for path, methods in schema.get("paths", {}).items():
+        for method, op in list(methods.items()):
+            if not isinstance(op, dict):
+                continue
+            # Ensure unique operationId
+            base_id = op.get("operationId") or f"{method}_{re.sub(r'[^a-zA-Z0-9]+', '_', path).strip('_')}"
+            op_id = base_id
+            idx = 2
+            while op_id in seen_op_ids:
+                op_id = f"{base_id}_{idx}"
+                idx += 1
+            seen_op_ids.add(op_id)
+            op["operationId"] = op_id
+
+            if not op.get("description"):
+                op["description"] = op.get("summary") or f"{method.upper()} {path}"
+
+            responses = op.setdefault("responses", {})
+            # Ensure typed 2xx JSON response schema (avoid bare {} for function-calling compat)
+            for code, resp in responses.items():
+                if not str(code).startswith("2"):
+                    continue
+                content = resp.get("content", {})
+                json_ct = content.get("application/json")
+                if json_ct is not None and (not json_ct.get("schema") or json_ct.get("schema") == {}):
+                    json_ct["schema"] = {
+                        "type": "object",
+                        "description": f"JSON response payload for {method.upper()} {path}.",
+                        "additionalProperties": True,
+                    }
+
+            for err_code, err_desc in (
+                ("400", "Bad Request (RFC 9457 ProblemDetails)"),
+                ("404", "Not Found (RFC 9457 ProblemDetails)"),
+                ("429", "Too Many Requests — honor Retry-After (RFC 9457 ProblemDetails)"),
+            ):
+                responses.setdefault(
+                    err_code,
+                    {
+                        "description": err_desc,
+                        "content": {"application/problem+json": {"schema": problem_ref}},
+                    },
+                )
+
+    app.openapi_schema = schema
+    return schema
+
+
+app.openapi = _custom_openapi

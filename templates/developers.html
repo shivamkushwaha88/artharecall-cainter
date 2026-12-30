@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% from "macros_icons.html" import icon %}
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Home</a> <span>/</span> <span>Developers &amp; API</span>
+</nav>
+
+<section class="hero" style="padding:28px 0 22px;">
+  <span class="badge badge-amended">API v2.0.0 · OPENAPI 3.1.0 · ZERO RETENTION</span>
+  <h1>ArthaRecall <span class="gradient-text">API &amp; Developer Docs</span></h1>
+  <p class="hero-sub">
+    Programmatic access to ICAI CA Intermediate (May 2027) syllabus data, statutory sections, May 2027 amendments, active recall cards, and full-text search — built with RFC 9457 error responses, RFC 9727 API catalog discovery, and standard rate-limit headers.
+  </p>
+  <div class="hero-cta-row">
+    <a class="btn btn-primary" href="/openapi.json">{{ icon('layers', 16) }} OpenAPI 3.1.0 JSON</a>
+    <a class="btn" href="/docs">{{ icon('external-link', 16) }} Interactive Swagger UI</a>
+    <a class="btn" href="/.well-known/api-catalog">RFC 9727 API Catalog</a>
+    <a class="btn" href="/llms.txt">llms.txt</a>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>Machine-Readable Discovery</h2>
+  <div class="card" style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border);text-align:left;">
+          <th style="padding:10px 8px;">Resource</th>
+          <th style="padding:10px 8px;">URL</th>
+          <th style="padding:10px 8px;">Content-Type</th>
+          <th style="padding:10px 8px;">Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 8px;"><strong>OpenAPI 3.1.0 Spec</strong></td>
+          <td style="padding:10px 8px;"><a href="/openapi.json" class="link-teal"><code>/openapi.json</code></a></td>
+          <td style="padding:10px 8px;"><code>application/json</code></td>
+          <td style="padding:10px 8px;">Deduplicated schema with unique <code>operationId</code>s &amp; <code>ProblemDetails</code></td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 8px;"><strong>API Catalog (RFC 9727)</strong></td>
+          <td style="padding:10px 8px;"><a href="/.well-known/api-catalog" class="link-teal"><code>/.well-known/api-catalog</code></a></td>
+          <td style="padding:10px 8px;"><code>application/linkset+json</code></td>
+          <td style="padding:10px 8px;">Machine-readable linkset pointing to OpenAPI, docs &amp; status</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 8px;"><strong>AI Catalog</strong></td>
+          <td style="padding:10px 8px;"><a href="/.well-known/ai-catalog.json" class="link-teal"><code>/.well-known/ai-catalog.json</code></a></td>
+          <td style="padding:10px 8px;"><code>application/json</code></td>
+          <td style="padding:10px 8px;">Structured capability &amp; HeyArtha ecosystem descriptor</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 8px;"><strong>LLM Guide</strong></td>
+          <td style="padding:10px 8px;"><a href="/llms.txt" class="link-teal"><code>/llms.txt</code></a></td>
+          <td style="padding:10px 8px;"><code>text/plain; charset=utf-8</code></td>
+          <td style="padding:10px 8px;">When-to-use / when-not-to-use routing and key URLs</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 8px;"><strong>Markdown Negotiation</strong></td>
+          <td style="padding:10px 8px;"><code>Accept: text/markdown</code></td>
+          <td style="padding:10px 8px;"><code>text/markdown; charset=utf-8</code></td>
+          <td style="padding:10px 8px;">Supported on <code>/</code>, <code>/developers</code>, and 404 responses (<code>Vary: Accept</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>Public REST Endpoints</h2>
+  <p style="color:var(--text-dim);font-size:0.9rem;margin-top:0;">Base URL: <code>https://cainter.heyartha.com</code>. Public read endpoints require no authentication.</p>
+  <div class="card" style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border);text-align:left;">
+          <th style="padding:10px 8px;">Method</th>
+          <th style="padding:10px 8px;">Endpoint</th>
+          <th style="padding:10px 8px;">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:9px 8px;"><code>GET</code></td><td style="padding:9px 8px;"><code>/api/health</code></td><td style="padding:9px 8px;">Service status, syllabus section/card counts, and zero-retention flag.</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:9px 8px;"><code>GET</code></td><td style="padding:9px 8px;"><code>/api/security/status</code></td><td style="padding:9px 8px;">Public 3-layer security architecture summary.</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:9px 8px;"><code>GET</code></td><td style="padding:9px 8px;"><code>/api/subjects</code></td><td style="padding:9px 8px;">All 6 CA Intermediate papers (8 study modules) for May 2027.</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:9px 8px;"><code>GET</code></td><td style="padding:9px 8px;"><code>/api/chapters/{paper_code}</code></td><td style="padding:9px 8px;">Chapters and section counts for a paper code (e.g., <code>P1</code>, <code>P2</code>, <code>P3A</code>, <code>P3B</code>).</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:9px 8px;"><code>GET</code></td><td style="padding:9px 8px;"><code>/api/sections/chapter/{chapter_id}</code></td><td style="padding:9px 8px;">Statutory sections for a chapter, optionally filtered by <code>?amendments_only=true</code>.</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:9px 8px;"><code>GET</code></td><td style="padding:9px 8px;"><code>/api/amendments/may2027</code></td><td style="padding:9px 8px;">All sections amended for May 2027 (Income-tax Act 2025 &amp; FA 2026).</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:9px 8px;"><code>GET</code></td><td style="padding:9px 8px;"><code>/api/recall/due</code></td><td style="padding:9px 8px;">Active recall cards due for Leitner review (<code>?limit=20</code>).</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:9px 8px;"><code>GET</code></td><td style="padding:9px 8px;"><code>/api/search?q=...</code></td><td style="padding:9px 8px;">Full-text search across statutory sections, bridges, and thresholds.</td></tr>
+        <tr><td style="padding:9px 8px;"><code>POST</code></td><td style="padding:9px 8px;"><code>/api/recall/evaluate</code></td><td style="padding:9px 8px;">Stateless answer evaluation (optional BYOK <code>X-Gemini-Key</code> header).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-block" id="versioning">
+  <h2>Versioning &amp; Deprecation Policy</h2>
+  <div class="card">
+    <ul style="margin:0;padding-left:20px;line-height:1.7;">
+      <li><strong>Current version:</strong> <code>2.0.0</code> (major <code>v2</code>) at <code>/api/*</code>.</li>
+      <li><strong>Breaking changes:</strong> Published under a new versioned path (e.g., <code>/api/v3/*</code>) with at least <strong>90 days</strong> advance notice.</li>
+      <li><strong>Deprecation signals:</strong> Deprecated endpoints emit RFC 8594 <code>Deprecation</code> and <code>Sunset</code> HTTP response headers prior to removal.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-block" id="rate-limits">
+  <h2>Rate-Limit Headers &amp; Error Format</h2>
+  <div class="card">
+    <p style="margin-top:0;">Rate-limited API responses return standard throttling headers so agents and clients can self-throttle:</p>
+    <ul style="padding-left:20px;line-height:1.7;">
+      <li><code>RateLimit-Limit</code> / <code>X-RateLimit-Limit</code>: Maximum requests allowed in the current window.</li>
+      <li><code>RateLimit-Remaining</code> / <code>X-RateLimit-Remaining</code>: Remaining quota in the current window.</li>
+      <li><code>RateLimit-Policy</code>: Quota policy string (e.g., <code>120;w=60</code>).</li>
+      <li><code>Retry-After</code>: Seconds to wait after a <code>429 Too Many Requests</code> response.</li>
+    </ul>
+    <h3 id="error-not_found" style="margin-top:18px;">RFC 9457 Problem Details (<code>application/problem+json</code>)</h3>
+    <p style="color:var(--text-dim);font-size:0.9rem;">All API errors (400, 401, 403, 404, 413, 422, 429) return structured Problem Details with a stable <code>code</code> and actionable <code>resolution</code>:</p>
+    <pre style="background:rgba(15,23,42,0.75);border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:0.84rem;"><code>{
+  "type": "https://cainter.heyartha.com/developers#error-route_not_found",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "Not Found",
+  "instance": "/api/does-not-exist",
+  "code": "route_not_found",
+  "resolution": "Check the requested path against /openapi.json, /sitemap.xml, or /developers."
+}</code></pre>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>Authentication &amp; Zero-Retention Security</h2>
+  <div class="card">
+    <ul style="margin:0;padding-left:20px;line-height:1.7;">
+      <li><strong>Public read endpoints:</strong> No API key required.</li>
+      <li><strong>AI-powered endpoints (<code>/api/recall/evaluate</code>, <code>/api/voice/extract</code>, <code>/api/tutor/ask</code>):</strong> Pass an optional user Gemini key solely via the <code>X-Gemini-Key</code> HTTP header. URL query parameters (<code>?api_key=...</code>, <code>?key=...</code>) are rejected with <code>400 Bad Request</code>.</li>
+      <li><strong>Zero retention:</strong> No student answers, voice notes, or API keys are persisted on the server.</li>
+    </ul>
+    <p style="margin-bottom:0;margin-top:12px;"><a href="/security" class="link-teal">Read the full 3-Layer Security Architecture →</a></p>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>Quick-Start Examples</h2>
+  <div class="card">
+    <pre style="background:rgba(15,23,42,0.75);border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:0.84rem;"><code># 1. Health &amp; syllabus counts
+curl -sS https://cainter.heyartha.com/api/health
+
+# 2. List all 6 CA Inter papers (8 modules)
+curl -sS https://cainter.heyartha.com/api/subjects
+
+# 3. Search statutory sections
+curl -sS "https://cainter.heyartha.com/api/search?q=194C&amp;limit=5"
+
+# 4. Markdown content negotiation on homepage
+curl -sS -H "Accept: text/markdown" https://cainter.heyartha.com/
+
+# 5. RFC 9727 API catalog
+curl -sS https://cainter.heyartha.com/.well-known/api-catalog</code></pre>
+  </div>
+</section>
+{% endblock %}

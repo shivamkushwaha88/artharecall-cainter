@@ -186,6 +186,7 @@ async def enforce_body_size_limit(request: Request, max_bytes: int = MAX_JSON_BO
 # ---------------------------------------------------------------------------
 
 RATE_LIMITS: Dict[str, Tuple[int, int]] = {
+    "public_read": (120, 60), # 120 public read requests / 60s per IP
     "ai_compute": (20, 60),   # 20 requests / 60s per IP
     "audio": (30, 60),        # 30 requests / 60s per IP
     "search": (60, 60),       # 60 requests / 60s per IP
@@ -277,6 +278,21 @@ class SlidingWindowRateLimiter:
 
 
 RATE_LIMITER = SlidingWindowRateLimiter()
+
+
+def apply_rate_limit(request: Request, scope: str, ip: Optional[str] = None) -> int:
+    """Enforce sliding-window rate limit and stash RFC RateLimit headers on request state."""
+    client_ip = ip or extract_client_ip(request)
+    limit, window = RATE_LIMITS.get(scope, (60, 60))
+    remaining = RATE_LIMITER.check(scope, client_ip)
+    request.state.rate_limit_headers = {
+        "RateLimit-Limit": str(limit),
+        "RateLimit-Remaining": str(remaining),
+        "RateLimit-Policy": f"{limit};w={window}",
+        "X-RateLimit-Limit": str(limit),
+        "X-RateLimit-Remaining": str(remaining),
+    }
+    return remaining
 
 
 class AudioSingleflight:
@@ -371,9 +387,25 @@ def apply_security_headers(request: Request, response: Response) -> None:
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
 
     if path.startswith("/static/"):
-        response.headers.setdefault("Cache-Control", "public, max-age=86400")
-    elif path in ("/sitemap.xml", "/robots.txt", "/llms.txt", "/llms-full.txt"):
+        if request.query_params.get("v"):
+            response.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable")
+        else:
+            response.headers.setdefault("Cache-Control", "public, max-age=86400")
+    elif path in (
+        "/sitemap.xml",
+        "/robots.txt",
+        "/llms.txt",
+        "/llms-full.txt",
+        "/.well-known/api-catalog",
+        "/.well-known/ai-catalog.json",
+        "/openapi.json",
+    ):
         response.headers.setdefault("Cache-Control", "public, max-age=3600")
+
+    rl_headers = getattr(request.state, "rate_limit_headers", None)
+    if rl_headers:
+        for hdr_name, hdr_val in rl_headers.items():
+            response.headers.setdefault(hdr_name, hdr_val)
 
 
 def get_security_posture() -> Dict[str, Any]:

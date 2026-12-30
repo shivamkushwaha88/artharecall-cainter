@@ -20,7 +20,8 @@ def test_gst_full_sections_are_indexable_and_in_sitemap():
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = {el.text for el in root.findall("s:url/s:loc", ns)}
     lastmods = root.findall("s:url/s:lastmod", ns)
-    assert len(lastmods) == len(locs) and len(locs) == 570
+    assert len(lastmods) == len(locs) and len(locs) == 571
+    assert f"{vault_service.SITE_URL}/developers" in locs
     assert f"{vault_service.SITE_URL}/law-arcade" not in locs
 
     for sec_id in (648, 659, 661, 670, 671):
@@ -58,7 +59,7 @@ def test_head_requests_and_404_content_negotiation():
 
     r_api_404 = client.get("/api/nonexistent-endpoint", headers={"Accept": "text/html"})
     assert r_api_404.status_code == 404
-    assert "application/json" in r_api_404.headers["content-type"]
+    assert "application/problem+json" in r_api_404.headers["content-type"]
 
 
 def test_csp_allows_clarity_and_og_uses_cross_origin_corp():
@@ -103,7 +104,7 @@ def test_section_seo_differentiation_and_sitemap_integrity():
     root = ET.fromstring(sitemap_resp.text)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [el.text for el in root.findall("s:url/s:loc", ns)]
-    assert len(locs) == 570
+    assert len(locs) == 571
 
     # Check Sec 2(87) exact differentiation (exact_www_match -> cross-domain canonical, NO noindex)
     sec_287 = vault_service.get_section_detail(148)
