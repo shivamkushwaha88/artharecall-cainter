@@ -4,6 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MNBDC2N8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   {% if noindex %}<meta name="robots" content="{% if is_admin_page %}noindex, nofollow{% else %}noindex, follow{% endif %}">{% endif %}
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ meta_description }}">
